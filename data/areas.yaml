@@ -64,6 +64,7 @@
   types: [route, boulder]
   rock: [volcanic, limestone]
   styles: [trad, sport, bouldering]
+  pitches: [single]
   season: Apr–Oct
   description: Crags in the pines around town. Paradise Forks has basalt cracks in a small canyon; Priest Draw has limestone roof bouldering; The Pit has limestone sport.
   source: https://openbeta.io/area/1fdb38a6-6b41-5d20-993c-dcf46fcf25a3
@@ -123,6 +124,7 @@
   types: [route]
   rock: [sandstone]
   styles: [trad]
+  pitches: [multi]
   season: Mar–May, Sep–Nov
   description: Red sandstone spires and walls around the town, climbed by adventurous trad routes to small summits. The Mace is the best-known tower.
   known_for: The Mace
@@ -247,6 +249,7 @@
   types: [route]
   rock: [granite]
   styles: [alpine, trad]
+  pitches: [multi]
   season: Jul–Sep
   description: A tall white granite wall in the Sawtooth Ridge above Bridgeport, a few hours' hike from the road. Long, clean crack routes such as the Red Dihedral.
   known_for: Red Dihedral
@@ -336,6 +339,7 @@
   types: [route]
   rock: [granite]
   styles: [sport, trad]
+  pitches: [single]
   season: Jun–Sep
   description: Roadside granite crags along the high pass road east of Aspen, which is closed in winter. Cool sport and trad climbing when the rest of Colorado is hot.
   source: https://openbeta.io/area/1cfe9980-37c5-592d-9648-d6fc803c3824
@@ -407,6 +411,7 @@
   types: [route]
   rock: [granite]
   styles: [trad, sport]
+  pitches: [single, multi]
   season: Apr–Oct
   description: Granite domes and spires spread through the hills southwest of Denver. Turkey Rocks has the cracks; Cathedral Spires and Devil's Head have longer routes.
   source: https://openbeta.io/area/3008c0fb-0ce5-525b-b50f-6155887d0597
@@ -466,6 +471,7 @@
   types: [route]
   rock: [granite]
   styles: [alpine, trad]
+  pitches: [multi]
   season: Jul–Sep
   description: A big granite wall in the Sawtooth Range, reached by a boat across Redfish Lake and a steep hike. Long trad routes; the Mountaineers Route is the classic.
   known_for: Mountaineers Route
@@ -541,6 +547,7 @@
   types: [route]
   rock: [volcanic]
   styles: [trad, toprope]
+  pitches: [single]
   season: May–Oct
   description: Rhyolite cliffs that drop straight into Lake Superior in Tettegouche State Park. Most routes are reached by rappel or top-roped from above.
   source: https://openbeta.io/area/d3d9ce52-7c0b-555e-8146-3e834e3921a4
@@ -552,6 +559,7 @@
   types: [route]
   rock: [granite]
   styles: [trad]
+  pitches: [multi]
   season: Jun–Sep
   description: Granite spires and buttresses on the north side of a Bitterroot canyon near Hamilton. Long trad routes; Shoshone Spire and Flathead Buttress are the best known.
   source: https://openbeta.io/area/4e9ae361-2064-5b4c-9071-eddf863d68ae
@@ -601,6 +609,7 @@
   types: [route, boulder]
   rock: [quartzite]
   styles: [trad, bouldering]
+  pitches: [single, multi]
   season: Mar–May, Sep–Nov
   description: A quartzite cliff in Hanging Rock State Park, north of Winston-Salem. Steep, featured trad routes of one and two pitches, with boulders below.
   source: https://openbeta.io/area/dee90fb3-d596-571a-8446-75dbf92b297e
