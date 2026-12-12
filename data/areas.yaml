@@ -631,7 +631,7 @@
   description: "A road climbs from Tucson's desert to pine forest past hundreds of crags. Pick the elevation to suit the season."
   source: https://openbeta.io/area/74a365ae-142f-5b24-8198-2ac56dfd2922
 
-- name: The Needles
+- name: The Needles (SD)
   state: SD
   lat: 43.8337
   lon: -103.5154
@@ -815,7 +815,7 @@
   description: Steep limestone sport climbing in the mountains above Las Vegas, where people go when Red Rock is too hot.
   source: https://openbeta.io/area/a5798d6f-08b4-5132-a18b-d39733a1c3e7
 
-- name: The Needles
+- name: The Needles (CA)
   state: CA
   lat: 36.1094
   lon: -118.4847

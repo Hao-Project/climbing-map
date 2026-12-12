@@ -38,7 +38,7 @@ The first draft had no rule for what counts as one area: Bishop and the Adironda
 - **Keep separate** when each name stands on its own, or the two are different kinds of trip.
 - **Name** a merged entry after the famous crag when one dominates; otherwise use the region or town. The other crags go in `includes`, and the map shows them under the area's name.
 
-For scale: the Red River Gorge is about 15 miles end to end, and Summersville Lake is 18 miles from the New River Gorge proper. Both are treated as one area by everyone, so pairs up to that distance are fair to merge.
+For scale: the Red River Gorge is about 15 miles end to end, and Summersville Lake is 18 miles from the New River Gorge proper. Both are treated as one area by everyone, so pairs up to that distance are fair to merge. New River Gorge has no `includes` for Summersville Lake or Meadow River Gorge, because climbers already take the name to cover them; the entry's point and climb count are for the gorge proper.
 
 | Entry | Includes | Miles apart | Why merged |
 |---|---|---|---|
@@ -57,7 +57,9 @@ Kept separate on purpose:
 | Yosemite Valley, Tuolumne Meadows | 14 | Both are famous names, with different seasons and styles. |
 | Red Rock, Mount Charleston | 15 | Opposite seasons. |
 
-Not decided: American Fork with Little Cottonwood (10 miles; could be "Wasatch", but limestone sport and granite trad are different trips), and Virgin River Gorge with Moe's Valley (16 miles; could be "St. George").
+The two entries called The Needles carry their state in the name, "The Needles (SD)" and "The Needles (CA)", so they can be told apart on the map.
+
+American Fork Canyon and Little Cottonwood Canyon (10 miles apart) and Virgin River Gorge and Moe's Valley (16 miles) were also considered for merging, as "Wasatch" and "St. George". The owner kept both pairs separate: each is two different kinds of climbing.
 
 ## Tier 1: iconic (ranks 1–20)
 
@@ -199,6 +201,4 @@ Mostly visited by people within driving distance.
 - **87, not ~100.** The first draft had 92; the merges took out five. Going to 100 would mean areas that are weaker than the regional bar, or sit on top of an area already listed.
 - **States with nothing:** mostly the Plains and parts of the Midwest and Southeast, where there's little rock worth travelling for. Missouri, Pennsylvania, Ohio and South Carolina have climbing that could earn a tier-3 spot if the owner wants wider coverage.
 - **Considered and left off:** Clark Mountain (OpenBeta has no climbs listed), Sinks Canyon, Black Mountain, Hyalite, Big Bend (each crowds a bigger neighbour on the map), Priest Draw (rock type unclear), Exit 38 (rock type unclear).
-- **New River Gorge covers less than a trip does.** Its source is OpenBeta's "New River Gorge Proper", which leaves out Summersville Lake (272 climbs, 18 miles away) and Meadow River Gorge (411 climbs, 11 miles away). The entry could list both in `includes`.
 - **Bishop's source still contains the gorge.** OpenBeta's "Bishop Area" includes Owens River Gorge (935 of its 2,969 climbs). The entry's point and link are unchanged; only the count above leaves the gorge out.
-- **Two entries are both named "The Needles"** (South Dakota and California). They are told apart here by state; one may need a different name on the map.
