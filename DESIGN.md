@@ -14,7 +14,7 @@ Status: design agreed, the area list and ranking drafted, and the data build wor
 | Marker shape | Shape = climbing type: ▲ routes, ● bouldering, ▲ with a dot inside = famous for both |
 | Marker colour | Colour = primary rock type, with a legend |
 | On the map | Name, plus climbing style (sport, trad, etc.) as a small label under it. An entry that merges neighbouring crags also shows them as a callout under the name ("Tennessee Wall · Foster Falls" under "Chattanooga") |
-| Side panel (web) | Click an area: panel shows name, rock, styles, season, known for, description |
+| Side panel (web) | Click an area: panel shows name, rock, styles, pitches (*default*), season, known for, description |
 | Known for | An optional one-name field: the formation, wall or route most climbers would name first (Castleton Tower for Castle Valley). Shown in the side panel, the poster side list and the table page; not on the map labels, which already carry the name, style and `includes` callout |
 | Side list (poster) | Markers are numbered; a column beside the map lists each area with season, known for, and a one-line description |
 | Renderer | One renderer for both: D3, drawing SVG. The poster is a print layout of the same code, exported to vector PDF (and PNG) with Playwright |
@@ -57,6 +57,7 @@ One entry per area, sorted by state, then name. No tier or rank here.
   types: [boulder]                 # marker shape; [boulder, route] => combined icon
   rock: [granite, volcanic]        # first entry is the primary rock => marker colour
   styles: [bouldering]
+  pitches: [single, multi]         # areas with routes only (so not Bishop): single, multi, big wall; main one first
   season: Oct–Apr
   description: Granite highballs in the Buttermilks and volcanic tuff boulders in the Happy and Sad canyons.
   known_for: The Buttermilks       # optional: the one part most climbers would name first
@@ -99,12 +100,16 @@ To change the ranking, move a name. Moving an area between ranges means moving a
 - `rock[0]` is one of the colour keys below.
 - `includes`, where present, is a non-empty list of names.
 - `known_for`, where present, is one name of at most 40 characters, not the area's own name and not one of its `includes`.
+- `pitches` is a non-empty list from `{single, multi, big wall}` with no repeats. An area whose `types` include `route` must have it; a bouldering-only area must not.
+- `big wall` does not appear in `styles`; it is a value of `pitches`.
 - `description` no longer than 160 characters, so it fits the poster side list.
 - Every entry has a `source`, and no fields other than the ones above.
 - `areas.yaml` is sorted by state, then name, and no name appears twice.
 - Every area appears in `ranking.yaml` exactly once, and every name there is in `areas.yaml`.
 - Groups run from rank 1 with no gaps or overlaps; each holds exactly as many areas as its `ranks` span.
 - `tier` in `{1, 2, 3}` and never decreasing down the file (no tier-2 area ranked above a tier-1 area).
+
+Pitches: how long the routes an area is known for are, main one first, not every length that can be found there. `single` is one rope length; `multi` is several pitches done in a day; `big wall` is for routes that normally take more than a day or need hauling or aid (Yosemite Valley, Zion, Black Canyon of the Gunnison). An area with some multi-pitch that it is not known for is `[single]`. The values were drafted from general knowledge and agreed with the owner on 2026-12-12; they are not yet checked against each `source` page. The label under an area's name on the map still shows `styles` only (*default*).
 
 Rock colour keys (*default*; final colours are set per theme): `granite`, `sandstone`, `limestone`, `quartzite`, `volcanic` (tuff, basalt, rhyolite), `metamorphic` (gneiss, schist), `conglomerate`, `other`.
 
