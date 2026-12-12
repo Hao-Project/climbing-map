@@ -286,7 +286,7 @@
   lon: -119.6161
   types: [route]
   rock: [granite]
-  styles: [trad]
+  styles: [trad, aid]
   pitches: [single, multi, big wall]
   season: Apr–Jun, Sep–Nov
   description: El Capitan and Half Dome. The home of American big-wall climbing, with granite cracks from one pitch to three thousand feet.
@@ -1005,7 +1005,7 @@
   lon: -112.9743
   types: [route]
   rock: [sandstone]
-  styles: [trad]
+  styles: [trad, aid]
   pitches: [multi, big wall]
   season: Mar–May, Sep–Nov
   description: Big walls of Navajo sandstone, aid and long free routes. The rock is fragile when wet, so wait a day or two after rain.

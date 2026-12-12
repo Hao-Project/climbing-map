@@ -111,6 +111,8 @@ To change the ranking, move a name. Moving an area between ranges means moving a
 
 Pitches: how long the routes an area is known for are, main one first, not every length that can be found there. `single` is one rope length; `multi` is several pitches done in a day; `big wall` is for routes that normally take more than a day or need hauling or aid (Yosemite Valley, Zion, Black Canyon of the Gunnison). An area with some multi-pitch that it is not known for is `[single]`. The values were drafted from general knowledge and agreed with the owner on 2026-12-12; they are not yet checked against each `source` page. The label under an area's name on the map still shows `styles` only (*default*).
 
+Styles: `aid` marks an area known for aid climbing, where many parties pull on gear to get up the classic routes (Yosemite Valley, Zion). An area that only has some aid routes does not get it.
+
 Rock colour keys (*default*; final colours are set per theme): `granite`, `sandstone`, `limestone`, `quartzite`, `volcanic` (tuff, basalt, rhyolite), `metamorphic` (gneiss, schist), `conglomerate`, `other`.
 
 ### Selecting the areas
