@@ -4,7 +4,9 @@
 # Coordinates from OpenBeta (openbeta.io, which carries Mountain Project's area data); each `source`
 # links the area page used.
 # `includes` names the neighbouring crags folded into an entry; the map shows them under the area's name.
-# `known_for` (optional) is the one formation, wall or route most climbers would name first; see DESIGN.md.
+# methodology/merge-or-split.md says which crags are merged.
+# `known_for` (optional) is the one formation, wall or route most climbers would name first;
+# methodology/known-for.md has the rules.
 
 - name: Horse Pens 40
   state: AL

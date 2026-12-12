@@ -4,6 +4,8 @@ A map of the important rock climbing areas in the lower 48 US states, made in tw
 
 Status: design agreed, the area list and ranking drafted, and the data build working (`make data`); no map code yet. Decisions below were made with the owner on 2026-12-11; anything marked *default* is a reasonable starting choice that can change without asking.
 
+This file covers how the map is built. How its content is chosen (which areas are on the list, how they rank, what counts as one area, and `known_for`) is in `methodology/`.
+
 ## Decisions
 
 | Topic | Decision |
@@ -118,22 +120,9 @@ The list holds 100 areas, so the slider has range from 10 to all of them.
 
 Placing an area in a tier is fairly defensible; the exact order inside a tier is opinion. That is why only the top 20 have a rank of their own and the rest share a range. Claude drafts the list and the owner reviews and reorders it before any map code depends on it. `methodology/ranking.md` gives the reasons.
 
-One dot per destination: neighbouring crags that climbers treat as one trip are merged into one entry, with the others listed in `includes`. A merged entry keeps the famous crag's name when one dominates (City of Rocks, with Castle Rocks) and otherwise takes the region or town (Lake Tahoe, Chattanooga). Crags whose names stand on their own stay separate even when close (Bishop and Owens River Gorge).
+One dot per destination: neighbouring crags that climbers treat as one trip are merged into one entry, with the others listed in `includes`. `methodology/merge-or-split.md` has the rules and the decisions.
 
 Coordinates: one point per area, at the main climbing (not the nearest town). Check each one against its `source` page; coordinates from memory can be miles off.
-
-### Choosing `known_for`
-
-Agreed with the owner on 2026-12-12. `known_for` is one name: the formation, wall, route or problem most climbers would name first for the area. It must stand out from the rest of the area:
-
-- **Not the bulk of the area.** South Peak holds most of Seneca's climbing, so naming it adds nothing to "Seneca Rocks". The same goes for North Mountain at Hueco Tanks.
-- **Not one of several of similar standing.** Rifle's walls, Ten Sleep's sectors and City of Rocks' formations are close enough that picking one would be arbitrary.
-- **Fame decides it, not size.** Climb counts help spot the "bulk of the area" case, but the Motherlode is one 65-climb wall and still stands out in the Red River Gorge.
-- **Known for its climbing,** not as a sightseeing landmark (Devil's Doorway at Devil's Lake was left out for this).
-
-Prefer a formation over a route on it where both qualify (El Capitan, not The Nose), since more people recognise it. Leave the field empty when nothing passes, including areas whose `includes` already carry the names. One name only: a list would bring back the "several of similar standing" cases.
-
-Check each name against the area's OpenBeta tree. A source can be narrower than its entry (Intersection Rock sits outside Joshua Tree's "Central Joshua Tree" source), so the build does not check this; it is done by hand when a name is added. 32 of the 100 areas have one.
 
 ## Build
 
@@ -159,7 +148,7 @@ Updating the map = edit `data/areas.yaml` or `data/ranking.yaml`, run `make all`
 ```
 data/areas.yaml          source of truth: what each area is
 data/ranking.yaml        source of truth: tiers and ranks
-methodology/ranking.md   why the ranking is what it is
+methodology/             how the content is chosen: ranking.md, merge-or-split.md, known-for.md
 src/render/              shared D3 renderer (map, markers, themes)
 src/web/                 web page shell: switcher, slider, side panel
 src/poster/              poster page shell: title, legend, numbered side list

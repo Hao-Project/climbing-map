@@ -1,6 +1,6 @@
 # Why the areas are tiered and ranked the way they are
 
-Notes on `ranking.yaml`, which sets the tier and rank of each area in `areas.yaml`. Claude drafted the list on 2026-12-11 and reworked it with the owner the same day: the top 20 are ranked one by one, everything below is in ranges, and some neighbouring crags were merged into one entry. Thirteen areas were then added to bring the list from 87 to 100, and tier 3 was recut into two ranges of 25; see "From 87 to 100" below. The placements inside tiers 2 and 3 are still Claude's draft for the owner to adjust.
+Notes on `data/ranking.yaml`, which sets the tier and rank of each area in `data/areas.yaml`. Claude drafted the list on 2026-12-11 and reworked it with the owner the same day: the top 20 are ranked one by one, everything below is in ranges, and some neighbouring crags were merged into one entry (see `merge-or-split.md`). Thirteen areas were then added to bring the list from 87 to 100, and tier 3 was recut into two ranges of 25; see "From 87 to 100" below. The placements inside tiers 2 and 3 are still Claude's draft for the owner to adjust.
 
 ## What the order is based on
 
@@ -29,41 +29,6 @@ Only the top 20 have a rank of their own. Below that, a single number would clai
 The slider on the map stops at the end of each range (10, 20, 30, 40, 50, 75, and all 100), so a range is shown whole or not at all.
 
 The tier-2 ranges were cut from the first draft's order, which ran from areas with a national name and broad appeal, through areas that draw mostly from their own region, to areas that are excellent but specialised or out of the way. The two tier-3 ranges are new. The first draft listed tier 3 by region with no order of importance, which put Great Falls above Alabama Hills; the split fixes that. The ranges were 51–70 and 71–87 until the list grew to 100; they are now 51–75 and 76–100, and no area that was already listed changed range.
-
-## One dot per destination
-
-The first draft had no rule for what counts as one area: Bishop and the Adirondacks were whole regions, while Lover's Leap and Donner Summit were separate cliffs that most climbers would both call Tahoe. The rule now:
-
-- **Merge** when climbers name the trip by the region, or when one crag is only on the list because of its neighbour.
-- **Keep separate** when each name stands on its own, or the two are different kinds of trip.
-- **Name** a merged entry after the famous crag when one dominates; otherwise use the region or town. The other crags go in `includes`, and the map shows them under the area's name.
-
-For scale: the Red River Gorge is about 15 miles end to end, and Summersville Lake is 18 miles from the New River Gorge proper. Both are treated as one area by everyone, so pairs up to that distance are fair to merge. New River Gorge has no `includes` for Summersville Lake or Meadow River Gorge, because climbers already take the name to cover them; the entry's point and climb count are for the gorge proper.
-
-| Entry | Includes | Miles apart | Why merged |
-|---|---|---|---|
-| Lake Tahoe | Lover's Leap, Donner Summit | 37 | Both are "Tahoe" to most climbers, and neither is a national name alone. |
-| Chattanooga | Tennessee Wall, Foster Falls | 17 | The two route crags of a Chattanooga trip. |
-| City of Rocks | Castle Rocks | 5 | Same granite, same trip; Castle Rocks was a borderline pick on its own. |
-| Eldorado Canyon | Boulder Canyon | 7 | Boulder Canyon is the local cragging next to a tier-1 name. |
-| Horseshoe Canyon Ranch | Sam's Throne | 17 | The two main areas of the Arkansas Ozarks. "Ozarks" would also be a fair name. |
-| Flagstaff | Paradise Forks, Priest Draw, The Pit | 24 | None is a national name alone, and together they are what a Flagstaff trip means. Paradise Forks is the outlier, west of town. |
-| North Shore | Palisade Head, Shovel Point | 2 | Two cliffs in one state park. "Palisade Head" would also be a fair name, since it has most of the climbing. |
-
-Kept separate on purpose:
-
-| Pair | Miles apart | Why separate |
-|---|---|---|
-| Bishop, Owens River Gorge | 13 | The gorge is a sport destination with its own name; Bishop is a bouldering trip. Bishop's entry is now bouldering only. |
-| Stone Fort, Chattanooga | 16 | Stone Fort is known by name for its bouldering. |
-| Yosemite Valley, Tuolumne Meadows | 14 | Both are famous names, with different seasons and styles. |
-| Red Rock, Mount Charleston | 15 | Opposite seasons. |
-| Flagstaff, Sedona | 22 | Different rock and a different kind of climbing: crags in the pines against sandstone towers. |
-| Tuolumne Meadows, The Incredible Hulk | 18 | Different trailheads on opposite sides of the Sierra crest, and the Hulk is a backcountry wall. |
-
-The two entries called The Needles carry their state in the name, "The Needles (SD)" and "The Needles (CA)", so they can be told apart on the map.
-
-American Fork Canyon and Little Cottonwood Canyon (10 miles apart) and Virgin River Gorge and Moe's Valley (16 miles) were also considered for merging, as "Wasatch" and "St. George". The owner kept both pairs separate: each is two different kinds of climbing.
 
 ## Tier 1: iconic (ranks 1–20)
 
