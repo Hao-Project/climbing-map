@@ -107,11 +107,11 @@ Rock colour keys (*default*; final colours are set per theme): `granite`, `sands
 
 ### Selecting the areas
 
-Target: roughly 90 to 100 areas (87 now), so the slider has range from 10 to all of them.
+The list holds 100 areas, so the slider has range from 10 to all of them.
 
 - **Tier 1, iconic** (exactly 20, ranks 1–20): national destinations climbers travel across the country for. Yosemite Valley, Red River Gorge, Bishop, Hueco Tanks, Joshua Tree, Indian Creek, the Gunks, Red Rocks, Joe's Valley, ...
 - **Tier 2, major** (30, ranks 21–50 in three ranges of ten): well known nationally, strong draw but less of a pilgrimage.
-- **Tier 3, regional** (the rest, in two ranges: 51–70 strong regional, 71 on): the best area in a region, mostly visited by people within driving distance.
+- **Tier 3, regional** (50, in two ranges of 25: 51–75 strong regional, 76–100): the best area in a region, mostly visited by people within driving distance.
 
 Placing an area in a tier is fairly defensible; the exact order inside a tier is opinion. That is why only the top 20 have a rank of their own and the rest share a range. Claude drafts the list and the owner reviews and reorders it before any map code depends on it. `data/ranking-notes.md` gives the reasons.
 
@@ -165,7 +165,7 @@ Each theme is one object (colours, fonts, relief on/off, marker stroke) read by 
 
 Web page:
 - Style switcher (three themes). Remember the last choice in `localStorage`, guarded by try/catch.
-- "Show top N" slider, plus tier checkboxes. The slider is stepped: it stops at 10, at 20, and at the end of each range (30, 40, 50, 70, all), so a range is shown whole or not at all. The stops come from `build/ranked-areas.json`, not from the map code.
+- "Show top N" slider, plus tier checkboxes. The slider is stepped: it stops at 10, at 20, and at the end of each range (30, 40, 50, 75, all), so a range is shown whole or not at all. The stops come from `build/ranked-areas.json`, not from the map code.
 - Labels thin out when markers collide; a hidden label still shows on hover. The `includes` callout is part of the label and hides with it.
 - Click a marker: side panel (on a phone, a bottom sheet) with the details.
 - Legend: the three shapes and the rock colours.

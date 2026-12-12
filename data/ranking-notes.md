@@ -1,6 +1,6 @@
 # Why the areas are tiered and ranked the way they are
 
-Notes on `ranking.yaml`, which sets the tier and rank of each area in `areas.yaml`. Claude drafted the list on 2026-12-11 and reworked it with the owner the same day: the top 20 are ranked one by one, everything below is in ranges, and some neighbouring crags were merged into one entry. The placements inside tiers 2 and 3 are still Claude's draft for the owner to adjust.
+Notes on `ranking.yaml`, which sets the tier and rank of each area in `areas.yaml`. Claude drafted the list on 2026-12-11 and reworked it with the owner the same day: the top 20 are ranked one by one, everything below is in ranges, and some neighbouring crags were merged into one entry. Thirteen areas were then added to bring the list from 87 to 100, and tier 3 was recut into two ranges of 25; see "From 87 to 100" below. The placements inside tiers 2 and 3 are still Claude's draft for the owner to adjust.
 
 ## What the order is based on
 
@@ -23,12 +23,12 @@ Only the top 20 have a rank of their own. Below that, a single number would clai
 |---|---|---|---|
 | 1, iconic | 1–20 | 20 | One by one |
 | 2, major | 21–30, 31–40, 41–50 | 30 | Three ranges of ten |
-| 3, regional | 51–70 | 20 | One range: strong regional areas |
-| 3, regional | 71–87 | 17 | One range: the best area in its region |
+| 3, regional | 51–75 | 25 | One range: strong regional areas |
+| 3, regional | 76–100 | 25 | One range: the best area in its region |
 
-The slider on the map stops at the end of each range (10, 20, 30, 40, 50, 70, and all 87), so a range is shown whole or not at all.
+The slider on the map stops at the end of each range (10, 20, 30, 40, 50, 75, and all 100), so a range is shown whole or not at all.
 
-The tier-2 ranges were cut from the first draft's order, which ran from areas with a national name and broad appeal, through areas that draw mostly from their own region, to areas that are excellent but specialised or out of the way. The two tier-3 ranges are new. The first draft listed tier 3 by region with no order of importance, which put Great Falls above Alabama Hills; the split fixes that.
+The tier-2 ranges were cut from the first draft's order, which ran from areas with a national name and broad appeal, through areas that draw mostly from their own region, to areas that are excellent but specialised or out of the way. The two tier-3 ranges are new. The first draft listed tier 3 by region with no order of importance, which put Great Falls above Alabama Hills; the split fixes that. The ranges were 51–70 and 71–87 until the list grew to 100; they are now 51–75 and 76–100, and no area that was already listed changed range.
 
 ## One dot per destination
 
@@ -47,6 +47,8 @@ For scale: the Red River Gorge is about 15 miles end to end, and Summersville La
 | City of Rocks | Castle Rocks | 5 | Same granite, same trip; Castle Rocks was a borderline pick on its own. |
 | Eldorado Canyon | Boulder Canyon | 7 | Boulder Canyon is the local cragging next to a tier-1 name. |
 | Horseshoe Canyon Ranch | Sam's Throne | 17 | The two main areas of the Arkansas Ozarks. "Ozarks" would also be a fair name. |
+| Flagstaff | Paradise Forks, Priest Draw, The Pit | 24 | None is a national name alone, and together they are what a Flagstaff trip means. Paradise Forks is the outlier, west of town. |
+| North Shore | Palisade Head, Shovel Point | 2 | Two cliffs in one state park. "Palisade Head" would also be a fair name, since it has most of the climbing. |
 
 Kept separate on purpose:
 
@@ -56,6 +58,8 @@ Kept separate on purpose:
 | Stone Fort, Chattanooga | 16 | Stone Fort is known by name for its bouldering. |
 | Yosemite Valley, Tuolumne Meadows | 14 | Both are famous names, with different seasons and styles. |
 | Red Rock, Mount Charleston | 15 | Opposite seasons. |
+| Flagstaff, Sedona | 22 | Different rock and a different kind of climbing: crags in the pines against sandstone towers. |
+| Tuolumne Meadows, The Incredible Hulk | 18 | Different trailheads on opposite sides of the Sierra crest, and the Hulk is a backcountry wall. |
 
 The two entries called The Needles carry their state in the name, "The Needles (SD)" and "The Needles (CA)", so they can be told apart on the map.
 
@@ -141,11 +145,11 @@ Grand Teton was 21st in the first draft. It moved to tier 2 to make this a top 2
 
 **Likely to move:** Stone Fort and Horse Pens 40 sat just below the 21–30 line in the first draft and have a good case for it. Devil's Lake and Mount Lemmon are probably a range too low for how much climbing they get. Lake Tahoe and Chattanooga were placed where Lover's Leap and Tennessee Wall stood; as merged destinations they may deserve 31–40.
 
-## Tier 3: regional (ranks 51–87)
+## Tier 3: regional (ranks 51–100)
 
-### Ranks 51–70: strong regional areas
+### Ranks 51–75: strong regional areas
 
-Areas that people from other states do visit, or that came close to tier 2. Four of them were in tier 2 in the first draft and moved down so that tier 2 ends at 50: Clear Creek Canyon, Enchanted Rock, Mount Charleston and Washington Pass.
+Areas that people from other states do visit, or that came close to tier 2. Four of them were in tier 2 in the first draft and moved down so that tier 2 ends at 50: Clear Creek Canyon, Enchanted Rock, Mount Charleston and Washington Pass. Five were added when the list grew to 100: Flagstaff, The Incredible Hulk, Roy, Sedona and South Platte.
 
 | Area | Climbs | Why it's here |
 |---|---|---|
@@ -155,7 +159,9 @@ Areas that people from other states do visit, or that came close to tier 2. Four
 | Cannon Cliff | 82 | The biggest cliff in the Northeast. |
 | Clear Creek Canyon | 1,287 | Lots of Front Range sport; a local crag more than a destination. |
 | Enchanted Rock | 366 | The best granite in Texas; mostly a Texas draw. |
+| Flagstaff | 690 (plus 151 at Paradise Forks and 137 around Priest Draw) | Northern Arizona's centre for climbing: basalt cracks, limestone sport and limestone roof bouldering. |
 | Grayson Highlands | 1,222 | Virginia's main bouldering; a big count. |
+| The Incredible Hulk | 20 | The best-known alpine rock wall in the High Sierra, which otherwise had no dot. Low count, like the Tetons. |
 | Jackson Falls | 528 | Often called the best sport climbing in the Midwest. |
 | Linville Gorge | 335 | North Carolina's wilderness trad. |
 | Moe's Valley | 347 | St. George bouldering. |
@@ -165,40 +171,67 @@ Areas that people from other states do visit, or that came close to tier 2. Four
 | Pawtuckaway | 917 | New Hampshire bouldering. |
 | Pinnacles | 319 | The Bay Area's volcanic crags, in a national park. |
 | Reimers Ranch | 309 | Central Texas limestone sport. |
+| Roy | 112 | Sandstone bouldering in north-east New Mexico that has become a national name in recent years. |
 | Rumbling Bald | 465 | North Carolina granite and bouldering. |
+| Sedona | 525 | Sandstone spires; people do travel for the towers. |
+| South Platte | 3,019 | A very large granite trad area near Denver; the biggest omission from the first 87. |
 | Spearfish Canyon | 847 | South Dakota limestone sport. |
 | Vantage | 585 | Central Washington basalt. |
 | Washington Pass | 99 | Accessible alpine granite; seasonal, and mostly Northwest climbers. |
 
-### Ranks 71–87: the best area in its region
+### Ranks 76–100: the best area in its region
 
-Mostly visited by people within driving distance.
+Mostly visited by people within driving distance. Eight were added when the list grew to 100: Blodgett Canyon, Coopers Rock, Elephant's Perch, Independence Pass, Lincoln Woods, Moore's Wall, North Shore and Stoney Point.
 
 | Area | Climbs | Why it's on the list |
 |---|---|---|
+| Blodgett Canyon | 35 | Western Montana's granite walls, in the Bitterroot. |
+| Coopers Rock | 572 | Sandstone bouldering for northern West Virginia and Pittsburgh. |
 | Diablo Canyon | 343 | New Mexico basalt. |
+| Elephant's Perch | 18 | Idaho's best-known wall, in the Sawtooths. |
 | Fremont Canyon | 119 | Central Wyoming granite. |
 | Gallatin Canyon | 396 | Montana's main roadside area. |
 | Grand Ledge | 178 | Michigan's main crag. |
 | Granite Mountain | 118 | Prescott's big trad face. |
 | Great Falls | 254 | The climbing for the Washington, DC area; mostly top-roping. |
 | Ibex | 219 | Remote West Desert quartzite. |
+| Independence Pass | 737 | Summer granite above Aspen. |
 | Interstate Park (Taylors Falls) | 166 | Minnesota and Wisconsin basalt. |
 | Jacks Canyon | 225 | Northern Arizona limestone sport. |
+| Lincoln Woods | 897 | The bouldering for Providence and Boston; a big count. |
 | Logan Canyon | 312 | Northern Utah sport. |
+| Moore's Wall | 317 | Often called the best cragging in North Carolina. |
+| North Shore | 102 (Palisade Head 80, Shovel Point 22) | Cliffs over Lake Superior; nothing else in the Midwest looks like it. |
 | Penitente Canyon | 142 | Southern Colorado tuff sport. |
 | Ragged Mountain | 89 | Connecticut traprock. |
 | Sand Rock | 206 | Alabama's main place to learn and top-rope. |
 | Smugglers' Notch | 389 | Vermont bouldering. |
+| Stoney Point | 293 | Historic Los Angeles bouldering; here for the city, as Great Falls is for Washington, DC. |
 | Trout Creek | 114 | Oregon basalt cracks, with seasonal closures. |
 | Unaweep Canyon | 2,721 | Western Colorado granite; a very large count. |
 | Wichita Mountains | 829 | Oklahoma granite. |
 
-**Closest calls between the two ranges:** which tier-3 areas count as "strong regional" is Claude's draft and the least certain part of the list. Trout Creek, Wichita Mountains and Unaweep Canyon could fairly move up. Reimers Ranch, Pinnacles, Acadia and Moe's Valley could fairly move down.
+**Closest calls between the two ranges:** which tier-3 areas count as "strong regional" is Claude's draft and the least certain part of the list. Trout Creek, Wichita Mountains and Unaweep Canyon could fairly move up. Reimers Ranch, Pinnacles, Acadia and Moe's Valley could fairly move down. Of the areas added later, Moore's Wall, Independence Pass and Elephant's Perch have the best case for 51–75; they are in 76–100 only because that left every earlier placement where it was.
+
+## From 87 to 100
+
+The first draft had 92 areas and the merges took out five. The owner then asked for 100, and on 2026-12-11 approved thirteen additions that Claude proposed. An earlier version of these notes said that going to 100 would mean areas below the regional bar. That was too pessimistic: several of the thirteen are stronger than much of the old bottom range and had simply been missed.
+
+- **Added for quality:** South Platte, The Incredible Hulk, Flagstaff, Roy, Sedona, Moore's Wall, Elephant's Perch, Independence Pass.
+- **Added for coverage** (a region or a big city with no dot): North Shore, Coopers Rock, Lincoln Woods, Stoney Point, Blodgett Canyon.
+
+For the last three places the owner chose quality over coverage, which brought in Sedona, Independence Pass and Blodgett Canyon ahead of Governor Stable (Pennsylvania) and Mad River Gorge (Ohio). The map is more western for it: California has 12 areas, Colorado 11, Utah 10 and Arizona 8.
+
+Claude's calls among the thirteen, for the owner to check:
+
+- **The Incredible Hulk** stands in for High Sierra alpine rock. Any choice crowds something: the Hulk is 18 miles from Tuolumne Meadows, and Mount Whitney, the other candidate, is about 10 miles from Alabama Hills.
+- **Flagstaff's primary rock is volcanic**, which sets its marker colour. Most of the climbs in its source are on volcanic rock (Mount Elden, Paradise Forks, the Oak Creek Overlook); The Pit and Priest Draw are limestone. Limestone would also be defensible.
+- **North Shore** is named for the region, though by the naming rule "Palisade Head" has a claim.
+- **Rock types** were not checked against a source, apart from Priest Draw (limestone), Palisade Head (rhyolite) and Blodgett Canyon (granite). The rest are from general knowledge.
+- **Which range each went in.** Five went into 51–75 and eight into 76–100, which fills both ranges to 25 without moving any earlier area.
 
 ## Gaps
 
-- **87, not ~100.** The first draft had 92; the merges took out five. Going to 100 would mean areas that are weaker than the regional bar, or sit on top of an area already listed.
 - **States with nothing:** mostly the Plains and parts of the Midwest and Southeast, where there's little rock worth travelling for. Missouri, Pennsylvania, Ohio and South Carolina have climbing that could earn a tier-3 spot if the owner wants wider coverage.
-- **Considered and left off:** Clark Mountain (OpenBeta has no climbs listed), Sinks Canyon, Black Mountain, Hyalite, Big Bend (each crowds a bigger neighbour on the map), Priest Draw (rock type unclear), Exit 38 (rock type unclear).
+- **Considered and left off:** Clark Mountain (OpenBeta has no climbs listed), Sinks Canyon, Black Mountain, Hyalite, Big Bend (each crowds a bigger neighbour on the map), Exit 32 / Little Si and Exit 38 (rock type unclear, and 24 miles from Index), Governor Stable (private land with pass access), Mad River Gorge (new, and little known outside Ohio), Stone Mountain (North Carolina already has four). Sinks Canyon has more climbs listed than Wild Iris (717 against 340) and would fit as an `includes` under it.
 - **Bishop's source still contains the gorge.** OpenBeta's "Bishop Area" includes Owens River Gorge (935 of its 2,969 climbs). The entry's point and link are unchanged; only the count above leaves the gorge out.

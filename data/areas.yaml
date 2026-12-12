@@ -50,6 +50,18 @@
   description: Granite domes and spires in the Dragoon Mountains. Long, knobby face routes with spaced bolts, and mild winter weather.
   source: https://openbeta.io/area/d89ead8f-ea94-5fc1-9170-13bf8dd94398
 
+- name: Flagstaff
+  includes: [Paradise Forks, Priest Draw, The Pit]
+  state: AZ
+  lat: 35.1487   # the source's point for the Flagstaff area; Paradise Forks is 21 miles west of it
+  lon: -111.6568
+  types: [route, boulder]
+  rock: [volcanic, limestone]
+  styles: [trad, sport, bouldering]
+  season: Apr–Oct
+  description: Crags in the pines around town. Paradise Forks has basalt cracks in a small canyon; Priest Draw has limestone roof bouldering; The Pit has limestone sport.
+  source: https://openbeta.io/area/1fdb38a6-6b41-5d20-993c-dcf46fcf25a3
+
 - name: Granite Mountain
   state: AZ
   lat: 34.6264
@@ -93,6 +105,17 @@
   season: Oct–Apr
   description: Tuff spires and boulders at Oak Flat, east of Phoenix. Many short sport routes; a planned copper mine threatens part of the area.
   source: https://openbeta.io/area/acd5e4e7-2972-5435-a237-4cea3dffe6cb
+
+- name: Sedona
+  state: AZ
+  lat: 34.8462
+  lon: -111.7789
+  types: [route]
+  rock: [sandstone]
+  styles: [trad]
+  season: Mar–May, Sep–Nov
+  description: Red sandstone spires and walls around the town, climbed by adventurous trad routes to small summits. The Mace is the best-known tower.
+  source: https://openbeta.io/area/19dfb197-abbe-5b60-abc0-83f875a4e73b
 
 - name: Virgin River Gorge
   state: AZ
@@ -172,6 +195,17 @@
   description: Volcanic breccia spires in a national park south of San Jose. Knobby rock, solid to loose; best in the cool months.
   source: https://openbeta.io/area/da25b985-1c4e-503d-9c4f-5713cbb30c43
 
+- name: Stoney Point
+  state: CA
+  lat: 34.2707
+  lon: -118.6040
+  types: [boulder]
+  rock: [sandstone]
+  styles: [bouldering]
+  season: Oct–Apr
+  description: A sandstone outcrop in a Los Angeles city park. Royal Robbins, Yvon Chouinard and John Bachar all climbed on its boulders and short top-rope walls.
+  source: https://openbeta.io/area/bb845c0e-2b05-5860-afde-fc190f1a806e
+
 - name: Tahquitz and Suicide Rocks
   state: CA
   lat: 33.7573
@@ -182,6 +216,17 @@
   season: Apr–Jun, Sep–Nov
   description: Two granite crags above Idyllwild. The Yosemite Decimal System was first worked out on Tahquitz in the 1950s.
   source: https://openbeta.io/area/08e49e2f-9145-54f6-823f-36ad193735af
+
+- name: The Incredible Hulk
+  state: CA
+  lat: 38.1219
+  lon: -119.4152
+  types: [route]
+  rock: [granite]
+  styles: [alpine, trad]
+  season: Jul–Sep
+  description: A tall white granite wall in the Sawtooth Ridge above Bridgeport, a few hours' hike from the road. Long, clean crack routes such as the Red Dihedral.
+  source: https://openbeta.io/area/5d19e8ed-0a01-54c9-9978-deca90032446
 
 - name: The Needles (CA)
   state: CA
@@ -250,6 +295,17 @@
   description: Steep sandstone outside Boulder, with trad routes that have shaped Front Range climbing since the 1950s. Boulder Canyon's granite crags are minutes away.
   source: https://openbeta.io/area/7fea44a6-af9d-583e-9abc-274876289cd7
 
+- name: Independence Pass
+  state: CO
+  lat: 39.1188
+  lon: -106.6706
+  types: [route]
+  rock: [granite]
+  styles: [sport, trad]
+  season: Jun–Sep
+  description: Roadside granite crags along the high pass road east of Aspen, which is closed in winter. Cool sport and trad climbing when the rest of Colorado is hot.
+  source: https://openbeta.io/area/1cfe9980-37c5-592d-9648-d6fc803c3824
+
 - name: Mount Blue Sky (Mount Evans)
   state: CO
   lat: 39.6317   # median of the source's sub-areas; its averaged point is pulled off by outliers
@@ -305,6 +361,17 @@
   description: Sharp, vertical limestone near Cañon City. A winter sport area with hundreds of moderate routes on sunny walls.
   source: https://openbeta.io/area/198facc2-f25b-5ee9-a386-df4e3c4c5ee2
 
+- name: South Platte
+  state: CO
+  lat: 39.1516   # median of the source's sub-areas; its averaged point is pulled off by outliers
+  lon: -105.3223
+  types: [route]
+  rock: [granite]
+  styles: [trad, sport]
+  season: Apr–Oct
+  description: Granite domes and spires spread through the hills southwest of Denver. Turkey Rocks has the cracks; Cathedral Spires and Devil's Head have longer routes.
+  source: https://openbeta.io/area/3008c0fb-0ce5-525b-b50f-6155887d0597
+
 - name: Unaweep Canyon
   state: CO
   lat: 38.8443   # median of the source's sub-areas; its averaged point is pulled off by outliers
@@ -349,6 +416,17 @@
   season: May–Jun, Sep–Oct
   description: Granite spires and fins in the high desert, with bolted faces and cracks at every grade. Castle Rocks, up the road, has quieter domes and long face routes.
   source: https://openbeta.io/area/abbebc02-c1f8-57b0-bcba-ee8efb064ed2
+
+- name: "Elephant's Perch"
+  state: ID
+  lat: 44.0686
+  lon: -114.9745
+  types: [route]
+  rock: [granite]
+  styles: [alpine, trad]
+  season: Jul–Sep
+  description: A big granite wall in the Sawtooth Range, reached by a boat across Redfish Lake and a steep hike. Long trad routes; the Mountaineers Route is the classic.
+  source: https://openbeta.io/area/91061b53-5d90-5135-a683-2f3faa39a052
 
 - name: Jackson Falls
   state: IL
@@ -405,6 +483,29 @@
   description: Basalt cliffs on both sides of the St. Croix River at Taylors Falls. Short routes with good friction, mostly top-roped.
   source: https://openbeta.io/area/4984f66c-a9cf-577b-8b74-52608b2bfff7
 
+- name: North Shore
+  includes: [Palisade Head, Shovel Point]
+  state: MN
+  lat: 47.3202   # the point and the source are Palisade Head, the main cliff
+  lon: -91.2109
+  types: [route]
+  rock: [volcanic]
+  styles: [trad, toprope]
+  season: May–Oct
+  description: Rhyolite cliffs that drop straight into Lake Superior in Tettegouche State Park. Most routes are reached by rappel or top-roped from above.
+  source: https://openbeta.io/area/d3d9ce52-7c0b-555e-8146-3e834e3921a4
+
+- name: Blodgett Canyon
+  state: MT
+  lat: 46.2751
+  lon: -114.2951
+  types: [route]
+  rock: [granite]
+  styles: [trad]
+  season: Jun–Sep
+  description: Granite spires and buttresses on the north side of a Bitterroot canyon near Hamilton. Long trad routes; Shoshone Spire and Flathead Buttress are the best known.
+  source: https://openbeta.io/area/4e9ae361-2064-5b4c-9071-eddf863d68ae
+
 - name: Gallatin Canyon
   state: MT
   lat: 45.4207
@@ -437,6 +538,17 @@
   season: Mar–May, Sep–Nov
   description: A granite dome in Pisgah National Forest, its face covered in eyebrow-shaped flakes. A Southeast multipitch classic.
   source: https://openbeta.io/area/93c393dc-b302-5b9f-b506-bc3aeb93f430
+
+- name: "Moore's Wall"
+  state: NC
+  lat: 36.3976
+  lon: -80.2876
+  types: [route, boulder]
+  rock: [quartzite]
+  styles: [trad, bouldering]
+  season: Mar–May, Sep–Nov
+  description: A quartzite cliff in Hanging Rock State Park, north of Winston-Salem. Steep, featured trad routes of one and two pitches, with boulders below.
+  source: https://openbeta.io/area/dee90fb3-d596-571a-8446-75dbf92b297e
 
 - name: Rumbling Bald
   state: NC
@@ -503,6 +615,17 @@
   season: Oct–Apr
   description: Basalt columns in an arroyo northwest of Santa Fe. Bolted and trad routes, best in the cooler months.
   source: https://openbeta.io/area/fc2a7710-5b6f-5225-9823-e2a909c33c24
+
+- name: Roy
+  state: NM
+  lat: 36.0477
+  lon: -104.3357
+  types: [boulder]
+  rock: [sandstone]
+  styles: [bouldering]
+  season: Oct–Apr
+  description: Sandstone boulders along the canyons of the Kiowa National Grassland, on the high plains near the village of Roy. Remote and spread out.
+  source: https://openbeta.io/area/f9eeab04-e846-526b-911f-efd7ae2124dc
 
 - name: Mount Charleston
   state: NV
@@ -580,6 +703,17 @@
   season: Sep–Nov
   description: Splitter cracks in columnar basalt in central Oregon. Much of it closes each year for nesting eagles; check before you go.
   source: https://openbeta.io/area/9240e681-e22c-5042-8fed-070c06d4bbff
+
+- name: Lincoln Woods
+  state: RI
+  lat: 41.8984
+  lon: -71.4334
+  types: [boulder]
+  rock: [granite]
+  styles: [bouldering]
+  season: Mar–May, Sep–Nov
+  description: Granite boulders scattered through a state park just north of Providence. Hundreds of problems close to the road, busy with climbers from Boston and Providence.
+  source: https://openbeta.io/area/da04f374-e87e-512a-af4a-0dff8754db36
 
 - name: Spearfish Canyon
   state: SD
@@ -867,6 +1001,17 @@
   season: Apr–Jun, Sep–Oct
   description: "Purple Baraboo quartzite bluffs above a lake. One of the Midwest's busiest areas: short, stiff trad and lots of top-roping."
   source: https://openbeta.io/area/bf4481e8-d698-5b5f-a46d-81f807c26d7d
+
+- name: Coopers Rock
+  state: WV
+  lat: 39.6416
+  lon: -79.8119
+  types: [boulder]
+  rock: [sandstone]
+  styles: [bouldering]
+  season: Mar–May, Sep–Nov
+  description: Sandstone boulders and short cliffs in a state forest above the Cheat River, near Morgantown. Mostly bouldering, with some top-roping and sport routes.
+  source: https://openbeta.io/area/cc8bc30a-6e39-5488-8dca-e8414e26a1cf
 
 - name: New River Gorge
   state: WV

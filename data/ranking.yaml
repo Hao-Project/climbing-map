@@ -75,7 +75,7 @@
     - Virgin River Gorge
 
 - tier: 3
-  ranks: 51-70
+  ranks: 51-75
   areas:
     - Acadia
     - Adirondacks
@@ -83,7 +83,9 @@
     - Cannon Cliff
     - Clear Creek Canyon
     - Enchanted Rock
+    - Flagstaff
     - Grayson Highlands
+    - The Incredible Hulk
     - Jackson Falls
     - Linville Gorge
     - Moe's Valley
@@ -93,28 +95,39 @@
     - Pawtuckaway
     - Pinnacles
     - Reimers Ranch
+    - Roy
     - Rumbling Bald
+    - Sedona
+    - South Platte
     - Spearfish Canyon
     - Vantage
     - Washington Pass
 
 - tier: 3
-  ranks: 71-87
+  ranks: 76-100
   areas:
+    - Blodgett Canyon
+    - Coopers Rock
     - Diablo Canyon
+    - Elephant's Perch
     - Fremont Canyon
     - Gallatin Canyon
     - Grand Ledge
     - Granite Mountain
     - Great Falls
     - Ibex
+    - Independence Pass
     - Interstate Park (Taylors Falls)
     - Jacks Canyon
+    - Lincoln Woods
     - Logan Canyon
+    - Moore's Wall
+    - North Shore
     - Penitente Canyon
     - Ragged Mountain
     - Sand Rock
     - Smugglers' Notch
+    - Stoney Point
     - Trout Creek
     - Unaweep Canyon
     - Wichita Mountains
