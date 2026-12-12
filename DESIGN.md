@@ -116,7 +116,7 @@ The list holds 100 areas, so the slider has range from 10 to all of them.
 - **Tier 2, major** (30, ranks 21–50 in three ranges of ten): well known nationally, strong draw but less of a pilgrimage.
 - **Tier 3, regional** (50, in two ranges of 25: 51–75 strong regional, 76–100): the best area in a region, mostly visited by people within driving distance.
 
-Placing an area in a tier is fairly defensible; the exact order inside a tier is opinion. That is why only the top 20 have a rank of their own and the rest share a range. Claude drafts the list and the owner reviews and reorders it before any map code depends on it. `data/ranking-notes.md` gives the reasons.
+Placing an area in a tier is fairly defensible; the exact order inside a tier is opinion. That is why only the top 20 have a rank of their own and the rest share a range. Claude drafts the list and the owner reviews and reorders it before any map code depends on it. `methodology/ranking.md` gives the reasons.
 
 One dot per destination: neighbouring crags that climbers treat as one trip are merged into one entry, with the others listed in `includes`. A merged entry keeps the famous crag's name when one dominates (City of Rocks, with Castle Rocks) and otherwise takes the region or town (Lake Tahoe, Chattanooga). Crags whose names stand on their own stay separate even when close (Bishop and Owens River Gorge).
 
@@ -159,7 +159,7 @@ Updating the map = edit `data/areas.yaml` or `data/ranking.yaml`, run `make all`
 ```
 data/areas.yaml          source of truth: what each area is
 data/ranking.yaml        source of truth: tiers and ranks
-data/ranking-notes.md    why the ranking is what it is
+methodology/ranking.md   why the ranking is what it is
 src/render/              shared D3 renderer (map, markers, themes)
 src/web/                 web page shell: switcher, slider, side panel
 src/poster/              poster page shell: title, legend, numbered side list

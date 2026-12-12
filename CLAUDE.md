@@ -9,5 +9,5 @@ Read `DESIGN.md` before changing anything: it holds the decisions agreed with th
 - After editing either file, run `make data`. It checks both and rebuilds `build/ranked-areas.json` and the table page `dist/ranked-areas.html`.
 - Check coordinates against each area's `source` link, never from memory alone.
 - Look up coordinates only for areas newly added to `areas.yaml`, with `python3 scripts/openbeta.py search`; leave existing areas' coordinates as they are.
-- `data/ranking-notes.md` explains the tiers and ranks. Update it whenever `ranking.yaml` changes.
+- `methodology/ranking.md` explains the tiers and ranks. Update it whenever `ranking.yaml` changes.
 - Generated files go in `build/` and `dist/`, which are gitignored.

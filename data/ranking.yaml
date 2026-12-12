@@ -1,5 +1,5 @@
 # The ranking of the areas in areas.yaml. Edit this file to change a tier or a rank;
-# data/ranking-notes.md gives the reasons, so update it when this changes.
+# methodology/ranking.md gives the reasons, so update it when this changes.
 #
 # Each group is a block of ranks in one tier. In a group marked `ranked: true` the areas are
 # ranked one by one, in the order listed. In the other groups the areas share the range and are
