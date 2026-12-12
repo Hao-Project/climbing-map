@@ -1,0 +1,204 @@
+# Why the areas are tiered and ranked the way they are
+
+Notes on `areas.yaml`. Claude drafted the list on 2026-12-11 and reworked it with the owner the same day: the top 20 are ranked one by one, everything below is in ranges, and some neighbouring crags were merged into one entry. The placements inside tiers 2 and 3 are still Claude's draft for the owner to adjust.
+
+## What the order is based on
+
+There is no survey or official ranking of US climbing areas. These placements are judgement, drawn from the general reputation of each area: guidebooks, climbing media, how often an area comes up as a trip destination, and its place in climbing history. None of it was checked against a source the way the coordinates were. Treat the tiers as fairly defensible and the order inside a tier as opinion.
+
+Four questions decided where an area went, in roughly this order of weight:
+
+1. **Who travels there?** Climbers from across the country and abroad (tier 1), climbers from neighbouring states and the occasional road trip (tier 2), or mostly people within a few hours' drive (tier 3).
+2. **Is it the defining place for something?** Indian Creek for splitter cracks, Smith Rock for the start of US sport climbing, Hueco for modern bouldering. Being the reference point for a style counts for a lot.
+3. **How much and how good?** Size and quality of the climbing. OpenBeta's climb counts (in the lists below) are one rough signal, but a weak one: they reward dense sport and bouldering areas and areas with keen data entry, and they undercount alpine areas. The Grand Teton has 33 entries and the Bishop area has 2,969; that says more about how each is recorded than about importance.
+4. **How wide is the appeal?** Areas with something for most climbers (many grades, many styles, easy access) are placed above specialist areas: hard-only sport (Rifle), committing trad (Black Canyon), long approaches or alpine (Wind Rivers, Tetons). The map's slider is for a general climbing audience, so a small number should show the places most climbers would recognise.
+
+Tier 3 also has a different job: **the best area in a region**. That is why Michigan, Minnesota, Oklahoma and Connecticut show up, while some stronger areas sitting next to a bigger neighbour were left off (Sinks Canyon, Black Mountain, Hyalite, Big Bend).
+
+## How the ranks work
+
+Only the top 20 have a rank of their own. Below that, a single number would claim more than anyone knows: there is no honest way to say whether an area is 43rd or 47th. So the rest are in ranges, and areas in the same range are not ordered against each other. In `areas.yaml` and in the tables below they are listed by name.
+
+| Tier | Ranks | Areas | How ranked |
+|---|---|---|---|
+| 1, iconic | 1–20 | 20 | One by one |
+| 2, major | 21–30, 31–40, 41–50 | 30 | Three ranges of ten |
+| 3, regional | 51–70 | 20 | One range: strong regional areas |
+| 3, regional | 71–87 | 17 | One range: the best area in its region |
+
+The slider on the map stops at the end of each range (10, 20, 30, 40, 50, 70, and all 87), so a range is shown whole or not at all.
+
+The tier-2 ranges were cut from the first draft's order, which ran from areas with a national name and broad appeal, through areas that draw mostly from their own region, to areas that are excellent but specialised or out of the way. The two tier-3 ranges are new. The first draft listed tier 3 by region with no order of importance, which put Great Falls above Alabama Hills; the split fixes that.
+
+## One dot per destination
+
+The first draft had no rule for what counts as one area: Bishop and the Adirondacks were whole regions, while Lover's Leap and Donner Summit were separate cliffs that most climbers would both call Tahoe. The rule now:
+
+- **Merge** when climbers name the trip by the region, or when one crag is only on the list because of its neighbour.
+- **Keep separate** when each name stands on its own, or the two are different kinds of trip.
+- **Name** a merged entry after the famous crag when one dominates; otherwise use the region or town. The other crags go in `includes`, and the map shows them under the area's name.
+
+For scale: the Red River Gorge is about 15 miles end to end, and Summersville Lake is 18 miles from the New River Gorge proper. Both are treated as one area by everyone, so pairs up to that distance are fair to merge.
+
+| Entry | Includes | Miles apart | Why merged |
+|---|---|---|---|
+| Lake Tahoe | Lover's Leap, Donner Summit | 37 | Both are "Tahoe" to most climbers, and neither is a national name alone. |
+| Chattanooga | Tennessee Wall, Foster Falls | 17 | The two route crags of a Chattanooga trip. |
+| City of Rocks | Castle Rocks | 5 | Same granite, same trip; Castle Rocks was a borderline pick on its own. |
+| Eldorado Canyon | Boulder Canyon | 7 | Boulder Canyon is the local cragging next to a tier-1 name. |
+| Horseshoe Canyon Ranch | Sam's Throne | 17 | The two main areas of the Arkansas Ozarks. "Ozarks" would also be a fair name. |
+
+Kept separate on purpose:
+
+| Pair | Miles apart | Why separate |
+|---|---|---|
+| Bishop, Owens River Gorge | 13 | The gorge is a sport destination with its own name; Bishop is a bouldering trip. Bishop's entry is now bouldering only. |
+| Stone Fort, Chattanooga | 16 | Stone Fort is known by name for its bouldering. |
+| Yosemite Valley, Tuolumne Meadows | 14 | Both are famous names, with different seasons and styles. |
+| Red Rock, Mount Charleston | 15 | Opposite seasons. |
+
+Not decided: American Fork with Little Cottonwood (10 miles; could be "Wasatch", but limestone sport and granite trad are different trips), and Virgin River Gorge with Moe's Valley (16 miles; could be "St. George").
+
+## Tier 1: iconic (ranks 1–20)
+
+| Rank | Area | Climbs* | Why here |
+|---|---|---|---|
+| 1 | Yosemite Valley | 1,505 | The most important area in American climbing history, and still a worldwide draw. Nothing else is close. |
+| 2 | Red River Gorge | 2,674 | The country's biggest sport climbing destination, with an international crowd and huge depth at every grade. |
+| 3 | Bishop | 2,034 (Bishop area without the gorge) | The top US bouldering destination. A winter pilgrimage. |
+| 4 | Joshua Tree | 1,068 (central area only) | Thousands of routes and boulders, the main winter trad area, and a long history. |
+| 5 | Indian Creek | 1,502 | The world's reference crack area. Narrow appeal (crack climbing only) is the only thing holding it below 4. |
+| 6 | Red Rock | 3,017 | Huge variety and volume, from sport crags to 2,000-foot trad, next to a major airport. |
+| 7 | Hueco Tanks | 646 | Where modern US bouldering took shape; the V-scale was named here. Ranked below 6 because access limits now cap how many people can go. |
+| 8 | The Gunks | 1,127 | The main trad area in the East since the 1930s, close to New York City. |
+| 9 | Joe's Valley | 671 | With Bishop and Hueco, one of the three big western bouldering trips. |
+| 10 | Smith Rock | 1,234 | Where US sport climbing started. Still a major destination. |
+| 11 | New River Gorge | 1,145 (gorge proper only) | The East's other big destination, for both sport and trad. Close to the RRG in quality, smaller draw. |
+| 12 | Rifle | 452 | Famous worldwide for hard sport. Ranked mid-tier because it's mostly 5.11 and up. |
+| 13 | Eldorado Canyon | 1,219 (plus 1,786 in Boulder Canyon) | Front Range trad history, and climbable all year. |
+| 14 | Tuolumne Meadows | 835 | Yosemite's summer counterpart, with a strong identity of its own (knob slabs, domes). |
+| 15 | Rocky Mountain National Park | 523 | The Diamond is one of the country's best-known alpine walls; the bouldering is a summer destination too. |
+| 16 | Devils Tower | 142 | One of the most recognisable rock formations in the country, with a single, classic style. |
+| 17 | City of Rocks | 565 (plus 307 in Castle Rocks) | A destination for road-trippers from all over the West. A close call against tier 2. |
+| 18 | Ten Sleep Canyon | 800 | The country's main summer sport destination in the last decade or so. Its reputation is newer than most of tier 1. |
+| 19 | Zion | 367 | Big-wall sandstone; a specialist draw, but a well-known one. |
+| 20 | Black Canyon of the Gunnison | 134 | A legendary, committing trad venue. Narrow appeal keeps it low in the tier. |
+
+\* OpenBeta climb counts for the source area, December 2026. A rough signal only; see above.
+
+Grand Teton was 21st in the first draft. It moved to tier 2 to make this a top 20: it is alpine climbing more than rock climbing, so it was the odd one out.
+
+**Closest calls on the tier-1 line:** City of Rocks, Ten Sleep and Black Canyon could all fairly move down to tier 2. Seneca Rocks, Stone Fort, Horse Pens 40 and Maple Canyon could fairly move up. Southern sandstone bouldering (Stone Fort, HP40, Rocktown) is the strongest case for moving up: people do travel across the country for it, and leaving it out makes tier 1 look western-heavy.
+
+## Tier 2: major (ranks 21–50)
+
+### Ranks 21–30: a national name and broad appeal
+
+| Area | Climbs | Why here |
+|---|---|---|
+| American Fork Canyon | 613 | Utah's main limestone sport canyon. |
+| Grand Teton | 33 | The classic American alpine climb; moved down from tier 1. |
+| Index | 756 | Among the best granite in the Northwest, held back by weather. |
+| Leavenworth | 1,650 | Big bouldering and trad area for the Northwest. |
+| Little Cottonwood Canyon | 1,827 | Great granite and bouldering at a city's edge; more local than destination. |
+| Maple Canyon | 673 | Unlike anywhere else (cobblestone conglomerate), a well-known summer sport trip. |
+| Owens River Gorge | 935 | A major sport area, though often climbed as part of a Bishop trip. |
+| Seneca Rocks | 352 | Historic, unusual (a true summit), and known nationally. |
+| Shelf Road | 1,196 | Colorado's main winter sport area, with a lot of routes. |
+| Wild Iris | 340 | A summer sport destination, and the Lander area adds depth. |
+
+### Ranks 31–40: strong, drawing mostly from their own region
+
+| Area | Climbs | Why here |
+|---|---|---|
+| Castle Valley | 60 | The desert towers. Low count, high recognition (Castleton Tower). |
+| Cochise Stronghold | 597 | A winter trad destination in the Southwest. |
+| Horse Pens 40 | 353 | The classic southern bouldering venue. |
+| Horseshoe Canyon Ranch | 651 (plus 410 at Sam's Throne) | The Ozarks' main sport area. |
+| Queen Creek | 926 | Phoenix's main area: big volume, mostly regional draw. |
+| Rumney | 1,098 | New England's main sport crag. |
+| Stone Fort | 357 | Hosted the Triple Crown bouldering series with HP40 and Rocktown; see the tier-1 closest calls. |
+| Tahquitz and Suicide Rocks | 619 | Historic (where the decimal grading system began), and Southern California's main granite trad. |
+| Vedauwoo | 1,110 | Famous for wide cracks, and well known for it. |
+| Wind River Range | 220 | Superb alpine granite, but the long approaches limit who goes. |
+
+### Ranks 41–50: regional draw, specialised or seasonal
+
+| Area | Climbs | Why here |
+|---|---|---|
+| Cathedral and Whitehorse Ledges | 218 | Classic New England trad, historically important. |
+| Chattanooga | 393 (Tennessee Wall 234, Foster Falls 159) | Classic southern trad at Tennessee Wall, with Foster Falls for sport. |
+| Devil's Lake | 2,642 | The Midwest's main area and very busy, but mostly a regional draw. The case for a higher range is good. |
+| Lake Tahoe | 3,686 (the whole Tahoe region) | Lover's Leap is Tahoe's classic trad cliff, and Donner Summit its roadside granite. A lot of climbing, mostly drawing from California and Nevada. |
+| Looking Glass Rock | 158 | The best-known multipitch rock in the Southeast. |
+| Mount Blue Sky (Mount Evans) | 166 | High-altitude summer bouldering, known but seasonal. |
+| Mount Lemmon | 2,586 | Huge volume and climbable all year, but mostly used by Tucson and Phoenix climbers. Could be a range higher. |
+| The Needles (SD) | 615 | Unusual and historic, though runout climbing narrows the appeal. |
+| Rocktown | 264 | Southern bouldering; slightly less known than Stone Fort and HP40. |
+| Virgin River Gorge | 61 | Known for hard sport; narrow appeal. |
+
+**Likely to move:** Stone Fort and Horse Pens 40 sat just below the 21–30 line in the first draft and have a good case for it. Devil's Lake and Mount Lemmon are probably a range too low for how much climbing they get. Lake Tahoe and Chattanooga were placed where Lover's Leap and Tennessee Wall stood; as merged destinations they may deserve 31–40.
+
+## Tier 3: regional (ranks 51–87)
+
+### Ranks 51–70: strong regional areas
+
+Areas that people from other states do visit, or that came close to tier 2. Four of them were in tier 2 in the first draft and moved down so that tier 2 ends at 50: Clear Creek Canyon, Enchanted Rock, Mount Charleston and Washington Pass.
+
+| Area | Climbs | Why it's here |
+|---|---|---|
+| Acadia | 296 | Maine's sea cliffs, in a national park; unusual. |
+| Adirondacks | 144 (High Peaks only) | New York's big wild park, with much more climbing than this count suggests. |
+| Alabama Hills | 430 | Eastern Sierra granite and a road-trip stop in its own right, often a Bishop rest day. |
+| Cannon Cliff | 82 | The biggest cliff in the Northeast. |
+| Clear Creek Canyon | 1,287 | Lots of Front Range sport; a local crag more than a destination. |
+| Enchanted Rock | 366 | The best granite in Texas; mostly a Texas draw. |
+| Grayson Highlands | 1,222 | Virginia's main bouldering; a big count. |
+| Jackson Falls | 528 | Often called the best sport climbing in the Midwest. |
+| Linville Gorge | 335 | North Carolina's wilderness trad. |
+| Moe's Valley | 347 | St. George bouldering. |
+| Mount Charleston | 357 | Summer limestone for Las Vegas; a regional and seasonal complement to Red Rock. |
+| The Needles (CA) | 98 | Superb southern Sierra granite; remote. Arguably tier 2. |
+| Obed | 590 | Tennessee's steep sport area beyond Chattanooga. |
+| Pawtuckaway | 917 | New Hampshire bouldering. |
+| Pinnacles | 319 | The Bay Area's volcanic crags, in a national park. |
+| Reimers Ranch | 309 | Central Texas limestone sport. |
+| Rumbling Bald | 465 | North Carolina granite and bouldering. |
+| Spearfish Canyon | 847 | South Dakota limestone sport. |
+| Vantage | 585 | Central Washington basalt. |
+| Washington Pass | 99 | Accessible alpine granite; seasonal, and mostly Northwest climbers. |
+
+### Ranks 71–87: the best area in its region
+
+Mostly visited by people within driving distance.
+
+| Area | Climbs | Why it's on the list |
+|---|---|---|
+| Diablo Canyon | 343 | New Mexico basalt. |
+| Fremont Canyon | 119 | Central Wyoming granite. |
+| Gallatin Canyon | 396 | Montana's main roadside area. |
+| Grand Ledge | 178 | Michigan's main crag. |
+| Granite Mountain | 118 | Prescott's big trad face. |
+| Great Falls | 254 | The climbing for the Washington, DC area; mostly top-roping. |
+| Ibex | 219 | Remote West Desert quartzite. |
+| Interstate Park (Taylors Falls) | 166 | Minnesota and Wisconsin basalt. |
+| Jacks Canyon | 225 | Northern Arizona limestone sport. |
+| Logan Canyon | 312 | Northern Utah sport. |
+| Penitente Canyon | 142 | Southern Colorado tuff sport. |
+| Ragged Mountain | 89 | Connecticut traprock. |
+| Sand Rock | 206 | Alabama's main place to learn and top-rope. |
+| Smugglers' Notch | 389 | Vermont bouldering. |
+| Trout Creek | 114 | Oregon basalt cracks, with seasonal closures. |
+| Unaweep Canyon | 2,721 | Western Colorado granite; a very large count. |
+| Wichita Mountains | 829 | Oklahoma granite. |
+
+**Closest calls between the two ranges:** which tier-3 areas count as "strong regional" is Claude's draft and the least certain part of the list. Trout Creek, Wichita Mountains and Unaweep Canyon could fairly move up. Reimers Ranch, Pinnacles, Acadia and Moe's Valley could fairly move down.
+
+## Gaps
+
+- **87, not ~100.** The first draft had 92; the merges took out five. Going to 100 would mean areas that are weaker than the regional bar, or sit on top of an area already listed.
+- **States with nothing:** mostly the Plains and parts of the Midwest and Southeast, where there's little rock worth travelling for. Missouri, Pennsylvania, Ohio and South Carolina have climbing that could earn a tier-3 spot if the owner wants wider coverage.
+- **Considered and left off:** Clark Mountain (OpenBeta has no climbs listed), Sinks Canyon, Black Mountain, Hyalite, Big Bend (each crowds a bigger neighbour on the map), Priest Draw (rock type unclear), Exit 38 (rock type unclear).
+- **New River Gorge covers less than a trip does.** Its source is OpenBeta's "New River Gorge Proper", which leaves out Summersville Lake (272 climbs, 18 miles away) and Meadow River Gorge (411 climbs, 11 miles away). The entry could list both in `includes`.
+- **Bishop's source still contains the gorge.** OpenBeta's "Bishop Area" includes Owens River Gorge (935 of its 2,969 climbs). The entry's point and link are unchanged; only the count above leaves the gorge out.
+- **Two entries are both named "The Needles"** (South Dakota and California). They are told apart here by state; one may need a different name on the map.
