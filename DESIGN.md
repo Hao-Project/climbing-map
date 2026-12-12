@@ -19,6 +19,9 @@ Status: design agreed, nothing built yet. Decisions below were made with the own
 | Renderer | One renderer for both: D3, drawing SVG. The poster is a print layout of the same code, exported to vector PDF (and PNG) with Playwright |
 | Extent | Lower 48 only. Projection: Albers equal-area conic (`d3.geoAlbers`), *default* |
 | Hosting | Private GitHub repo. The built web page is published as a private Claude artifact the owner can choose to share |
+| Primary display | The web page on a MacBook Pro screen, in a browser window. Optimise for this first; other sizes must work but come second |
+| Size | Never hard-coded. The web layout fits whatever viewport it gets; the poster export takes its size as a parameter |
+| Poster default size | `macbook`: a screen-sized image of a 14-inch MacBook Pro display. Print sizes come later |
 
 ## Constraint that shapes the build
 
@@ -85,7 +88,7 @@ Coordinates: one point per area, at the main climbing (not the nearest town). Ch
 make data                      # validate areas.yaml, write build/areas.json
 make geo                       # download and prepare geodata (once; cached in build/geo/)
 make web                       # build dist/web/ (index.html + data + geo files)
-make poster STYLE=vintage TOP=50   # export dist/poster-vintage-top50.pdf and .png
+make poster STYLE=vintage TOP=50 SIZE=macbook   # export dist/poster-vintage-top50-macbook.pdf and .png
 make all                       # everything, all three styles
 ```
 
@@ -120,12 +123,22 @@ Web page:
 - Click a marker: side panel (on a phone, a bottom sheet) with the details.
 - Legend: the three shapes and the rock colours.
 
+Primary display, MacBook Pro:
+- Screens are 16:10 at 2× pixel density. Default "looks like" sizes: 1512×982 CSS px (14-inch) and 1728×1117 (16-inch). After browser chrome the page usually gets about 1512×860 to 1728×1000.
+- At those sizes the whole page fits one screen with no scrolling: map on the left filling the height, side panel (~360 px) on the right, controls in a slim top bar.
+- The lower 48 in Albers is about 1.6:1, which fits the space left of the panel well.
+- Raster layers (the topo relief) are made at 2× so they stay sharp on Retina.
+- Smaller windows and phones: the panel becomes a bottom sheet and the map takes the full width.
+
 Poster:
-- *Default* size 24×36 in, landscape. Map takes most of the sheet; the numbered list is a column on one side.
+- Size comes from `SIZE=`, either a preset name or explicit dimensions (`SIZE=1600x1000px`, `SIZE=24x36in`). Presets live in one config file, *default* `config/sizes.yaml`.
+- Starting presets: `macbook` (3024×1964 px, a 14-inch MacBook Pro screen at full resolution; the default), `macbook16` (3456×2234 px), and print sizes `18x24in` and `24x36in` for later.
+- Layout scales with the size: the map takes most of the area, the numbered list is a column on one side. Font sizes are set relative to the sheet, not in fixed pixels.
+- Print sizes are not tuned yet; they need a pass once the screen version looks right.
 - With more than ~50 areas the side list gets crowded: shorten descriptions or use two columns.
 
 ## Open questions
 
-- Poster paper size and orientation.
+- Print poster size and orientation (deferred; screen display comes first).
 - Whether rock colour stays readable in the vintage theme's muted palette (check once built).
 - Label collision approach: simple greedy placement first; change only if it looks bad.
