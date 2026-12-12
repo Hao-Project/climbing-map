@@ -1,18 +1,19 @@
 # Climbing map: design
 
-A map of the important rock climbing areas in the lower 48 US states, made in two forms (an interactive web page and a printable poster) from two hand-edited data files: one for the areas, one for their ranking. The point of the code is that the map can be rebuilt and updated by editing data and running one command.
+A map of the important rock climbing areas in the lower 48 US states, made in two forms (an interactive web page and a printable poster) from three hand-edited data files: one for the areas, one for their ranking, and one for the owner's visited and to-visit lists. The point of the code is that the map can be rebuilt and updated by editing data and running one command.
 
-Status: design agreed, the area list and ranking drafted, and the data build working (`make data`); no map code yet. Decisions below were made with the owner on 2026-12-11; anything marked *default* is a reasonable starting choice that can change without asking.
+Status: design agreed, the area list and ranking drafted, and the data build working (`make data`); no map code yet. Decisions below were made with the owner on 2026-12-11, and the visit lists were added on 2026-12-12 (the build checks and carries them; nothing shows them yet). Anything marked *default* is a reasonable starting choice that can change without asking.
 
 ## Decisions
 
 | Topic | Decision |
 |---|---|
-| Forms | Interactive web page **and** printable poster, both built from `data/areas.yaml` and `data/ranking.yaml` |
+| Forms | Interactive web page **and** printable poster, both built from the files in `data/` |
 | Styles | Three themes, all built: **topo**, **clean minimal**, **vintage**. Web has a style switcher; poster takes `STYLE=` |
 | How many areas | Each area has a tier and a rank, set in `data/ranking.yaml`. The top 20 are ranked one by one; the rest are in ranges (21–30, 31–40, ...) with no order inside a range. Web: a stepped "show top N" slider that stops at the end of each range, plus tier filter. Poster: `TOP=`, one of the same stops |
 | Marker shape | Shape = climbing type: ▲ routes, ● bouldering, ▲ with a dot inside = famous for both |
 | Marker colour | Colour = primary rock type, with a legend |
+| Visited / to visit | The owner's own lists, in `data/visits.yaml`: an area is visited, to visit, or neither. On the map (*default*): a small tick on a visited marker, a ring around a to-visit one, a filter, and a count ("23 of 100 visited"). If the marks crowd the markers, keep the filter and drop the marks |
 | On the map | Name, plus climbing style (sport, trad, etc.) as a small label under it. An entry that merges neighbouring crags also shows them as a callout under the name ("Tennessee Wall · Foster Falls" under "Chattanooga") |
 | Side panel (web) | Click an area: panel shows name, rock, styles, season, description |
 | Side list (poster) | Markers are numbered; a column beside the map lists each area with season and a one-line description |
@@ -40,9 +41,9 @@ Candidate data sources (*default*, check licences when adding):
 - State outlines: `us-atlas` (US Census cartographic boundaries, packaged as TopoJSON) or Natural Earth admin-1.
 - Relief: Natural Earth shaded relief or a USGS/SRTM-derived hillshade, reprojected to Albers and cropped.
 
-## Data: `data/areas.yaml` and `data/ranking.yaml`
+## Data: `data/areas.yaml`, `data/ranking.yaml` and `data/visits.yaml`
 
-Two files, both edited by hand, are the source of truth. `areas.yaml` says what each area is. `ranking.yaml` says how the areas are tiered and ranked. They are separate so that a change of opinion about the ranking never touches the facts about an area.
+Three files, all edited by hand, are the source of truth. `areas.yaml` says what each area is. `ranking.yaml` says how the areas are tiered and ranked. `visits.yaml` says where the owner has climbed and wants to climb. They are separate so that a change of opinion about the ranking, or a trip, never touches the facts about an area.
 
 ### `data/areas.yaml`
 
@@ -88,6 +89,21 @@ A list of groups, in ranking order. Each group is a block of ranks in one tier, 
 
 To change the ranking, move a name. Moving an area between ranges means moving another one back, so each range still holds the number its `ranks` span.
 
+### `data/visits.yaml`
+
+The owner's own record: two lists of area names, each by the name it has in `areas.yaml`. Both are empty so far. The names below only show the shape.
+
+```yaml
+visited:
+  - Bishop
+  - Red Rock
+
+to_visit:
+  - Hueco Tanks
+```
+
+An area in neither list has no status. A merged entry has one status for the whole entry: Chattanooga is visited whichever of its crags that was. Order inside a list doesn't matter.
+
 ### Rules the build checks
 
 `make data` fails loudly, and writes nothing, on any of these:
@@ -102,6 +118,7 @@ To change the ranking, move a name. Moving an area between ranges means moving a
 - Every area appears in `ranking.yaml` exactly once, and every name there is in `areas.yaml`.
 - Groups run from rank 1 with no gaps or overlaps; each holds exactly as many areas as its `ranks` span.
 - `tier` in `{1, 2, 3}` and never decreasing down the file (no tier-2 area ranked above a tier-1 area).
+- `visits.yaml` holds only the lists `visited` and `to_visit` (either may be empty or left out); every name in them is in `areas.yaml`; no name is listed twice or in both lists.
 
 Rock colour keys (*default*; final colours are set per theme): `granite`, `sandstone`, `limestone`, `quartzite`, `volcanic` (tuff, basalt, rhyolite), `metamorphic` (gneiss, schist), `conglomerate`, `other`.
 
@@ -124,7 +141,7 @@ Coordinates: one point per area, at the main climbing (not the nearest town). Ch
 *Default* tooling: Python for data checks and the export step, a `Makefile` as the single entry point. The Makefile makes a project-local `.venv` from `requirements.txt` on first use, so only `python3` and `make` need to be installed.
 
 ```
-make data                      # check areas.yaml and ranking.yaml; write build/ranked-areas.json and dist/ranked-areas.html
+make data                      # check the three data files; write build/ranked-areas.json and dist/ranked-areas.html
 make geo                       # download and prepare geodata (once; cached in build/geo/)
 make web                       # build dist/web/ (index.html + data + geo files)
 make poster STYLE=vintage TOP=50 SIZE=macbook   # export dist/poster-vintage-top50-macbook.pdf and .png
@@ -133,16 +150,17 @@ make all                       # everything, all three styles
 
 Only `make data` exists so far. It writes two generated files:
 
-- `build/ranked-areas.json`: every area with its tier and rank, in ranking order, plus the slider stops. This is the one file the map code reads. A rank is stored as `rank_min`, `rank_max` and a label ("7", "41–50"), so the map code never parses a range.
-- `dist/ranked-areas.html`: the table page, a single self-contained file to open in a browser.
+- `build/ranked-areas.json`: every area with its tier, rank and visit status, in ranking order, plus the slider stops. This is the one file the map code reads. A rank is stored as `rank_min`, `rank_max` and a label ("7", "41–50"), so the map code never parses a range. Visit status is `visit_status`: `"visited"`, `"to_visit"` or `null`.
+- `dist/ranked-areas.html`: the table page, a single self-contained file to open in a browser. It does not show visit status yet.
 
-Updating the map = edit `data/areas.yaml` or `data/ranking.yaml`, run `make all`, republish the web page.
+Updating the map = edit a file in `data/`, run `make all`, republish the web page.
 
 ## Layout (*default*)
 
 ```
 data/areas.yaml          source of truth: what each area is
 data/ranking.yaml        source of truth: tiers and ranks
+data/visits.yaml         source of truth: the owner's visited and to-visit lists
 data/ranking-notes.md    why the ranking is what it is
 src/render/              shared D3 renderer (map, markers, themes)
 src/web/                 web page shell: switcher, slider, side panel
@@ -167,8 +185,9 @@ Web page:
 - Style switcher (three themes). Remember the last choice in `localStorage`, guarded by try/catch.
 - "Show top N" slider, plus tier checkboxes. The slider is stepped: it stops at 10, at 20, and at the end of each range (30, 40, 50, 75, all), so a range is shown whole or not at all. The stops come from `build/ranked-areas.json`, not from the map code.
 - Labels thin out when markers collide; a hidden label still shows on hover. The `includes` callout is part of the label and hides with it.
-- Click a marker: side panel (on a phone, a bottom sheet) with the details.
-- Legend: the three shapes and the rock colours.
+- Visit filter (*default*): all, visited, to visit, neither; beside it, the count of visited areas.
+- Click a marker: side panel (on a phone, a bottom sheet) with the details, including visit status.
+- Legend: the three shapes, the rock colours and the two visit marks.
 
 Primary display, MacBook Pro:
 - Screens are 16:10 at 2× pixel density. Default "looks like" sizes: 1512×982 CSS px (14-inch) and 1728×1117 (16-inch). After browser chrome the page usually gets about 1512×860 to 1728×1000.
@@ -183,6 +202,10 @@ Poster:
 - Layout scales with the size: the map takes most of the area, the numbered list is a column on one side. Font sizes are set relative to the sheet, not in fixed pixels.
 - Print sizes are not tuned yet; they need a pass once the screen version looks right.
 - With more than ~50 areas the side list gets crowded: shorten descriptions or use two columns.
+- Visit marks as on the web page (*default*), so a poster can show where the owner has been.
+
+Table page:
+- To add: a visit-status column and filter.
 
 ## Open questions
 
@@ -190,3 +213,5 @@ Poster:
 - Poster marker numbers: with ranges they can't simply be ranks. Deferred by the owner.
 - Whether rock colour stays readable in the vintage theme's muted palette (check once built).
 - Label collision approach: simple greedy placement first; change only if it looks bad.
+- Visits: whether a copy of the page shared with others should leave the owner's lists out (a build option). The lists are in every build for now.
+- Visits: whether to also mark areas by clicking in the web page. That would be saved in the browser only, so `visits.yaml` stays the source of truth for now.

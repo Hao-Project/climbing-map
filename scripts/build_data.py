@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Check data/areas.yaml and data/ranking.yaml, then join them.
+"""Check data/areas.yaml, data/ranking.yaml and data/visits.yaml, then join them.
 
     make data          # or: .venv/bin/python scripts/build_data.py
 
 Writes two generated files (never edit them by hand):
-  build/ranked-areas.json   every area with its tier and rank, in ranking order, plus the
-                            slider stops; this is what the map code reads
+  build/ranked-areas.json   every area with its tier, rank and visit status, in ranking order,
+                            plus the slider stops; this is what the map code reads
   dist/ranked-areas.html    the same list as a table to read in a browser: sort it, filter it
 
-If either source file breaks a rule in DESIGN.md, every problem is printed and nothing is written.
+If any source file breaks a rule in DESIGN.md, every problem is printed and nothing is written.
 """
 import json
 import re
@@ -20,6 +20,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 AREAS = ROOT / "data" / "areas.yaml"
 RANKING = ROOT / "data" / "ranking.yaml"
+VISITS = ROOT / "data" / "visits.yaml"
 TEMPLATE = ROOT / "src" / "table" / "ranked-areas.html"
 OUT_JSON = ROOT / "build" / "ranked-areas.json"
 OUT_HTML = ROOT / "dist" / "ranked-areas.html"
@@ -27,6 +28,7 @@ OUT_HTML = ROOT / "dist" / "ranked-areas.html"
 REQUIRED = ["name", "state", "lat", "lon", "types", "rock", "styles", "season", "description", "source"]
 OPTIONAL = ["includes"]
 TYPES = {"boulder", "route"}
+VISIT_LISTS = ["visited", "to_visit"]         # the lists in visits.yaml; an area's list is its status
 ROCKS = {"granite", "sandstone", "limestone", "quartzite", "volcanic", "metamorphic", "conglomerate", "other"}
 LOWER_48 = set(
     "AL AZ AR CA CO CT DE FL GA ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND "
@@ -135,7 +137,36 @@ def check_ranking(groups, by_name, errors):
     return out
 
 
-def join(by_name, ranked_groups):
+def check_visits(visits, by_name, errors):
+    """Return {area name: "visited" or "to_visit"} for the areas in either list."""
+    if visits is None:                     # a file with nothing but comments: no visits yet
+        return {}
+    if not isinstance(visits, dict):
+        errors.append("visits.yaml: expected the lists `visited` and `to_visit`")
+        return {}
+    for key in visits:
+        if key not in VISIT_LISTS:
+            errors.append(f"visits.yaml: unknown list `{key}`; the lists are `visited` and `to_visit`")
+    status = {}
+    for key in VISIT_LISTS:
+        names = visits.get(key)
+        if names is None:                  # left out, or nothing under it
+            continue
+        if not (isinstance(names, list) and all(isinstance(n, str) and n.strip() for n in names)):
+            errors.append(f"visits.yaml: `{key}` must be a list of area names")
+            continue
+        for n in names:
+            if n not in by_name:
+                errors.append(f"visits.yaml: {key}: {n!r} is not in areas.yaml")
+            if status.get(n) == key:
+                errors.append(f"visits.yaml: {key}: {n!r} is listed twice")
+            elif n in status:
+                errors.append(f"visits.yaml: {n!r} is in both `{status[n]}` and `{key}`")
+            status[n] = key
+    return status
+
+
+def join(by_name, ranked_groups, visit_status):
     areas, groups, stops = [], [], []
     for g, names in ranked_groups:
         label = f"{g['lo']}–{g['hi']}"
@@ -150,7 +181,7 @@ def join(by_name, ranked_groups):
             rank = {"rank_min": g["lo"] + i, "rank_max": g["lo"] + i, "rank_label": str(g["lo"] + i)} if g["ranked"] \
                 else {"rank_min": g["lo"], "rank_max": g["hi"], "rank_label": label}
             areas.append({"name": n, "includes": a.get("includes", []), "state": a["state"],
-                          "tier": g["tier"], **rank,
+                          "tier": g["tier"], **rank, "visit_status": visit_status.get(n),
                           **{k: a[k] for k in ("lat", "lon", "types", "rock", "styles", "season", "description", "source")}})
     return {"stops": stops, "groups": groups, "areas": areas}
 
@@ -159,12 +190,13 @@ def main():
     errors = []
     by_name = check_areas(yaml.safe_load(AREAS.read_text()), errors)
     ranked_groups = check_ranking(yaml.safe_load(RANKING.read_text()), by_name, errors)
+    visit_status = check_visits(yaml.safe_load(VISITS.read_text()), by_name, errors)
     if errors:
         print(f"{len(errors)} problem(s); nothing written:", file=sys.stderr)
         for e in errors:
             print("  " + e, file=sys.stderr)
         sys.exit(1)
-    data = join(by_name, ranked_groups)
+    data = join(by_name, ranked_groups, visit_status)
     OUT_JSON.parent.mkdir(exist_ok=True)
     OUT_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
     # "</" is escaped so that no text in the data can end the page's <script> block early.
@@ -172,6 +204,8 @@ def main():
     OUT_HTML.parent.mkdir(exist_ok=True)
     OUT_HTML.write_text(TEMPLATE.read_text().replace("/*__DATA__*/null", embedded))
     print(f"{len(data['areas'])} areas in {len(data['groups'])} groups; slider stops {data['stops']}")
+    counts = [sum(1 for v in visit_status.values() if v == key) for key in VISIT_LISTS]
+    print(f"  {counts[0]} visited, {counts[1]} to visit")
     for p in (OUT_JSON, OUT_HTML):
         print("  wrote", p.relative_to(ROOT))
 

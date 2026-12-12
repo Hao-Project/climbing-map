@@ -5,7 +5,7 @@ PY := $(VENV)/bin/python
 
 .PHONY: data
 
-# Check data/areas.yaml and data/ranking.yaml, then write build/ranked-areas.json and dist/ranked-areas.html.
+# Check data/areas.yaml, data/ranking.yaml and data/visits.yaml, then write build/ranked-areas.json and dist/ranked-areas.html.
 data: $(VENV)/.installed
 	$(PY) scripts/build_data.py
 

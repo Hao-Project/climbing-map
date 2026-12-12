@@ -1,0 +1,13 @@
+# The owner's own lists: areas already visited, and areas still to visit. See DESIGN.md.
+#
+# List an area by the name it has in areas.yaml. An area in neither list has no status. A merged
+# entry (Chattanooga, Lake Tahoe, ...) has one status for the whole entry. Order inside a list
+# doesn't matter. `make data` checks every name, and that no area is listed twice or in both lists.
+#
+#   visited:
+#     - Bishop
+#     - Red Rock
+
+visited: []
+
+to_visit: []
