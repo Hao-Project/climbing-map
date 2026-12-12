@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranked climbing areas</title>
+<!-- Template for dist/ranked-areas.html. scripts/build_data.py fills in the data; edit this file, not the output. -->
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1f2328; --muted: #6b7280; --line: #e3e0d8; --head: #f1eee6;
+    --band: #f4f1ea; --accent: #9a4a1c; --chip: #ebe7dc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17181a; --fg: #e6e4df; --muted: #9a9ca3; --line: #2e3035; --head: #202226;
+      --band: #1d1f22; --accent: #e0a070; --chip: #2a2c31;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  header { padding: 20px 24px 12px; }
+  h1 { margin: 0 0 4px; font-size: 20px; font-weight: 600; }
+  .sub { margin: 0; color: var(--muted); }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding: 8px 24px 14px; }
+  input[type=search] { width: 280px; max-width: 100%; padding: 6px 10px; font: inherit; color: inherit;
+                       background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+  label.tier { display: inline-flex; gap: 5px; align-items: center; margin-right: 10px; cursor: pointer; }
+  #count { color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; }
+  .wrap { overflow-x: auto; padding: 0 24px 40px; }
+  table { border-collapse: collapse; width: 100%; min-width: 1080px; }
+  th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+  thead th { position: sticky; top: 0; z-index: 1; background: var(--head); white-space: nowrap;
+             font-weight: 600; padding: 0; border-bottom: 1px solid var(--line); }
+  thead button { all: unset; display: block; width: 100%; box-sizing: border-box; padding: 8px 10px; cursor: pointer; }
+  thead button:hover, thead button:focus-visible { color: var(--accent); }
+  thead button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  thead button .arrow { display: inline-block; width: 1em; color: var(--accent); }
+  tbody tr.band td { background: var(--band); }
+  tbody tr.first td { border-top: 2px solid var(--line); }
+  td.rank, td.tier { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.name { font-weight: 600; min-width: 170px; }
+  td.name .inc { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+  td.desc { min-width: 300px; }
+  td.season { white-space: nowrap; }
+  .chip { display: inline-block; margin: 0 4px 3px 0; padding: 0 7px; border-radius: 10px;
+          background: var(--chip); font-size: 12px; white-space: nowrap; }
+  a { color: var(--accent); }
+  .empty { padding: 24px 10px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ranked climbing areas</h1>
+  <p class="sub" id="sub"></p>
+</header>
+<div class="controls">
+  <input type="search" id="q" placeholder="Filter by name, state, rock, style…" aria-label="Filter areas">
+  <span id="tiers" role="group" aria-label="Tiers"></span>
+  <span id="count" aria-live="polite"></span>
+</div>
+<div class="wrap">
+  <table>
+    <thead><tr id="head"></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+<script>
+const DATA = /*__DATA__*/null;
+
+const TIER_NAMES = {1: "iconic", 2: "major", 3: "regional"};
+const COLUMNS = [
+  {key: "rank",   label: "Rank",   sort: a => a.rank_min},
+  {key: "tier",   label: "Tier",   sort: a => a.tier},
+  {key: "name",   label: "Area",   sort: a => a.name.replace(/^The /, "").toLowerCase()},
+  {key: "state",  label: "State",  sort: a => a.state},
+  {key: "types",  label: "Type",   sort: a => a.types.slice().sort().join(" ")},
+  {key: "rock",   label: "Rock",   sort: a => a.rock[0]},
+  {key: "styles", label: "Styles", sort: a => a.styles.join(" ")},
+  {key: "season", label: "Season", sort: a => a.season},
+  {key: "desc",   label: "Description"},
+  {key: "source", label: "Source"},
+];
+const state = {sortKey: "rank", dir: 1, q: "", tiers: new Set([1, 2, 3])};
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+};
+const byName = (a, b) => COLUMNS[2].sort(a) < COLUMNS[2].sort(b) ? -1 : 1;
+
+function searchWords(a) {
+  // The words of an area. A filter word must start one of them, so "ut" finds Utah's areas
+  // but not "Buttermilks" or "routes".
+  return [a.name, a.includes.join(" "), a.state, a.types.join(" "), a.rock.join(" "), a.styles.join(" "),
+          a.season, a.description].join(" ").toLowerCase().split(/[^a-z0-9']+/).filter(Boolean);
+}
+
+function visibleAreas() {
+  const words = state.q.toLowerCase().split(/[^a-z0-9']+/).filter(Boolean);
+  const col = COLUMNS.find(c => c.key === state.sortKey);
+  return DATA.areas
+    .filter(a => state.tiers.has(a.tier) && words.every(w => a._words.some(x => x.startsWith(w))))
+    .sort((a, b) => {
+      const x = col.sort(a), y = col.sort(b);
+      if (x !== y) return (x < y ? -1 : 1) * state.dir;
+      return a.rank_min - b.rank_min || byName(a, b);
+    });
+}
+
+function chips(td, values) {
+  for (const v of values) td.appendChild(el("span", "chip", v));
+}
+
+function renderRows() {
+  const rows = $("rows");
+  rows.textContent = "";
+  const list = visibleAreas();
+  const byRank = state.sortKey === "rank";
+  let last = null, band = false;
+  for (const a of list) {
+    const tr = el("tr");
+    if (byRank) {            // shade every other rank group, so a range reads as one block
+      const group = a.rank_min === a.rank_max ? "top" : a.rank_label;
+      if (group !== last) { if (last !== null) { band = !band; tr.classList.add("first"); } last = group; }
+      if (band) tr.classList.add("band");
+    }
+    tr.appendChild(el("td", "rank", a.rank_label));
+    tr.appendChild(el("td", "tier", a.tier + " " + TIER_NAMES[a.tier]));
+    const name = el("td", "name", a.name);
+    if (a.includes.length) name.appendChild(el("span", "inc", a.includes.join(" · ")));
+    tr.appendChild(name);
+    tr.appendChild(el("td", "state", a.state));
+    chips(tr.appendChild(el("td")), a.types.map(t => t === "boulder" ? "bouldering" : "routes"));
+    chips(tr.appendChild(el("td")), a.rock);
+    chips(tr.appendChild(el("td")), a.styles);
+    tr.appendChild(el("td", "season", a.season));
+    tr.appendChild(el("td", "desc", a.description));
+    const src = tr.appendChild(el("td"));
+    if (/^https?:\/\//.test(a.source)) {
+      const link = el("a", null, new URL(a.source).hostname.replace(/^www\./, ""));
+      link.href = a.source; link.target = "_blank"; link.rel = "noopener";
+      src.appendChild(link);
+    }
+    rows.appendChild(tr);
+  }
+  if (!list.length) {
+    const td = el("td", "empty", "No areas match.");
+    td.colSpan = COLUMNS.length;
+    rows.appendChild(el("tr")).appendChild(td);
+  }
+  $("count").textContent = list.length === DATA.areas.length
+    ? DATA.areas.length + " areas" : list.length + " of " + DATA.areas.length + " areas";
+}
+
+function renderHead() {
+  const head = $("head");
+  head.textContent = "";
+  for (const c of COLUMNS) {
+    const th = el("th");
+    th.scope = "col";
+    if (c.sort) {
+      const on = state.sortKey === c.key;
+      th.setAttribute("aria-sort", on ? (state.dir === 1 ? "ascending" : "descending") : "none");
+      const b = el("button", null, c.label + " ");
+      b.type = "button";
+      b.appendChild(el("span", "arrow", on ? (state.dir === 1 ? "↑" : "↓") : ""));
+      b.addEventListener("click", () => {
+        if (state.sortKey === c.key) state.dir = -state.dir; else { state.sortKey = c.key; state.dir = 1; }
+        renderHead(); renderRows();
+      });
+      th.appendChild(b);
+    } else {
+      th.style.padding = "8px 10px";
+      th.textContent = c.label;
+    }
+    head.appendChild(th);
+  }
+}
+
+function init() {
+  for (const a of DATA.areas) a._words = searchWords(a);
+  const ranges = DATA.groups.filter(g => !g.ranked).map(g => g.label).join(", ");
+  const top = DATA.groups.filter(g => g.ranked).map(g => g.label).join(", ");
+  $("sub").textContent = "Ranks " + top + " are ranked one by one. Areas that share a range (" + ranges +
+    ") are not ordered against each other. Built from data/areas.yaml and data/ranking.yaml; edit those, then run make data.";
+  for (const t of [1, 2, 3]) {
+    const label = el("label", "tier");
+    const box = el("input");
+    box.type = "checkbox"; box.checked = true;
+    box.addEventListener("change", () => {
+      if (box.checked) state.tiers.add(t); else state.tiers.delete(t);
+      renderRows();
+    });
+    label.appendChild(box);
+    label.appendChild(document.createTextNode("Tier " + t + ", " + TIER_NAMES[t]));
+    $("tiers").appendChild(label);
+  }
+  $("q").addEventListener("input", e => { state.q = e.target.value; renderRows(); });
+  renderHead();
+  renderRows();
+}
+
+if (DATA) init();
+else $("sub").textContent = "This is the template. Run make data and open dist/ranked-areas.html.";
+</script>
+</body>
+</html>

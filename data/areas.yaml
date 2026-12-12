@@ -1,39 +1,120 @@
-# Important rock climbing areas of the lower 48. Source of truth for the map; see DESIGN.md.
-# Draft by Claude, 2026-12-11, reworked with the owner the same day; data/ranking-notes.md explains the order.
+# Important rock climbing areas of the lower 48: what each area is. See DESIGN.md.
+# Tiers and ranks are not here; they are in ranking.yaml. Entries are sorted by state, then name.
+#
 # Coordinates from OpenBeta (openbeta.io, which carries Mountain Project's area data); each `source`
 # links the area page used.
-#
-# `rank` is a single number for the top 20, and a range such as 21-30 for the rest: areas in a range
-# are not ordered against each other, and are listed here by name.
 # `includes` names the neighbouring crags folded into an entry; the map shows them under the area's name.
 
-# --- Tier 1: ranks 1-20, ranked one by one ---
+- name: Horse Pens 40
+  state: AL
+  lat: 33.9245
+  lon: -86.2840
+  types: [boulder]
+  rock: [sandstone]
+  styles: [bouldering]
+  season: Oct–Mar
+  description: Rounded sandstone boulders full of slopers and pebbles, on a private mountaintop park with a day fee and camping.
+  source: https://openbeta.io/area/e6e80675-3a69-5f52-a27f-7e9bd231c261
 
-- name: Yosemite Valley
-  state: CA
-  lat: 37.7281
-  lon: -119.6161
+- name: Sand Rock
+  state: AL
+  lat: 34.1801
+  lon: -85.8168
   types: [route]
-  rock: [granite]
-  styles: [trad, big wall]
-  season: Apr–Jun, Sep–Nov
-  tier: 1
-  rank: 1
-  description: El Capitan and Half Dome. The home of American big-wall climbing, with granite cracks from one pitch to three thousand feet.
-  source: https://openbeta.io/area/0f1eddf1-5a79-556e-92f6-0d91627e1f2f
+  rock: [sandstone]
+  styles: [toprope, sport, trad]
+  season: Oct–Apr
+  description: A sandstone outcrop where most routes are easy to top-rope. A popular place to learn in northeast Alabama.
+  source: https://openbeta.io/area/b81f8942-4e04-56eb-a681-84568676c681
 
-- name: Red River Gorge
-  state: KY
-  lat: 37.6995
-  lon: -83.6970
+- name: Horseshoe Canyon Ranch
+  includes: ["Sam's Throne"]
+  state: AR
+  lat: 36.0057
+  lon: -93.2916
   types: [route]
   rock: [sandstone]
   styles: [sport, trad]
   season: Mar–May, Sep–Nov
-  tier: 1
-  rank: 2
-  description: Steep, pocketed sandstone in the eastern Kentucky woods. Some of the best sport climbing in the country, and good trad on the cracks.
-  source: https://openbeta.io/area/78da26bc-cd94-5ac8-8e1c-815f7f30a28b
+  description: Sandstone sport routes and boulders on a private Ozarks ranch with camping. Sam's Throne, to the south-east, has trad and sport on bluffs around a rock knob.
+  source: https://openbeta.io/area/d0c61f42-b601-568f-a349-4b386c5dd0b0
+
+- name: Cochise Stronghold
+  state: AZ
+  lat: 31.9322
+  lon: -110.0024
+  types: [route]
+  rock: [granite]
+  styles: [trad, sport]
+  season: Oct–Apr
+  description: Granite domes and spires in the Dragoon Mountains. Long, knobby face routes with spaced bolts, and mild winter weather.
+  source: https://openbeta.io/area/d89ead8f-ea94-5fc1-9170-13bf8dd94398
+
+- name: Granite Mountain
+  state: AZ
+  lat: 34.6264
+  lon: -112.5607
+  types: [route]
+  rock: [granite]
+  styles: [trad]
+  season: Aug–Jan
+  description: A big granite face above Prescott with long trad routes. Closed part of each year for nesting falcons.
+  source: https://openbeta.io/area/610b6c09-8da0-5617-a8a7-957327c43162
+
+- name: Jacks Canyon
+  state: AZ
+  lat: 34.7515
+  lon: -111.0692
+  types: [route]
+  rock: [limestone]
+  styles: [sport]
+  season: Mar–May, Sep–Nov
+  description: Limestone sport routes in a small canyon near Winslow. Pocketed and mostly vertical.
+  source: https://openbeta.io/area/449e0408-0fec-5583-b8d5-e52e598c828f
+
+- name: Mount Lemmon
+  state: AZ
+  lat: 32.3849
+  lon: -110.7254
+  types: [route, boulder]
+  rock: [granite]
+  styles: [sport, trad, bouldering]
+  season: Year-round
+  description: "A road climbs from Tucson's desert to pine forest past hundreds of crags. Pick the elevation to suit the season."
+  source: https://openbeta.io/area/74a365ae-142f-5b24-8198-2ac56dfd2922
+
+- name: Queen Creek
+  state: AZ
+  lat: 33.3036
+  lon: -111.0670
+  types: [route, boulder]
+  rock: [volcanic]
+  styles: [sport, bouldering]
+  season: Oct–Apr
+  description: Tuff spires and boulders at Oak Flat, east of Phoenix. Many short sport routes; a planned copper mine threatens part of the area.
+  source: https://openbeta.io/area/acd5e4e7-2972-5435-a237-4cea3dffe6cb
+
+- name: Virgin River Gorge
+  state: AZ
+  lat: 36.9207
+  lon: -113.8476
+  types: [route]
+  rock: [limestone]
+  styles: [sport]
+  season: Oct–Apr
+  description: Steep, hard limestone sport routes beside Interstate 15. Loud with traffic, but the rock is excellent.
+  source: https://openbeta.io/area/5f2057e8-8f16-51ba-8030-e481c22901a7
+
+- name: Alabama Hills
+  state: CA
+  lat: 36.5971
+  lon: -118.1174
+  types: [route, boulder]
+  rock: [granite]
+  styles: [sport, bouldering]
+  season: Oct–Apr
+  description: Rounded granite below Mount Whitney near Lone Pine. Short sport routes and boulders, often a rest day from Bishop.
+  source: https://openbeta.io/area/a6b1ce37-194d-5d3a-9e7a-04151d2c7508
 
 - name: Bishop
   state: CA
@@ -43,8 +124,6 @@
   rock: [granite, volcanic]
   styles: [bouldering]
   season: Oct–Apr
-  tier: 1
-  rank: 3
   description: Granite highballs in the Buttermilks and volcanic tuff boulders in the Happy and Sad canyons.
   source: https://openbeta.io/area/58a4c1de-fc5b-5e0c-89ad-ab28ac59e4fe
 
@@ -56,114 +135,108 @@
   rock: [granite]
   styles: [trad, bouldering]
   season: Oct–Apr
-  tier: 1
-  rank: 4
   description: Thousands of short routes and boulders on rough quartz monzonite in the desert. Known for cracks, slabs and stiff old-school grades.
   source: https://openbeta.io/area/5af729d8-71a6-5bc2-a925-0f9adf369f4e
 
-- name: Indian Creek
-  state: UT
-  lat: 38.0694
-  lon: -109.5724
-  types: [route]
-  rock: [sandstone]
-  styles: [trad]
-  season: Mar–May, Sep–Nov
-  tier: 1
-  rank: 5
-  description: Long, parallel-sided cracks on Wingate sandstone walls, many of them one size from bottom to top.
-  source: https://openbeta.io/area/f166e672-4a52-56d3-94f1-14c876feb670
-
-- name: Red Rock
-  state: NV
-  lat: 36.1103
-  lon: -115.4707
+- name: Lake Tahoe
+  includes: ["Lover's Leap", Donner Summit]
+  state: CA
+  lat: 38.9060   # the source's point for the whole Tahoe region; the crags are spread around the lake
+  lon: -120.1652
   types: [route, boulder]
-  rock: [sandstone]
+  rock: [granite]
   styles: [trad, sport, bouldering]
-  season: Oct–Apr
-  tier: 1
-  rank: 6
-  description: Aztec sandstone canyons just outside Las Vegas. Long moderate trad routes, busy sport walls and good bouldering.
-  source: https://openbeta.io/area/bea6bf11-de53-5046-a5b4-b89217b7e9bc
+  season: May–Oct
+  description: Granite on every side of the lake. Lover's Leap has moderate multipitch on dike-crossed walls; Donner Summit has roadside crags and boulders.
+  source: https://openbeta.io/area/6d6152bc-0bbc-501a-9891-f11b5d49c911
 
-- name: Hueco Tanks
-  state: TX
-  lat: 31.9187
-  lon: -106.0423
-  types: [boulder]
-  rock: [other]
-  styles: [bouldering]
-  season: Nov–Mar
-  tier: 1
-  rank: 7
-  description: Steep caves and roofs on syenite near El Paso. Most of the park is guided-only and daily numbers are capped, so plan ahead.
-  source: https://openbeta.io/area/457ea224-0d15-5f68-9d1e-2a153b89bc3b
-
-- name: The Gunks
-  state: NY
-  lat: 41.7409
-  lon: -74.1924
+- name: Owens River Gorge
+  state: CA
+  lat: 37.5151
+  lon: -118.5707
   types: [route]
-  rock: [quartzite]
-  styles: [trad]
-  season: Apr–Jun, Sep–Oct
-  tier: 1
-  rank: 8
-  description: Horizontal roofs and ledges on white quartz conglomerate. Steep-looking but well-protected trad, two hours from New York City.
-  source: https://openbeta.io/area/14cd0edf-22b5-5cfe-881d-c4a21245b333
+  rock: [volcanic]
+  styles: [sport]
+  season: Oct–Apr
+  description: Hundreds of bolted routes on volcanic tuff in a deep gorge north of Bishop. Easy to combine with a bouldering trip.
+  source: https://openbeta.io/area/0dde3658-d0f7-5305-8f32-e15b35086518
 
-- name: "Joe's Valley"
-  state: UT
-  lat: 39.2877
-  lon: -111.2236
-  types: [boulder]
-  rock: [sandstone]
-  styles: [bouldering]
-  season: Apr–Jun, Sep–Oct
-  tier: 1
-  rank: 9
-  description: Hundreds of sandstone boulders along a canyon road in central Utah. Steep, crimpy problems, most of them close to the car.
-  source: https://openbeta.io/area/2e946079-7cab-57dd-932a-ce00a2f6c801
-
-- name: Smith Rock
-  state: OR
-  lat: 44.3689
-  lon: -121.1393
+- name: Pinnacles
+  state: CA
+  lat: 36.4855
+  lon: -121.1963
   types: [route]
   rock: [volcanic]
   styles: [sport, trad]
-  season: Mar–May, Sep–Nov
-  tier: 1
-  rank: 10
-  description: Welded tuff spires above the Crooked River. American sport climbing started here in the 1980s.
-  source: https://openbeta.io/area/f3c655b6-9c95-597f-aaa6-fd7d8a4865ec
+  season: Nov–Apr
+  description: Volcanic breccia spires in a national park south of San Jose. Knobby rock, solid to loose; best in the cool months.
+  source: https://openbeta.io/area/da25b985-1c4e-503d-9c4f-5713cbb30c43
 
-- name: New River Gorge
-  state: WV
-  lat: 38.0522
-  lon: -81.0791
+- name: Tahquitz and Suicide Rocks
+  state: CA
+  lat: 33.7573
+  lon: -116.6830
   types: [route]
-  rock: [sandstone]
-  styles: [sport, trad]
-  season: Apr–Jun, Sep–Oct
-  tier: 1
-  rank: 11
-  description: Miles of hard, featured sandstone cliff above the river. Excellent sport and trad, mostly vertical to slightly overhanging.
-  source: https://openbeta.io/area/859a8442-3fbd-542b-98fd-0eb6b3d2d762
+  rock: [granite]
+  styles: [trad]
+  season: Apr–Jun, Sep–Nov
+  description: Two granite crags above Idyllwild. The Yosemite Decimal System was first worked out on Tahquitz in the 1950s.
+  source: https://openbeta.io/area/08e49e2f-9145-54f6-823f-36ad193735af
 
-- name: Rifle
-  state: CO
-  lat: 39.7133
-  lon: -107.6919
+- name: The Needles (CA)
+  state: CA
+  lat: 36.1094
+  lon: -118.4847
   types: [route]
-  rock: [limestone]
-  styles: [sport]
+  rock: [granite]
+  styles: [trad]
   season: May–Oct
-  tier: 1
-  rank: 12
-  description: A narrow limestone canyon full of steep, polished, hard sport routes. Short approaches, summer shade, and not much under 5.11.
-  source: https://openbeta.io/area/22dac198-10d8-5ebf-94d5-6e503a0753a0
+  description: Granite spires above the Kern River in the southern Sierra, with sustained crack and face routes on very solid rock.
+  source: https://openbeta.io/area/6d7a7c8b-89c1-533a-a4c9-6fb263d57ebc
+
+- name: Tuolumne Meadows
+  state: CA
+  lat: 37.8579
+  lon: -119.4275
+  types: [route]
+  rock: [granite]
+  styles: [trad, alpine]
+  season: Jun–Sep
+  description: Granite domes at 8,600 feet above Yosemite Valley. Runout knob slabs and clean cracks, in season when the valley is too hot.
+  source: https://openbeta.io/area/ce6ec458-d8d0-5439-aa24-025a8a8ec2e4
+
+- name: Yosemite Valley
+  state: CA
+  lat: 37.7281
+  lon: -119.6161
+  types: [route]
+  rock: [granite]
+  styles: [trad, big wall]
+  season: Apr–Jun, Sep–Nov
+  description: El Capitan and Half Dome. The home of American big-wall climbing, with granite cracks from one pitch to three thousand feet.
+  source: https://openbeta.io/area/0f1eddf1-5a79-556e-92f6-0d91627e1f2f
+
+- name: Black Canyon of the Gunnison
+  state: CO
+  lat: 38.5793   # median of the source's sub-areas; its averaged point is pulled off by outliers
+  lon: -107.7111
+  types: [route]
+  rock: [metamorphic]
+  styles: [trad]
+  season: Apr–May, Sep–Oct
+  description: Steep gneiss walls up to 2,000 feet tall. You descend a gully first and then climb out, with no easy way to retreat.
+  source: https://openbeta.io/area/dc27c11e-06d3-52cb-bad8-b773996ce911
+
+- name: Clear Creek Canyon
+  state: CO
+  lat: 39.7411
+  lon: -105.3489
+  types: [route]
+  rock: [metamorphic]
+  styles: [sport]
+  season: Mar–Nov
+  description: Hundreds of gneiss sport crags along the highway just west of Golden. Short approaches and plenty of choice near Denver.
+  source: https://openbeta.io/area/8af5df63-9dd1-5fb2-9ef1-c3c3860494f5
 
 - name: Eldorado Canyon
   includes: [Boulder Canyon]
@@ -174,23 +247,41 @@
   rock: [sandstone, granite]
   styles: [trad, sport]
   season: Year-round
-  tier: 1
-  rank: 13
   description: Steep sandstone outside Boulder, with trad routes that have shaped Front Range climbing since the 1950s. Boulder Canyon's granite crags are minutes away.
   source: https://openbeta.io/area/7fea44a6-af9d-583e-9abc-274876289cd7
 
-- name: Tuolumne Meadows
-  state: CA
-  lat: 37.8579
-  lon: -119.4275
-  types: [route]
+- name: Mount Blue Sky (Mount Evans)
+  state: CO
+  lat: 39.6317   # median of the source's sub-areas; its averaged point is pulled off by outliers
+  lon: -105.6157
+  types: [boulder]
   rock: [granite]
-  styles: [trad, alpine]
-  season: Jun–Sep
-  tier: 1
-  rank: 14
-  description: Granite domes at 8,600 feet above Yosemite Valley. Runout knob slabs and clean cracks, in season when the valley is too hot.
-  source: https://openbeta.io/area/ce6ec458-d8d0-5439-aa24-025a8a8ec2e4
+  styles: [bouldering]
+  season: Jul–Sep
+  description: High alpine granite boulders around 11,000 to 12,000 feet, off the road up the mountain. Summer only.
+  source: https://openbeta.io/area/1dbd118d-ede2-53d8-b82d-62ea5fe71ab5
+
+- name: Penitente Canyon
+  state: CO
+  lat: 37.8446
+  lon: -106.2881
+  types: [route]
+  rock: [volcanic]
+  styles: [sport]
+  season: Apr–Jun, Sep–Oct
+  description: Volcanic tuff sport climbing in the San Luis Valley. Pocketed vertical walls and a campground at the canyon mouth.
+  source: https://openbeta.io/area/0c8b0917-f7a8-5231-ba0e-115de4cce692
+
+- name: Rifle
+  state: CO
+  lat: 39.7133
+  lon: -107.6919
+  types: [route]
+  rock: [limestone]
+  styles: [sport]
+  season: May–Oct
+  description: A narrow limestone canyon full of steep, polished, hard sport routes. Short approaches, summer shade, and not much under 5.11.
+  source: https://openbeta.io/area/22dac198-10d8-5ebf-94d5-6e503a0753a0
 
 - name: Rocky Mountain National Park
   state: CO
@@ -200,23 +291,52 @@
   rock: [granite]
   styles: [alpine, trad, bouldering]
   season: Jun–Sep
-  tier: 1
-  rank: 15
   description: High alpine walls like the Diamond on Longs Peak, and well-known summer bouldering in Chaos Canyon.
   source: https://openbeta.io/area/1621a45a-659f-5708-9ba0-bc0a295bfc73
 
-- name: Devils Tower
-  state: WY
-  lat: 44.5905
-  lon: -104.7157
+- name: Shelf Road
+  state: CO
+  lat: 38.6346
+  lon: -105.2228
+  types: [route]
+  rock: [limestone]
+  styles: [sport]
+  season: Oct–Apr
+  description: Sharp, vertical limestone near Cañon City. A winter sport area with hundreds of moderate routes on sunny walls.
+  source: https://openbeta.io/area/198facc2-f25b-5ee9-a386-df4e3c4c5ee2
+
+- name: Unaweep Canyon
+  state: CO
+  lat: 38.8443   # median of the source's sub-areas; its averaged point is pulled off by outliers
+  lon: -108.5641
+  types: [route]
+  rock: [granite, metamorphic]
+  styles: [trad, sport]
+  season: Apr–Jun, Sep–Oct
+  description: Granite and gneiss crags in a long canyon south of Grand Junction. Many cliffs and not many people.
+  source: https://openbeta.io/area/4246501c-a558-5494-8fdc-ef635bbb8bbb
+
+- name: Ragged Mountain
+  state: CT
+  lat: 41.6175
+  lon: -72.8234
   types: [route]
   rock: [volcanic]
   styles: [trad]
-  season: May–Oct
-  tier: 1
-  rank: 16
-  description: A column of phonolite rising out of the plains, split into long parallel cracks. Many climbers stay off it in June, out of respect for tribal ceremonies.
-  source: https://openbeta.io/area/e75fdc39-a143-56b5-abcb-f99b2b0b1df0
+  season: Apr–Jun, Sep–Nov
+  description: "Connecticut traprock: dark basalt cliffs with short, steep trad routes."
+  source: https://openbeta.io/area/14b196d6-1874-58cb-85df-9712c6fc2043
+
+- name: Rocktown
+  state: GA
+  lat: 34.6573
+  lon: -85.3909
+  types: [boulder]
+  rock: [sandstone]
+  styles: [bouldering]
+  season: Oct–Mar
+  description: Sandstone boulders covered in pebbles and huecos, in the woods on Pigeon Mountain in northwest Georgia.
+  source: https://openbeta.io/area/66138efa-6a37-54b6-9c98-66b386647087
 
 - name: City of Rocks
   includes: [Castle Rocks]
@@ -227,51 +347,328 @@
   rock: [granite]
   styles: [trad, sport]
   season: May–Jun, Sep–Oct
-  tier: 1
-  rank: 17
   description: Granite spires and fins in the high desert, with bolted faces and cracks at every grade. Castle Rocks, up the road, has quieter domes and long face routes.
   source: https://openbeta.io/area/abbebc02-c1f8-57b0-bcba-ee8efb064ed2
 
-- name: Ten Sleep Canyon
-  state: WY
-  lat: 44.1133
-  lon: -107.2726
+- name: Jackson Falls
+  state: IL
+  lat: 37.5043
+  lon: -88.6867
+  types: [route]
+  rock: [sandstone]
+  styles: [sport]
+  season: Mar–May, Sep–Nov
+  description: Sandstone in the Shawnee National Forest of southern Illinois. Featured sport routes along a canyon with a seasonal waterfall.
+  source: https://openbeta.io/area/8bafd7e2-dec9-5ef5-b460-02b47362ceba
+
+- name: Red River Gorge
+  state: KY
+  lat: 37.6995
+  lon: -83.6970
+  types: [route]
+  rock: [sandstone]
+  styles: [sport, trad]
+  season: Mar–May, Sep–Nov
+  description: Steep, pocketed sandstone in the eastern Kentucky woods. Some of the best sport climbing in the country, and good trad on the cracks.
+  source: https://openbeta.io/area/78da26bc-cd94-5ac8-8e1c-815f7f30a28b
+
+- name: Acadia
+  state: ME
+  lat: 44.3347
+  lon: -68.2252
+  types: [route]
+  rock: [granite]
+  styles: [trad, toprope]
+  season: May–Oct
+  description: Granite sea cliffs on Mount Desert Island. Otter Cliff and Great Head drop straight into the Atlantic.
+  source: https://openbeta.io/area/cfb71930-2d0b-512a-9f83-8e12f9fee617
+
+- name: Grand Ledge
+  state: MI
+  lat: 42.7578
+  lon: -84.7534
+  types: [route]
+  rock: [sandstone]
+  styles: [toprope]
+  season: May–Oct
+  description: "Sandstone cliffs along the Grand River near Lansing. Short top-rope routes, and the main crag in Michigan's Lower Peninsula."
+  source: https://openbeta.io/area/55975ea6-e391-53e5-890e-ac484eae85cb
+
+- name: Interstate Park (Taylors Falls)
+  state: MN
+  lat: 45.3989
+  lon: -92.6522
+  types: [route]
+  rock: [volcanic]
+  styles: [toprope, trad]
+  season: Apr–Oct
+  description: Basalt cliffs on both sides of the St. Croix River at Taylors Falls. Short routes with good friction, mostly top-roped.
+  source: https://openbeta.io/area/4984f66c-a9cf-577b-8b74-52608b2bfff7
+
+- name: Gallatin Canyon
+  state: MT
+  lat: 45.4207
+  lon: -111.2328
+  types: [route]
+  rock: [metamorphic]
+  styles: [trad, sport]
+  season: May–Oct
+  description: Gneiss crags along a river canyon south of Bozeman. Short approaches, solid rock, and lots of moderate trad.
+  source: https://openbeta.io/area/23156b26-b567-50e6-8d95-a771171fd408
+
+- name: Linville Gorge
+  state: NC
+  lat: 35.8915
+  lon: -81.8872
+  types: [route]
+  rock: [quartzite]
+  styles: [trad]
+  season: Mar–May, Sep–Nov
+  description: Steep quartzite in a rugged wilderness gorge. Table Rock and Shortoff Mountain have the classic multipitch lines.
+  source: https://openbeta.io/area/5e089737-a3a5-572e-a65e-8a0f2a9633d6
+
+- name: Looking Glass Rock
+  state: NC
+  lat: 35.3003
+  lon: -82.7917
+  types: [route]
+  rock: [granite]
+  styles: [trad]
+  season: Mar–May, Sep–Nov
+  description: A granite dome in Pisgah National Forest, its face covered in eyebrow-shaped flakes. A Southeast multipitch classic.
+  source: https://openbeta.io/area/93c393dc-b302-5b9f-b506-bc3aeb93f430
+
+- name: Rumbling Bald
+  state: NC
+  lat: 35.4494
+  lon: -82.2151
+  types: [route, boulder]
+  rock: [granite]
+  styles: [trad, sport, bouldering]
+  season: Oct–Apr
+  description: Granite cliffs and a big boulder field above Lake Lure in western North Carolina.
+  source: https://openbeta.io/area/501a5223-8516-5d16-95c8-d19da85584bd
+
+- name: Cannon Cliff
+  state: NH
+  lat: 44.1572
+  lon: -71.6858
+  types: [route]
+  rock: [granite]
+  styles: [alpine, trad]
+  season: Jun–Sep
+  description: About a thousand feet of granite in Franconia Notch, the biggest cliff in the Northeast. Long routes with some loose rock.
+  source: https://openbeta.io/area/159fb221-c86e-5c29-98ff-99f82980470a
+
+- name: Cathedral and Whitehorse Ledges
+  state: NH
+  lat: 44.0638
+  lon: -71.1660
+  types: [route]
+  rock: [granite]
+  styles: [trad]
+  season: May–Oct
+  description: Two granite cliffs side by side at North Conway. Steep cracks on Cathedral, long friction slabs on Whitehorse.
+  source: https://openbeta.io/area/a28bb0ec-fafb-59b3-921a-fa7512cbd723
+
+- name: Pawtuckaway
+  state: NH
+  lat: 43.1142
+  lon: -71.1765
+  types: [boulder]
+  rock: [granite]
+  styles: [bouldering]
+  season: Apr–Jun, Sep–Nov
+  description: A forested state park with hundreds of boulders, the best-known bouldering in New Hampshire.
+  source: https://openbeta.io/area/f472e63d-9089-5206-ab16-8385450ac7a4
+
+- name: Rumney
+  state: NH
+  lat: 43.8042
+  lon: -71.8377
+  types: [route]
+  rock: [metamorphic]
+  styles: [sport]
+  season: May–Oct
+  description: "New England's main sport crag. Schist cliffs on a wooded hillside, from beginner routes to some of the hardest in the East."
+  source: https://openbeta.io/area/fdf16fa4-e20a-5cda-8c1b-dad225df6dce
+
+- name: Diablo Canyon
+  state: NM
+  lat: 35.8069
+  lon: -106.1439
+  types: [route]
+  rock: [volcanic]
+  styles: [sport, trad]
+  season: Oct–Apr
+  description: Basalt columns in an arroyo northwest of Santa Fe. Bolted and trad routes, best in the cooler months.
+  source: https://openbeta.io/area/fc2a7710-5b6f-5225-9823-e2a909c33c24
+
+- name: Mount Charleston
+  state: NV
+  lat: 36.2822
+  lon: -115.6353
   types: [route]
   rock: [limestone]
   styles: [sport]
-  season: Jun–Sep
-  tier: 1
-  rank: 18
-  description: Long dolomite walls in a Bighorn Mountains canyon. Pocketed, vertical sport climbing and a popular summer stop on road trips.
-  source: https://openbeta.io/area/9abad566-2113-587e-95a5-b3abcfaa28ac
+  season: May–Oct
+  description: Steep limestone sport climbing in the mountains above Las Vegas, where people go when Red Rock is too hot.
+  source: https://openbeta.io/area/a5798d6f-08b4-5132-a18b-d39733a1c3e7
 
-- name: Zion
-  state: UT
-  lat: 37.2531
-  lon: -112.9743
-  types: [route]
+- name: Red Rock
+  state: NV
+  lat: 36.1103
+  lon: -115.4707
+  types: [route, boulder]
   rock: [sandstone]
-  styles: [big wall, trad]
-  season: Mar–May, Sep–Nov
-  tier: 1
-  rank: 19
-  description: Big walls of Navajo sandstone, aid and long free routes. The rock is fragile when wet, so wait a day or two after rain.
-  source: https://openbeta.io/area/92a8e6fe-7f49-598a-b39a-d013c33e9ad4
+  styles: [trad, sport, bouldering]
+  season: Oct–Apr
+  description: Aztec sandstone canyons just outside Las Vegas. Long moderate trad routes, busy sport walls and good bouldering.
+  source: https://openbeta.io/area/bea6bf11-de53-5046-a5b4-b89217b7e9bc
 
-- name: Black Canyon of the Gunnison
-  state: CO
-  lat: 38.5793   # median of the source's sub-areas; its averaged point is pulled off by outliers
-  lon: -107.7111
+- name: Adirondacks
+  state: NY
+  lat: 44.1395
+  lon: -73.8636
   types: [route]
   rock: [metamorphic]
   styles: [trad]
-  season: Apr–May, Sep–Oct
-  tier: 1
-  rank: 20
-  description: Steep gneiss walls up to 2,000 feet tall. You descend a gully first and then climb out, with no easy way to retreat.
-  source: https://openbeta.io/area/dc27c11e-06d3-52cb-bad8-b773996ce911
+  season: May–Oct
+  description: Cliffs spread across a huge, mostly wild park. The High Peaks crags near Keene Valley and Poke-O-Moonshine are the best known.
+  source: https://openbeta.io/area/2355ce0f-6bd8-5f66-a1cc-7002c38ea4a4
 
-# --- Tier 2: ranks 21-30 ---
+- name: The Gunks
+  state: NY
+  lat: 41.7409
+  lon: -74.1924
+  types: [route]
+  rock: [quartzite]
+  styles: [trad]
+  season: Apr–Jun, Sep–Oct
+  description: Horizontal roofs and ledges on white quartz conglomerate. Steep-looking but well-protected trad, two hours from New York City.
+  source: https://openbeta.io/area/14cd0edf-22b5-5cfe-881d-c4a21245b333
+
+- name: Wichita Mountains
+  state: OK
+  lat: 34.7048
+  lon: -98.6360
+  types: [route]
+  rock: [granite]
+  styles: [trad, sport]
+  season: Oct–Apr
+  description: Granite domes and crags in a wildlife refuge with bison and longhorns. Varied trad and sport, from slab to steep.
+  source: https://openbeta.io/area/4eec4369-9e46-54fa-96a2-2762e9daa26d
+
+- name: Smith Rock
+  state: OR
+  lat: 44.3689
+  lon: -121.1393
+  types: [route]
+  rock: [volcanic]
+  styles: [sport, trad]
+  season: Mar–May, Sep–Nov
+  description: Welded tuff spires above the Crooked River. American sport climbing started here in the 1980s.
+  source: https://openbeta.io/area/f3c655b6-9c95-597f-aaa6-fd7d8a4865ec
+
+- name: Trout Creek
+  state: OR
+  lat: 44.8007
+  lon: -121.1091
+  types: [route]
+  rock: [volcanic]
+  styles: [trad]
+  season: Sep–Nov
+  description: Splitter cracks in columnar basalt in central Oregon. Much of it closes each year for nesting eagles; check before you go.
+  source: https://openbeta.io/area/9240e681-e22c-5042-8fed-070c06d4bbff
+
+- name: Spearfish Canyon
+  state: SD
+  lat: 44.4488   # median of the source's sub-areas; its averaged point is pulled off by outliers
+  lon: -103.8635
+  types: [route]
+  rock: [limestone]
+  styles: [sport]
+  season: May–Oct
+  description: Limestone sport routes in a pine-lined canyon in the northern Black Hills. Pockets and edges, mostly vertical.
+  source: https://openbeta.io/area/72e16981-389a-5984-940d-40c1c28d0732
+
+- name: The Needles (SD)
+  state: SD
+  lat: 43.8337
+  lon: -103.5154
+  types: [route]
+  rock: [granite]
+  styles: [trad]
+  season: May–Oct
+  description: Thin granite spires in Custer State Park in the Black Hills. Runout climbing to tiny summits, with few bolts.
+  source: https://openbeta.io/area/eb71723c-d454-5686-9f66-8bbd19c7143e
+
+- name: Chattanooga
+  includes: [Tennessee Wall, Foster Falls]
+  state: TN
+  lat: 35.0715   # the point and the source are Tennessee Wall, the main cliff
+  lon: -85.4080
+  types: [route]
+  rock: [sandstone]
+  styles: [trad, sport]
+  season: Oct–Apr
+  description: The sandstone cliff bands around the city. Tennessee Wall has steep cracks and roofs above the river; Foster Falls has sport routes around a waterfall.
+  source: https://openbeta.io/area/6ca69057-6169-5f75-8a27-31034fecb7e4
+
+- name: Obed
+  state: TN
+  lat: 36.0968
+  lon: -84.7222
+  types: [route]
+  rock: [sandstone]
+  styles: [sport, trad]
+  season: Mar–May, Sep–Nov
+  description: Steep sandstone cliffs above the Obed River and Clear Creek. Overhanging sport routes in quiet woods.
+  source: https://openbeta.io/area/2a6bddb9-e2a0-585c-91fa-29e712f07e0e
+
+- name: Stone Fort
+  state: TN
+  lat: 35.2497
+  lon: -85.2184
+  types: [boulder]
+  rock: [sandstone]
+  styles: [bouldering]
+  season: Oct–Mar
+  description: Also called Little Rock City. Fine-grained sandstone boulders next to a golf course north of Chattanooga, with a day fee.
+  source: https://openbeta.io/area/58994c28-e56a-5a34-a931-ba2324ea4a91
+
+- name: Enchanted Rock
+  state: TX
+  lat: 30.5055
+  lon: -98.8177
+  types: [route, boulder]
+  rock: [granite]
+  styles: [trad, bouldering]
+  season: Oct–Apr
+  description: A big pink granite dome in the Texas Hill Country. Slab and crack routes, with bouldering around the base.
+  source: https://openbeta.io/area/6c47f3c8-2910-50ea-8631-1f1812ee9412
+
+- name: Hueco Tanks
+  state: TX
+  lat: 31.9187
+  lon: -106.0423
+  types: [boulder]
+  rock: [other]
+  styles: [bouldering]
+  season: Nov–Mar
+  description: Steep caves and roofs on syenite near El Paso. Most of the park is guided-only and daily numbers are capped, so plan ahead.
+  source: https://openbeta.io/area/457ea224-0d15-5f68-9d1e-2a153b89bc3b
+
+- name: Reimers Ranch
+  state: TX
+  lat: 30.3532
+  lon: -98.1244
+  types: [route]
+  rock: [limestone]
+  styles: [sport]
+  season: Oct–Apr
+  description: A county park west of Austin with limestone sport routes along the Pedernales River. Many short, steep climbs.
+  source: https://openbeta.io/area/476399d5-2675-54ba-ba9b-133697513af2
 
 - name: American Fork Canyon
   state: UT
@@ -281,23 +678,140 @@
   rock: [limestone]
   styles: [sport]
   season: May–Oct
-  tier: 2
-  rank: 21-30
   description: Steep limestone sport routes in a Wasatch canyon near Salt Lake City. Caves for hard climbing and shady walls for summer.
   source: https://openbeta.io/area/fd4bdf19-31e6-5699-aa87-ad8d896594db
 
-- name: Grand Teton
-  state: WY
-  lat: 43.7409
-  lon: -110.8025
+- name: Castle Valley
+  state: UT
+  lat: 38.6691
+  lon: -109.3910
   types: [route]
-  rock: [metamorphic, granite]
-  styles: [alpine, trad]
-  season: Jul–Sep
-  tier: 2
-  rank: 21-30
-  description: The classic American alpine range. Long ridge and face routes on gneiss and granite, with the Grand Teton the main objective.
-  source: https://openbeta.io/area/04b59bbb-a92a-52c7-a838-23f2fdccd30d
+  rock: [sandstone]
+  styles: [trad]
+  season: Mar–May, Sep–Nov
+  description: Desert towers near Moab, Castleton Tower the best known. Wingate sandstone summits reached by cracks and chimneys.
+  source: https://openbeta.io/area/4c6f343e-edd5-5456-a294-de337ef04096
+
+- name: Ibex
+  state: UT
+  lat: 38.9785
+  lon: -113.3943
+  types: [route, boulder]
+  rock: [quartzite]
+  styles: [trad, bouldering]
+  season: Oct–Apr
+  description: "Remote quartzite crags and boulders beside a dry lakebed in Utah's West Desert. Bring everything; there are no services nearby."
+  source: https://openbeta.io/area/f1b4726f-5b34-52be-b7fb-f6e0df89436d
+
+- name: Indian Creek
+  state: UT
+  lat: 38.0694
+  lon: -109.5724
+  types: [route]
+  rock: [sandstone]
+  styles: [trad]
+  season: Mar–May, Sep–Nov
+  description: Long, parallel-sided cracks on Wingate sandstone walls, many of them one size from bottom to top.
+  source: https://openbeta.io/area/f166e672-4a52-56d3-94f1-14c876feb670
+
+- name: "Joe's Valley"
+  state: UT
+  lat: 39.2877
+  lon: -111.2236
+  types: [boulder]
+  rock: [sandstone]
+  styles: [bouldering]
+  season: Apr–Jun, Sep–Oct
+  description: Hundreds of sandstone boulders along a canyon road in central Utah. Steep, crimpy problems, most of them close to the car.
+  source: https://openbeta.io/area/2e946079-7cab-57dd-932a-ce00a2f6c801
+
+- name: Little Cottonwood Canyon
+  state: UT
+  lat: 40.5726
+  lon: -111.7497
+  types: [route, boulder]
+  rock: [granite]
+  styles: [trad, sport, bouldering]
+  season: Apr–Oct
+  description: Quartz monzonite slabs, cracks and boulders a short drive from Salt Lake City. Easy to climb an evening after work.
+  source: https://openbeta.io/area/007f1fc1-3268-5660-b397-b7543d332216
+
+- name: Logan Canyon
+  state: UT
+  lat: 41.7718
+  lon: -111.6935
+  types: [route]
+  rock: [limestone, quartzite]
+  styles: [sport]
+  season: May–Oct
+  description: Limestone and quartzite walls along a river canyon above Logan. Mostly sport, with good shade in summer.
+  source: https://openbeta.io/area/32936ad3-22c1-5762-94f8-24250037b960
+
+- name: Maple Canyon
+  state: UT
+  lat: 39.5578
+  lon: -111.6875
+  types: [route]
+  rock: [conglomerate]
+  styles: [sport]
+  season: May–Oct
+  description: Sport routes on cobblestone conglomerate. The holds are rounded river stones set in the wall, which feels strange at first.
+  source: https://openbeta.io/area/7e647943-f7a4-5fd8-bd0e-776f82e86c1b
+
+- name: "Moe's Valley"
+  state: UT
+  lat: 37.0676
+  lon: -113.6312
+  types: [boulder]
+  rock: [sandstone]
+  styles: [bouldering]
+  season: Oct–Apr
+  description: Sandstone boulders on the edge of St. George. Easy access, winter sun, and a good spread of grades.
+  source: https://openbeta.io/area/e3677764-cd6a-5c41-b891-96b9d5e41823
+
+- name: Zion
+  state: UT
+  lat: 37.2531
+  lon: -112.9743
+  types: [route]
+  rock: [sandstone]
+  styles: [big wall, trad]
+  season: Mar–May, Sep–Nov
+  description: Big walls of Navajo sandstone, aid and long free routes. The rock is fragile when wet, so wait a day or two after rain.
+  source: https://openbeta.io/area/92a8e6fe-7f49-598a-b39a-d013c33e9ad4
+
+- name: Grayson Highlands
+  state: VA
+  lat: 36.6191
+  lon: -81.4906
+  types: [boulder]
+  rock: [volcanic]
+  styles: [bouldering]
+  season: Apr–Jun, Sep–Nov
+  description: High-meadow bouldering on rhyolite, shared with wild ponies. Over a thousand problems near the Appalachian Trail.
+  source: https://openbeta.io/area/522337f4-f041-5101-b2a3-4603eebbf4b4
+
+- name: Great Falls
+  state: VA
+  lat: 38.9904
+  lon: -77.2480
+  types: [route]
+  rock: [metamorphic]
+  styles: [toprope, trad]
+  season: Year-round
+  description: Short metamorphic cliffs in the Potomac Gorge just outside Washington, DC. Mostly top-roping, and often crowded.
+  source: https://openbeta.io/area/665b9f5d-ceb5-5039-905c-6959d321598a
+
+- name: "Smugglers' Notch"
+  state: VT
+  lat: 44.5551
+  lon: -72.7943
+  types: [boulder]
+  rock: [metamorphic]
+  styles: [bouldering]
+  season: May–Oct
+  description: "Boulders piled beneath the cliffs of a narrow mountain pass near Stowe. Vermont's best-known bouldering."
+  source: https://openbeta.io/area/c77702b0-c792-535f-84de-e6253e46ab4c
 
 - name: Index
   state: WA
@@ -307,8 +821,6 @@
   rock: [granite]
   styles: [trad, sport]
   season: May–Oct
-  tier: 2
-  rank: 21-30
   description: Steep granite cracks and faces above the Skykomish River, an hour from Seattle. It rains a lot; summer is the reliable season.
   source: https://openbeta.io/area/a701bef6-2ff8-5c72-9aea-afe92f0bc5fa
 
@@ -320,591 +832,8 @@
   rock: [granite]
   styles: [trad, bouldering]
   season: Apr–Jun, Sep–Oct
-  tier: 2
-  rank: 21-30
   description: Granite crags and hundreds of boulders along Icicle Creek and Tumwater Canyon, on the dry side of the Cascades.
   source: https://openbeta.io/area/04e395a7-b62f-5055-b5c3-e0a7b724df28
-
-- name: Little Cottonwood Canyon
-  state: UT
-  lat: 40.5726
-  lon: -111.7497
-  types: [route, boulder]
-  rock: [granite]
-  styles: [trad, sport, bouldering]
-  season: Apr–Oct
-  tier: 2
-  rank: 21-30
-  description: Quartz monzonite slabs, cracks and boulders a short drive from Salt Lake City. Easy to climb an evening after work.
-  source: https://openbeta.io/area/007f1fc1-3268-5660-b397-b7543d332216
-
-- name: Maple Canyon
-  state: UT
-  lat: 39.5578
-  lon: -111.6875
-  types: [route]
-  rock: [conglomerate]
-  styles: [sport]
-  season: May–Oct
-  tier: 2
-  rank: 21-30
-  description: Sport routes on cobblestone conglomerate. The holds are rounded river stones set in the wall, which feels strange at first.
-  source: https://openbeta.io/area/7e647943-f7a4-5fd8-bd0e-776f82e86c1b
-
-- name: Owens River Gorge
-  state: CA
-  lat: 37.5151
-  lon: -118.5707
-  types: [route]
-  rock: [volcanic]
-  styles: [sport]
-  season: Oct–Apr
-  tier: 2
-  rank: 21-30
-  description: Hundreds of bolted routes on volcanic tuff in a deep gorge north of Bishop. Easy to combine with a bouldering trip.
-  source: https://openbeta.io/area/0dde3658-d0f7-5305-8f32-e15b35086518
-
-- name: Seneca Rocks
-  state: WV
-  lat: 38.8344
-  lon: -79.3665
-  types: [route]
-  rock: [quartzite]
-  styles: [trad]
-  season: Apr–Jun, Sep–Oct
-  tier: 2
-  rank: 21-30
-  description: A thin fin of Tuscarora quartzite with a real summit. Steep, exposed trad at most grades, and few bolts.
-  source: https://openbeta.io/area/3cb64de3-1c23-5350-abdb-baefd7fbf103
-
-- name: Shelf Road
-  state: CO
-  lat: 38.6346
-  lon: -105.2228
-  types: [route]
-  rock: [limestone]
-  styles: [sport]
-  season: Oct–Apr
-  tier: 2
-  rank: 21-30
-  description: Sharp, vertical limestone near Cañon City. A winter sport area with hundreds of moderate routes on sunny walls.
-  source: https://openbeta.io/area/198facc2-f25b-5ee9-a386-df4e3c4c5ee2
-
-- name: Wild Iris
-  state: WY
-  lat: 42.5860
-  lon: -108.7319
-  types: [route]
-  rock: [limestone]
-  styles: [sport]
-  season: Jun–Sep
-  tier: 2
-  rank: 21-30
-  description: Short, pocketed dolomite walls at 9,000 feet above Lander. Cool summer sport climbing, with Sinks Canyon nearby for more.
-  source: https://openbeta.io/area/b968e631-fafa-55f1-8fc8-2a7d004d244e
-
-# --- Tier 2: ranks 31-40 ---
-
-- name: Castle Valley
-  state: UT
-  lat: 38.6691
-  lon: -109.3910
-  types: [route]
-  rock: [sandstone]
-  styles: [trad]
-  season: Mar–May, Sep–Nov
-  tier: 2
-  rank: 31-40
-  description: Desert towers near Moab, Castleton Tower the best known. Wingate sandstone summits reached by cracks and chimneys.
-  source: https://openbeta.io/area/4c6f343e-edd5-5456-a294-de337ef04096
-
-- name: Cochise Stronghold
-  state: AZ
-  lat: 31.9322
-  lon: -110.0024
-  types: [route]
-  rock: [granite]
-  styles: [trad, sport]
-  season: Oct–Apr
-  tier: 2
-  rank: 31-40
-  description: Granite domes and spires in the Dragoon Mountains. Long, knobby face routes with spaced bolts, and mild winter weather.
-  source: https://openbeta.io/area/d89ead8f-ea94-5fc1-9170-13bf8dd94398
-
-- name: Horse Pens 40
-  state: AL
-  lat: 33.9245
-  lon: -86.2840
-  types: [boulder]
-  rock: [sandstone]
-  styles: [bouldering]
-  season: Oct–Mar
-  tier: 2
-  rank: 31-40
-  description: Rounded sandstone boulders full of slopers and pebbles, on a private mountaintop park with a day fee and camping.
-  source: https://openbeta.io/area/e6e80675-3a69-5f52-a27f-7e9bd231c261
-
-- name: Horseshoe Canyon Ranch
-  includes: ["Sam's Throne"]
-  state: AR
-  lat: 36.0057
-  lon: -93.2916
-  types: [route]
-  rock: [sandstone]
-  styles: [sport, trad]
-  season: Mar–May, Sep–Nov
-  tier: 2
-  rank: 31-40
-  description: Sandstone sport routes and boulders on a private Ozarks ranch with camping. Sam's Throne, to the south-east, has trad and sport on bluffs around a rock knob.
-  source: https://openbeta.io/area/d0c61f42-b601-568f-a349-4b386c5dd0b0
-
-- name: Queen Creek
-  state: AZ
-  lat: 33.3036
-  lon: -111.0670
-  types: [route, boulder]
-  rock: [volcanic]
-  styles: [sport, bouldering]
-  season: Oct–Apr
-  tier: 2
-  rank: 31-40
-  description: Tuff spires and boulders at Oak Flat, east of Phoenix. Many short sport routes; a planned copper mine threatens part of the area.
-  source: https://openbeta.io/area/acd5e4e7-2972-5435-a237-4cea3dffe6cb
-
-- name: Rumney
-  state: NH
-  lat: 43.8042
-  lon: -71.8377
-  types: [route]
-  rock: [metamorphic]
-  styles: [sport]
-  season: May–Oct
-  tier: 2
-  rank: 31-40
-  description: "New England's main sport crag. Schist cliffs on a wooded hillside, from beginner routes to some of the hardest in the East."
-  source: https://openbeta.io/area/fdf16fa4-e20a-5cda-8c1b-dad225df6dce
-
-- name: Stone Fort
-  state: TN
-  lat: 35.2497
-  lon: -85.2184
-  types: [boulder]
-  rock: [sandstone]
-  styles: [bouldering]
-  season: Oct–Mar
-  tier: 2
-  rank: 31-40
-  description: Also called Little Rock City. Fine-grained sandstone boulders next to a golf course north of Chattanooga, with a day fee.
-  source: https://openbeta.io/area/58994c28-e56a-5a34-a931-ba2324ea4a91
-
-- name: Tahquitz and Suicide Rocks
-  state: CA
-  lat: 33.7573
-  lon: -116.6830
-  types: [route]
-  rock: [granite]
-  styles: [trad]
-  season: Apr–Jun, Sep–Nov
-  tier: 2
-  rank: 31-40
-  description: Two granite crags above Idyllwild. The Yosemite Decimal System was first worked out on Tahquitz in the 1950s.
-  source: https://openbeta.io/area/08e49e2f-9145-54f6-823f-36ad193735af
-
-- name: Vedauwoo
-  state: WY
-  lat: 41.1766
-  lon: -105.3652
-  types: [route]
-  rock: [granite]
-  styles: [trad]
-  season: May–Sep
-  tier: 2
-  rank: 31-40
-  description: Coarse granite towers between Laramie and Cheyenne. Known for offwidths and wide cracks, and for rock that takes skin.
-  source: https://openbeta.io/area/183fb1aa-8d3f-5bf1-b176-049cf356e744
-
-- name: Wind River Range
-  state: WY
-  lat: 42.8729   # median of the source's sub-areas; its averaged point is pulled off by outliers
-  lon: -109.3261
-  types: [route]
-  rock: [granite]
-  styles: [alpine, trad]
-  season: Jul–Sep
-  tier: 2
-  rank: 31-40
-  description: Remote alpine granite at the end of long hikes. The Cirque of the Towers is the best-known corner, with classic moderate ridges.
-  source: https://openbeta.io/area/c063bf50-7fe2-5095-952d-b5bada740542
-
-# --- Tier 2: ranks 41-50 ---
-
-- name: Cathedral and Whitehorse Ledges
-  state: NH
-  lat: 44.0638
-  lon: -71.1660
-  types: [route]
-  rock: [granite]
-  styles: [trad]
-  season: May–Oct
-  tier: 2
-  rank: 41-50
-  description: Two granite cliffs side by side at North Conway. Steep cracks on Cathedral, long friction slabs on Whitehorse.
-  source: https://openbeta.io/area/a28bb0ec-fafb-59b3-921a-fa7512cbd723
-
-- name: Chattanooga
-  includes: [Tennessee Wall, Foster Falls]
-  state: TN
-  lat: 35.0715   # the point and the source are Tennessee Wall, the main cliff
-  lon: -85.4080
-  types: [route]
-  rock: [sandstone]
-  styles: [trad, sport]
-  season: Oct–Apr
-  tier: 2
-  rank: 41-50
-  description: The sandstone cliff bands around the city. Tennessee Wall has steep cracks and roofs above the river; Foster Falls has sport routes around a waterfall.
-  source: https://openbeta.io/area/6ca69057-6169-5f75-8a27-31034fecb7e4
-
-- name: "Devil's Lake"
-  state: WI
-  lat: 43.4165
-  lon: -89.7234
-  types: [route, boulder]
-  rock: [quartzite]
-  styles: [trad, toprope, bouldering]
-  season: Apr–Jun, Sep–Oct
-  tier: 2
-  rank: 41-50
-  description: "Purple Baraboo quartzite bluffs above a lake. One of the Midwest's busiest areas: short, stiff trad and lots of top-roping."
-  source: https://openbeta.io/area/bf4481e8-d698-5b5f-a46d-81f807c26d7d
-
-- name: Lake Tahoe
-  includes: ["Lover's Leap", Donner Summit]
-  state: CA
-  lat: 38.9060   # the source's point for the whole Tahoe region; the crags are spread around the lake
-  lon: -120.1652
-  types: [route, boulder]
-  rock: [granite]
-  styles: [trad, sport, bouldering]
-  season: May–Oct
-  tier: 2
-  rank: 41-50
-  description: Granite on every side of the lake. Lover's Leap has moderate multipitch on dike-crossed walls; Donner Summit has roadside crags and boulders.
-  source: https://openbeta.io/area/6d6152bc-0bbc-501a-9891-f11b5d49c911
-
-- name: Looking Glass Rock
-  state: NC
-  lat: 35.3003
-  lon: -82.7917
-  types: [route]
-  rock: [granite]
-  styles: [trad]
-  season: Mar–May, Sep–Nov
-  tier: 2
-  rank: 41-50
-  description: A granite dome in Pisgah National Forest, its face covered in eyebrow-shaped flakes. A Southeast multipitch classic.
-  source: https://openbeta.io/area/93c393dc-b302-5b9f-b506-bc3aeb93f430
-
-- name: Mount Blue Sky (Mount Evans)
-  state: CO
-  lat: 39.6317   # median of the source's sub-areas; its averaged point is pulled off by outliers
-  lon: -105.6157
-  types: [boulder]
-  rock: [granite]
-  styles: [bouldering]
-  season: Jul–Sep
-  tier: 2
-  rank: 41-50
-  description: High alpine granite boulders around 11,000 to 12,000 feet, off the road up the mountain. Summer only.
-  source: https://openbeta.io/area/1dbd118d-ede2-53d8-b82d-62ea5fe71ab5
-
-- name: Mount Lemmon
-  state: AZ
-  lat: 32.3849
-  lon: -110.7254
-  types: [route, boulder]
-  rock: [granite]
-  styles: [sport, trad, bouldering]
-  season: Year-round
-  tier: 2
-  rank: 41-50
-  description: "A road climbs from Tucson's desert to pine forest past hundreds of crags. Pick the elevation to suit the season."
-  source: https://openbeta.io/area/74a365ae-142f-5b24-8198-2ac56dfd2922
-
-- name: The Needles (SD)
-  state: SD
-  lat: 43.8337
-  lon: -103.5154
-  types: [route]
-  rock: [granite]
-  styles: [trad]
-  season: May–Oct
-  tier: 2
-  rank: 41-50
-  description: Thin granite spires in Custer State Park in the Black Hills. Runout climbing to tiny summits, with few bolts.
-  source: https://openbeta.io/area/eb71723c-d454-5686-9f66-8bbd19c7143e
-
-- name: Rocktown
-  state: GA
-  lat: 34.6573
-  lon: -85.3909
-  types: [boulder]
-  rock: [sandstone]
-  styles: [bouldering]
-  season: Oct–Mar
-  tier: 2
-  rank: 41-50
-  description: Sandstone boulders covered in pebbles and huecos, in the woods on Pigeon Mountain in northwest Georgia.
-  source: https://openbeta.io/area/66138efa-6a37-54b6-9c98-66b386647087
-
-- name: Virgin River Gorge
-  state: AZ
-  lat: 36.9207
-  lon: -113.8476
-  types: [route]
-  rock: [limestone]
-  styles: [sport]
-  season: Oct–Apr
-  tier: 2
-  rank: 41-50
-  description: Steep, hard limestone sport routes beside Interstate 15. Loud with traffic, but the rock is excellent.
-  source: https://openbeta.io/area/5f2057e8-8f16-51ba-8030-e481c22901a7
-
-# --- Tier 3: ranks 51-70 ---
-
-- name: Acadia
-  state: ME
-  lat: 44.3347
-  lon: -68.2252
-  types: [route]
-  rock: [granite]
-  styles: [trad, toprope]
-  season: May–Oct
-  tier: 3
-  rank: 51-70
-  description: Granite sea cliffs on Mount Desert Island. Otter Cliff and Great Head drop straight into the Atlantic.
-  source: https://openbeta.io/area/cfb71930-2d0b-512a-9f83-8e12f9fee617
-
-- name: Adirondacks
-  state: NY
-  lat: 44.1395
-  lon: -73.8636
-  types: [route]
-  rock: [metamorphic]
-  styles: [trad]
-  season: May–Oct
-  tier: 3
-  rank: 51-70
-  description: Cliffs spread across a huge, mostly wild park. The High Peaks crags near Keene Valley and Poke-O-Moonshine are the best known.
-  source: https://openbeta.io/area/2355ce0f-6bd8-5f66-a1cc-7002c38ea4a4
-
-- name: Alabama Hills
-  state: CA
-  lat: 36.5971
-  lon: -118.1174
-  types: [route, boulder]
-  rock: [granite]
-  styles: [sport, bouldering]
-  season: Oct–Apr
-  tier: 3
-  rank: 51-70
-  description: Rounded granite below Mount Whitney near Lone Pine. Short sport routes and boulders, often a rest day from Bishop.
-  source: https://openbeta.io/area/a6b1ce37-194d-5d3a-9e7a-04151d2c7508
-
-- name: Cannon Cliff
-  state: NH
-  lat: 44.1572
-  lon: -71.6858
-  types: [route]
-  rock: [granite]
-  styles: [alpine, trad]
-  season: Jun–Sep
-  tier: 3
-  rank: 51-70
-  description: About a thousand feet of granite in Franconia Notch, the biggest cliff in the Northeast. Long routes with some loose rock.
-  source: https://openbeta.io/area/159fb221-c86e-5c29-98ff-99f82980470a
-
-- name: Clear Creek Canyon
-  state: CO
-  lat: 39.7411
-  lon: -105.3489
-  types: [route]
-  rock: [metamorphic]
-  styles: [sport]
-  season: Mar–Nov
-  tier: 3
-  rank: 51-70
-  description: Hundreds of gneiss sport crags along the highway just west of Golden. Short approaches and plenty of choice near Denver.
-  source: https://openbeta.io/area/8af5df63-9dd1-5fb2-9ef1-c3c3860494f5
-
-- name: Enchanted Rock
-  state: TX
-  lat: 30.5055
-  lon: -98.8177
-  types: [route, boulder]
-  rock: [granite]
-  styles: [trad, bouldering]
-  season: Oct–Apr
-  tier: 3
-  rank: 51-70
-  description: A big pink granite dome in the Texas Hill Country. Slab and crack routes, with bouldering around the base.
-  source: https://openbeta.io/area/6c47f3c8-2910-50ea-8631-1f1812ee9412
-
-- name: Grayson Highlands
-  state: VA
-  lat: 36.6191
-  lon: -81.4906
-  types: [boulder]
-  rock: [volcanic]
-  styles: [bouldering]
-  season: Apr–Jun, Sep–Nov
-  tier: 3
-  rank: 51-70
-  description: High-meadow bouldering on rhyolite, shared with wild ponies. Over a thousand problems near the Appalachian Trail.
-  source: https://openbeta.io/area/522337f4-f041-5101-b2a3-4603eebbf4b4
-
-- name: Jackson Falls
-  state: IL
-  lat: 37.5043
-  lon: -88.6867
-  types: [route]
-  rock: [sandstone]
-  styles: [sport]
-  season: Mar–May, Sep–Nov
-  tier: 3
-  rank: 51-70
-  description: Sandstone in the Shawnee National Forest of southern Illinois. Featured sport routes along a canyon with a seasonal waterfall.
-  source: https://openbeta.io/area/8bafd7e2-dec9-5ef5-b460-02b47362ceba
-
-- name: Linville Gorge
-  state: NC
-  lat: 35.8915
-  lon: -81.8872
-  types: [route]
-  rock: [quartzite]
-  styles: [trad]
-  season: Mar–May, Sep–Nov
-  tier: 3
-  rank: 51-70
-  description: Steep quartzite in a rugged wilderness gorge. Table Rock and Shortoff Mountain have the classic multipitch lines.
-  source: https://openbeta.io/area/5e089737-a3a5-572e-a65e-8a0f2a9633d6
-
-- name: "Moe's Valley"
-  state: UT
-  lat: 37.0676
-  lon: -113.6312
-  types: [boulder]
-  rock: [sandstone]
-  styles: [bouldering]
-  season: Oct–Apr
-  tier: 3
-  rank: 51-70
-  description: Sandstone boulders on the edge of St. George. Easy access, winter sun, and a good spread of grades.
-  source: https://openbeta.io/area/e3677764-cd6a-5c41-b891-96b9d5e41823
-
-- name: Mount Charleston
-  state: NV
-  lat: 36.2822
-  lon: -115.6353
-  types: [route]
-  rock: [limestone]
-  styles: [sport]
-  season: May–Oct
-  tier: 3
-  rank: 51-70
-  description: Steep limestone sport climbing in the mountains above Las Vegas, where people go when Red Rock is too hot.
-  source: https://openbeta.io/area/a5798d6f-08b4-5132-a18b-d39733a1c3e7
-
-- name: The Needles (CA)
-  state: CA
-  lat: 36.1094
-  lon: -118.4847
-  types: [route]
-  rock: [granite]
-  styles: [trad]
-  season: May–Oct
-  tier: 3
-  rank: 51-70
-  description: Granite spires above the Kern River in the southern Sierra, with sustained crack and face routes on very solid rock.
-  source: https://openbeta.io/area/6d7a7c8b-89c1-533a-a4c9-6fb263d57ebc
-
-- name: Obed
-  state: TN
-  lat: 36.0968
-  lon: -84.7222
-  types: [route]
-  rock: [sandstone]
-  styles: [sport, trad]
-  season: Mar–May, Sep–Nov
-  tier: 3
-  rank: 51-70
-  description: Steep sandstone cliffs above the Obed River and Clear Creek. Overhanging sport routes in quiet woods.
-  source: https://openbeta.io/area/2a6bddb9-e2a0-585c-91fa-29e712f07e0e
-
-- name: Pawtuckaway
-  state: NH
-  lat: 43.1142
-  lon: -71.1765
-  types: [boulder]
-  rock: [granite]
-  styles: [bouldering]
-  season: Apr–Jun, Sep–Nov
-  tier: 3
-  rank: 51-70
-  description: A forested state park with hundreds of boulders, the best-known bouldering in New Hampshire.
-  source: https://openbeta.io/area/f472e63d-9089-5206-ab16-8385450ac7a4
-
-- name: Pinnacles
-  state: CA
-  lat: 36.4855
-  lon: -121.1963
-  types: [route]
-  rock: [volcanic]
-  styles: [sport, trad]
-  season: Nov–Apr
-  tier: 3
-  rank: 51-70
-  description: Volcanic breccia spires in a national park south of San Jose. Knobby rock, solid to loose; best in the cool months.
-  source: https://openbeta.io/area/da25b985-1c4e-503d-9c4f-5713cbb30c43
-
-- name: Reimers Ranch
-  state: TX
-  lat: 30.3532
-  lon: -98.1244
-  types: [route]
-  rock: [limestone]
-  styles: [sport]
-  season: Oct–Apr
-  tier: 3
-  rank: 51-70
-  description: A county park west of Austin with limestone sport routes along the Pedernales River. Many short, steep climbs.
-  source: https://openbeta.io/area/476399d5-2675-54ba-ba9b-133697513af2
-
-- name: Rumbling Bald
-  state: NC
-  lat: 35.4494
-  lon: -82.2151
-  types: [route, boulder]
-  rock: [granite]
-  styles: [trad, sport, bouldering]
-  season: Oct–Apr
-  tier: 3
-  rank: 51-70
-  description: Granite cliffs and a big boulder field above Lake Lure in western North Carolina.
-  source: https://openbeta.io/area/501a5223-8516-5d16-95c8-d19da85584bd
-
-- name: Spearfish Canyon
-  state: SD
-  lat: 44.4488   # median of the source's sub-areas; its averaged point is pulled off by outliers
-  lon: -103.8635
-  types: [route]
-  rock: [limestone]
-  styles: [sport]
-  season: May–Oct
-  tier: 3
-  rank: 51-70
-  description: Limestone sport routes in a pine-lined canyon in the northern Black Hills. Pockets and edges, mostly vertical.
-  source: https://openbeta.io/area/72e16981-389a-5984-940d-40c1c28d0732
 
 - name: Vantage
   state: WA
@@ -914,8 +843,6 @@
   rock: [volcanic]
   styles: [trad, sport]
   season: Mar–May, Sep–Nov
-  tier: 3
-  rank: 51-70
   description: Columnar basalt above the Columbia River in Frenchman Coulee. Cracks and bolted columns, often dry when Seattle is wet.
   source: https://openbeta.io/area/c69b046c-cf9b-54e7-9eb6-ac9f013afbfa
 
@@ -927,25 +854,52 @@
   rock: [granite]
   styles: [alpine, trad]
   season: Jun–Sep
-  tier: 3
-  rank: 51-70
   description: Granite spires right off the North Cascades Highway. Liberty Bell and the Early Winters Spires make short-approach alpine days.
   source: https://openbeta.io/area/63085d13-a2a7-5cea-bcea-bf0407ea8856
 
-# --- Tier 3: ranks 71-87 ---
+- name: "Devil's Lake"
+  state: WI
+  lat: 43.4165
+  lon: -89.7234
+  types: [route, boulder]
+  rock: [quartzite]
+  styles: [trad, toprope, bouldering]
+  season: Apr–Jun, Sep–Oct
+  description: "Purple Baraboo quartzite bluffs above a lake. One of the Midwest's busiest areas: short, stiff trad and lots of top-roping."
+  source: https://openbeta.io/area/bf4481e8-d698-5b5f-a46d-81f807c26d7d
 
-- name: Diablo Canyon
-  state: NM
-  lat: 35.8069
-  lon: -106.1439
+- name: New River Gorge
+  state: WV
+  lat: 38.0522
+  lon: -81.0791
+  types: [route]
+  rock: [sandstone]
+  styles: [sport, trad]
+  season: Apr–Jun, Sep–Oct
+  description: Miles of hard, featured sandstone cliff above the river. Excellent sport and trad, mostly vertical to slightly overhanging.
+  source: https://openbeta.io/area/859a8442-3fbd-542b-98fd-0eb6b3d2d762
+
+- name: Seneca Rocks
+  state: WV
+  lat: 38.8344
+  lon: -79.3665
+  types: [route]
+  rock: [quartzite]
+  styles: [trad]
+  season: Apr–Jun, Sep–Oct
+  description: A thin fin of Tuscarora quartzite with a real summit. Steep, exposed trad at most grades, and few bolts.
+  source: https://openbeta.io/area/3cb64de3-1c23-5350-abdb-baefd7fbf103
+
+- name: Devils Tower
+  state: WY
+  lat: 44.5905
+  lon: -104.7157
   types: [route]
   rock: [volcanic]
-  styles: [sport, trad]
-  season: Oct–Apr
-  tier: 3
-  rank: 71-87
-  description: Basalt columns in an arroyo northwest of Santa Fe. Bolted and trad routes, best in the cooler months.
-  source: https://openbeta.io/area/fc2a7710-5b6f-5225-9823-e2a909c33c24
+  styles: [trad]
+  season: May–Oct
+  description: A column of phonolite rising out of the plains, split into long parallel cracks. Many climbers stay off it in June, out of respect for tribal ceremonies.
+  source: https://openbeta.io/area/e75fdc39-a143-56b5-abcb-f99b2b0b1df0
 
 - name: Fremont Canyon
   state: WY
@@ -955,202 +909,60 @@
   rock: [granite]
   styles: [trad, sport]
   season: May–Oct
-  tier: 3
-  rank: 71-87
   description: Pink granite walls dropping into the North Platte River near Alcova. You rappel in and climb out.
   source: https://openbeta.io/area/31483d86-3199-56be-80e3-082cc60122d7
 
-- name: Gallatin Canyon
-  state: MT
-  lat: 45.4207
-  lon: -111.2328
+- name: Grand Teton
+  state: WY
+  lat: 43.7409
+  lon: -110.8025
   types: [route]
-  rock: [metamorphic]
-  styles: [trad, sport]
-  season: May–Oct
-  tier: 3
-  rank: 71-87
-  description: Gneiss crags along a river canyon south of Bozeman. Short approaches, solid rock, and lots of moderate trad.
-  source: https://openbeta.io/area/23156b26-b567-50e6-8d95-a771171fd408
+  rock: [metamorphic, granite]
+  styles: [alpine, trad]
+  season: Jul–Sep
+  description: The classic American alpine range. Long ridge and face routes on gneiss and granite, with the Grand Teton the main objective.
+  source: https://openbeta.io/area/04b59bbb-a92a-52c7-a838-23f2fdccd30d
 
-- name: Grand Ledge
-  state: MI
-  lat: 42.7578
-  lon: -84.7534
-  types: [route]
-  rock: [sandstone]
-  styles: [toprope]
-  season: May–Oct
-  tier: 3
-  rank: 71-87
-  description: "Sandstone cliffs along the Grand River near Lansing. Short top-rope routes, and the main crag in Michigan's Lower Peninsula."
-  source: https://openbeta.io/area/55975ea6-e391-53e5-890e-ac484eae85cb
-
-- name: Granite Mountain
-  state: AZ
-  lat: 34.6264
-  lon: -112.5607
-  types: [route]
-  rock: [granite]
-  styles: [trad]
-  season: Aug–Jan
-  tier: 3
-  rank: 71-87
-  description: A big granite face above Prescott with long trad routes. Closed part of each year for nesting falcons.
-  source: https://openbeta.io/area/610b6c09-8da0-5617-a8a7-957327c43162
-
-- name: Great Falls
-  state: VA
-  lat: 38.9904
-  lon: -77.2480
-  types: [route]
-  rock: [metamorphic]
-  styles: [toprope, trad]
-  season: Year-round
-  tier: 3
-  rank: 71-87
-  description: Short metamorphic cliffs in the Potomac Gorge just outside Washington, DC. Mostly top-roping, and often crowded.
-  source: https://openbeta.io/area/665b9f5d-ceb5-5039-905c-6959d321598a
-
-- name: Ibex
-  state: UT
-  lat: 38.9785
-  lon: -113.3943
-  types: [route, boulder]
-  rock: [quartzite]
-  styles: [trad, bouldering]
-  season: Oct–Apr
-  tier: 3
-  rank: 71-87
-  description: "Remote quartzite crags and boulders beside a dry lakebed in Utah's West Desert. Bring everything; there are no services nearby."
-  source: https://openbeta.io/area/f1b4726f-5b34-52be-b7fb-f6e0df89436d
-
-- name: Interstate Park (Taylors Falls)
-  state: MN
-  lat: 45.3989
-  lon: -92.6522
-  types: [route]
-  rock: [volcanic]
-  styles: [toprope, trad]
-  season: Apr–Oct
-  tier: 3
-  rank: 71-87
-  description: Basalt cliffs on both sides of the St. Croix River at Taylors Falls. Short routes with good friction, mostly top-roped.
-  source: https://openbeta.io/area/4984f66c-a9cf-577b-8b74-52608b2bfff7
-
-- name: Jacks Canyon
-  state: AZ
-  lat: 34.7515
-  lon: -111.0692
+- name: Ten Sleep Canyon
+  state: WY
+  lat: 44.1133
+  lon: -107.2726
   types: [route]
   rock: [limestone]
   styles: [sport]
-  season: Mar–May, Sep–Nov
-  tier: 3
-  rank: 71-87
-  description: Limestone sport routes in a small canyon near Winslow. Pocketed and mostly vertical.
-  source: https://openbeta.io/area/449e0408-0fec-5583-b8d5-e52e598c828f
+  season: Jun–Sep
+  description: Long dolomite walls in a Bighorn Mountains canyon. Pocketed, vertical sport climbing and a popular summer stop on road trips.
+  source: https://openbeta.io/area/9abad566-2113-587e-95a5-b3abcfaa28ac
 
-- name: Logan Canyon
-  state: UT
-  lat: 41.7718
-  lon: -111.6935
-  types: [route]
-  rock: [limestone, quartzite]
-  styles: [sport]
-  season: May–Oct
-  tier: 3
-  rank: 71-87
-  description: Limestone and quartzite walls along a river canyon above Logan. Mostly sport, with good shade in summer.
-  source: https://openbeta.io/area/32936ad3-22c1-5762-94f8-24250037b960
-
-- name: Penitente Canyon
-  state: CO
-  lat: 37.8446
-  lon: -106.2881
-  types: [route]
-  rock: [volcanic]
-  styles: [sport]
-  season: Apr–Jun, Sep–Oct
-  tier: 3
-  rank: 71-87
-  description: Volcanic tuff sport climbing in the San Luis Valley. Pocketed vertical walls and a campground at the canyon mouth.
-  source: https://openbeta.io/area/0c8b0917-f7a8-5231-ba0e-115de4cce692
-
-- name: Ragged Mountain
-  state: CT
-  lat: 41.6175
-  lon: -72.8234
-  types: [route]
-  rock: [volcanic]
-  styles: [trad]
-  season: Apr–Jun, Sep–Nov
-  tier: 3
-  rank: 71-87
-  description: "Connecticut traprock: dark basalt cliffs with short, steep trad routes."
-  source: https://openbeta.io/area/14b196d6-1874-58cb-85df-9712c6fc2043
-
-- name: Sand Rock
-  state: AL
-  lat: 34.1801
-  lon: -85.8168
-  types: [route]
-  rock: [sandstone]
-  styles: [toprope, sport, trad]
-  season: Oct–Apr
-  tier: 3
-  rank: 71-87
-  description: A sandstone outcrop where most routes are easy to top-rope. A popular place to learn in northeast Alabama.
-  source: https://openbeta.io/area/b81f8942-4e04-56eb-a681-84568676c681
-
-- name: "Smugglers' Notch"
-  state: VT
-  lat: 44.5551
-  lon: -72.7943
-  types: [boulder]
-  rock: [metamorphic]
-  styles: [bouldering]
-  season: May–Oct
-  tier: 3
-  rank: 71-87
-  description: "Boulders piled beneath the cliffs of a narrow mountain pass near Stowe. Vermont's best-known bouldering."
-  source: https://openbeta.io/area/c77702b0-c792-535f-84de-e6253e46ab4c
-
-- name: Trout Creek
-  state: OR
-  lat: 44.8007
-  lon: -121.1091
-  types: [route]
-  rock: [volcanic]
-  styles: [trad]
-  season: Sep–Nov
-  tier: 3
-  rank: 71-87
-  description: Splitter cracks in columnar basalt in central Oregon. Much of it closes each year for nesting eagles; check before you go.
-  source: https://openbeta.io/area/9240e681-e22c-5042-8fed-070c06d4bbff
-
-- name: Unaweep Canyon
-  state: CO
-  lat: 38.8443   # median of the source's sub-areas; its averaged point is pulled off by outliers
-  lon: -108.5641
-  types: [route]
-  rock: [granite, metamorphic]
-  styles: [trad, sport]
-  season: Apr–Jun, Sep–Oct
-  tier: 3
-  rank: 71-87
-  description: Granite and gneiss crags in a long canyon south of Grand Junction. Many cliffs and not many people.
-  source: https://openbeta.io/area/4246501c-a558-5494-8fdc-ef635bbb8bbb
-
-- name: Wichita Mountains
-  state: OK
-  lat: 34.7048
-  lon: -98.6360
+- name: Vedauwoo
+  state: WY
+  lat: 41.1766
+  lon: -105.3652
   types: [route]
   rock: [granite]
-  styles: [trad, sport]
-  season: Oct–Apr
-  tier: 3
-  rank: 71-87
-  description: Granite domes and crags in a wildlife refuge with bison and longhorns. Varied trad and sport, from slab to steep.
-  source: https://openbeta.io/area/4eec4369-9e46-54fa-96a2-2762e9daa26d
+  styles: [trad]
+  season: May–Sep
+  description: Coarse granite towers between Laramie and Cheyenne. Known for offwidths and wide cracks, and for rock that takes skin.
+  source: https://openbeta.io/area/183fb1aa-8d3f-5bf1-b176-049cf356e744
+
+- name: Wild Iris
+  state: WY
+  lat: 42.5860
+  lon: -108.7319
+  types: [route]
+  rock: [limestone]
+  styles: [sport]
+  season: Jun–Sep
+  description: Short, pocketed dolomite walls at 9,000 feet above Lander. Cool summer sport climbing, with Sinks Canyon nearby for more.
+  source: https://openbeta.io/area/b968e631-fafa-55f1-8fc8-2a7d004d244e
+
+- name: Wind River Range
+  state: WY
+  lat: 42.8729   # median of the source's sub-areas; its averaged point is pulled off by outliers
+  lon: -109.3261
+  types: [route]
+  rock: [granite]
+  styles: [alpine, trad]
+  season: Jul–Sep
+  description: Remote alpine granite at the end of long hikes. The Cirque of the Towers is the best-known corner, with classic moderate ridges.
+  source: https://openbeta.io/area/c063bf50-7fe2-5095-952d-b5bada740542

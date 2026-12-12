@@ -1,6 +1,6 @@
 # Why the areas are tiered and ranked the way they are
 
-Notes on `areas.yaml`. Claude drafted the list on 2026-12-11 and reworked it with the owner the same day: the top 20 are ranked one by one, everything below is in ranges, and some neighbouring crags were merged into one entry. The placements inside tiers 2 and 3 are still Claude's draft for the owner to adjust.
+Notes on `ranking.yaml`, which sets the tier and rank of each area in `areas.yaml`. Claude drafted the list on 2026-12-11 and reworked it with the owner the same day: the top 20 are ranked one by one, everything below is in ranges, and some neighbouring crags were merged into one entry. The placements inside tiers 2 and 3 are still Claude's draft for the owner to adjust.
 
 ## What the order is based on
 
@@ -17,7 +17,7 @@ Tier 3 also has a different job: **the best area in a region**. That is why Mich
 
 ## How the ranks work
 
-Only the top 20 have a rank of their own. Below that, a single number would claim more than anyone knows: there is no honest way to say whether an area is 43rd or 47th. So the rest are in ranges, and areas in the same range are not ordered against each other. In `areas.yaml` and in the tables below they are listed by name.
+Only the top 20 have a rank of their own. Below that, a single number would claim more than anyone knows: there is no honest way to say whether an area is 43rd or 47th. So the rest are in ranges, and areas in the same range are not ordered against each other. In `ranking.yaml` and in the tables below they are listed by name.
 
 | Tier | Ranks | Areas | How ranked |
 |---|---|---|---|
