@@ -25,7 +25,7 @@ OUT_JSON = ROOT / "build" / "ranked-areas.json"
 OUT_HTML = ROOT / "dist" / "ranked-areas.html"
 
 REQUIRED = ["name", "state", "lat", "lon", "types", "rock", "styles", "season", "description", "source"]
-OPTIONAL = ["includes"]
+OPTIONAL = ["includes", "known_for"]
 TYPES = {"boulder", "route"}
 ROCKS = {"granite", "sandstone", "limestone", "quartzite", "volcanic", "metamorphic", "conglomerate", "other"}
 LOWER_48 = set(
@@ -34,6 +34,7 @@ LOWER_48 = set(
 )
 LAT, LON = (24.4, 49.4), (-125.0, -66.9)   # bounding box of the lower 48
 MAX_DESCRIPTION = 160                      # so a description fits the poster's side list
+MAX_KNOWN_FOR = 40                         # one name, short enough for a line of its own
 STEP = 10                                  # slider stops inside a group that is ranked one by one
 
 
@@ -78,6 +79,14 @@ def check_areas(areas, errors):
             err("`styles` must be a non-empty list")
         if "includes" in a and not is_list_of_strings(a["includes"]):
             err("`includes` must be a non-empty list of names")
+        k = a.get("known_for")
+        if k is not None:
+            if not (isinstance(k, str) and k.strip()):
+                err("`known_for` must be one name")
+            elif len(k) > MAX_KNOWN_FOR:
+                err(f"`known_for` is {len(k)} characters; the limit is {MAX_KNOWN_FOR}")
+            elif k == name or k in (a.get("includes") or []):
+                err(f"`known_for` {k!r} repeats the area's name or one of its `includes`")
         d = a.get("description")
         if isinstance(d, str) and len(d) > MAX_DESCRIPTION:
             err(f"description is {len(d)} characters; the limit is {MAX_DESCRIPTION}")
@@ -149,7 +158,7 @@ def join(by_name, ranked_groups):
             a = by_name[n]
             rank = {"rank_min": g["lo"] + i, "rank_max": g["lo"] + i, "rank_label": str(g["lo"] + i)} if g["ranked"] \
                 else {"rank_min": g["lo"], "rank_max": g["hi"], "rank_label": label}
-            areas.append({"name": n, "includes": a.get("includes", []), "state": a["state"],
+            areas.append({"name": n, "includes": a.get("includes", []), "known_for": a.get("known_for"), "state": a["state"],
                           "tier": g["tier"], **rank,
                           **{k: a[k] for k in ("lat", "lon", "types", "rock", "styles", "season", "description", "source")}})
     return {"stops": stops, "groups": groups, "areas": areas}

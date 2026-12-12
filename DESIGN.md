@@ -14,8 +14,9 @@ Status: design agreed, the area list and ranking drafted, and the data build wor
 | Marker shape | Shape = climbing type: ▲ routes, ● bouldering, ▲ with a dot inside = famous for both |
 | Marker colour | Colour = primary rock type, with a legend |
 | On the map | Name, plus climbing style (sport, trad, etc.) as a small label under it. An entry that merges neighbouring crags also shows them as a callout under the name ("Tennessee Wall · Foster Falls" under "Chattanooga") |
-| Side panel (web) | Click an area: panel shows name, rock, styles, season, description |
-| Side list (poster) | Markers are numbered; a column beside the map lists each area with season and a one-line description |
+| Side panel (web) | Click an area: panel shows name, rock, styles, season, known for, description |
+| Known for | An optional one-name field: the formation, wall or route most climbers would name first (Castleton Tower for Castle Valley). Shown in the side panel, the poster side list and the table page; not on the map labels, which already carry the name, style and `includes` callout |
+| Side list (poster) | Markers are numbered; a column beside the map lists each area with season, known for, and a one-line description |
 | Renderer | One renderer for both: D3, drawing SVG. The poster is a print layout of the same code, exported to vector PDF (and PNG) with Playwright |
 | Extent | Lower 48 only. Projection: Albers equal-area conic (`d3.geoAlbers`), *default* |
 | Table page | `dist/ranked-areas.html`: the areas in ranked order as a table to read, sort and filter. A standalone page for now; it may become a "List" view in the map page or one page of a site (not decided) |
@@ -58,6 +59,7 @@ One entry per area, sorted by state, then name. No tier or rank here.
   styles: [bouldering]
   season: Oct–Apr
   description: Granite highballs in the Buttermilks and volcanic tuff boulders in the Happy and Sad canyons.
+  known_for: The Buttermilks       # optional: the one part most climbers would name first
   source: https://openbeta.io/area/...   # for checking coordinates; not shown
 
 - name: Lake Tahoe
@@ -96,6 +98,7 @@ To change the ranking, move a name. Moving an area between ranges means moving a
 - `types` is a non-empty subset of `{boulder, route}`.
 - `rock[0]` is one of the colour keys below.
 - `includes`, where present, is a non-empty list of names.
+- `known_for`, where present, is one name of at most 40 characters, not the area's own name and not one of its `includes`.
 - `description` no longer than 160 characters, so it fits the poster side list.
 - Every entry has a `source`, and no fields other than the ones above.
 - `areas.yaml` is sorted by state, then name, and no name appears twice.
@@ -118,6 +121,19 @@ Placing an area in a tier is fairly defensible; the exact order inside a tier is
 One dot per destination: neighbouring crags that climbers treat as one trip are merged into one entry, with the others listed in `includes`. A merged entry keeps the famous crag's name when one dominates (City of Rocks, with Castle Rocks) and otherwise takes the region or town (Lake Tahoe, Chattanooga). Crags whose names stand on their own stay separate even when close (Bishop and Owens River Gorge).
 
 Coordinates: one point per area, at the main climbing (not the nearest town). Check each one against its `source` page; coordinates from memory can be miles off.
+
+### Choosing `known_for`
+
+Agreed with the owner on 2026-12-12. `known_for` is one name: the formation, wall, route or problem most climbers would name first for the area. It must stand out from the rest of the area:
+
+- **Not the bulk of the area.** South Peak holds most of Seneca's climbing, so naming it adds nothing to "Seneca Rocks". The same goes for North Mountain at Hueco Tanks.
+- **Not one of several of similar standing.** Rifle's walls, Ten Sleep's sectors and City of Rocks' formations are close enough that picking one would be arbitrary.
+- **Fame decides it, not size.** Climb counts help spot the "bulk of the area" case, but the Motherlode is one 65-climb wall and still stands out in the Red River Gorge.
+- **Known for its climbing,** not as a sightseeing landmark (Devil's Doorway at Devil's Lake was left out for this).
+
+Prefer a formation over a route on it where both qualify (El Capitan, not The Nose), since more people recognise it. Leave the field empty when nothing passes, including areas whose `includes` already carry the names. One name only: a list would bring back the "several of similar standing" cases.
+
+Check each name against the area's OpenBeta tree. A source can be narrower than its entry (Intersection Rock sits outside Joshua Tree's "Central Joshua Tree" source), so the build does not check this; it is done by hand when a name is added. 32 of the 100 areas have one.
 
 ## Build
 

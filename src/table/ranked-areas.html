@@ -28,7 +28,7 @@
   label.tier { display: inline-flex; gap: 5px; align-items: center; margin-right: 10px; cursor: pointer; }
   #count { color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; }
   .wrap { overflow-x: auto; padding: 0 24px 40px; }
-  table { border-collapse: collapse; width: 100%; min-width: 1080px; }
+  table { border-collapse: collapse; width: 100%; min-width: 1220px; }
   th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--line); }
   thead th { position: sticky; top: 0; z-index: 1; background: var(--head); white-space: nowrap;
              font-weight: 600; padding: 0; border-bottom: 1px solid var(--line); }
@@ -41,6 +41,7 @@
   td.rank, td.tier { white-space: nowrap; font-variant-numeric: tabular-nums; }
   td.name { font-weight: 600; min-width: 170px; }
   td.name .inc { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+  td.known { min-width: 140px; }
   td.desc { min-width: 300px; }
   td.season { white-space: nowrap; }
   .chip { display: inline-block; margin: 0 4px 3px 0; padding: 0 7px; border-radius: 10px;
@@ -73,6 +74,7 @@ const COLUMNS = [
   {key: "rank",   label: "Rank",   sort: a => a.rank_min},
   {key: "tier",   label: "Tier",   sort: a => a.tier},
   {key: "name",   label: "Area",   sort: a => a.name.replace(/^The /, "").toLowerCase()},
+  {key: "known",  label: "Known for", sort: a => a.known_for ? a.known_for.replace(/^The /, "").toLowerCase() : "\uffff"},
   {key: "state",  label: "State",  sort: a => a.state},
   {key: "types",  label: "Type",   sort: a => a.types.slice().sort().join(" ")},
   {key: "rock",   label: "Rock",   sort: a => a.rock[0]},
@@ -94,7 +96,7 @@ const byName = (a, b) => COLUMNS[2].sort(a) < COLUMNS[2].sort(b) ? -1 : 1;
 function searchWords(a) {
   // The words of an area. A filter word must start one of them, so "ut" finds Utah's areas
   // but not "Buttermilks" or "routes".
-  return [a.name, a.includes.join(" "), a.state, a.types.join(" "), a.rock.join(" "), a.styles.join(" "),
+  return [a.name, a.includes.join(" "), a.known_for || "", a.state, a.types.join(" "), a.rock.join(" "), a.styles.join(" "),
           a.season, a.description].join(" ").toLowerCase().split(/[^a-z0-9']+/).filter(Boolean);
 }
 
@@ -132,6 +134,7 @@ function renderRows() {
     const name = el("td", "name", a.name);
     if (a.includes.length) name.appendChild(el("span", "inc", a.includes.join(" · ")));
     tr.appendChild(name);
+    tr.appendChild(el("td", "known", a.known_for || ""));
     tr.appendChild(el("td", "state", a.state));
     chips(tr.appendChild(el("td")), a.types.map(t => t === "boulder" ? "bouldering" : "routes"));
     chips(tr.appendChild(el("td")), a.rock);

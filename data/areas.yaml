@@ -4,6 +4,7 @@
 # Coordinates from OpenBeta (openbeta.io, which carries Mountain Project's area data); each `source`
 # links the area page used.
 # `includes` names the neighbouring crags folded into an entry; the map shows them under the area's name.
+# `known_for` (optional) is the one formation, wall or route most climbers would name first; see DESIGN.md.
 
 - name: Horse Pens 40
   state: AL
@@ -115,6 +116,7 @@
   styles: [trad]
   season: Mar–May, Sep–Nov
   description: Red sandstone spires and walls around the town, climbed by adventurous trad routes to small summits. The Mace is the best-known tower.
+  known_for: The Mace
   source: https://openbeta.io/area/19dfb197-abbe-5b60-abc0-83f875a4e73b
 
 - name: Virgin River Gorge
@@ -126,6 +128,7 @@
   styles: [sport]
   season: Oct–Apr
   description: Steep, hard limestone sport routes beside Interstate 15. Loud with traffic, but the rock is excellent.
+  known_for: Necessary Evil
   source: https://openbeta.io/area/5f2057e8-8f16-51ba-8030-e481c22901a7
 
 - name: Alabama Hills
@@ -137,6 +140,7 @@
   styles: [sport, bouldering]
   season: Oct–Apr
   description: Rounded granite below Mount Whitney near Lone Pine. Short sport routes and boulders, often a rest day from Bishop.
+  known_for: "The Shark's Fin"
   source: https://openbeta.io/area/a6b1ce37-194d-5d3a-9e7a-04151d2c7508
 
 - name: Bishop
@@ -148,6 +152,7 @@
   styles: [bouldering]
   season: Oct–Apr
   description: Granite highballs in the Buttermilks and volcanic tuff boulders in the Happy and Sad canyons.
+  known_for: The Buttermilks
   source: https://openbeta.io/area/58a4c1de-fc5b-5e0c-89ad-ab28ac59e4fe
 
 - name: Joshua Tree
@@ -159,6 +164,7 @@
   styles: [trad, bouldering]
   season: Oct–Apr
   description: Thousands of short routes and boulders on rough quartz monzonite in the desert. Known for cracks, slabs and stiff old-school grades.
+  known_for: Intersection Rock
   source: https://openbeta.io/area/5af729d8-71a6-5bc2-a925-0f9adf369f4e
 
 - name: Lake Tahoe
@@ -215,6 +221,7 @@
   styles: [trad]
   season: Apr–Jun, Sep–Nov
   description: Two granite crags above Idyllwild. The Yosemite Decimal System was first worked out on Tahquitz in the 1950s.
+  known_for: Open Book
   source: https://openbeta.io/area/08e49e2f-9145-54f6-823f-36ad193735af
 
 - name: The Incredible Hulk
@@ -226,6 +233,7 @@
   styles: [alpine, trad]
   season: Jul–Sep
   description: A tall white granite wall in the Sawtooth Ridge above Bridgeport, a few hours' hike from the road. Long, clean crack routes such as the Red Dihedral.
+  known_for: Red Dihedral
   source: https://openbeta.io/area/5d19e8ed-0a01-54c9-9978-deca90032446
 
 - name: The Needles (CA)
@@ -248,6 +256,7 @@
   styles: [trad, alpine]
   season: Jun–Sep
   description: Granite domes at 8,600 feet above Yosemite Valley. Runout knob slabs and clean cracks, in season when the valley is too hot.
+  known_for: Cathedral Peak
   source: https://openbeta.io/area/ce6ec458-d8d0-5439-aa24-025a8a8ec2e4
 
 - name: Yosemite Valley
@@ -259,6 +268,7 @@
   styles: [trad, big wall]
   season: Apr–Jun, Sep–Nov
   description: El Capitan and Half Dome. The home of American big-wall climbing, with granite cracks from one pitch to three thousand feet.
+  known_for: El Capitan
   source: https://openbeta.io/area/0f1eddf1-5a79-556e-92f6-0d91627e1f2f
 
 - name: Black Canyon of the Gunnison
@@ -270,6 +280,7 @@
   styles: [trad]
   season: Apr–May, Sep–Oct
   description: Steep gneiss walls up to 2,000 feet tall. You descend a gully first and then climb out, with no easy way to retreat.
+  known_for: The Painted Wall
   source: https://openbeta.io/area/dc27c11e-06d3-52cb-bad8-b773996ce911
 
 - name: Clear Creek Canyon
@@ -293,6 +304,7 @@
   styles: [trad, sport]
   season: Year-round
   description: Steep sandstone outside Boulder, with trad routes that have shaped Front Range climbing since the 1950s. Boulder Canyon's granite crags are minutes away.
+  known_for: The Bastille
   source: https://openbeta.io/area/7fea44a6-af9d-583e-9abc-274876289cd7
 
 - name: Independence Pass
@@ -348,6 +360,7 @@
   styles: [alpine, trad, bouldering]
   season: Jun–Sep
   description: High alpine walls like the Diamond on Longs Peak, and well-known summer bouldering in Chaos Canyon.
+  known_for: The Diamond
   source: https://openbeta.io/area/1621a45a-659f-5708-9ba0-bc0a295bfc73
 
 - name: Shelf Road
@@ -426,6 +439,7 @@
   styles: [alpine, trad]
   season: Jul–Sep
   description: A big granite wall in the Sawtooth Range, reached by a boat across Redfish Lake and a steep hike. Long trad routes; the Mountaineers Route is the classic.
+  known_for: Mountaineers Route
   source: https://openbeta.io/area/91061b53-5d90-5135-a683-2f3faa39a052
 
 - name: Jackson Falls
@@ -448,6 +462,7 @@
   styles: [sport, trad]
   season: Mar–May, Sep–Nov
   description: Steep, pocketed sandstone in the eastern Kentucky woods. Some of the best sport climbing in the country, and good trad on the cracks.
+  known_for: The Motherlode
   source: https://openbeta.io/area/78da26bc-cd94-5ac8-8e1c-815f7f30a28b
 
 - name: Acadia
@@ -459,6 +474,7 @@
   styles: [trad, toprope]
   season: May–Oct
   description: Granite sea cliffs on Mount Desert Island. Otter Cliff and Great Head drop straight into the Atlantic.
+  known_for: Otter Cliffs
   source: https://openbeta.io/area/cfb71930-2d0b-512a-9f83-8e12f9fee617
 
 - name: Grand Ledge
@@ -526,6 +542,7 @@
   styles: [trad]
   season: Mar–May, Sep–Nov
   description: Steep quartzite in a rugged wilderness gorge. Table Rock and Shortoff Mountain have the classic multipitch lines.
+  known_for: Table Rock
   source: https://openbeta.io/area/5e089737-a3a5-572e-a65e-8a0f2a9633d6
 
 - name: Looking Glass Rock
@@ -537,6 +554,7 @@
   styles: [trad]
   season: Mar–May, Sep–Nov
   description: A granite dome in Pisgah National Forest, its face covered in eyebrow-shaped flakes. A Southeast multipitch classic.
+  known_for: The Nose
   source: https://openbeta.io/area/93c393dc-b302-5b9f-b506-bc3aeb93f430
 
 - name: "Moore's Wall"
@@ -570,6 +588,7 @@
   styles: [alpine, trad]
   season: Jun–Sep
   description: About a thousand feet of granite in Franconia Notch, the biggest cliff in the Northeast. Long routes with some loose rock.
+  known_for: Whitney-Gilman Ridge
   source: https://openbeta.io/area/159fb221-c86e-5c29-98ff-99f82980470a
 
 - name: Cathedral and Whitehorse Ledges
@@ -647,6 +666,7 @@
   styles: [trad, sport, bouldering]
   season: Oct–Apr
   description: Aztec sandstone canyons just outside Las Vegas. Long moderate trad routes, busy sport walls and good bouldering.
+  known_for: Epinephrine
   source: https://openbeta.io/area/bea6bf11-de53-5046-a5b4-b89217b7e9bc
 
 - name: Adirondacks
@@ -669,6 +689,7 @@
   styles: [trad]
   season: Apr–Jun, Sep–Oct
   description: Horizontal roofs and ledges on white quartz conglomerate. Steep-looking but well-protected trad, two hours from New York City.
+  known_for: High Exposure
   source: https://openbeta.io/area/14cd0edf-22b5-5cfe-881d-c4a21245b333
 
 - name: Wichita Mountains
@@ -691,6 +712,7 @@
   styles: [sport, trad]
   season: Mar–May, Sep–Nov
   description: Welded tuff spires above the Crooked River. American sport climbing started here in the 1980s.
+  known_for: Monkey Face
   source: https://openbeta.io/area/f3c655b6-9c95-597f-aaa6-fd7d8a4865ec
 
 - name: Trout Creek
@@ -824,6 +846,7 @@
   styles: [trad]
   season: Mar–May, Sep–Nov
   description: Desert towers near Moab, Castleton Tower the best known. Wingate sandstone summits reached by cracks and chimneys.
+  known_for: Castleton Tower
   source: https://openbeta.io/area/4c6f343e-edd5-5456-a294-de337ef04096
 
 - name: Ibex
@@ -846,6 +869,7 @@
   styles: [trad]
   season: Mar–May, Sep–Nov
   description: Long, parallel-sided cracks on Wingate sandstone walls, many of them one size from bottom to top.
+  known_for: Supercrack Buttress
   source: https://openbeta.io/area/f166e672-4a52-56d3-94f1-14c876feb670
 
 - name: "Joe's Valley"
@@ -890,6 +914,7 @@
   styles: [sport]
   season: May–Oct
   description: Sport routes on cobblestone conglomerate. The holds are rounded river stones set in the wall, which feels strange at first.
+  known_for: Pipe Dream
   source: https://openbeta.io/area/7e647943-f7a4-5fd8-bd0e-776f82e86c1b
 
 - name: "Moe's Valley"
@@ -912,6 +937,7 @@
   styles: [big wall, trad]
   season: Mar–May, Sep–Nov
   description: Big walls of Navajo sandstone, aid and long free routes. The rock is fragile when wet, so wait a day or two after rain.
+  known_for: Moonlight Buttress
   source: https://openbeta.io/area/92a8e6fe-7f49-598a-b39a-d013c33e9ad4
 
 - name: Grayson Highlands
@@ -956,6 +982,7 @@
   styles: [trad, sport]
   season: May–Oct
   description: Steep granite cracks and faces above the Skykomish River, an hour from Seattle. It rains a lot; summer is the reliable season.
+  known_for: Lower Town Wall
   source: https://openbeta.io/area/a701bef6-2ff8-5c72-9aea-afe92f0bc5fa
 
 - name: Leavenworth
@@ -989,6 +1016,7 @@
   styles: [alpine, trad]
   season: Jun–Sep
   description: Granite spires right off the North Cascades Highway. Liberty Bell and the Early Winters Spires make short-approach alpine days.
+  known_for: Liberty Bell
   source: https://openbeta.io/area/63085d13-a2a7-5cea-bcea-bf0407ea8856
 
 - name: "Devil's Lake"
@@ -1022,6 +1050,7 @@
   styles: [sport, trad]
   season: Apr–Jun, Sep–Oct
   description: Miles of hard, featured sandstone cliff above the river. Excellent sport and trad, mostly vertical to slightly overhanging.
+  known_for: Endless Wall
   source: https://openbeta.io/area/859a8442-3fbd-542b-98fd-0eb6b3d2d762
 
 - name: Seneca Rocks
@@ -1044,6 +1073,7 @@
   styles: [trad]
   season: May–Oct
   description: A column of phonolite rising out of the plains, split into long parallel cracks. Many climbers stay off it in June, out of respect for tribal ceremonies.
+  known_for: Durrance Route
   source: https://openbeta.io/area/e75fdc39-a143-56b5-abcb-f99b2b0b1df0
 
 - name: Fremont Canyon
@@ -1066,6 +1096,7 @@
   styles: [alpine, trad]
   season: Jul–Sep
   description: The classic American alpine range. Long ridge and face routes on gneiss and granite, with the Grand Teton the main objective.
+  known_for: Exum Ridge
   source: https://openbeta.io/area/04b59bbb-a92a-52c7-a838-23f2fdccd30d
 
 - name: Ten Sleep Canyon
@@ -1088,6 +1119,7 @@
   styles: [trad]
   season: May–Sep
   description: Coarse granite towers between Laramie and Cheyenne. Known for offwidths and wide cracks, and for rock that takes skin.
+  known_for: The Nautilus
   source: https://openbeta.io/area/183fb1aa-8d3f-5bf1-b176-049cf356e744
 
 - name: Wild Iris
@@ -1110,4 +1142,5 @@
   styles: [alpine, trad]
   season: Jul–Sep
   description: Remote alpine granite at the end of long hikes. The Cirque of the Towers is the best-known corner, with classic moderate ridges.
+  known_for: Cirque of the Towers
   source: https://openbeta.io/area/c063bf50-7fe2-5095-952d-b5bada740542
