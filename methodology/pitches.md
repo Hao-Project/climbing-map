@@ -8,7 +8,7 @@ Agreed with the owner on 2026-12-12 and 2026-12-13. `pitches` is a set of `singl
 - **`multi`**: routes of several pitches. Big walls count as `multi`; big wall stays a style in `styles` (Yosemite Valley and Zion).
 - **Both** when the area is known for both, such as Red Rock or Smith Rock.
 - **`single` only** when an area has some multi-pitch it isn't known for. Uncertain cases default to `single` (Joshua Tree, Enchanted Rock, Vedauwoo and others).
-- **Left out** for bouldering-only areas.
+- **Left out** for bouldering-only areas. Whether an area has routes is set by its `types`, not here; where a bouldering area's nearby route climbing is its own entry (Owens River Gorge for Bishop), `merge-or-split.md` says why.
 
 ## Sources and checking
 
