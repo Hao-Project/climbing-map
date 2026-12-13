@@ -23,12 +23,12 @@
   h1 { margin: 0 0 4px; font-size: 20px; font-weight: 600; }
   .sub { margin: 0; color: var(--muted); }
   .controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding: 8px 24px 14px; }
-  input[type=search] { width: 280px; max-width: 100%; padding: 6px 10px; font: inherit; color: inherit;
+  input[type=search] { width: 330px; max-width: 100%; padding: 6px 10px; font: inherit; color: inherit;
                        background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
   label.tier { display: inline-flex; gap: 5px; align-items: center; margin-right: 10px; cursor: pointer; }
   #count { color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; }
   .wrap { overflow-x: auto; padding: 0 24px 40px; }
-  table { border-collapse: collapse; width: 100%; min-width: 1220px; }
+  table { border-collapse: collapse; width: 100%; min-width: 1300px; }
   th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--line); }
   thead th { position: sticky; top: 0; z-index: 1; background: var(--head); white-space: nowrap;
              font-weight: 600; padding: 0; border-bottom: 1px solid var(--line); }
@@ -56,7 +56,7 @@
   <p class="sub" id="sub"></p>
 </header>
 <div class="controls">
-  <input type="search" id="q" placeholder="Filter by name, state, rock, style…" aria-label="Filter areas">
+  <input type="search" id="q" placeholder="Filter by name, state, rock, style, pitches…" aria-label="Filter areas">
   <span id="tiers" role="group" aria-label="Tiers"></span>
   <span id="count" aria-live="polite"></span>
 </div>
@@ -79,6 +79,7 @@ const COLUMNS = [
   {key: "types",  label: "Type",   sort: a => a.types.slice().sort().join(" ")},
   {key: "rock",   label: "Rock",   sort: a => a.rock[0]},
   {key: "styles", label: "Styles", sort: a => a.styles.join(" ")},
+  {key: "pitches", label: "Pitches", sort: a => ({"single": 1, "single multi": 2, "multi": 3, "": 4})[a.pitches.join(" ")]},
   {key: "season", label: "Season", sort: a => a.season},
   {key: "desc",   label: "Description"},
   {key: "source", label: "Source"},
@@ -97,7 +98,7 @@ function searchWords(a) {
   // The words of an area. A filter word must start one of them, so "ut" finds Utah's areas
   // but not "Buttermilks" or "routes".
   return [a.name, a.includes.join(" "), a.known_for || "", a.state, a.types.join(" "), a.rock.join(" "), a.styles.join(" "),
-          a.season, a.description].join(" ").toLowerCase().split(/[^a-z0-9']+/).filter(Boolean);
+          a.pitches.join(" "), a.season, a.description].join(" ").toLowerCase().split(/[^a-z0-9']+/).filter(Boolean);
 }
 
 function visibleAreas() {
@@ -139,6 +140,7 @@ function renderRows() {
     chips(tr.appendChild(el("td")), a.types.map(t => t === "boulder" ? "bouldering" : "routes"));
     chips(tr.appendChild(el("td")), a.rock);
     chips(tr.appendChild(el("td")), a.styles);
+    chips(tr.appendChild(el("td")), a.pitches);
     tr.appendChild(el("td", "season", a.season));
     tr.appendChild(el("td", "desc", a.description));
     const src = tr.appendChild(el("td"));

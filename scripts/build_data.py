@@ -25,7 +25,7 @@ OUT_JSON = ROOT / "build" / "ranked-areas.json"
 OUT_HTML = ROOT / "dist" / "ranked-areas.html"
 
 REQUIRED = ["name", "state", "lat", "lon", "types", "rock", "styles", "season", "description", "source"]
-OPTIONAL = ["includes", "known_for"]
+OPTIONAL = ["includes", "known_for", "pitches"]   # `pitches` is required for areas with routes; see check_areas
 TYPES = {"boulder", "route"}
 ROCKS = {"granite", "sandstone", "limestone", "quartzite", "volcanic", "metamorphic", "conglomerate", "other"}
 LOWER_48 = set(
@@ -34,6 +34,7 @@ LOWER_48 = set(
 )
 LAT, LON = (24.4, 49.4), (-125.0, -66.9)   # bounding box of the lower 48
 MAX_DESCRIPTION = 160                      # so a description fits the poster's side list
+PITCHES = ["single", "multi"]              # a set; written out in this order whatever the order in areas.yaml
 MAX_KNOWN_FOR = 40                         # one name, short enough for a line of its own
 STEP = 10                                  # slider stops inside a group that is ranked one by one
 
@@ -79,6 +80,15 @@ def check_areas(areas, errors):
             err("`styles` must be a non-empty list")
         if "includes" in a and not is_list_of_strings(a["includes"]):
             err("`includes` must be a non-empty list of names")
+        has_routes = isinstance(a.get("types"), list) and "route" in a["types"]
+        if "pitches" in a:
+            p = a["pitches"]
+            if not has_routes:
+                err("`pitches` is only for areas with routes")
+            elif not (is_list_of_strings(p) and set(p) <= set(PITCHES) and len(set(p)) == len(p)):
+                err(f"`pitches` must be a non-empty set from {PITCHES}, each at most once")
+        elif has_routes:
+            err("missing `pitches`")
         k = a.get("known_for")
         if k is not None:
             if not (isinstance(k, str) and k.strip()):
@@ -160,6 +170,7 @@ def join(by_name, ranked_groups):
                 else {"rank_min": g["lo"], "rank_max": g["hi"], "rank_label": label}
             areas.append({"name": n, "includes": a.get("includes", []), "known_for": a.get("known_for"), "state": a["state"],
                           "tier": g["tier"], **rank,
+                          "pitches": [p for p in PITCHES if p in a.get("pitches", [])],
                           **{k: a[k] for k in ("lat", "lon", "types", "rock", "styles", "season", "description", "source")}})
     return {"stops": stops, "groups": groups, "areas": areas}
 
