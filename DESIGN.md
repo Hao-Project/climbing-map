@@ -4,7 +4,7 @@ A map of the important rock climbing areas in the lower 48 US states, made in tw
 
 Status: design agreed, the area list and ranking drafted, and the data build working (`make data`); no map code yet. Decisions below were made with the owner on 2026-12-11; anything marked *default* is a reasonable starting choice that can change without asking.
 
-This file covers how the map is built. How its content is chosen (which areas are on the list, how they rank, what counts as one area, and `known_for`) is in `methodology/`.
+This file covers how the map is built. How its content is chosen (which areas are on the list, how they rank, what counts as one area, `known_for` and `pitches`) is in `methodology/`.
 
 ## Decisions
 
@@ -16,7 +16,7 @@ This file covers how the map is built. How its content is chosen (which areas ar
 | Marker shape | Shape = climbing type: ▲ routes, ● bouldering, ▲ with a dot inside = famous for both |
 | Marker colour | Colour = primary rock type, with a legend |
 | On the map | Name, plus climbing style (sport, trad, etc.) as a small label under it. An entry that merges neighbouring crags also shows them as a callout under the name ("Tennessee Wall · Foster Falls" under "Chattanooga") |
-| Side panel (web) | Click an area: panel shows name, rock, styles, season, known for, description |
+| Side panel (web) | Click an area: panel shows name, rock, styles, pitches (*default*), season, known for, description |
 | Known for | An optional one-name field: the formation, wall or route most climbers would name first (Castleton Tower for Castle Valley). Shown in the side panel, the poster side list and the table page; not on the map labels, which already carry the name, style and `includes` callout |
 | Side list (poster) | Markers are numbered; a column beside the map lists each area with season, known for, and a one-line description |
 | Renderer | One renderer for both: D3, drawing SVG. The poster is a print layout of the same code, exported to vector PDF (and PNG) with Playwright |
@@ -59,6 +59,7 @@ One entry per area, sorted by state, then name. No tier or rank here.
   types: [boulder]                 # marker shape; [boulder, route] => combined icon
   rock: [granite, volcanic]        # first entry is the primary rock => marker colour
   styles: [bouldering]
+  pitches: [single, multi]         # areas with routes only (so not Bishop): a set of single and multi
   season: Oct–Apr
   description: Granite highballs in the Buttermilks and volcanic tuff boulders in the Happy and Sad canyons.
   known_for: The Buttermilks       # optional: the one part most climbers would name first
@@ -100,6 +101,7 @@ To change the ranking, move a name. Moving an area between ranges means moving a
 - `types` is a non-empty subset of `{boulder, route}`.
 - `rock[0]` is one of the colour keys below.
 - `includes`, where present, is a non-empty list of names.
+- `pitches` is a non-empty set from `{single, multi}`. An area whose `types` include `route` must have it; a bouldering-only area must not. Order in `areas.yaml` doesn't matter; the build writes `single` before `multi`.
 - `known_for`, where present, is one name of at most 40 characters, not the area's own name and not one of its `includes`.
 - `description` no longer than 160 characters, so it fits the poster side list.
 - Every entry has a `source`, and no fields other than the ones above.
@@ -148,7 +150,7 @@ Updating the map = edit `data/areas.yaml` or `data/ranking.yaml`, run `make all`
 ```
 data/areas.yaml          source of truth: what each area is
 data/ranking.yaml        source of truth: tiers and ranks
-methodology/             how the content is chosen: ranking.md, merge-or-split.md, known-for.md
+methodology/             how the content is chosen: ranking.md, merge-or-split.md, known-for.md, pitches.md
 src/render/              shared D3 renderer (map, markers, themes)
 src/web/                 web page shell: switcher, slider, side panel
 src/poster/              poster page shell: title, legend, numbered side list

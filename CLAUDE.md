@@ -9,6 +9,6 @@ Read `DESIGN.md` before changing anything: it holds the decisions agreed with th
 - After editing either file, run `make data`. It checks both and rebuilds `build/ranked-areas.json` and the table page `dist/ranked-areas.html`.
 - Check coordinates against each area's `source` link, never from memory alone.
 - Look up coordinates only for areas newly added to `areas.yaml`, with `python3 scripts/openbeta.py search`; leave existing areas' coordinates as they are.
-- `methodology/` explains how the content is chosen: `ranking.md` (tiers and ranks), `merge-or-split.md` (which crags share one entry, and its name) and `known-for.md` (the `known_for` field). Read the matching file before changing that part of the data.
+- `methodology/` explains how the content is chosen: `ranking.md` (tiers and ranks), `merge-or-split.md` (which crags share one entry, and its name), `known-for.md` (the `known_for` field) and `pitches.md` (the `pitches` field). Read the matching file before changing that part of the data.
 - Keep those files in step with the data: `ranking.md` whenever `ranking.yaml` changes, `merge-or-split.md` whenever entries are merged or split, and the count of names in `known-for.md` whenever a `known_for` is added or removed.
 - Generated files go in `build/` and `dist/`, which are gitignored.
