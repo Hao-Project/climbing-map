@@ -79,7 +79,7 @@ const COLUMNS = [
   {key: "types",  label: "Type",   sort: a => a.types.slice().sort().join(" ")},
   {key: "rock",   label: "Rock",   sort: a => a.rock[0]},
   {key: "styles", label: "Styles", sort: a => a.styles.join(" ")},
-  {key: "pitches", label: "Pitches", sort: a => ({"": 0, "single": 1, "single multi": 2, "multi": 3})[a.pitches.join(" ")]},
+  {key: "pitches", label: "Pitches", sort: a => ({"single": 1, "single multi": 2, "multi": 3, "": 4})[a.pitches.join(" ")]},
   {key: "season", label: "Season", sort: a => a.season},
   {key: "desc",   label: "Description"},
   {key: "source", label: "Source"},

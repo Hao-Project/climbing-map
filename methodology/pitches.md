@@ -10,8 +10,6 @@ Agreed with the owner on 2026-12-12 and 2026-12-13. `pitches` is a set of `singl
 - **`single` only** when an area has some multi-pitch it isn't known for. Uncertain cases default to `single` (Joshua Tree, Enchanted Rock, Vedauwoo and others).
 - **Left out** for bouldering-only areas.
 
-Of the 85 areas with routes, 50 are `[single]`, 18 `[multi]` and 17 `[single, multi]`.
-
 ## Sources and checking
 
 **Where the current values come from.** They were drafted from general knowledge of each area and reviewed by the owner. None has yet been checked against a source page. Until one is, treat each value as a draft.
