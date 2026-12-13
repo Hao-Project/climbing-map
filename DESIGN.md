@@ -2,7 +2,7 @@
 
 A map of the important rock climbing areas in the lower 48 US states, made in two forms (an interactive web page and a printable poster) from two hand-edited data files: one for the areas, one for their ranking. The point of the code is that the map can be rebuilt and updated by editing data and running one command.
 
-Status: design agreed, the area list and ranking drafted, and the data build working (`make data`); no map code yet. Decisions below were made with the owner on 2026-12-11; anything marked *default* is a reasonable starting choice that can change without asking.
+Status: design agreed, the area list and ranking drafted, and the data build working (`make data`). The map is being built in small steps (see "Build order" below); step 1, the base map, is done. Decisions below were made with the owner on 2026-12-11 and 2026-12-13; anything marked *default* is a reasonable starting choice that can change without asking.
 
 This file covers how the map is built. How its content is chosen (which areas are on the list, how they rank, what counts as one area, `known_for` and `pitches`) is in `methodology/`.
 
@@ -21,6 +21,7 @@ This file covers how the map is built. How its content is chosen (which areas ar
 | Side list (poster) | Markers are numbered; a column beside the map lists each area with season, known for, and a one-line description |
 | Renderer | One renderer for both: D3, drawing SVG. The poster is a print layout of the same code, exported to vector PDF (and PNG) with Playwright |
 | Extent | Lower 48 only. Projection: Albers equal-area conic (`d3.geoAlbers`), *default* |
+| Crowded markers | At the MacBook size 28 pairs of the 100 markers overlap (2 pairs in the top 20). The shared renderer moves overlapping markers apart and draws a thin leader line to the true point, on the web page and the poster alike. The web page can also pan and zoom, and the markers are spread again at each zoom level. If the Front Range cluster looks tangled, it gets a small inset map instead |
 | Table page | `dist/ranked-areas.html`: the areas in ranked order as a table to read, sort and filter. A standalone page for now; it may become a "List" view in the map page or one page of a site (not decided) |
 | Hosting | Private GitHub repo. The built web page is published as a private Claude artifact the owner can choose to share |
 | Primary display | The web page on a MacBook Pro screen, in a browser window. Optimise for this first; other sizes must work but come second |
@@ -35,13 +36,13 @@ So the web page **cannot use tiled base maps** (OpenStreetMap, OpenTopoMap, Stam
 
 - Download public-domain geodata once, at build time, and ship it with the page as the artifact's own files.
 - Draw the base map ourselves with D3: state outlines from TopoJSON; for the topo style, a shaded-relief raster clipped and projected to the lower 48, shipped as a PNG/WebP file.
-- Load D3 and topojson-client from cdnjs, pinned to exact versions.
+- Ship D3 and topojson-client with the page as its own files, pinned to exact versions and checked against their npm checksums. (The first plan loaded them from cdnjs; the owner agreed on 2026-12-13 to ship them instead, so the web page and the poster use the same files, the page works offline, and the build container, which cannot reach cdnjs, can test it.)
 
 This is also why the poster can share the renderer: nothing depends on a live map service.
 
-Candidate data sources (*default*, check licences when adding):
-- State outlines: `us-atlas` (US Census cartographic boundaries, packaged as TopoJSON) or Natural Earth admin-1.
-- Relief: Natural Earth shaded relief or a USGS/SRTM-derived hillshade, reprojected to Albers and cropped.
+Data sources:
+- State outlines: `us-atlas` 3.0.1, `states-10m.json`: the US Census Bureau's 2017 cartographic state boundaries as TopoJSON, not projected. `make geo` keeps the 48 states and DC. Credited in the page's panel.
+- Relief (*default*, for the topo theme, not built yet): a hillshade computed from AWS Terrain Tiles (USGS 3DEP and SRTM in the US, public domain; the credit line in the Tilezen attribution guide is required), reprojected to Albers and cropped. Natural Earth shaded relief is the alternative, but its host is not reachable from the build container.
 
 ## Data: `data/areas.yaml` and `data/ranking.yaml`
 
@@ -139,12 +140,31 @@ make poster STYLE=vintage TOP=50 SIZE=macbook   # export dist/poster-vintage-top
 make all                       # everything, all three styles
 ```
 
-Only `make data` exists so far. It writes two generated files:
+`make data`, `make geo` and `make web` exist so far.
+
+`make geo` (`scripts/geo.py`, standard library only) downloads `us-atlas`, `d3` and `topojson-client` from the npm registry once, checks each against the checksum pinned in the script, and caches the downloads in `build/geo/cache/`. It writes `build/geo/lower48.json` (the 49 outlines, with arcs no outline uses dropped) and `build/lib/` (the two libraries and the three licences).
+
+`make web` (`scripts/build_web.py`) runs `make geo`, then builds `dist/web/` from `src/web/`, `src/render/` and `build/`. Data goes into the page as scripts (`data/geo.js` sets `window.GEO`) rather than JSON to fetch, so `dist/web/index.html` also works opened straight from disk.
+
+`make data` writes two generated files:
 
 - `build/ranked-areas.json`: every area with its tier and rank, in ranking order, plus the slider stops. This is the one file the map code reads. A rank is stored as `rank_min`, `rank_max` and a label ("7", "41–50"), so the map code never parses a range.
 - `dist/ranked-areas.html`: the table page, a single self-contained file to open in a browser.
 
 Updating the map = edit `data/areas.yaml` or `data/ranking.yaml`, run `make all`, republish the web page.
+
+### Build order
+
+The web page in the clean minimal theme comes first, in small steps, each checked in a browser before the next:
+
+1. Base map: geodata, the shared renderer's base layers, the page layout fitted to the window. *Done.*
+2. The areas at their coordinates: markers by type and rock, and the legend.
+3. Crowded markers: spread with leader lines, then pan and zoom.
+4. Labels: name, style line, `includes` callout, hidden on collision and shown on hover.
+5. Controls: the stepped slider, tier checkboxes, the side panel on click (bottom sheet on a phone).
+6. Check at the MacBook sizes and on a phone, then publish as a private artifact.
+
+Then the topo and vintage themes (with the relief layer), then the poster.
 
 ## Layout (*default*)
 
@@ -152,11 +172,11 @@ Updating the map = edit `data/areas.yaml` or `data/ranking.yaml`, run `make all`
 data/areas.yaml          source of truth: what each area is
 data/ranking.yaml        source of truth: tiers and ranks
 methodology/             how the content is chosen: ranking.md, merge-or-split.md, known-for.md, pitches.md
-src/render/              shared D3 renderer (map, markers, themes)
-src/web/                 web page shell: switcher, slider, side panel
+src/render/              shared D3 renderer: map.js (projection, layers), themes.js
+src/web/                 web page shell: index.html, style.css, app.js (later: switcher, slider, side panel)
 src/poster/              poster page shell: title, legend, numbered side list
 src/table/               template for the table page
-scripts/                 build_data.py (check and join the data), openbeta.py (coordinates); later: fetch geodata, export poster (Playwright)
+scripts/                 build_data.py (check and join the data), openbeta.py (coordinates), geo.py (fetch geodata and libraries), build_web.py (assemble dist/web/); later: export poster (Playwright)
 build/                   generated, gitignored
 dist/                    outputs, gitignored
 ```
@@ -173,6 +193,7 @@ Each theme is one object (colours, fonts, relief on/off, marker stroke) read by 
 
 Web page:
 - Style switcher (three themes). Remember the last choice in `localStorage`, guarded by try/catch.
+- The map keeps its theme's own colours whatever the viewer's light or dark setting; the top bar and side panel follow that setting (*default*).
 - "Show top N" slider, plus tier checkboxes. The slider is stepped: it stops at 10, at 20, and at the end of each range (30, 40, 50, 75, all), so a range is shown whole or not at all. The stops come from `build/ranked-areas.json`, not from the map code.
 - Labels thin out when markers collide; a hidden label still shows on hover. The `includes` callout is part of the label and hides with it.
 - Click a marker: side panel (on a phone, a bottom sheet) with the details.

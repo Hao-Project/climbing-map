@@ -13,3 +13,4 @@ Read `DESIGN.md` before changing anything: it holds the decisions agreed with th
 - Keep those files in step with the data: `ranking.md` whenever `ranking.yaml` changes, `merge-or-split.md` whenever entries are merged or split, the count of names in `known-for.md` whenever a `known_for` is added or removed, and the checked count in `pitches.md` whenever a `pitches` value is checked against a source.
 - New rules for choosing content go in `methodology/`, one file per topic with the rules first and the decisions below. Keep DESIGN.md to the build, the schema and the checks.
 - Generated files go in `build/` and `dist/`, which are gitignored.
+- `make web` builds the map page in `dist/web/` (open `dist/web/index.html`). Code shared by the web page and the poster goes in `src/render/` and must not depend on the web page's controls or layout.
