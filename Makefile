@@ -14,7 +14,7 @@ geo:
 	python3 scripts/geo.py
 
 # Build the web page in dist/web/; open dist/web/index.html in a browser.
-web: geo
+web: geo data
 	python3 scripts/build_web.py
 
 # A project-local Python environment, made on first use and again when requirements.txt changes.

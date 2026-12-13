@@ -33,6 +33,12 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 }
 .hint { margin: 0; color: var(--muted); }
 .credit { margin: auto 0 0; font-size: 13px; color: var(--muted); }
+.legend { margin-top: auto; }
+.legend h2 { margin: 12px 0 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.legend ul { margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.legend li { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
+.legend svg { flex: none; }
+.legend + .credit { margin-top: 8px; }
 .error { margin: 0; color: light-dark(#a3261b, #f08a7e); }
 
 /* Narrow windows and phones: the map takes the full width, the panel goes below it.

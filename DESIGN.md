@@ -2,7 +2,7 @@
 
 A map of the important rock climbing areas in the lower 48 US states, made in two forms (an interactive web page and a printable poster) from two hand-edited data files: one for the areas, one for their ranking. The point of the code is that the map can be rebuilt and updated by editing data and running one command.
 
-Status: design agreed, the area list and ranking drafted, and the data build working (`make data`). The map is being built in small steps (see "Build order" below); step 1, the base map, is done. Decisions below were made with the owner on 2026-12-11 and 2026-12-13; anything marked *default* is a reasonable starting choice that can change without asking.
+Status: design agreed, the area list and ranking drafted, and the data build working (`make data`). The map is being built in small steps (see "Build order" below); steps 1 and 2 (the base map, and the areas as markers with a legend) are done. Decisions below were made with the owner on 2026-12-11 and 2026-12-13; anything marked *default* is a reasonable starting choice that can change without asking.
 
 This file covers how the map is built. How its content is chosen (which areas are on the list, how they rank, what counts as one area, `known_for` and `pitches`) is in `methodology/`.
 
@@ -14,7 +14,7 @@ This file covers how the map is built. How its content is chosen (which areas ar
 | Styles | Three themes, all built: **topo**, **clean minimal**, **vintage**. Web has a style switcher; poster takes `STYLE=` |
 | How many areas | Each area has a tier and a rank, set in `data/ranking.yaml`. The top 20 are ranked one by one; the rest are in ranges (21–30, 31–40, ...) with no order inside a range. Web: a stepped "show top N" slider that stops at the end of each range, plus tier filter. Poster: `TOP=`, one of the same stops |
 | Marker shape | Shape = climbing type: ▲ routes, ● bouldering, ▲ with a dot inside = famous for both |
-| Marker colour | Colour = primary rock type, with a legend |
+| Marker colour | Colour = primary rock type (`rock[0]`), with a legend. The eight rock keys are shown as six colours (*default*, 2026-12-13, for the owner to confirm): quartzite shares metamorphic's colour (it is a metamorphic rock), and conglomerate shares the grey of `other`. On a map any two markers can sit side by side, so every pair of colours must stay apart; checked with the dataviz palette validator against the land colour, no set of seven or eight marker colours does for colour-blind readers (protan and deutan simulation), and six do. The grouping is display only: the data keeps all eight keys |
 | On the map | Name, plus climbing style (sport, trad, etc.) as a small label under it. An entry that merges neighbouring crags also shows them as a callout under the name ("Tennessee Wall · Foster Falls" under "Chattanooga") |
 | Side panel (web) | Click an area: panel shows name, rock, styles, pitches (*default*), season, known for, description |
 | Known for | An optional one-name field: the formation, wall or route most climbers would name first (Castleton Tower for Castle Valley). Shown in the side panel, the poster side list and the table page; not on the map labels, which already carry the name, style and `includes` callout |
@@ -112,7 +112,7 @@ To change the ranking, move a name. Moving an area between ranges means moving a
 - Groups run from rank 1 with no gaps or overlaps; each holds exactly as many areas as its `ranks` span.
 - `tier` in `{1, 2, 3}` and never decreasing down the file (no tier-2 area ranked above a tier-1 area).
 
-Rock colour keys (*default*; final colours are set per theme): `granite`, `sandstone`, `limestone`, `quartzite`, `volcanic` (tuff, basalt, rhyolite), `metamorphic` (gneiss, schist), `conglomerate`, `other`.
+Rock colour keys (*default*; final colours are set per theme): `granite`, `sandstone`, `limestone`, `quartzite`, `volcanic` (tuff, basalt, rhyolite), `metamorphic` (gneiss, schist), `conglomerate`, `other`. The map draws them in six colour groups (see Marker colour above); `ROCK_GROUPS` in `src/render/symbols.js` sets the groups and each theme's `rock` sets their colours.
 
 ### Selecting the areas
 
@@ -144,7 +144,7 @@ make all                       # everything, all three styles
 
 `make geo` (`scripts/geo.py`, standard library only) downloads `us-atlas`, `d3` and `topojson-client` from the npm registry once, checks each against the checksum pinned in the script, and caches the downloads in `build/geo/cache/`. It writes `build/geo/lower48.json` (the 49 outlines, with arcs no outline uses dropped) and `build/lib/` (the two libraries and the three licences).
 
-`make web` (`scripts/build_web.py`) runs `make geo`, then builds `dist/web/` from `src/web/`, `src/render/` and `build/`. Data goes into the page as scripts (`data/geo.js` sets `window.GEO`) rather than JSON to fetch, so `dist/web/index.html` also works opened straight from disk.
+`make web` (`scripts/build_web.py`) runs `make geo` and `make data`, then builds `dist/web/` from `src/web/`, `src/render/` and `build/`. Data goes into the page as scripts (`data/geo.js` sets `window.GEO`, `data/areas.js` sets `window.AREAS` from `build/ranked-areas.json`) rather than JSON to fetch, so `dist/web/index.html` also works opened straight from disk.
 
 `make data` writes two generated files:
 
@@ -158,7 +158,7 @@ Updating the map = edit `data/areas.yaml` or `data/ranking.yaml`, run `make all`
 The web page in the clean minimal theme comes first, in small steps, each checked in a browser before the next:
 
 1. Base map: geodata, the shared renderer's base layers, the page layout fitted to the window. *Done.*
-2. The areas at their coordinates: markers by type and rock, and the legend.
+2. The areas at their coordinates: markers by type and rock, and the legend. *Done.* Markers scale with the map's width (60–130% of their size at a map 1,100 px wide), and higher ranks are drawn on top.
 3. Crowded markers: spread with leader lines, then pan and zoom.
 4. Labels: name, style line, `includes` callout, hidden on collision and shown on hover.
 5. Controls: the stepped slider, tier checkboxes, the side panel on click (bottom sheet on a phone).
@@ -172,8 +172,8 @@ Then the topo and vintage themes (with the relief layer), then the poster.
 data/areas.yaml          source of truth: what each area is
 data/ranking.yaml        source of truth: tiers and ranks
 methodology/             how the content is chosen: ranking.md, merge-or-split.md, known-for.md, pitches.md
-src/render/              shared D3 renderer: map.js (projection, layers), themes.js
-src/web/                 web page shell: index.html, style.css, app.js (later: switcher, slider, side panel)
+src/render/              shared D3 renderer: map.js (projection, layers, markers), symbols.js (marker shapes, rock groups), themes.js
+src/web/                 web page shell: index.html, style.css, app.js (legend; later: switcher, slider, side panel)
 src/poster/              poster page shell: title, legend, numbered side list
 src/table/               template for the table page
 scripts/                 build_data.py (check and join the data), openbeta.py (coordinates), geo.py (fetch geodata and libraries), build_web.py (assemble dist/web/); later: export poster (Playwright)

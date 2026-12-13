@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rock climbing areas of the lower 48</title>
-<meta name="claude:search" content="A map of the lower 48 US states, drawn in an equal-area projection with light grey land and white state lines. It is the base for a map of important rock climbing areas, with a side panel for area details.">
+<meta name="claude:search" content="A map of 100 important rock climbing areas in the lower 48 US states. Each area is a marker shaped by climbing type (routes, bouldering or both) and coloured by rock type, on light grey state outlines, with a legend in a side panel. Hover over a marker to see its name and rank; like an atlas or guidebook overview map.">
 <!-- Shell of the web page. scripts/build_web.py copies it to dist/web/; edit this file, not the output. -->
 <link rel="stylesheet" href="style.css">
 </head>
@@ -14,17 +14,25 @@
 </header>
 <main>
   <div class="map" id="map">
-    <svg id="map-svg" role="img" aria-label="Map of the lower 48 US states"></svg>
+    <svg id="map-svg" role="img" aria-label="Map of rock climbing areas in the lower 48 US states"></svg>
   </div>
   <aside class="panel" id="panel" aria-label="Area details">
-    <p class="hint" id="hint">Click an area on the map to see its details here.</p>
-    <p class="credit">State outlines: US Census Bureau cartographic boundaries, 2017, via us-atlas.</p>
+    <p class="hint" id="hint">Hover over a marker to see the area's name and rank.</p>
+    <section class="legend" aria-label="Legend">
+      <h2>Climbing</h2>
+      <ul id="legend-type"></ul>
+      <h2>Rock</h2>
+      <ul id="legend-rock"></ul>
+    </section>
+    <p class="credit">State outlines: US Census Bureau cartographic boundaries, 2017, via us-atlas. Area locations: OpenBeta.</p>
   </aside>
 </main>
 <script src="lib/d3.min.js"></script>
 <script src="lib/topojson-client.min.js"></script>
 <script src="data/geo.js"></script>
+<script src="data/areas.js"></script>
 <script src="render/themes.js"></script>
+<script src="render/symbols.js"></script>
 <script src="render/map.js"></script>
 <script src="app.js"></script>
 </body>
