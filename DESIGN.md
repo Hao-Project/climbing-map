@@ -4,7 +4,7 @@ A map of the important rock climbing areas in the lower 48 US states, made in tw
 
 Status: design agreed, the area list and ranking drafted, and the data build working (`make data`). The map is being built in small steps (see "Build order" below); steps 1 and 2 (the base map, and the areas as markers with a legend) are done. Decisions below were made with the owner on 2026-12-11 and 2026-12-13; anything marked *default* is a reasonable starting choice that can change without asking.
 
-This file covers how the map is built. How its content is chosen (which areas are on the list, how they rank, what counts as one area, `known_for` and `pitches`) is in `methodology/`.
+This file covers how the map is built. How its content is chosen (which areas are on the list, how they rank, what counts as one area, `known_for`, `pitches` and which rock comes first) is in `methodology/`.
 
 ## Decisions
 
@@ -22,7 +22,7 @@ This file covers how the map is built. How its content is chosen (which areas ar
 | Renderer | One renderer for both: D3, drawing SVG. The poster is a print layout of the same code, exported to vector PDF (and PNG) with Playwright |
 | Extent | Lower 48 only. Projection: Albers equal-area conic (`d3.geoAlbers`), *default* |
 | Crowded markers | At the MacBook size 28 pairs of the 100 markers overlap (2 pairs in the top 20). The shared renderer moves overlapping markers apart and draws a thin leader line to the true point, on the web page and the poster alike. The web page can also pan and zoom, and the markers are spread again at each zoom level. If the Front Range cluster looks tangled, it gets a small inset map instead |
-| Table page | `dist/ranked-areas.html`: the areas in ranked order as a table to read, sort and filter. A standalone page for now; it may become a "List" view in the map page or one page of a site (not decided) |
+| Table page | `dist/ranked-areas.html`: the areas in ranked order as a table to read, sort and filter. A standalone page for now; it may become a "List" view in the map page or one page of a site (not decided). Open: a CSV export of the table, deferred by the owner on 2026-12-11 |
 | Hosting | Private GitHub repo. The built web page is published as a private Claude artifact the owner can choose to share |
 | Primary display | The web page on a MacBook Pro screen, in a browser window. Optimise for this first; other sizes must work but come second |
 | Size | Never hard-coded. The web layout fits whatever viewport it gets; the poster export takes its size as a parameter |
@@ -183,7 +183,7 @@ Then the topo and vintage themes (with the relief layer), then the poster.
 ```
 data/areas.yaml          source of truth: what each area is
 data/ranking.yaml        source of truth: tiers and ranks
-methodology/             how the content is chosen: ranking.md, merge-or-split.md, known-for.md, pitches.md
+methodology/             how the content is chosen: ranking.md, merge-or-split.md, known-for.md, pitches.md, rock.md
 src/render/              shared D3 renderer: map.js (projection, layers, markers), symbols.js (marker shapes, rock groups), themes.js
 src/web/                 web page shell: index.html, style.css, app.js (legend; later: switcher, slider, side panel)
 src/poster/              poster page shell: title, legend, numbered side list
