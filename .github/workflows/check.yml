@@ -1,0 +1,26 @@
+# Runs `make check` on every pull request and on pushes to main: it checks data/areas.yaml and
+# data/ranking.yaml, rebuilds the table page, and checks methodology/ is in step with the data.
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: make check

@@ -114,6 +114,17 @@ To change the ranking, move a name. Moving an area between ranges means moving a
 
 Rock colour keys (*default*; final colours are set per theme): `granite`, `sandstone`, `limestone`, `quartzite`, `volcanic` (tuff, basalt, rhyolite), `metamorphic` (gneiss, schist), `conglomerate`, `other`. The map draws them in six colour groups (see Marker colour above); `ROCK_GROUPS` in `src/render/symbols.js` sets the groups and each theme's `rock` sets their colours.
 
+### Rules `make check` adds
+
+`make check` runs `make data`, then checks that the notes in `methodology/` still match the data (`scripts/check_methodology.py`). It writes nothing; it lists every mismatch and fails:
+
+- `ranking.md` has a section for each group in `ranking.yaml`, headed with its ranks ("Ranks 21–30: ...", "Tier 1: iconic (ranks 1–20)") and under the right "## Tier N" heading. Its table lists exactly that group's areas, and for a group ranked one by one, at the same ranks.
+- `merge-or-split.md`: the "Merged entries" table has one row for each area with `includes`, listing the same crags; every name under "Kept separate on purpose" is in `areas.yaml`.
+- `known-for.md`: "N of the M areas have one" matches the areas with a `known_for` and the total.
+- `pitches.md`: in "Checked against a source: N of M", M is the number of areas with `pitches` and N is no more than M. Which areas were checked isn't recorded in the data, so N itself can't be checked.
+
+Prose in these files (the reasons given for a placement, a merge or a pick) isn't checked; that stays a job for review.
+
 ### Selecting the areas
 
 The list holds 100 areas, so the slider has range from 10 to all of them.
@@ -134,13 +145,14 @@ Coordinates: one point per area, at the main climbing (not the nearest town). Ch
 
 ```
 make data                      # check areas.yaml and ranking.yaml; write build/ranked-areas.json and dist/ranked-areas.html
+make check                     # make data, then check methodology/ matches the data
 make geo                       # download and prepare geodata (once; cached in build/geo/)
 make web                       # build dist/web/ (index.html + data + geo files)
 make poster STYLE=vintage TOP=50 SIZE=macbook   # export dist/poster-vintage-top50-macbook.pdf and .png
 make all                       # everything, all three styles
 ```
 
-`make data`, `make geo` and `make web` exist so far.
+`make data`, `make check`, `make geo` and `make web` exist so far. A GitHub Actions workflow (`.github/workflows/check.yml`) runs `make check` on every pull request and on pushes to `main`.
 
 `make geo` (`scripts/geo.py`, standard library only) downloads `us-atlas`, `d3` and `topojson-client` from the npm registry once, checks each against the checksum pinned in the script, and caches the downloads in `build/geo/cache/`. It writes `build/geo/lower48.json` (the 49 outlines, with arcs no outline uses dropped) and `build/lib/` (the two libraries and the three licences).
 
@@ -176,7 +188,7 @@ src/render/              shared D3 renderer: map.js (projection, layers, markers
 src/web/                 web page shell: index.html, style.css, app.js (legend; later: switcher, slider, side panel)
 src/poster/              poster page shell: title, legend, numbered side list
 src/table/               template for the table page
-scripts/                 build_data.py (check and join the data), openbeta.py (coordinates), geo.py (fetch geodata and libraries), build_web.py (assemble dist/web/); later: export poster (Playwright)
+scripts/                 build_data.py (check and join the data), check_methodology.py (methodology/ in step), openbeta.py (coordinates), geo.py (fetch geodata and libraries), build_web.py (assemble dist/web/); later: export poster (Playwright)
 build/                   generated, gitignored
 dist/                    outputs, gitignored
 ```
