@@ -2,7 +2,7 @@
 
 A map of the important rock climbing areas in the lower 48 US states, made in two forms (an interactive web page and a printable poster) from two hand-edited data files: one for the areas, one for their ranking. The point of the code is that the map can be rebuilt and updated by editing data and running one command.
 
-Status: design agreed, the area list and ranking drafted, and the data build working (`make data`). The map is being built in small steps (see "Build order" below); steps 1 and 2 (the base map, and the areas as markers with a legend) are done, and so is the "show top N" slider from step 5, built ahead of step 3 at the owner's request so the top lists can be seen on the map. Decisions below were made with the owner on 2026-12-11 and 2026-12-13; anything marked *default* is a reasonable starting choice that can change without asking.
+Status: design agreed, the area list and ranking drafted, and the data build working (`make data`). The map is being built in small steps (see "Build order" below); steps 1 and 2 (the base map, and the areas as markers with a legend) are done, and so are the "show top N" slider from step 5, built ahead of step 3 at the owner's request so the top lists can be seen on the map, and step 3a, which spreads crowded markers apart. Decisions below were made with the owner on 2026-12-11, 2026-12-13 and 2026-12-14; anything marked *default* is a reasonable starting choice that can change without asking.
 
 This file covers how the map is built. How its content is chosen (which areas are on the list, how they rank, what counts as one area, `known_for`, `pitches` and which rock comes first) is in `methodology/`.
 
@@ -21,7 +21,7 @@ This file covers how the map is built. How its content is chosen (which areas ar
 | Side list (poster) | Markers are numbered; a column beside the map lists each area with season, known for, and a one-line description |
 | Renderer | One renderer for both: D3, drawing SVG. The poster is a print layout of the same code, exported to vector PDF (and PNG) with Playwright |
 | Extent | Lower 48 only. Projection: Albers equal-area conic (`d3.geoAlbers`), *default* |
-| Crowded markers | At the MacBook size 28 pairs of the 100 markers overlap (2 pairs in the top 20). The shared renderer moves overlapping markers apart and draws a thin leader line to the true point, on the web page and the poster alike. The web page can also pan and zoom, and the markers are spread again at each zoom level. If the Front Range cluster looks tangled, it gets a small inset map instead |
+| Crowded markers | Left where they are, 25 pairs of the 100 markers overlap at both MacBook sizes (2 pairs in the top 20). The shared renderer (`spread.js`) places markers in rank order: each stays on its true point if that is clear, or else moves to the nearest point clear of every marker ranked above it. So of two overlapping markers the higher-ranked one stays put, showing more areas never moves the ones already shown, and no two markers overlap at any slider stop. A marker moved off its own point gets a thin leader line back to it, ending in a dot. The same code runs on the web page and the poster. The web page will also pan and zoom, with the markers spread again at each zoom level. If the Front Range cluster looks tangled, it gets a small inset map instead |
 | Table page | `dist/ranked-areas.html`: the areas in ranked order as a table to read, sort and filter. A standalone page for now; it may become a "List" view in the map page or one page of a site (not decided). Open: a CSV export of the table, deferred by the owner on 2026-12-11 |
 | Hosting | Private GitHub repo. The built web page is published as a private Claude artifact the owner can choose to share |
 | Primary display | The web page on a MacBook Pro screen, in a browser window. Optimise for this first; other sizes must work but come second |
@@ -171,8 +171,8 @@ The web page in the clean minimal theme comes first, in small steps, each checke
 
 1. Base map: geodata, the shared renderer's base layers, the page layout fitted to the window. *Done.*
 2. The areas at their coordinates: markers by type and rock, and the legend. *Done.* Markers scale with the map's width (60–130% of their size at a map 1,100 px wide), and higher ranks are drawn on top.
-3. Crowded markers: spread with leader lines, then pan and zoom.
-4. Labels: name, style line, `includes` callout, hidden on collision and shown on hover.
+3. Crowded markers: (a) spread with leader lines, *done*; then, after step 4, (b) pan and zoom and (c) a look at the Front Range. The owner moved labels ahead of 3b and 3c on 2026-12-14, so labels are placed on the spread markers from the start, zoom is built for markers and labels together, and the Front Range is judged with its labels showing.
+4. Labels: name, style line, `includes` callout, hidden on collision and shown on hover. Next, after 3a.
 5. Controls: the stepped slider (*done*, built early, before step 3), tier checkboxes, the side panel on click (bottom sheet on a phone).
 6. Check at the MacBook sizes and on a phone, then publish as a private artifact.
 
@@ -184,7 +184,7 @@ Then the topo and vintage themes (with the relief layer), then the poster.
 data/areas.yaml          source of truth: what each area is
 data/ranking.yaml        source of truth: tiers and ranks
 methodology/             how the content is chosen: ranking.md, merge-or-split.md, known-for.md, pitches.md, rock.md
-src/render/              shared D3 renderer: map.js (projection, layers, markers), symbols.js (marker shapes, rock groups), themes.js
+src/render/              shared D3 renderer: map.js (projection, layers, markers, leader lines), spread.js (moves crowded markers apart), symbols.js (marker shapes, rock groups), themes.js
 src/web/                 web page shell: index.html, style.css, app.js (legend, top-N slider; later: switcher, side panel)
 src/poster/              poster page shell: title, legend, numbered side list
 src/table/               template for the table page

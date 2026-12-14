@@ -44,7 +44,18 @@
     if (kind === "both") s.append("circle").attr("r", m.dotRadius * k).attr("fill", m.dot);
   }
 
+  // Radius of the smallest circle about (0, 0) that holds the symbol drawSymbol draws, its ring
+  // included. d3 puts a triangle of area A on its centroid, with its corners 2·√(A / 3√3) away; a
+  // circle of area A has radius √(A / π). The ring doesn't scale with k.
+  function symbolRadius(kind, theme, k = 1) {
+    const m = theme.marker;
+    const r = kind === "boulder"
+      ? Math.sqrt(m.circleArea / Math.PI)
+      : 2 * Math.sqrt(m.triangleArea / (3 * Math.sqrt(3)));
+    return r * k + m.strokeWidth / 2;
+  }
+
   window.ClimbMap = Object.assign(window.ClimbMap || {}, {
-    ROCK_GROUPS, TYPES, kindOf, rockGroup, rockColour, drawSymbol,
+    ROCK_GROUPS, TYPES, kindOf, rockGroup, rockColour, drawSymbol, symbolRadius,
   });
 })();
