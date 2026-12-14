@@ -12,13 +12,31 @@ This is the reasoning behind Flagstaff's `volcanic` in `ranking.md`: most of the
 
 ## The keys
 
-`rock` uses eight keys: `granite`, `sandstone`, `limestone`, `quartzite`, `volcanic`, `metamorphic`, `conglomerate` and `other`. What shaped them:
+`rock` uses eight keys. An area's rock gets its key in three steps:
 
-- **The names climbers use.** The map is for climbers, so a key is the name a climber would give the rock, not a geologist's. `granite` covers granite's close relatives too: Half Dome and Tuolumne's domes are mostly granodiorite, and climbers call them granite.
-- **Families where no single rock has many areas.** `volcanic` covers tuff, basalt and rhyolite (Smith Rock's tuff, Vantage's basalt), and `metamorphic` covers gneiss and schist. None of those rocks has enough areas to need a key of its own.
+1. **Name the rock the climbing is on.** Take it from the area's `source` page or its Mountain Project page. Where those are vague, use a geology source, such as the park's pages or the state geological survey's.
+2. **Find the key that covers that rock** in the table below.
+3. **If no key covers it, use `other`.** If two keys could, it's a call for the owner: list it under "Open calls".
+
+| Key | Covers | For example |
+|---|---|---|
+| `granite` | Granite and its close relatives, such as granodiorite and quartz monzonite | Yosemite Valley, Tuolumne Meadows, Joshua Tree |
+| `sandstone` | Every sandstone, from the hard quartz sandstone of the East to the softer desert sandstone of the West | New River Gorge, Red River Gorge, Indian Creek, Red Rock |
+| `limestone` | Limestone, and dolomite, which climbs much like it | Rifle, Ten Sleep Canyon (dolomite) |
+| `volcanic` | Tuff, basalt, rhyolite and other volcanic rock | Smith Rock (tuff), Vantage (basalt), Devils Tower (phonolite) |
+| `metamorphic` | Gneiss, schist and other layered metamorphic rock | Black Canyon of the Gunnison, Rumney |
+| `quartzite` | Quartzite, a very hard rock of almost pure quartz. Whether it also covers sandstone cemented that hard is open (below) | Devil's Lake; Seneca Rocks and the Gunks for now |
+| `conglomerate` | Pebbles and cobbles set in finer rock | Maple Canyon |
+| `other` | Rock none of the keys covers | Hueco Tanks (syenite) |
+
+### Why these keys
+
+- **The names climbers use.** The map is for climbers, so a key is the name a climber would give the rock, not a geologist's (see granite below).
+- **Families where no single rock has many areas.** `volcanic` and `metamorphic` each gather several rocks. No one of them, tuff or basalt or gneiss, has enough areas to need a key of its own.
 - **Few enough to colour.** Only six marker colours stay distinct for colour-blind readers, so the eight keys already share six colours (DESIGN.md, Marker colour). A finer split couldn't be shown on the map.
 - **Exact in the data where the map lumps.** The side panel and the table page show the key itself, so `quartzite` and `conglomerate` stay their own keys though the map draws them in another group's colour.
-- **`other`** is for rock that fits none of them.
+
+**Why `granite` and not "granite-like".** Much of the rock climbers call granite isn't granite to a geologist: Half Dome and Tuolumne's domes are mostly granodiorite. The key already covers those relatives, so calling it "granite-like" would say what it means more exactly, but wouldn't move a single area. It would mean renaming the key in about 40 entries and in the build, and a legend that says "Granite-like" tells a climber less than "Granite", the word they already use for all these rocks. So the key keeps the climbers' word, and the table says what it covers. A wider name wouldn't settle where the family ends either: Hueco's syenite has little quartz, and is a call whatever the key is named.
 
 **Sandstone stays one key** (owner, 2026-12-13). The hard, nearly pure quartz sandstone of the East (the New River Gorge) climbs very differently from the softer desert sandstone of the West (Indian Creek's Wingate, Zion's Navajo, Red Rock's Aztec), which is weak when wet. But the two kinds sit in different halves of the country, so on the map a separate colour would only repeat the geography, and there is no seventh colour to give it. Some areas, such as Eldorado's hard red sandstone, would also need a call either way. Where the difference matters, the description names the sandstone, as Indian Creek's, Zion's and Red Rock's do.
 
