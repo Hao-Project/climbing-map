@@ -4,13 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rock climbing areas of the lower 48</title>
-<meta name="claude:search" content="A map of 100 important rock climbing areas in the lower 48 US states. Each area is a marker shaped by climbing type (routes, bouldering or both) and coloured by rock type, on light grey state outlines, with a legend in a side panel. Hover over a marker to see its name and rank; like an atlas or guidebook overview map.">
+<meta name="claude:search" content="A map of 100 important rock climbing areas in the lower 48 US states. Each area is a marker shaped by climbing type (routes, bouldering or both) and coloured by rock type, on light grey state outlines, with a legend in a side panel. A stepped slider in the top bar shows only the top 10, 20, 30, 40, 50, 75 or all of them. Hover over a marker to see its name and rank; like an atlas or guidebook overview map.">
 <!-- Shell of the web page. scripts/build_web.py copies it to dist/web/; edit this file, not the output. -->
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="bar">
   <h1>Rock climbing areas of the lower 48</h1>
+  <div class="top-n" id="top-n" hidden>
+    <label for="top-n-range">Show top</label>
+    <div class="top-n-slider">
+      <input type="range" id="top-n-range" min="0" step="1">
+      <div class="top-n-ticks" id="top-n-ticks" aria-hidden="true"></div>
+    </div>
+    <output id="top-n-count" for="top-n-range"></output>
+  </div>
 </header>
 <main>
   <div class="map" id="map">
