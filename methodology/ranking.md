@@ -190,9 +190,8 @@ For the last three places the owner chose quality over coverage, which brought i
 Claude's calls among the thirteen, for the owner to check:
 
 - **The Incredible Hulk** stands in for High Sierra alpine rock. Any choice crowds something: the Hulk is 18 miles from Tuolumne Meadows, and Mount Whitney, the other candidate, is about 10 miles from Alabama Hills.
-- **Flagstaff's primary rock is volcanic**, which sets its marker colour. Most of the climbs in its source are on volcanic rock (Mount Elden, Paradise Forks, the Oak Creek Overlook); The Pit and Priest Draw are limestone. Limestone would also be defensible.
 - **North Shore** is named for the region, though by the naming rule "Palisade Head" has a claim.
-- **Rock types** were not checked against a source, apart from Priest Draw (limestone), Palisade Head (rhyolite) and Blodgett Canyon (granite). The rest are from general knowledge.
+- **Flagstaff's primary rock** is another; it is with the other rock calls in `rock.md`.
 - **Which range each went in.** Five went into 51–75 and eight into 76–100, which fills both ranges to 25 without moving any earlier area.
 
 ## Gaps
