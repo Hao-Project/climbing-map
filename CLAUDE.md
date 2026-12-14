@@ -12,5 +12,6 @@ Read `DESIGN.md` before changing anything: it holds the decisions agreed with th
 - `methodology/` explains how the content is chosen: `ranking.md` (tiers and ranks), `merge-or-split.md` (which crags share one entry, and its name), `known-for.md` (the `known_for` field) and `pitches.md` (the `pitches` field). Read the matching file before changing that part of the data.
 - Keep those files in step with the data: `ranking.md` whenever `ranking.yaml` changes, `merge-or-split.md` whenever entries are merged or split, the count of names in `known-for.md` whenever a `known_for` is added or removed, and the checked count in `pitches.md` whenever a `pitches` value is checked against a source.
 - New rules for choosing content go in `methodology/`, one file per topic with the rules first and the decisions below. Keep DESIGN.md to the build, the schema and the checks.
+- An idea for a field or change that isn't built yet stays on its own branch, in a methodology file that says so. It merges only with the change it describes.
 - Generated files go in `build/` and `dist/`, which are gitignored.
 - `make web` builds the map page in `dist/web/` (open `dist/web/index.html`). Code shared by the web page and the poster goes in `src/render/` and must not depend on the web page's controls or layout.
