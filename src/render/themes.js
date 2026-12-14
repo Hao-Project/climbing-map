@@ -38,6 +38,21 @@
         width: 0.8,
         dotRadius: 1.6,        // at a map about 1,100 px wide, like the markers
       },
+      // Map labels: the name, then the `includes` callout and the style line, smaller. Sizes are px
+      // at a map about 1,100 px wide; they scale with the map less than markers do (85–115%).
+      label: {
+        font: '-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif',
+        nameSize: 12,
+        nameWeight: 600,
+        nameInk: "#2b2b28",
+        subSize: 10,
+        subInk: "#5f5f5a",
+        halo: "#f6f6f4",       // a soft outline in the background colour keeps text readable over state lines
+        haloWidth: 3,
+        haloOpacity: 0.9,
+        gap: 3,                // px between a marker and its label
+        pad: 2,                // px kept clear around each label
+      },
       legendInk: "#6b6b66",    // fill of the shape symbols in the legend, which carry no rock
     },
   };

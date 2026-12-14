@@ -2,7 +2,7 @@
 
 A map of the important rock climbing areas in the lower 48 US states, made in two forms (an interactive web page and a printable poster) from two hand-edited data files: one for the areas, one for their ranking. The point of the code is that the map can be rebuilt and updated by editing data and running one command.
 
-Status: design agreed, the area list and ranking drafted, and the data build working (`make data`). The map is being built in small steps (see "Build order" below); steps 1 and 2 (the base map, and the areas as markers with a legend) are done, and so are the "show top N" slider from step 5, built ahead of step 3 at the owner's request so the top lists can be seen on the map, and step 3a, which spreads crowded markers apart. Decisions below were made with the owner on 2026-12-11, 2026-12-13 and 2026-12-14; anything marked *default* is a reasonable starting choice that can change without asking.
+Status: design agreed, the area list and ranking drafted, and the data build working (`make data`). The map is being built in small steps (see "Build order" below); steps 1 and 2 (the base map, and the areas as markers with a legend) are done, and so are the "show top N" slider from step 5, built ahead of step 3 at the owner's request so the top lists can be seen on the map, step 3a, which spreads crowded markers apart, and step 4, the labels. Decisions below were made with the owner on 2026-12-11, 2026-12-13 and 2026-12-14; anything marked *default* is a reasonable starting choice that can change without asking.
 
 This file covers how the map is built. How its content is chosen (which areas are on the list, how they rank, what counts as one area, `known_for`, `pitches` and which rock comes first) is in `methodology/`.
 
@@ -15,7 +15,7 @@ This file covers how the map is built. How its content is chosen (which areas ar
 | How many areas | Each area has a tier and a rank, set in `data/ranking.yaml`. The top 20 are ranked one by one; the rest are in ranges (21–30, 31–40, ...) with no order inside a range. Web: a stepped "show top N" slider that stops at the end of each range, plus tier filter. Poster: `TOP=`, one of the same stops |
 | Marker shape | Shape = climbing type: ▲ routes, ● bouldering, ▲ with a dot inside = famous for both |
 | Marker colour | Colour = primary rock type (`rock[0]`), with a legend. The eight rock keys are shown as six colours (*default*, 2026-12-13, for the owner to confirm): quartzite shares metamorphic's colour (it is a metamorphic rock), and conglomerate shares the grey of `other`. On a map any two markers can sit side by side, so every pair of colours must stay apart; checked with the dataviz palette validator against the land colour, no set of seven or eight marker colours does for colour-blind readers (protan and deutan simulation), and six do. The grouping is display only: the data keeps all eight keys |
-| On the map | Name, plus climbing style (sport, trad, etc.) as a small label under it. An entry that merges neighbouring crags also shows them as a callout under the name ("Tennessee Wall · Foster Falls" under "Chattanooga") |
+| On the map | Name, plus climbing style (sport, trad, etc.) as a small label under it. An entry that merges neighbouring crags also shows them as a callout under the name ("Tennessee Wall · Foster Falls" under "Chattanooga"). Where the full label has no room, the name shows alone (*default*, 2026-12-14) |
 | Side panel (web) | Click an area: panel shows name, rock, styles, pitches (*default*), season, known for, description |
 | Known for | An optional one-name field: the formation, wall or route most climbers would name first (Castleton Tower for Castle Valley). Shown in the side panel, the poster side list and the table page; not on the map labels, which already carry the name, style and `includes` callout |
 | Side list (poster) | Markers are numbered; a column beside the map lists each area with season, known for, and a one-line description |
@@ -172,7 +172,7 @@ The web page in the clean minimal theme comes first, in small steps, each checke
 1. Base map: geodata, the shared renderer's base layers, the page layout fitted to the window. *Done.*
 2. The areas at their coordinates: markers by type and rock, and the legend. *Done.* Markers scale with the map's width (60–130% of their size at a map 1,100 px wide), and higher ranks are drawn on top.
 3. Crowded markers: (a) spread with leader lines, *done*; then, after step 4, (b) pan and zoom and (c) a look at the Front Range. The owner moved labels ahead of 3b and 3c on 2026-12-14, so labels are placed on the spread markers from the start, zoom is built for markers and labels together, and the Front Range is judged with its labels showing.
-4. Labels: name, style line, `includes` callout, hidden on collision and shown on hover. Next, after 3a.
+4. Labels: name, style line, `includes` callout, hidden on collision and shown on hover. *Done.* Next: 3b and 3c.
 5. Controls: the stepped slider (*done*, built early, before step 3), tier checkboxes, the side panel on click (bottom sheet on a phone).
 6. Check at the MacBook sizes and on a phone, then publish as a private artifact.
 
@@ -184,7 +184,7 @@ Then the topo and vintage themes (with the relief layer), then the poster.
 data/areas.yaml          source of truth: what each area is
 data/ranking.yaml        source of truth: tiers and ranks
 methodology/             how the content is chosen: ranking.md, merge-or-split.md, known-for.md, pitches.md, rock.md
-src/render/              shared D3 renderer: map.js (projection, layers, markers, leader lines), spread.js (moves crowded markers apart), symbols.js (marker shapes, rock groups), themes.js
+src/render/              shared D3 renderer: map.js (projection, layers, markers, leader lines), spread.js (moves crowded markers apart), labels.js (where each label goes), symbols.js (marker shapes, rock groups), themes.js
 src/web/                 web page shell: index.html, style.css, app.js (legend, top-N slider; later: switcher, side panel)
 src/poster/              poster page shell: title, legend, numbered side list
 src/table/               template for the table page
@@ -207,7 +207,7 @@ Web page:
 - Style switcher (three themes). Remember the last choice in `localStorage`, guarded by try/catch.
 - The map keeps its theme's own colours whatever the viewer's light or dark setting; the top bar and side panel follow that setting (*default*).
 - "Show top N" slider, plus tier checkboxes. The slider is stepped: it stops at 10, at 20, and at the end of each range (30, 40, 50, 75, all), so a range is shown whole or not at all. The stops come from `build/ranked-areas.json`, not from the map code. It sits in the top bar, with the stops labelled under it and a count beside it ("20 of 100 areas"), and starts at all (*default*). On a phone it takes a row of its own under the title.
-- Labels thin out when markers collide; a hidden label still shows on hover. The `includes` callout is part of the label and hides with it.
+- Labels thin out when markers collide. They are placed in rank order, each beside its own marker, where it covers no marker, leader line or other label and stays on the map; the spots tried are right, left, below and above, then raised, then slid sideways. With no room for the full label the name shows alone, and with no room for that the label hides. Hovering a marker shows its full label. The `includes` callout is part of the label and hides with it.
 - Click a marker: side panel (on a phone, a bottom sheet) with the details.
 - Legend: the three shapes and the rock colours.
 
@@ -230,4 +230,4 @@ Poster:
 - Print poster size and orientation (deferred; screen display comes first).
 - Poster marker numbers: with ranges they can't simply be ranks. Deferred by the owner.
 - Whether rock colour stays readable in the vintage theme's muted palette (check once built).
-- Label collision approach: simple greedy placement first; change only if it looks bad.
+- Label collision approach: simple greedy placement, built (step 4). At the MacBook sizes every top-10 area and 19–20 of the top 20 get a label, but in crowded clusters some high ranks go without once 75 or all areas show (Bishop, Eldorado Canyon, Rocky Mountain National Park, Zion, and at 1512×860 Yosemite Valley). Look again after pan and zoom (3b) and the Front Range check (3c); if it still looks wrong, options include letting the top 10 always keep a label.
