@@ -6,8 +6,11 @@
 //   map.render(width, height);   // fit the lower 48 to this size and draw; call again on resize
 //   map.setTheme(theme);
 //
-// `geo` is build/geo/lower48.json (TopoJSON with one object, `states`). Needs d3, topojson-client
-// and symbols.js.
+// `geo` is build/geo/lower48.json (TopoJSON with one object, `states`). Needs d3, topojson-client,
+// symbols.js and spread.js.
+//
+// Markers that would overlap are spread apart (spread.js): the higher-ranked one keeps its true
+// point, and a marker moved clear of its own point gets a leader line back to it.
 (function () {
   const BASE_WIDTH = 1100;   // map width (px) at which markers are drawn at the theme's size
 
@@ -31,6 +34,7 @@
     const coastPath = base.append("path").attr("class", "coast").attr("fill", "none");
     // Line widths stay the same at any scale, including when the web page zooms (later).
     base.selectAll("path").attr("vector-effect", "non-scaling-stroke").attr("stroke-linejoin", "round");
+    const leaderLayer = svg.append("g").attr("class", "leaders");
     const markerLayer = svg.append("g").attr("class", "markers");
 
     function setTheme(t) {
@@ -42,9 +46,10 @@
       drawMarkers();
     }
 
-    // Lowest rank drawn first, so where markers overlap the higher-ranked one is on top.
+    // Highest rank first: the order markers are spread in. The sort is stable, so areas in the same
+    // range of ranks keep the data's order.
     function setAreas(list) {
-      areas = list.slice().sort((a, b) => b.rank_min - a.rank_min);
+      areas = list.slice().sort((a, b) => a.rank_min - b.rank_min);
       drawMarkers();
     }
 
@@ -52,17 +57,42 @@
       if (!size) return;
       const [x0, , x1] = path.bounds(land).flat();
       const k = Math.max(0.6, Math.min(1.3, (x1 - x0) / BASE_WIDTH));
-      const placed = areas.map((a) => ({ a, p: projection([a.lon, a.lat]) })).filter((d) => d.p);
+      const shown = areas
+        .map((a) => ({ a, p: projection([a.lon, a.lat]), kind: ClimbMap.kindOf(a.types) }))
+        .filter((d) => d.p);
+      for (const d of shown) d.r = ClimbMap.symbolRadius(d.kind, theme, k);
+      const at = ClimbMap.spread(shown.map((d) => ({ x: d.p[0], y: d.p[1], r: d.r })),
+        { width: size[0], height: size[1], gap: theme.marker.gap });
+      shown.forEach((d, i) => { d.q = at[i]; });
+      const key = (d) => d.a.name;
+      const xy = (pt) => `${pt[0].toFixed(1)},${pt[1].toFixed(1)}`;
+
+      // A leader line only once the marker no longer covers its own true point.
+      const lead = theme.leader;
+      leaderLayer.selectAll("g.leader")
+        .data(shown.filter((d) => Math.hypot(d.q[0] - d.p[0], d.q[1] - d.p[1]) > d.r), key)
+        .join((enter) => {
+          const g = enter.append("g").attr("class", "leader");
+          g.append("path").attr("fill", "none").attr("vector-effect", "non-scaling-stroke");
+          g.append("circle");
+          return g;
+        })
+        .call((g) => g.select("path").attr("d", (d) => `M${xy(d.p)}L${xy(d.q)}`)
+          .attr("stroke", lead.stroke).attr("stroke-width", lead.width))
+        .call((g) => g.select("circle").attr("cx", (d) => d.p[0].toFixed(1)).attr("cy", (d) => d.p[1].toFixed(1))
+          .attr("r", lead.dotRadius * k).attr("fill", lead.stroke));
+
+      // Lowest rank drawn first, so higher ranks stay on top (step 2), though spread markers no longer overlap.
       markerLayer.selectAll("g.marker")
-        .data(placed, (d) => d.a.name)
+        .data(shown.slice().reverse(), key)
         .join((enter) => {
           const g = enter.append("g").attr("class", "marker");
           g.append("title");
           return g;
         })
-        .attr("transform", (d) => `translate(${d.p[0].toFixed(1)},${d.p[1].toFixed(1)})`)
+        .attr("transform", (d) => `translate(${xy(d.q)})`)
         .each(function (d) {
-          ClimbMap.drawSymbol(d3.select(this), ClimbMap.kindOf(d.a.types), ClimbMap.rockColour(d.a, theme), theme, k);
+          ClimbMap.drawSymbol(d3.select(this), d.kind, ClimbMap.rockColour(d.a, theme), theme, k);
         })
         .order()
         .select("title").text((d) => `${d.a.name}, ${d.a.state} · rank ${d.a.rank_label} · ${d.a.rock.join(", ")}`);

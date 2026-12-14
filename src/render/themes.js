@@ -30,6 +30,13 @@
         strokeWidth: 1.2,
         dot: "#ffffff",        // the dot inside the triangle for "routes and bouldering"
         dotRadius: 1.8,
+        gap: 1,                // px kept clear between the rings of markers spread apart
+      },
+      // A marker moved off its true point by spread.js: a thin line back to the point, and a dot on it.
+      leader: {
+        stroke: "#6b6b66",
+        width: 0.8,
+        dotRadius: 1.6,        // at a map about 1,100 px wide, like the markers
       },
       legendInk: "#6b6b66",    // fill of the shape symbols in the legend, which carry no rock
     },
