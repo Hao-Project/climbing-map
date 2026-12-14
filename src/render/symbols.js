@@ -1,0 +1,50 @@
+// Marker symbols and the legend's groups, shared by the map, the web page's legend and the poster.
+//
+// Shape = climbing type: triangle for routes, circle for bouldering, triangle with a dot for both.
+// Colour = the area's primary rock (rock[0]), by rock group. The eight rock keys in areas.yaml are
+// shown as six colours: on a map any two markers can sit side by side, and no set of seven or eight
+// marker colours stays distinguishable for colour-blind readers (DESIGN.md, Marker colour).
+(function () {
+  const ROCK_GROUPS = [
+    { key: "granite", label: "Granite", rocks: ["granite"] },
+    { key: "sandstone", label: "Sandstone", rocks: ["sandstone"] },
+    { key: "volcanic", label: "Volcanic", rocks: ["volcanic"] },
+    { key: "limestone", label: "Limestone", rocks: ["limestone"] },
+    { key: "metamorphic", label: "Metamorphic and quartzite", rocks: ["metamorphic", "quartzite"] },
+    { key: "other", label: "Other", rocks: ["conglomerate", "other"] },
+  ];
+  const GROUP_OF = Object.fromEntries(ROCK_GROUPS.flatMap((g) => g.rocks.map((r) => [r, g.key])));
+
+  const TYPES = [
+    { kind: "route", label: "Routes" },
+    { kind: "boulder", label: "Bouldering" },
+    { kind: "both", label: "Routes and bouldering" },
+  ];
+
+  const kindOf = (types) =>
+    types.includes("route") ? (types.includes("boulder") ? "both" : "route") : "boulder";
+  const rockGroup = (area) => GROUP_OF[area.rock[0]] || "other";
+  const rockColour = (area, theme) => theme.rock[rockGroup(area)];
+
+  // Draw one symbol centred on (0, 0) inside the d3 selection `g`, replacing any drawn before.
+  // `k` scales it with the map (1 at a map about 1,100 px wide).
+  function drawSymbol(g, kind, fill, theme, k = 1) {
+    const m = theme.marker;
+    g.selectAll(".sym").remove();
+    const s = g.append("g").attr("class", "sym");
+    const shape = kind === "boulder" ? d3.symbolCircle : d3.symbolTriangle;
+    const area = (kind === "boulder" ? m.circleArea : m.triangleArea) * k * k;
+    s.append("path")
+      .attr("d", d3.symbol(shape, area)())   // d3 centres the triangle on its centroid
+      .attr("fill", fill)
+      .attr("stroke", m.stroke)
+      .attr("stroke-width", m.strokeWidth)
+      .attr("stroke-linejoin", "round")
+      .attr("vector-effect", "non-scaling-stroke");
+    if (kind === "both") s.append("circle").attr("r", m.dotRadius * k).attr("fill", m.dot);
+  }
+
+  window.ClimbMap = Object.assign(window.ClimbMap || {}, {
+    ROCK_GROUPS, TYPES, kindOf, rockGroup, rockColour, drawSymbol,
+  });
+})();

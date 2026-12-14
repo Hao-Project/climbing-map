@@ -3,11 +3,19 @@
 VENV := .venv
 PY := $(VENV)/bin/python
 
-.PHONY: data
+.PHONY: data geo web
 
 # Check data/areas.yaml and data/ranking.yaml, then write build/ranked-areas.json and dist/ranked-areas.html.
 data: $(VENV)/.installed
 	$(PY) scripts/build_data.py
+
+# Download the pinned geodata and libraries (cached in build/geo/cache/) and write build/geo/ and build/lib/.
+geo:
+	python3 scripts/geo.py
+
+# Build the web page in dist/web/; open dist/web/index.html in a browser.
+web: geo data
+	python3 scripts/build_web.py
 
 # A project-local Python environment, made on first use and again when requirements.txt changes.
 $(VENV)/.installed: requirements.txt
