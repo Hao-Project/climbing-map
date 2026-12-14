@@ -191,7 +191,6 @@ Claude's calls among the thirteen, for the owner to check:
 
 - **The Incredible Hulk** stands in for High Sierra alpine rock. Any choice crowds something: the Hulk is 18 miles from Tuolumne Meadows, and Mount Whitney, the other candidate, is about 10 miles from Alabama Hills.
 - **North Shore** is named for the region, though by the naming rule "Palisade Head" has a claim.
-- **Flagstaff's primary rock** is another; it is with the other rock calls in `rock.md`.
 - **Which range each went in.** Five went into 51–75 and eight into 76–100, which fills both ranges to 25 without moving any earlier area.
 
 ## Gaps
