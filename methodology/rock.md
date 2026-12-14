@@ -20,6 +20,8 @@ This is the reasoning behind Flagstaff's `volcanic` in `ranking.md`: most of the
 - **Exact in the data where the map lumps.** The side panel and the table page show the key itself, so `quartzite` and `conglomerate` stay their own keys though the map draws them in another group's colour.
 - **`other`** is for rock that fits none of them.
 
+**Sandstone stays one key** (owner, 2026-12-13). The hard, nearly pure quartz sandstone of the East (the New River Gorge) climbs very differently from the softer desert sandstone of the West (Indian Creek's Wingate, Zion's Navajo, Red Rock's Aztec), which is weak when wet. But the two kinds sit in different halves of the country, so on the map a separate colour would only repeat the geography, and there is no seventh colour to give it. Some areas, such as Eldorado's hard red sandstone, would also need a call either way. Where the difference matters, the description names the sandstone, as Indian Creek's, Zion's and Red Rock's do.
+
 Two edges are not settled, and both come up in the open calls below: whether `granite` stretches to syenite (Hueco Tanks), and whether `quartzite` means only the metamorphic rock or any hard quartz rock cemented by silica (the Gunks, and Seneca Rocks with it).
 
 ## Open calls
