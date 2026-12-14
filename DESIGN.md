@@ -2,7 +2,7 @@
 
 A map of the important rock climbing areas in the lower 48 US states, made in two forms (an interactive web page and a printable poster) from two hand-edited data files: one for the areas, one for their ranking. The point of the code is that the map can be rebuilt and updated by editing data and running one command.
 
-Status: design agreed, the area list and ranking drafted, and the data build working (`make data`). The map is being built in small steps (see "Build order" below); steps 1 and 2 (the base map, and the areas as markers with a legend) are done. Decisions below were made with the owner on 2026-12-11 and 2026-12-13; anything marked *default* is a reasonable starting choice that can change without asking.
+Status: design agreed, the area list and ranking drafted, and the data build working (`make data`). The map is being built in small steps (see "Build order" below); steps 1 and 2 (the base map, and the areas as markers with a legend) are done, and so is the "show top N" slider from step 5, built ahead of step 3 at the owner's request so the top lists can be seen on the map. Decisions below were made with the owner on 2026-12-11 and 2026-12-13; anything marked *default* is a reasonable starting choice that can change without asking.
 
 This file covers how the map is built. How its content is chosen (which areas are on the list, how they rank, what counts as one area, `known_for`, `pitches` and which rock comes first) is in `methodology/`.
 
@@ -173,7 +173,7 @@ The web page in the clean minimal theme comes first, in small steps, each checke
 2. The areas at their coordinates: markers by type and rock, and the legend. *Done.* Markers scale with the map's width (60–130% of their size at a map 1,100 px wide), and higher ranks are drawn on top.
 3. Crowded markers: spread with leader lines, then pan and zoom.
 4. Labels: name, style line, `includes` callout, hidden on collision and shown on hover.
-5. Controls: the stepped slider, tier checkboxes, the side panel on click (bottom sheet on a phone).
+5. Controls: the stepped slider (*done*, built early, before step 3), tier checkboxes, the side panel on click (bottom sheet on a phone).
 6. Check at the MacBook sizes and on a phone, then publish as a private artifact.
 
 Then the topo and vintage themes (with the relief layer), then the poster.
@@ -185,7 +185,7 @@ data/areas.yaml          source of truth: what each area is
 data/ranking.yaml        source of truth: tiers and ranks
 methodology/             how the content is chosen: ranking.md, merge-or-split.md, known-for.md, pitches.md, rock.md
 src/render/              shared D3 renderer: map.js (projection, layers, markers), symbols.js (marker shapes, rock groups), themes.js
-src/web/                 web page shell: index.html, style.css, app.js (legend; later: switcher, slider, side panel)
+src/web/                 web page shell: index.html, style.css, app.js (legend, top-N slider; later: switcher, side panel)
 src/poster/              poster page shell: title, legend, numbered side list
 src/table/               template for the table page
 scripts/                 build_data.py (check and join the data), check_methodology.py (methodology/ in step), openbeta.py (coordinates), geo.py (fetch geodata and libraries), build_web.py (assemble dist/web/); later: export poster (Playwright)
@@ -206,7 +206,7 @@ Each theme is one object (colours, fonts, relief on/off, marker stroke) read by 
 Web page:
 - Style switcher (three themes). Remember the last choice in `localStorage`, guarded by try/catch.
 - The map keeps its theme's own colours whatever the viewer's light or dark setting; the top bar and side panel follow that setting (*default*).
-- "Show top N" slider, plus tier checkboxes. The slider is stepped: it stops at 10, at 20, and at the end of each range (30, 40, 50, 75, all), so a range is shown whole or not at all. The stops come from `build/ranked-areas.json`, not from the map code.
+- "Show top N" slider, plus tier checkboxes. The slider is stepped: it stops at 10, at 20, and at the end of each range (30, 40, 50, 75, all), so a range is shown whole or not at all. The stops come from `build/ranked-areas.json`, not from the map code. It sits in the top bar, with the stops labelled under it and a count beside it ("20 of 100 areas"), and starts at all (*default*). On a phone it takes a row of its own under the title.
 - Labels thin out when markers collide; a hidden label still shows on hover. The `includes` callout is part of the label and hides with it.
 - Click a marker: side panel (on a phone, a bottom sheet) with the details.
 - Legend: the three shapes and the rock colours.

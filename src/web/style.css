@@ -24,6 +24,43 @@ body {
   padding: 0 16px; border-bottom: 1px solid var(--line);
 }
 h1 { margin: 0; font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* "Show top N" slider. The tick labels sit under the stops: a thumb of width --thumb travels from
+   half its width to the end less half its width, and --p (0 to 1) is a stop's place along it. */
+.top-n { flex: none; margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.top-n[hidden] { display: none; }
+.top-n label { color: var(--muted); white-space: nowrap; }
+.top-n-slider { --thumb: 16px; position: relative; width: 260px; padding-bottom: 13px; }
+.top-n output { min-width: 8.5em; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.top-n-ticks span {
+  position: absolute; top: 15px; left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p));
+  transform: translateX(-50%); font-size: 11px; line-height: 1; color: var(--muted); cursor: pointer;
+}
+.top-n-ticks span.on { color: var(--ink); font-weight: 600; }
+.top-n input {
+  --fill: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p, 1));
+  -webkit-appearance: none; appearance: none; display: block; width: 100%; height: var(--thumb);
+  margin: 0; background: transparent; cursor: pointer;
+}
+.top-n input::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 2px;
+  background: linear-gradient(to right, var(--ink) var(--fill), var(--line) var(--fill));
+}
+.top-n input::-moz-range-track {
+  height: 4px; border-radius: 2px;
+  background: linear-gradient(to right, var(--ink) var(--fill), var(--line) var(--fill));
+}
+.top-n input::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: var(--thumb); height: var(--thumb); margin-top: -6px;
+  border: 2px solid var(--bg); border-radius: 50%; background: var(--ink); box-sizing: border-box;
+}
+.top-n input::-moz-range-thumb {
+  width: var(--thumb); height: var(--thumb); border: 2px solid var(--bg); border-radius: 50%;
+  background: var(--ink); box-sizing: border-box;
+}
+.top-n input:focus { outline: none; }
+.top-n input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px light-dark(#9ec5fe, #3a6fb5); }
+.top-n input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px light-dark(#9ec5fe, #3a6fb5); }
 main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) var(--panel-w); }
 .map { position: relative; min-height: 0; overflow: hidden; background: var(--map-bg, transparent); }
 .map svg { position: absolute; inset: 0; display: block; }
@@ -48,4 +85,11 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
   main { grid-template-columns: minmax(0, 1fr); }
   .map { aspect-ratio: 1.55; }
   .panel { border-left: 0; border-top: 1px solid var(--line); }
+}
+/* Phones: the slider gets a row of its own under the title. */
+@media (max-width: 640px) {
+  .bar { height: auto; flex-wrap: wrap; row-gap: 6px; padding: 10px 16px 8px; }
+  .top-n { margin-left: 0; width: 100%; }
+  .top-n-slider { flex: 1; width: auto; }
+  .top-n output { min-width: 0; }
 }
