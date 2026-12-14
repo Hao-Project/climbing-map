@@ -6,7 +6,7 @@ Read `DESIGN.md` before changing anything: it holds the decisions agreed with th
 
 - `data/areas.yaml` (what each area is, sorted by state then name) and `data/ranking.yaml` (tiers and ranks) are the source of truth. Don't change tiers or ranks without asking; the owner reviews that list.
 - For changes to the area list, the ranking or the data layout, propose and discuss first, with name options where a name is needed; edit only after the owner says to go ahead.
-- After editing either file, run `make data`. It checks both and rebuilds `build/ranked-areas.json` and the table page `dist/ranked-areas.html`.
+- After editing either file, run `make check`. It runs `make data`, which checks both and rebuilds `build/ranked-areas.json` and the table page `dist/ranked-areas.html`, then checks that `methodology/` still matches the data. CI runs the same on every pull request.
 - Check coordinates against each area's `source` link, never from memory alone.
 - Look up coordinates only for areas newly added to `areas.yaml`, with `python3 scripts/openbeta.py search`; leave existing areas' coordinates as they are.
 - `methodology/` explains how the content is chosen: `ranking.md` (tiers and ranks), `merge-or-split.md` (which crags share one entry, and its name), `known-for.md` (the `known_for` field) and `pitches.md` (the `pitches` field). Read the matching file before changing that part of the data.
