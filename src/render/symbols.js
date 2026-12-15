@@ -55,7 +55,22 @@
     return r * k + m.strokeWidth / 2;
   }
 
+  // The box around that symbol, ring included, as distances from (0, 0): { left, right, up, down }.
+  // The triangle's apex is 2e above its centroid and its base e below, with e = √(A / 3√3); its
+  // base is 2√3·e wide.
+  function symbolBox(kind, theme, k = 1) {
+    const m = theme.marker;
+    const ring = m.strokeWidth / 2;
+    if (kind === "boulder") {
+      const r = Math.sqrt(m.circleArea / Math.PI) * k + ring;
+      return { left: r, right: r, up: r, down: r };
+    }
+    const e = Math.sqrt(m.triangleArea / (3 * Math.sqrt(3))) * k;
+    const half = Math.sqrt(3) * e + ring;
+    return { left: half, right: half, up: 2 * e + ring, down: e + ring };
+  }
+
   window.ClimbMap = Object.assign(window.ClimbMap || {}, {
-    ROCK_GROUPS, TYPES, kindOf, rockGroup, rockColour, drawSymbol, symbolRadius,
+    ROCK_GROUPS, TYPES, kindOf, rockGroup, rockColour, drawSymbol, symbolRadius, symbolBox,
   });
 })();
