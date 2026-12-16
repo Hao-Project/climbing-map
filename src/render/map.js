@@ -5,6 +5,8 @@
 //   map.setAreas(areas);         // the areas to show: entries of build/ranked-areas.json's `areas`
 //   map.render(width, height);   // fit the lower 48 to this size and draw; call again on resize
 //   map.setTheme(theme);
+//   map.setTransform(t);         // pan and zoom: t is { k, x, y }, like a d3.zoom transform
+//   map.relayout();              // spread the markers and place the labels again for t's scale
 //
 // `geo` is build/geo/lower48.json (TopoJSON with one object, `states`). Needs d3, topojson-client,
 // symbols.js, spread.js and labels.js.
@@ -14,6 +16,14 @@
 // label (name, `includes` callout, style line), placed in rank order beside its marker where it
 // covers nothing (labels.js). A label with no room for all its lines shows just the name; one with
 // no room even for that is hidden. Either way the full label shows while its marker is hovered.
+//
+// Pan and zoom (used by the web page; the poster stays at t = identity): the base map is scaled by
+// t.k and moved by (t.x, t.y). Markers, leader lines and labels move with it but keep their size on
+// screen. setTransform only moves things, so it can run on every frame of a gesture; relayout
+// spreads the markers and places the labels again, for the new scale, and is meant for the end of
+// a gesture. It does nothing if the scale hasn't changed since the last layout, so panning never
+// moves a marker against the map. The layout covers the whole map at that scale, not just the part
+// on screen, so where a marker goes doesn't depend on where the map is panned to.
 (function () {
   const BASE_WIDTH = 1100;   // map width (px) at which markers are drawn at the theme's size
 
@@ -28,6 +38,8 @@
     const path = d3.geoPath(projection);
     let size = null;
     let areas = [];
+    let view = { k: 1, x: 0, y: 0 };   // the current pan and zoom
+    let layout = null;                 // the markers as last laid out: { k, shown }, at scale k
 
     svg.selectAll("*").remove();
     const bg = svg.append("rect").attr("class", "background");
@@ -35,7 +47,7 @@
     const landPath = base.append("path").attr("class", "land");
     const borderPath = base.append("path").attr("class", "borders").attr("fill", "none");
     const coastPath = base.append("path").attr("class", "coast").attr("fill", "none");
-    // Line widths stay the same at any scale, including when the web page zooms (later).
+    // Line widths stay the same at any scale, including when the web page zooms.
     base.selectAll("path").attr("vector-effect", "non-scaling-stroke").attr("stroke-linejoin", "round");
     const leaderLayer = svg.append("g").attr("class", "leaders");
     const markerLayer = svg.append("g").attr("class", "markers");
@@ -60,26 +72,30 @@
       drawMarkers();
     }
 
+    // Spread the markers and place the labels for the current scale, then put them on screen.
+    // Positions here are layout coordinates: the projection's, times the zoom scale zk, with no
+    // panning. `k` is the markers' size, which follows the map's fitted width, not the zoom.
     function drawMarkers() {
       if (!size) return;
+      const zk = view.k;
       const [x0, , x1] = path.bounds(land).flat();
       const k = Math.max(0.6, Math.min(1.3, (x1 - x0) / BASE_WIDTH));
       const shown = areas
         .map((a) => ({ a, p: projection([a.lon, a.lat]), kind: ClimbMap.kindOf(a.types) }))
         .filter((d) => d.p);
+      for (const d of shown) d.p = [d.p[0] * zk, d.p[1] * zk];
       for (const d of shown) {
         d.r = ClimbMap.symbolRadius(d.kind, theme, k);
         d.box = ClimbMap.symbolBox(d.kind, theme, k);
       }
       const at = ClimbMap.spread(shown.map((d) => ({ x: d.p[0], y: d.p[1], r: d.r })),
-        { width: size[0], height: size[1], gap: theme.marker.gap });
+        { width: size[0] * zk, height: size[1] * zk, gap: theme.marker.gap });
       // A leader line only once the marker no longer covers its own true point.
       shown.forEach((d, i) => {
         d.q = at[i];
         d.leader = Math.hypot(d.q[0] - d.p[0], d.q[1] - d.p[1]) > d.r;
       });
       const key = (d) => d.a.name;
-      const xy = (pt) => `${pt[0].toFixed(1)},${pt[1].toFixed(1)}`;
 
       const lead = theme.leader;
       leaderLayer.selectAll("g.leader")
@@ -90,10 +106,8 @@
           g.append("circle");
           return g;
         })
-        .call((g) => g.select("path").attr("d", (d) => `M${xy(d.p)}L${xy(d.q)}`)
-          .attr("stroke", lead.stroke).attr("stroke-width", lead.width))
-        .call((g) => g.select("circle").attr("cx", (d) => d.p[0].toFixed(1)).attr("cy", (d) => d.p[1].toFixed(1))
-          .attr("r", lead.dotRadius * k).attr("fill", lead.stroke));
+        .call((g) => g.select("path").attr("stroke", lead.stroke).attr("stroke-width", lead.width))
+        .call((g) => g.select("circle").attr("r", lead.dotRadius * k).attr("fill", lead.stroke));
 
       // Lowest rank drawn first, so higher ranks stay on top (step 2), though spread markers no longer overlap.
       markerLayer.selectAll("g.marker")
@@ -104,14 +118,37 @@
           g.on("pointerenter", (event, d) => showHoverLabel(d.a.name)).on("pointerleave", hideHoverLabel);
           return g;
         })
-        .attr("transform", (d) => `translate(${xy(d.q)})`)
         .each(function (d) {
           ClimbMap.drawSymbol(d3.select(this), d.kind, ClimbMap.rockColour(d.a, theme), theme, k);
         })
         .order()
         .select("title").text((d) => `${d.a.name}, ${d.a.state} · rank ${d.a.rank_label} · ${d.a.rock.join(", ")}`);
 
-      drawLabels(shown, k);
+      drawLabels(shown, k, zk);
+      layout = { k: zk, shown };
+      place();
+    }
+
+    const xy = (pt) => `${pt[0].toFixed(1)},${pt[1].toFixed(1)}`;
+
+    // Put the markers, leader lines and labels on screen for the current view. They were laid out
+    // at scale layout.k, and the map is now view.k / layout.k times that size: each marker's spot
+    // and true point scale with the map, and each label moves with its marker.
+    function place() {
+      if (!layout) return;
+      const s = view.k / layout.k;
+      const at = (pt) => [pt[0] * s + view.x, pt[1] * s + view.y];
+      for (const d of layout.shown) {
+        d.sp = at(d.p);
+        d.sq = at(d.q);
+      }
+      leaderLayer.selectAll("g.leader")
+        .call((g) => g.select("path").attr("d", (d) => `M${xy(d.sp)}L${xy(d.sq)}`))
+        .call((g) => g.select("circle").attr("cx", (d) => d.sp[0].toFixed(1)).attr("cy", (d) => d.sp[1].toFixed(1)));
+      markerLayer.selectAll("g.marker").attr("transform", (d) => `translate(${xy(d.sq)})`);
+      const shift = (d) => `translate(${xy([d.sq[0] - d.q[0], d.sq[1] - d.q[1]])})`;
+      labelLayer.selectAll("g.label").attr("transform", shift);
+      if (hovered) hoverLayer.attr("transform", shift(hovered.d));
     }
 
     // A label's lines: the name, the crags it includes (if any) and its styles, primary first.
@@ -157,7 +194,7 @@
       });
     }
 
-    function drawLabels(shown, k) {
+    function drawLabels(shown, k, zk) {
       const kt = Math.max(0.85, Math.min(1.15, k));
       hideHoverLabel();
       const groups = labelLayer.selectAll("g.label")
@@ -185,7 +222,7 @@
         {
           markers: shown.map((d) => ({ x: d.q[0], y: d.q[1], box: d.box })),
           leaders: shown.filter((d) => d.leader).map((d) => ({ x1: d.p[0], y1: d.p[1], x2: d.q[0], y2: d.q[1] })),
-          width: size[0], height: size[1], gap: theme.label.gap, pad: theme.label.pad,
+          width: size[0] * zk, height: size[1] * zk, gap: theme.label.gap, pad: theme.label.pad,
         });
       ordered.forEach((info, i) => Object.assign(info, spots[i], { kt }));
       labelInfo = byName;
@@ -205,6 +242,7 @@
       if (!info || (info.spot && info.size === 0)) return;
       hovered = info;
       d3.select(info.node).attr("display", "none");   // the name-only label, while the full one shows
+      hoverLayer.attr("transform", d3.select(info.node).attr("transform"));
       const full = info.sizes[0];
       hoverLayer.append("rect")
         .attr("x", (info.hover.x - 2).toFixed(1)).attr("y", (info.hover.y - 1).toFixed(1))
@@ -234,8 +272,18 @@
       drawMarkers();
     }
 
+    function setTransform(t) {
+      view = { k: t.k, x: t.x, y: t.y };
+      base.attr("transform", `translate(${t.x},${t.y}) scale(${t.k})`);
+      place();
+    }
+
+    function relayout() {
+      if (!layout || layout.k !== view.k) drawMarkers();
+    }
+
     setTheme(theme);
-    return { render, setTheme, setAreas, projection };
+    return { render, setTheme, setAreas, setTransform, relayout, projection };
   }
 
   window.ClimbMap = Object.assign(window.ClimbMap || {}, { createMap });

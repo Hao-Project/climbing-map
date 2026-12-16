@@ -64,6 +64,27 @@ h1 { margin: 0; font-size: 17px; font-weight: 600; white-space: nowrap; overflow
 main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) var(--panel-w); }
 .map { position: relative; min-height: 0; overflow: hidden; background: var(--map-bg, transparent); }
 .map svg { position: absolute; inset: 0; display: block; }
+.map.zoomed svg { cursor: grab; }
+.map.zoomed svg:active { cursor: grabbing; }
+
+/* Zoom buttons, in the map's bottom-right corner: + and − stacked, then Reset. */
+.zoom-controls {
+  position: absolute; right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 6px;
+  align-items: flex-end;
+}
+.zoom-controls[hidden] { display: none; }
+.zoom-controls button {
+  width: 32px; height: 32px; padding: 0; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--panel); color: var(--ink); font: inherit; font-size: 18px; line-height: 1;
+  cursor: pointer; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+.zoom-controls #zoom-in { border-radius: 6px 6px 0 0; margin-bottom: -7px; }   /* one shared border with − */
+.zoom-controls #zoom-out { border-radius: 0 0 6px 6px; }
+.zoom-controls button.reset { width: auto; padding: 0 10px; font-size: 13px; }
+.zoom-controls button:hover:not(:disabled) { background: light-dark(#f2f0eb, #26282c); }
+.zoom-controls button:disabled { color: var(--muted); opacity: 0.55; cursor: default; }
+.zoom-controls button:focus { outline: none; }
+.zoom-controls button:focus-visible { box-shadow: 0 0 0 3px light-dark(#9ec5fe, #3a6fb5); }
 .panel {
   display: flex; flex-direction: column; gap: 12px; padding: 20px;
   background: var(--panel); border-left: 1px solid var(--line); overflow: auto;
