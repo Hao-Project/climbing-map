@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rock climbing areas of the lower 48</title>
-<meta name="claude:search" content="A map of 100 important rock climbing areas in the lower 48 US states. Each area is a marker shaped by climbing type (routes, bouldering or both) and coloured by rock type, on light grey state outlines, with a legend in a side panel. Markers that would overlap are moved apart with thin leader lines, and each is labelled with its name and climbing styles where there is room. A stepped slider in the top bar shows only the top 10, 20, 30, 40, 50, 75 or all of them. Hover over a marker to see its full label, name and rank; like an atlas or guidebook overview map.">
+<meta name="claude:search" content="A map of 100 important rock climbing areas in the lower 48 US states. Each area is a marker shaped by climbing type (routes, bouldering or both) and coloured by rock type, on light grey state outlines, with a legend in a side panel. Markers that would overlap are moved apart with thin leader lines, and each is labelled with its name and climbing styles where there is room. A stepped slider in the top bar shows only the top 10, 20, 30, 40, 50, 75 or all of them. The map zooms and pans, with buttons in its corner to zoom and to reset the view. Hover over a marker to see its full label, name and rank; like an atlas or guidebook overview map.">
 <!-- Shell of the web page. scripts/build_web.py copies it to dist/web/; edit this file, not the output. -->
 <link rel="stylesheet" href="style.css">
 </head>
@@ -23,9 +23,14 @@
 <main>
   <div class="map" id="map">
     <svg id="map-svg" role="img" aria-label="Map of rock climbing areas in the lower 48 US states"></svg>
+    <div class="zoom-controls" id="zoom-controls" hidden>
+      <button type="button" id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+      <button type="button" id="zoom-out" title="Zoom out" aria-label="Zoom out">&minus;</button>
+      <button type="button" id="zoom-reset" class="reset" title="Show the whole map">Reset</button>
+    </div>
   </div>
   <aside class="panel" id="panel" aria-label="Area details">
-    <p class="hint" id="hint">Hover over a marker to see the area's name and rank.</p>
+    <p class="hint" id="hint">Hover over a marker to see the area's name and rank. Scroll or pinch to zoom, and drag to move the map.</p>
     <section class="legend" aria-label="Legend">
       <h2>Climbing</h2>
       <ul id="legend-type"></ul>
