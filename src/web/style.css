@@ -85,18 +85,44 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .zoom-controls button:disabled { color: var(--muted); opacity: 0.55; cursor: default; }
 .zoom-controls button:focus { outline: none; }
 .zoom-controls button:focus-visible { box-shadow: 0 0 0 3px light-dark(#9ec5fe, #3a6fb5); }
+/* Side panel: a short hint, the list of areas (which scrolls and takes the room left), the legend
+   in two columns, and the credit. */
 .panel {
-  display: flex; flex-direction: column; gap: 12px; padding: 20px;
-  background: var(--panel); border-left: 1px solid var(--line); overflow: auto;
+  display: flex; flex-direction: column; gap: 10px; padding: 16px 20px;
+  background: var(--panel); border-left: 1px solid var(--line); overflow: hidden;
 }
-.hint { margin: 0; color: var(--muted); }
-.credit { margin: auto 0 0; font-size: 13px; color: var(--muted); }
-.legend { margin-top: auto; }
-.legend h2 { margin: 12px 0 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
-.legend ul { margin: 0; padding: 0; list-style: none; font-size: 14px; }
-.legend li { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
+.hint { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.credit { margin: 0; font-size: 12px; line-height: 1.4; color: var(--muted); }
+
+.areas {
+  flex: 1; min-height: 140px; overflow: auto; margin: 0 -20px; padding: 0 20px 6px;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.areas h2 {
+  position: sticky; top: 0; z-index: 1; margin: 0; padding: 10px 0 3px; background: var(--panel);
+  font-size: 13px; font-weight: 600;
+}
+.areas h2 span { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.areas h3 { margin: 6px 0 1px; font-size: 11px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.areas ol, .areas ul { margin: 0; padding: 0; list-style: none; }
+.areas li {
+  display: flex; align-items: center; gap: 6px; margin: 0 -6px; padding: 0 6px; border-radius: 4px;
+  font-size: 13px; line-height: 21px; cursor: default;
+}
+.areas li svg { flex: none; }
+.areas li .rank { flex: none; width: 1.5em; text-align: right; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.areas li .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.areas li.t1 .name { font-weight: 600; }
+.areas li .state { flex: none; margin-left: auto; color: var(--muted); font-size: 12px; }
+.areas li:hover, .areas li.on { background: light-dark(#f0eee8, #2a2c30); }
+.areas li:focus { outline: none; }
+.areas li:focus-visible { box-shadow: inset 0 0 0 2px light-dark(#9ec5fe, #3a6fb5); }
+
+.legend { flex: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; }
+.legend h2 { margin: 6px 0 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.legend ul { margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.3; }
+.legend li { display: flex; align-items: center; gap: 6px; padding: 1px 0; }
 .legend svg { flex: none; }
-.legend + .credit { margin-top: 8px; }
 .error { margin: 0; color: light-dark(#a3261b, #f08a7e); }
 
 /* Narrow windows and phones: the map takes the full width, the panel goes below it.
@@ -105,7 +131,8 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
   body { height: auto; overflow: auto; }
   main { grid-template-columns: minmax(0, 1fr); }
   .map { aspect-ratio: 1.55; }
-  .panel { border-left: 0; border-top: 1px solid var(--line); }
+  .panel { border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
+  .areas { flex: none; max-height: 60vh; }
 }
 /* Phones: the slider gets a row of its own under the title. */
 @media (max-width: 640px) {

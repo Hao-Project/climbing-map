@@ -24,13 +24,20 @@
         other: "#8a8a8a",
       },
       marker: {
-        circleArea: 72,        // px², at a map about 1,100 px wide
+        // Both shapes have the same area (px², at a map about 1,100 px wide), so a bouldering circle
+        // looks as big as a route triangle of its tier: at 72 px² the circle read as a smaller,
+        // lesser marker, which size now means (2026-12-18).
+        circleArea: 110,
         triangleArea: 110,
         stroke: "#ffffff",     // a ring that keeps touching markers apart
         strokeWidth: 1.2,
         dot: "#ffffff",        // the dot inside the triangle for "routes and bouldering"
         dotRadius: 1.8,
         gap: 1,                // px kept clear between the rings of markers spread apart
+        // Size by tier (DESIGN.md, Marker size): a scale on the marker's width, so tier 3's markers
+        // have about half the area of tier 1's. Shape and colour are taken; size is the one
+        // variable left, and the one read most readily as "more" and "less".
+        tierScale: { 1: 1, 2: 0.86, 3: 0.72 },
       },
       // A marker moved off its true point by spread.js: a thin line back to the point, and a dot on it.
       leader: {
@@ -40,18 +47,30 @@
       },
       // Map labels: the name, then the `includes` callout and the style line, smaller. Sizes are px
       // at a map about 1,100 px wide; they scale with the map less than markers do (85–115%).
+      // The name's type follows the tier (DESIGN.md, Behaviour): tier 1 large and bold, tier 3
+      // small and grey, so the iconic areas stand out and the regional ones recede. Every ink keeps
+      // a contrast of at least 4.5:1 on the land colour (tier 3's grey: 5.0:1).
       label: {
         font: '-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif',
-        nameSize: 12,
-        nameWeight: 600,
-        nameInk: "#2b2b28",
-        subSize: 10,
+        tiers: {
+          1: { nameSize: 12.5, nameWeight: 700, nameInk: "#1d1d1a", subSize: 10 },
+          2: { nameSize: 11, nameWeight: 600, nameInk: "#3b3b37", subSize: 9.5 },
+          3: { nameSize: 10, nameWeight: 500, nameInk: "#5f5f59", subSize: 9.5 },
+        },
         subInk: "#5f5f5a",
         halo: "#f6f6f4",       // a soft outline in the background colour keeps text readable over state lines
         haloWidth: 3,
         haloOpacity: 0.9,
         gap: 3,                // px between a marker and its label
         pad: 2,                // px kept clear around each label
+        assoc: 10,             // px beside a label kept free of other markers where it can be, so it reads as its own marker's
+        reach: 60,             // px: how far a top-20 label may move from its marker, tied to it by a tether
+        tether: { stroke: "#8a8a84", width: 0.7 },
+        // The full label shown on hover, and the names around the pointer in a crowded spot.
+        plate: "#f6f6f4",
+        plateOpacity: 0.94,
+        ring: "#2b2b28",       // around the marker of the area hovered on the map or in the list
+        lens: { radius: 30, stroke: "#8a8a84", max: 14 },
       },
       legendInk: "#6b6b66",    // fill of the shape symbols in the legend, which carry no rock
     },
