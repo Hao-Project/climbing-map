@@ -24,7 +24,8 @@
 // areas, and a top-20 label with no room beside its marker moves a little away, tied to it by a
 // thin line (a tether);
 // a label is hidden only if areas of its own rank or above leave no room. Hovering a marker rings
-// it and shows its full label. In a crowded spot the lens sets out the names around the pointer.
+// it and shows its full label with its tier and rank. In a crowded spot the lens sets out the names
+// around the pointer.
 //
 // Pan and zoom (used by the web page; the poster stays at t = identity): the base map is scaled by
 // t.k and moved by (t.x, t.y). Markers, leader lines and labels move with it but keep their size on
@@ -176,6 +177,13 @@
       return lines;
     }
 
+    // The line the hover label adds under them: tier and rank ("Iconic · rank 7", "Regional ·
+    // ranks 76–100").
+    function rankLine(a) {
+      const ranks = a.rank_min === a.rank_max ? `rank ${a.rank_label}` : `ranks ${a.rank_label}`;
+      return { text: `${ClimbMap.TIER_NAMES[a.tier] || `Tier ${a.tier}`} · ${ranks}`, kind: "rank" };
+    }
+
     // Write a label's lines into `g` (a <g>), styled by the theme and the area's tier; returns the
     // line heights.
     function writeLabel(g, lines, kt, tier) {
@@ -225,24 +233,28 @@
         .data(shown, (d) => d.a.name)
         .join((enter) => enter.append("g").attr("class", "label"))
         .attr("display", null);
-      // Write every label in full, then measure it: text has to be in the page, and shown, to be
-      // measured. Lines beyond the size placed are hidden (moveLabel).
+      // Write every label with all its lines, the hover label's rank line included, then measure
+      // it: text has to be in the page, and shown, to be measured. Lines beyond the size placed are
+      // hidden (moveLabel), so the rank line never shows on the map itself.
       const infos = [];
       groups.each(function (d) {
         const g = d3.select(this);
         const lines = labelLines(d.a);
-        const heights = writeLabel(g, lines, kt, d.a.tier);
+        const hoverLines = [...lines, rankLine(d.a)];
+        const heights = writeLabel(g, hoverLines, kt, d.a.tier);
         const widths = g.selectAll("text").nodes().map((n) => n.getComputedTextLength() + t.haloWidth);
-        const full = { w: Math.max(...widths), h: heights.reduce((s, v) => s + v, 0), lineH: heights[0], lines: lines.length };
-        const name = { w: widths[0], h: heights[0], lineH: heights[0], lines: 1 };
+        const block = (n) => ({
+          w: Math.max(...widths.slice(0, n)), h: heights.slice(0, n).reduce((s, v) => s + v, 0), lineH: heights[0], lines: n,
+        });
+        const full = block(lines.length);
         // The sizes to try (labels.js): the full label, then the name alone; or just the name.
-        infos.push({ d, lines, heights, full, sizes: detail ? [full, name] : [name] });
+        infos.push({ d, lines, hoverLines, heights, hoverSize: block(hoverLines.length), sizes: detail ? [full, block(1)] : [block(1)] });
       });
       const byName = new Map(infos.map((info) => [info.d.a.name, info]));
       const ordered = shown.map((d) => byName.get(d.a.name));
       const spots = ClimbMap.placeLabels(
-        ordered.map(({ d, sizes, full }) => ({
-          x: d.q[0], y: d.q[1], box: d.box, rank: d.a.rank_min, sizes, hoverSize: full,
+        ordered.map(({ d, sizes, hoverSize }) => ({
+          x: d.q[0], y: d.q[1], box: d.box, rank: d.a.rank_min, sizes, hoverSize,
           prefer: lastSpot.has(d.a.name) ? lastSpot.get(d.a.name) : null,
           tether: d.a.tier === 1,
           leader: d.leader ? { x1: d.p[0], y1: d.p[1], x2: d.q[0], y2: d.q[1] } : null,
@@ -270,12 +282,9 @@
       });
     }
 
-    // Does an area's label show in full on the map?
-    const shownInFull = (info) => info.spot && info.sizes[info.size].lines === info.lines.length;
-
-    // Show which marker an area is: a ring around it, and its full label on a plate if the map
-    // shows less (only the name, or nothing). For hovering a marker, and on the web page a row of
-    // the area list. Null clears it.
+    // Show which marker an area is: a ring around it, and on a plate its full label with its tier
+    // and rank under it, in place of its label on the map. For hovering a marker, and on the web
+    // page a row of the area list. Null clears it.
     function highlight(name) {
       hoverLayer.selectAll("*").remove();
       if (hovered && hovered.spot) d3.select(hovered.node).attr("display", null);
@@ -289,16 +298,15 @@
       hoverLayer.append("circle")
         .attr("cx", d.q[0].toFixed(1)).attr("cy", d.q[1].toFixed(1)).attr("r", (d.r + 3).toFixed(1))
         .attr("fill", "none").attr("stroke", t.ring).attr("stroke-width", 1.5);
-      if (shownInFull(info)) return;
-      d3.select(info.node).attr("display", "none");   // the shorter label, while the full one shows
-      const full = info.full;
+      d3.select(info.node).attr("display", "none");   // its label on the map, while the plate shows
+      const z = info.hoverSize;
       hoverLayer.append("rect")
         .attr("x", (info.hover.x - 2).toFixed(1)).attr("y", (info.hover.y - 1).toFixed(1))
-        .attr("width", (full.w + 4).toFixed(1)).attr("height", (full.h + 2).toFixed(1))
+        .attr("width", (z.w + 4).toFixed(1)).attr("height", (z.h + 2).toFixed(1))
         .attr("rx", 3).attr("fill", t.plate).attr("fill-opacity", t.plateOpacity);
       const g = hoverLayer.append("g");
-      writeLabel(g, info.lines, info.kt, d.a.tier);
-      moveLabel(g, info, info.hover, full);
+      writeLabel(g, info.hoverLines, info.kt, d.a.tier);
+      moveLabel(g, info, info.hover, z);
     }
 
     // The lens (DESIGN.md, Behaviour): with the pointer at (px, py) on screen, the names of the

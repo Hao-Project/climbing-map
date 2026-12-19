@@ -98,12 +98,13 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
   flex: 1; min-height: 140px; overflow: auto; margin: 0 -20px; padding: 0 20px 6px;
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
 }
+/* One section per group of ranks; its heading sticks to the top of the list while the section's
+   rows scroll past, and the next section's heading pushes it out. */
 .areas h2 {
   position: sticky; top: 0; z-index: 1; margin: 0; padding: 10px 0 3px; background: var(--panel);
   font-size: 13px; font-weight: 600;
 }
 .areas h2 span { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
-.areas h3 { margin: 6px 0 1px; font-size: 11px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 .areas ol, .areas ul { margin: 0; padding: 0; list-style: none; }
 .areas li {
   display: flex; align-items: center; gap: 6px; margin: 0 -6px; padding: 0 6px; border-radius: 4px;

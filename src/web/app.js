@@ -19,8 +19,6 @@
     list.append(li);
   };
 
-  const TIER_NAMES = { 1: "Iconic", 2: "Major", 3: "Regional" };
-
   // Each tier's ranks, from build/ranked-areas.json's groups: { 1: "1–20", ... }.
   const tierRanks = (groups) => Object.fromEntries([1, 2, 3].map((tier) => {
     const gs = groups.filter((g) => g.tier === tier);
@@ -36,7 +34,7 @@
     rocks.replaceChildren();
     const ranks = tierRanks(groups);
     for (const tier of [1, 2, 3]) {
-      legendRow(tiers, `${TIER_NAMES[tier]}, ${ranks[tier]}`,
+      legendRow(tiers, `${ClimbMap.TIER_NAMES[tier]}, ${ranks[tier]}`,
         (svg) => ClimbMap.drawSymbol(svg, "route", theme.legendInk, theme, theme.marker.tierScale[tier]));
     }
     for (const t of ClimbMap.TYPES) {
@@ -49,21 +47,39 @@
     }
   }
 
-  // The list of areas (DESIGN.md, Behaviour): the areas on the map, by tier. The top 20 are listed
-  // by rank; the areas of a range of ranks, which have no order, from west to east. Hovering a row
-  // (or focusing it) rings its marker and shows its full label; hovering a marker marks its row.
+  // The list of areas (DESIGN.md, Behaviour): the areas on the map, one section per group of ranks
+  // in ranking.yaml (Iconic 1–20, Major 21–30, ..., Regional 76–100), each under a heading that
+  // stays at the top of the list while its rows scroll past. The top 20 are listed by rank; the
+  // areas of a range, which have no order, from west to east. Hovering a row (or focusing it) rings
+  // its marker and shows its full label; hovering a marker marks its row and, once the pointer has
+  // rested there REVEAL_DELAY ms, scrolls the row to the middle of the list if it is out of view.
   // Returns { update(shown), mark(name) }.
+  const REVEAL_DELAY = 150;   // so the list doesn't jump for every marker the pointer passes over
+
   function setupList(theme, groups, highlight) {
     const root = document.getElementById("area-list");
     const rows = new Map();   // area name → its <li>
     let on = null;
+    let reveal = 0;
 
     function mark(name, scroll = true) {
+      clearTimeout(reveal);
       if (on) on.classList.remove("on");
       on = name != null ? rows.get(name) || null : null;
       if (!on) return;
       on.classList.add("on");
-      if (scroll) on.scrollIntoView({ block: "nearest" });
+      const li = on;
+      if (scroll) reveal = setTimeout(() => centre(li), REVEAL_DELAY);
+    }
+
+    // Scroll the list so the row is in the middle, unless it is in view already, below its
+    // section's heading.
+    function centre(li) {
+      const box = root.getBoundingClientRect();
+      const r = li.getBoundingClientRect();
+      const head = li.closest("section").querySelector("h2").getBoundingClientRect().height;
+      if (r.top >= box.top + head && r.bottom <= box.bottom) return;
+      root.scrollTop += r.top - box.top - (root.clientHeight - r.height) / 2;
     }
 
     function row(a, ranked) {
@@ -97,30 +113,23 @@
     }
 
     function update(shown) {
+      clearTimeout(reveal);
       root.replaceChildren();
       rows.clear();
       on = null;
-      for (const tier of [1, 2, 3]) {
-        const inTier = shown.filter((a) => a.tier === tier);
-        if (!inTier.length) continue;
+      for (const g of groups) {
+        const members = shown.filter((a) => a.rank_min >= g.rank_min && a.rank_max <= g.rank_max);
+        if (!members.length) continue;
+        const section = document.createElement("section");
         const h = document.createElement("h2");
         const ranks = document.createElement("span");
-        ranks.textContent = `${Math.min(...inTier.map((a) => a.rank_min))}–${Math.max(...inTier.map((a) => a.rank_max))}`;
-        h.append(`${TIER_NAMES[tier]} `, ranks);
-        root.append(h);
-        for (const g of groups.filter((g) => g.tier === tier)) {
-          const members = inTier.filter((a) => a.rank_min >= g.rank_min && a.rank_max <= g.rank_max);
-          if (!members.length) continue;
-          if (!g.ranked) {
-            const h3 = document.createElement("h3");
-            h3.textContent = g.label;
-            root.append(h3);
-          }
-          members.sort(g.ranked ? (a, b) => a.rank_min - b.rank_min : (a, b) => a.lon - b.lon);
-          const list = document.createElement(g.ranked ? "ol" : "ul");
-          for (const a of members) list.append(row(a, g.ranked));
-          root.append(list);
-        }
+        ranks.textContent = g.label;
+        h.append(`${ClimbMap.TIER_NAMES[g.tier]} `, ranks);
+        members.sort(g.ranked ? (a, b) => a.rank_min - b.rank_min : (a, b) => a.lon - b.lon);
+        const list = document.createElement(g.ranked ? "ol" : "ul");
+        for (const a of members) list.append(row(a, g.ranked));
+        section.append(h, list);
+        root.append(section);
       }
     }
     return { update, mark };

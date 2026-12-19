@@ -16,6 +16,9 @@
   ];
   const GROUP_OF = Object.fromEntries(ROCK_GROUPS.flatMap((g) => g.rocks.map((r) => [r, g.key])));
 
+  // Tier names (DESIGN.md, Selecting the areas), for the legend, the list of areas and the hover label.
+  const TIER_NAMES = { 1: "Iconic", 2: "Major", 3: "Regional" };
+
   const TYPES = [
     { kind: "route", label: "Routes" },
     { kind: "boulder", label: "Bouldering" },
@@ -72,6 +75,6 @@
   }
 
   window.ClimbMap = Object.assign(window.ClimbMap || {}, {
-    ROCK_GROUPS, TYPES, kindOf, rockGroup, rockColour, drawSymbol, symbolRadius, symbolBox,
+    ROCK_GROUPS, TIER_NAMES, TYPES, kindOf, rockGroup, rockColour, drawSymbol, symbolRadius, symbolBox,
   });
 })();
