@@ -2,7 +2,7 @@
 
 A map of the important rock climbing areas in the lower 48 US states, made in two forms (an interactive web page and a printable poster) from two hand-edited data files: one for the areas, one for their ranking. The point of the code is that the map can be rebuilt and updated by editing data and running one command.
 
-Status: design agreed, the area list and ranking drafted, and the data build working (`make data`). The map is being built in small steps (see "Build order" below); steps 1 and 2 (the base map, and the areas as markers with a legend) are done, and so are the "show top N" slider from step 5, built ahead of step 3 at the owner's request so the top lists can be seen on the map, step 3a, which spreads crowded markers apart, step 4, the labels, and step 3b, pan and zoom. Decisions below were made with the owner on 2026-12-11, 2026-12-13 and 2026-12-14; anything marked *default* is a reasonable starting choice that can change without asking.
+Status: design agreed, the area list and ranking drafted, and the data build working (`make data`). The map is being built in small steps (see "Build order" below); steps 1 and 2 (the base map, and the areas as markers with a legend) are done, and so are the "show top N" slider from step 5, built ahead of step 3 at the owner's request so the top lists can be seen on the map, step 3a, which spreads crowded markers apart, step 4, the labels, and step 3b, pan and zoom. Decisions below were made with the owner on 2026-12-11, 2026-12-13, 2026-12-14 and 2026-12-18; anything marked *default* is a reasonable starting choice that can change without asking.
 
 This file covers how the map is built. How its content is chosen (which areas are on the list, how they rank, what counts as one area, `known_for`, `pitches` and which rock comes first) is in `methodology/`.
 
@@ -24,8 +24,8 @@ This file covers how the map is built. How its content is chosen (which areas ar
 | Crowded markers | Left where they are, 25 pairs of the 100 markers overlap at both MacBook sizes (2 pairs in the top 20). The shared renderer (`spread.js`) places markers in rank order: each stays on its true point if that is clear, or else moves to the nearest point clear of every marker ranked above it. So of two overlapping markers the higher-ranked one stays put, showing more areas never moves the ones already shown, and no two markers overlap at any slider stop. A marker moved off its own point gets a thin leader line back to it, ending in a dot. The same code runs on the web page and the poster. The web page also pans and zooms (step 3b): markers keep their size on screen, and at the end of each zoom they are spread again, and the labels placed again, for the new scale. If the Front Range cluster looks tangled, it gets a small inset map instead |
 | Table page | `dist/ranked-areas.html`: the areas in ranked order as a table to read, sort and filter. A standalone page for now; it may become a "List" view in the map page or one page of a site (not decided). Open: a CSV export of the table, deferred by the owner on 2026-12-11 |
 | Hosting | Private GitHub repo. The built web page is published as a private Claude artifact the owner can choose to share |
-| Primary display | The web page on a MacBook Pro screen, in a browser window. Optimise for this first; other sizes must work but come second |
-| Size | Never hard-coded. The web layout fits whatever viewport it gets; the poster export takes its size as a parameter |
+| Primary display | The web page on a MacBook Pro screen, in a browser window: the 14-inch screen or larger. Smaller screens, phones included, don't need to work (owner, 2026-12-18) |
+| Size | Never hard-coded. The web layout fits whatever viewport it gets from the 14-inch MacBook size up; the poster export takes its size as a parameter |
 | Poster default size | `macbook`: a screen-sized image of a 14-inch MacBook Pro display. Print sizes come later |
 
 ## Constraint that shapes the build
@@ -173,8 +173,8 @@ The web page in the clean minimal theme comes first, in small steps, each checke
 2. The areas at their coordinates: markers by type and rock, and the legend. *Done.* Markers scale with the map's width (60–130% of their size at a map 1,100 px wide), and higher ranks are drawn on top.
 3. Crowded markers: (a) spread with leader lines, *done*; then, after step 4, (b) pan and zoom, *done*, and (c) a look at the Front Range. The owner moved labels ahead of 3b and 3c on 2026-12-14, so labels are placed on the spread markers from the start, zoom is built for markers and labels together, and the Front Range is judged with its labels showing.
 4. Labels: name, style line, `includes` callout, hidden on collision and shown on hover. *Done.* Next: 3c.
-5. Controls: the stepped slider (*done*, built early, before step 3), tier checkboxes, the side panel on click (bottom sheet on a phone).
-6. Check at the MacBook sizes and on a phone, then publish as a private artifact.
+5. Controls: the stepped slider (*done*, built early, before step 3), tier checkboxes, the side panel on click.
+6. Check at the MacBook sizes, then publish as a private artifact.
 
 Then the topo and vintage themes (with the relief layer), then the poster.
 
@@ -206,10 +206,10 @@ Each theme is one object (colours, fonts, relief on/off, marker stroke) read by 
 Web page:
 - Style switcher (three themes). Remember the last choice in `localStorage`, guarded by try/catch.
 - The map keeps its theme's own colours whatever the viewer's light or dark setting; the top bar and side panel follow that setting (*default*).
-- "Show top N" slider, plus tier checkboxes. The slider is stepped: it stops at 10, at 20, and at the end of each range (30, 40, 50, 75, all), so a range is shown whole or not at all. The stops come from `build/ranked-areas.json`, not from the map code. It sits in the top bar, with the stops labelled under it and a count beside it ("20 of 100 areas"), and starts at all (*default*). On a phone it takes a row of its own under the title.
+- "Show top N" slider, plus tier checkboxes. The slider is stepped: it stops at 10, at 20, and at the end of each range (30, 40, 50, 75, all), so a range is shown whole or not at all. The stops come from `build/ranked-areas.json`, not from the map code. It sits in the top bar, with the stops labelled under it and a count beside it ("20 of 100 areas"), and starts at all (*default*).
 - Labels thin out when markers collide. They are placed in rank order, each beside its own marker, where it covers no marker, leader line or other label and stays on the map; the spots tried are right, left, below and above, then raised, then slid sideways. With no room for the full label the name shows alone, and with no room for that the label hides. Hovering a marker shows its full label. The `includes` callout is part of the label and hides with it.
 - Pan and zoom (d3.zoom): scroll or pinch to zoom, drag to pan, double-click to zoom in, and buttons in the map's bottom-right corner to zoom in, zoom out and reset (*default*). Zoom runs from 1 (the whole lower 48) to 8, and panning stops at the edges of the lower 48. Markers, leader lines and labels move with the map during a gesture but keep their size on screen; when the gesture ends, the markers are spread again and the labels placed again for the new scale. Panning alone never moves them against the map: the layout covers the whole map at that scale, so a label near the edge of the window can be cut off rather than moved. Resizing the window keeps the place at the centre of the view, at the same zoom.
-- Click a marker: side panel (on a phone, a bottom sheet) with the details.
+- Click a marker: side panel with the details.
 - Legend: the three shapes and the rock colours.
 
 Primary display, MacBook Pro:
@@ -217,7 +217,7 @@ Primary display, MacBook Pro:
 - At those sizes the whole page fits one screen with no scrolling: map on the left filling the height, side panel (~360 px) on the right, controls in a slim top bar.
 - The lower 48 in Albers is about 1.6:1, which fits the space left of the panel well.
 - Raster layers (the topo relief) are made at 2× so they stay sharp on Retina.
-- Smaller windows and phones: the panel becomes a bottom sheet and the map takes the full width.
+- Smaller screens, phones included, don't need to work (owner, 2026-12-18), so the map is checked only at the 14-inch size and up. The narrow-window rules already in `style.css` (map full width, panel below it) stay, but aren't checked or extended.
 
 Poster:
 - Size comes from `SIZE=`, either a preset name or explicit dimensions (`SIZE=1600x1000px`, `SIZE=24x36in`). Presets live in one config file, *default* `config/sizes.yaml`.
