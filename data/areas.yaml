@@ -1210,6 +1210,7 @@
   source: https://openbeta.io/area/183fb1aa-8d3f-5bf1-b176-049cf356e744
 
 - name: Wild Iris
+  includes: [Sinks Canyon]
   state: WY
   lat: 42.5860
   lon: -108.7319
@@ -1217,8 +1218,8 @@
   rock: [limestone]
   styles: [sport]
   pitches: [single]
-  season: Jun–Sep
-  description: Short, pocketed dolomite walls at 9,000 feet above Lander. Cool summer sport climbing, with Sinks Canyon nearby for more.
+  season: Year-round
+  description: Pocketed dolomite at 9,000 feet above Lander, for summer sport. Sinks Canyon, lower down, has twice the routes and is climbed all year.
   source: https://openbeta.io/area/b968e631-fafa-55f1-8fc8-2a7d004d244e
 
 - name: Wind River Range

@@ -13,7 +13,7 @@ Four questions decided where an area went, in roughly this order of weight:
 3. **How much and how good?** Size and quality of the climbing. OpenBeta's climb counts (in the lists below) are one rough signal, but a weak one: they reward dense sport and bouldering areas and areas with keen data entry, and they undercount alpine areas. The Grand Teton has 33 entries and the Bishop area has 2,969; that says more about how each is recorded than about importance.
 4. **How wide is the appeal?** Areas with something for most climbers (many grades, many styles, easy access) are placed above specialist areas: hard-only sport (Rifle), committing trad (Black Canyon), long approaches or alpine (Wind Rivers, Tetons). The map's slider is for a general climbing audience, so a small number should show the places most climbers would recognise.
 
-Tier 3 also has a different job: **the best area in a region**. That is why Michigan, Minnesota, Oklahoma and Connecticut show up, while some stronger areas sitting next to a bigger neighbour were left off (Sinks Canyon, Black Mountain, Hyalite, Big Bend; see "Considered and left off" below).
+Tier 3 also has a different job: **the best area in a region**. That is why Michigan, Minnesota, Oklahoma and Connecticut show up, while some stronger areas sitting next to a bigger neighbour were left off (Black Mountain, Hyalite, Big Bend; see "Considered and left off" below).
 
 ## How the ranks work
 
@@ -76,7 +76,7 @@ Grand Teton was 21st in the first draft. It moved to tier 2 to make this a top 2
 | Owens River Gorge | 935 | A major sport area, though often climbed as part of a Bishop trip. |
 | Seneca Rocks | 352 | Historic, unusual (a true summit), and known nationally. |
 | Shelf Road | 1,196 | Colorado's main winter sport area, with a lot of routes. |
-| Wild Iris | 340 | A summer sport destination, and the Lander area adds depth. |
+| Wild Iris | 340 (plus 717 in Sinks Canyon) | A summer sport destination, with Sinks Canyon for the rest of the year. |
 
 ### Ranks 31–40: strong, drawing mostly from their own region
 
@@ -208,7 +208,6 @@ Areas that were weighed for the list and left off. Each has a fair case, so the 
 | Governor Stable | 136 | One of Pennsylvania's best-known bouldering areas, in a state with no dot. Great Falls, the nearest listed area, is 84 miles away. | Private land. Members of Friends of Governor Stable can climb there only from January to August, because the landowners hunt the rest of the year, and access was lost once before, in 2007. For the last places in the 100 the owner chose quality over coverage. |
 | Hyalite | 79 | Bozeman's canyon, and one of the best-known ice climbing areas in the country. It has rock routes too. | Its name comes from ice, and this is a map of rock climbing. Gallatin Canyon, 13 miles away, is Bozeman's main rock. |
 | Mad River Gorge | 269 | Ohio's biggest climbing area, with sport, trad and bouldering near Springfield, between Dayton and Columbus. Ohio has no dot, and the nearest listed area is the Red River Gorge, 153 miles away. | It opened officially only in 2017, after many years closed to climbers, and is little known outside Ohio. For the last places in the 100 the owner chose quality over coverage. |
-| Sinks Canyon | 717 | More climbs listed than Wild Iris (717 against 340), with dolomite, sandstone and granite in one canyon. It sits lower, so it is climbable in spring and autumn when Wild Iris is too cold. | Twelve miles from Wild Iris, and both are "Lander" to most climbers. It would fit better as an `includes` under Wild Iris than as a dot of its own. |
 | Stone Mountain | 69 | A big granite dome in a state park, known for friction climbing on its slabs. | North Carolina already has four areas (Looking Glass Rock, Linville Gorge, Rumbling Bald and Moore's Wall), and Moore's Wall is 42 miles away. Grayson Highlands, over the Virginia line, is closer still at 29 miles. |
 
 ## Gaps
