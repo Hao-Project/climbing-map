@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rock climbing areas of the lower 48</title>
-<meta name="claude:search" content="A map of 100 important rock climbing areas in the lower 48 US states. Each area is a marker shaped by climbing type (routes, bouldering or both) and coloured by rock type, on light grey state outlines, with a legend in a side panel. Markers that would overlap are moved apart with thin leader lines, and each is labelled with its name and climbing styles where there is room. A stepped slider in the top bar shows only the top 10, 20, 30, 40, 50, 75 or all of them. The map zooms and pans, with buttons in its corner to zoom and to reset the view. Hover over a marker to see its full label, name and rank; like an atlas or guidebook overview map.">
+<meta name="claude:search" content="A map of 100 important rock climbing areas in the lower 48 US states. Each area is a marker shaped by climbing type (routes, bouldering or both), coloured by rock type and sized by tier, on light grey state outlines. Names are set in three weights by tier, so the iconic areas stand out; with few areas showing, or zoomed in, each label also gives the climbing styles. Markers that would overlap are moved apart with thin leader lines. A side panel lists the areas on the map by group of ranks (Iconic 1–20 down to Regional 76–100), linked to the markers on hover, above a legend. In a crowded spot, the names of the markers around the pointer are set out beside it. A stepped slider in the top bar shows only the top 10, 20, 30, 40, 50, 75 or all of them. The map zooms and pans, with buttons in its corner to zoom and to reset the view. Hover over a marker or a name in the list to see where it is, its full label and its rank; like an atlas or guidebook overview map.">
 <!-- Shell of the web page. scripts/build_web.py copies it to dist/web/; edit this file, not the output. -->
 <link rel="stylesheet" href="style.css">
 </head>
@@ -29,15 +29,22 @@
       <button type="button" id="zoom-reset" class="reset" title="Show the whole map">Reset</button>
     </div>
   </div>
-  <aside class="panel" id="panel" aria-label="Area details">
-    <p class="hint" id="hint">Hover over a marker to see the area's name and rank. Scroll or pinch to zoom, and drag to move the map.</p>
+  <aside class="panel" id="panel" aria-label="Areas and legend">
+    <p class="hint" id="hint">Hover over a marker or a name below to find an area. Scroll or pinch to zoom; drag to move the map.</p>
+    <nav class="areas" id="area-list" aria-label="Areas on the map"></nav>
     <section class="legend" aria-label="Legend">
-      <h2>Climbing</h2>
-      <ul id="legend-type"></ul>
-      <h2>Rock</h2>
-      <ul id="legend-rock"></ul>
+      <div>
+        <h2>Climbing</h2>
+        <ul id="legend-type"></ul>
+        <h2>Size</h2>
+        <ul id="legend-tier"></ul>
+      </div>
+      <div>
+        <h2>Rock</h2>
+        <ul id="legend-rock"></ul>
+      </div>
     </section>
-    <p class="credit">State outlines: US Census Bureau cartographic boundaries, 2017, via us-atlas. Area locations: OpenBeta.</p>
+    <p class="credit">State outlines: US Census Bureau, 2017, via us-atlas. Area locations: OpenBeta.</p>
   </aside>
 </main>
 <script src="lib/d3.min.js"></script>
@@ -48,6 +55,7 @@
 <script src="render/symbols.js"></script>
 <script src="render/spread.js"></script>
 <script src="render/labels.js"></script>
+<script src="render/lens.js"></script>
 <script src="render/map.js"></script>
 <script src="app.js"></script>
 </body>

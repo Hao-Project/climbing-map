@@ -1,21 +1,31 @@
 // Shared renderer: draws the map into an <svg>. The web page uses it now; the poster will use the
 // same code, so nothing here may depend on the web page's controls or layout.
 //
-//   const map = ClimbMap.createMap(svgElement, { geo, theme });
+//   const map = ClimbMap.createMap(svgElement, { geo, theme, onHover });
 //   map.setAreas(areas);         // the areas to show: entries of build/ranked-areas.json's `areas`
 //   map.render(width, height);   // fit the lower 48 to this size and draw; call again on resize
 //   map.setTheme(theme);
 //   map.setTransform(t);         // pan and zoom: t is { k, x, y }, like a d3.zoom transform
 //   map.relayout();              // spread the markers and place the labels again for t's scale
+//   map.highlight(name);         // ring an area's marker and show its full label; null to clear
+//   map.lensAt(x, y);            // the names around a point on screen, in a crowded spot
+//   map.hideLens();
 //
 // `geo` is build/geo/lower48.json (TopoJSON with one object, `states`). Needs d3, topojson-client,
-// symbols.js, spread.js and labels.js.
+// symbols.js, spread.js, labels.js and lens.js. `onHover(name)`, if given, is called with an
+// area's name when the pointer enters its marker, and with null when it leaves.
 //
-// Markers that would overlap are spread apart (spread.js): the higher-ranked one keeps its true
-// point, and a marker moved clear of its own point gets a leader line back to it. Each marker has a
-// label (name, `includes` callout, style line), placed in rank order beside its marker where it
-// covers nothing (labels.js). A label with no room for all its lines shows just the name; one with
-// no room even for that is hidden. Either way the full label shows while its marker is hovered.
+// Markers are sized by tier, tier 1 largest (themes.js, marker.tierScale). Markers that would
+// overlap are spread apart (spread.js): the higher-ranked one keeps its true point, and a marker
+// moved clear of its own point gets a leader line back to it. Each marker has a label, its name's
+// type set by tier, placed in rank order beside its marker (labels.js). While few areas show, or
+// once the map is zoomed in, a label has its `includes` callout and style line under the name;
+// otherwise it is the name alone. A label with no clear spot may cover the markers of lower-ranked
+// areas, and a top-20 label with no room beside its marker moves a little away, tied to it by a
+// thin line (a tether);
+// a label is hidden only if areas of its own rank or above leave no room. Hovering a marker rings
+// it and shows its full label with its tier and rank. In a crowded spot the lens sets out the names
+// around the pointer.
 //
 // Pan and zoom (used by the web page; the poster stays at t = identity): the base map is scaled by
 // t.k and moved by (t.x, t.y). Markers, leader lines and labels move with it but keep their size on
@@ -26,8 +36,10 @@
 // on screen, so where a marker goes doesn't depend on where the map is panned to.
 (function () {
   const BASE_WIDTH = 1100;   // map width (px) at which markers are drawn at the theme's size
+  const DETAIL_MAX = 20;     // labels carry their `includes` callout and style line with this many areas or fewer
+  const DETAIL_ZOOM = 2;     // ... or at this zoom or more
 
-  function createMap(svgNode, { geo, theme }) {
+  function createMap(svgNode, { geo, theme, onHover = () => {} }) {
     const svg = d3.select(svgNode);
     const land = topojson.merge(geo, geo.objects.states.geometries);
     const borders = topojson.mesh(geo, geo.objects.states, (a, b) => a !== b);
@@ -53,8 +65,10 @@
     const markerLayer = svg.append("g").attr("class", "markers");
     const labelLayer = svg.append("g").attr("class", "labels").attr("pointer-events", "none");
     const hoverLayer = svg.append("g").attr("class", "hover-label").attr("pointer-events", "none");
+    const lensLayer = svg.append("g").attr("class", "lens").attr("pointer-events", "none");
     let labelInfo = new Map();   // area name → its label's lines, sizes and spot, for hover
-    let hovered = null;          // the label info whose full label is showing on hover
+    let hovered = null;          // the label info of the area highlighted
+    const lastSpot = new Map();  // area name → the spot its label took last time (labels.js, prefer)
 
     function setTheme(t) {
       theme = t;
@@ -85,8 +99,9 @@
         .filter((d) => d.p);
       for (const d of shown) d.p = [d.p[0] * zk, d.p[1] * zk];
       for (const d of shown) {
-        d.r = ClimbMap.symbolRadius(d.kind, theme, k);
-        d.box = ClimbMap.symbolBox(d.kind, theme, k);
+        d.mk = k * (theme.marker.tierScale[d.a.tier] || 1);
+        d.r = ClimbMap.symbolRadius(d.kind, theme, d.mk);
+        d.box = ClimbMap.symbolBox(d.kind, theme, d.mk);
       }
       const at = ClimbMap.spread(shown.map((d) => ({ x: d.p[0], y: d.p[1], r: d.r })),
         { width: size[0] * zk, height: size[1] * zk, gap: theme.marker.gap });
@@ -115,11 +130,12 @@
         .join((enter) => {
           const g = enter.append("g").attr("class", "marker");
           g.append("title");
-          g.on("pointerenter", (event, d) => showHoverLabel(d.a.name)).on("pointerleave", hideHoverLabel);
+          g.on("pointerenter", (event, d) => { highlight(d.a.name); onHover(d.a.name); })
+            .on("pointerleave", () => { highlight(null); onHover(null); });
           return g;
         })
         .each(function (d) {
-          ClimbMap.drawSymbol(d3.select(this), d.kind, ClimbMap.rockColour(d.a, theme), theme, k);
+          ClimbMap.drawSymbol(d3.select(this), d.kind, ClimbMap.rockColour(d.a, theme), theme, d.mk);
         })
         .order()
         .select("title").text((d) => `${d.a.name}, ${d.a.state} · rank ${d.a.rank_label} · ${d.a.rock.join(", ")}`);
@@ -130,6 +146,9 @@
     }
 
     const xy = (pt) => `${pt[0].toFixed(1)},${pt[1].toFixed(1)}`;
+    // A label is laid out next to its marker's spot at the layout's scale; this moves it to where
+    // that marker is on screen now.
+    const shift = (d) => `translate(${xy([d.sq[0] - d.q[0], d.sq[1] - d.q[1]])})`;
 
     // Put the markers, leader lines and labels on screen for the current view. They were laid out
     // at scale layout.k, and the map is now view.k / layout.k times that size: each marker's spot
@@ -146,7 +165,6 @@
         .call((g) => g.select("path").attr("d", (d) => `M${xy(d.sp)}L${xy(d.sq)}`))
         .call((g) => g.select("circle").attr("cx", (d) => d.sp[0].toFixed(1)).attr("cy", (d) => d.sp[1].toFixed(1)));
       markerLayer.selectAll("g.marker").attr("transform", (d) => `translate(${xy(d.sq)})`);
-      const shift = (d) => `translate(${xy([d.sq[0] - d.q[0], d.sq[1] - d.q[1]])})`;
       labelLayer.selectAll("g.label").attr("transform", shift);
       if (hovered) hoverLayer.attr("transform", shift(hovered.d));
     }
@@ -159,20 +177,29 @@
       return lines;
     }
 
-    // Write a label's lines into `g` (a <g>), styled by the theme; returns the line heights.
-    function writeLabel(g, lines, kt) {
+    // The line the hover label adds under them: tier and rank ("Iconic · rank 7", "Regional ·
+    // ranks 76–100").
+    function rankLine(a) {
+      const ranks = a.rank_min === a.rank_max ? `rank ${a.rank_label}` : `ranks ${a.rank_label}`;
+      return { text: `${ClimbMap.TIER_NAMES[a.tier] || `Tier ${a.tier}`} · ${ranks}`, kind: "rank" };
+    }
+
+    // Write a label's lines into `g` (a <g>), styled by the theme and the area's tier; returns the
+    // line heights.
+    function writeLabel(g, lines, kt, tier) {
       const t = theme.label;
+      const ts = t.tiers[tier] || t.tiers[1];
       g.selectAll("text").remove();
       return lines.map((line) => {
         const name = line.kind === "name";
-        const fontSize = (name ? t.nameSize : t.subSize) * kt;
+        const fontSize = (name ? ts.nameSize : ts.subSize) * kt;
         g.append("text")
           .text(line.text)
           .attr("font-family", t.font)
           .attr("font-size", fontSize.toFixed(2))
-          .attr("font-weight", name ? t.nameWeight : 400)
+          .attr("font-weight", name ? ts.nameWeight : 400)
           .attr("font-style", line.kind === "includes" ? "italic" : null)
-          .attr("fill", name ? t.nameInk : t.subInk)
+          .attr("fill", name ? ts.nameInk : t.subInk)
           .attr("stroke", t.halo).attr("stroke-width", t.haloWidth).attr("stroke-opacity", t.haloOpacity)
           .attr("stroke-linejoin", "round").attr("paint-order", "stroke");
         return fontSize * (name ? 1.2 : 1.25);
@@ -195,68 +222,148 @@
     }
 
     function drawLabels(shown, k, zk) {
+      const t = theme.label;
       const kt = Math.max(0.85, Math.min(1.15, k));
-      hideHoverLabel();
+      // The `includes` callout and the style line only while few areas show or the map is zoomed
+      // in; otherwise the name alone, with the full label on hover (DESIGN.md, Behaviour).
+      const detail = shown.length <= DETAIL_MAX || zk >= DETAIL_ZOOM - 1e-6;
+      highlight(null);
+      hideLens();
       const groups = labelLayer.selectAll("g.label")
         .data(shown, (d) => d.a.name)
         .join((enter) => enter.append("g").attr("class", "label"))
         .attr("display", null);
-      // Write every label, then measure it: text has to be in the page, and shown, to be measured.
+      // Write every label with all its lines, the hover label's rank line included, then measure
+      // it: text has to be in the page, and shown, to be measured. Lines beyond the size placed are
+      // hidden (moveLabel), so the rank line never shows on the map itself.
       const infos = [];
       groups.each(function (d) {
         const g = d3.select(this);
         const lines = labelLines(d.a);
-        const heights = writeLabel(g, lines, kt);
-        const widths = g.selectAll("text").nodes().map((n) => n.getComputedTextLength() + theme.label.haloWidth);
-        // Two sizes to try: the full label, then the name alone (labels.js).
-        const sizes = [
-          { w: Math.max(...widths), h: heights.reduce((s, v) => s + v, 0), lineH: heights[0], lines: lines.length },
-          { w: widths[0], h: heights[0], lineH: heights[0], lines: 1 },
-        ];
-        infos.push({ d, lines, heights, sizes });
+        const hoverLines = [...lines, rankLine(d.a)];
+        const heights = writeLabel(g, hoverLines, kt, d.a.tier);
+        const widths = g.selectAll("text").nodes().map((n) => n.getComputedTextLength() + t.haloWidth);
+        const block = (n) => ({
+          w: Math.max(...widths.slice(0, n)), h: heights.slice(0, n).reduce((s, v) => s + v, 0), lineH: heights[0], lines: n,
+        });
+        const full = block(lines.length);
+        // The sizes to try (labels.js): the full label, then the name alone; or just the name.
+        infos.push({ d, lines, hoverLines, heights, hoverSize: block(hoverLines.length), sizes: detail ? [full, block(1)] : [block(1)] });
       });
       const byName = new Map(infos.map((info) => [info.d.a.name, info]));
       const ordered = shown.map((d) => byName.get(d.a.name));
       const spots = ClimbMap.placeLabels(
-        ordered.map((info) => ({ x: info.d.q[0], y: info.d.q[1], box: info.d.box, sizes: info.sizes })),
-        {
-          markers: shown.map((d) => ({ x: d.q[0], y: d.q[1], box: d.box })),
-          leaders: shown.filter((d) => d.leader).map((d) => ({ x1: d.p[0], y1: d.p[1], x2: d.q[0], y2: d.q[1] })),
-          width: size[0] * zk, height: size[1] * zk, gap: theme.label.gap, pad: theme.label.pad,
-        });
-      ordered.forEach((info, i) => Object.assign(info, spots[i], { kt }));
+        ordered.map(({ d, sizes, hoverSize }) => ({
+          x: d.q[0], y: d.q[1], box: d.box, rank: d.a.rank_min, sizes, hoverSize,
+          prefer: lastSpot.has(d.a.name) ? lastSpot.get(d.a.name) : null,
+          tether: d.a.tier === 1,
+          leader: d.leader ? { x1: d.p[0], y1: d.p[1], x2: d.q[0], y2: d.q[1] } : null,
+        })),
+        { width: size[0] * zk, height: size[1] * zk, gap: t.gap, pad: t.pad, assoc: t.assoc * kt, reach: t.reach * kt });
+      ordered.forEach((info, i) => {
+        Object.assign(info, spots[i], { kt });
+        if (spots[i].index != null) lastSpot.set(info.d.a.name, spots[i].index);
+      });
       labelInfo = byName;
       groups.each(function (d) {
         const info = byName.get(d.a.name);
         info.node = this;
-        if (info.spot) moveLabel(d3.select(this), info, info.spot, info.sizes[info.size]);
-        else d3.select(this).attr("display", "none");
+        const g = d3.select(this);
+        // A label moved away from its marker: a tether from the marker's edge to the label.
+        g.selectAll("line.tether")
+          .data(info.spot && info.tether ? [info.tether] : [])
+          .join("line").attr("class", "tether")
+          .attr("x1", (c) => c.x1.toFixed(1)).attr("y1", (c) => c.y1.toFixed(1))
+          .attr("x2", (c) => c.x2.toFixed(1)).attr("y2", (c) => c.y2.toFixed(1))
+          .attr("stroke", t.tether.stroke).attr("stroke-width", t.tether.width)
+          .lower();
+        if (info.spot) moveLabel(g, info, info.spot, info.sizes[info.size]);
+        else g.attr("display", "none");
       });
     }
 
-    // While a marker whose label is hidden or shortened is hovered, show its full label on top, on
-    // a light ground.
-    function showHoverLabel(name) {
-      const info = labelInfo.get(name);
-      hideHoverLabel();
-      if (!info || (info.spot && info.size === 0)) return;
-      hovered = info;
-      d3.select(info.node).attr("display", "none");   // the name-only label, while the full one shows
-      hoverLayer.attr("transform", d3.select(info.node).attr("transform"));
-      const full = info.sizes[0];
-      hoverLayer.append("rect")
-        .attr("x", (info.hover.x - 2).toFixed(1)).attr("y", (info.hover.y - 1).toFixed(1))
-        .attr("width", (full.w + 4).toFixed(1)).attr("height", (full.h + 2).toFixed(1))
-        .attr("rx", 3).attr("fill", theme.label.halo).attr("fill-opacity", 0.92);
-      const g = hoverLayer.append("g");
-      writeLabel(g, info.lines, info.kt);
-      moveLabel(g, info, info.hover, full);
-    }
-
-    function hideHoverLabel() {
+    // Show which marker an area is: a ring around it, and on a plate its full label with its tier
+    // and rank under it, in place of its label on the map. For hovering a marker, and on the web
+    // page a row of the area list. Null clears it.
+    function highlight(name) {
       hoverLayer.selectAll("*").remove();
       if (hovered && hovered.spot) d3.select(hovered.node).attr("display", null);
       hovered = null;
+      const info = name != null ? labelInfo.get(name) : null;
+      if (!info || !info.d.sq) return;
+      hovered = info;
+      const t = theme.label;
+      const d = info.d;
+      hoverLayer.attr("transform", shift(d));
+      hoverLayer.append("circle")
+        .attr("cx", d.q[0].toFixed(1)).attr("cy", d.q[1].toFixed(1)).attr("r", (d.r + 3).toFixed(1))
+        .attr("fill", "none").attr("stroke", t.ring).attr("stroke-width", 1.5);
+      d3.select(info.node).attr("display", "none");   // its label on the map, while the plate shows
+      const z = info.hoverSize;
+      hoverLayer.append("rect")
+        .attr("x", (info.hover.x - 2).toFixed(1)).attr("y", (info.hover.y - 1).toFixed(1))
+        .attr("width", (z.w + 4).toFixed(1)).attr("height", (z.h + 2).toFixed(1))
+        .attr("rx", 3).attr("fill", t.plate).attr("fill-opacity", t.plateOpacity);
+      const g = hoverLayer.append("g");
+      writeLabel(g, info.hoverLines, info.kt, d.a.tier);
+      moveLabel(g, info, info.hover, z);
+    }
+
+    // The lens (DESIGN.md, Behaviour): with the pointer at (px, py) on screen, the names of the
+    // markers within the lens's radius, in columns either side of it, each joined to its marker by
+    // a line (excentric labelling: Fekete and Plaisant, CHI 1999). It shows only where at least two
+    // markers are in reach and one of them has no label on the map, and while it shows, the hover
+    // label and ring wait underneath. Returns whether it shows.
+    function lensAt(px, py) {
+      const L = theme.label.lens;
+      const near = layout ? layout.shown.filter((d) => d.sq && Math.hypot(d.sq[0] - px, d.sq[1] - py) <= L.radius) : [];
+      const hidden = near.filter((d) => { const info = labelInfo.get(d.a.name); return info && !info.spot; });
+      if (near.length < 2 || !hidden.length) return hideLens();
+      lensLayer.selectAll("*").remove();
+      hoverLayer.attr("display", "none");
+      const t = theme.label;
+      const kt = labelInfo.get(near[0].a.name).kt;   // the labels' type scale (drawLabels)
+      lensLayer.append("circle").attr("cx", px).attr("cy", py).attr("r", L.radius)
+        .attr("fill", "none").attr("stroke", L.stroke).attr("stroke-width", 1).attr("stroke-dasharray", "3 2");
+      const lineLayer = lensLayer.append("g");
+      const nameLayer = lensLayer.append("g");
+      const list = near.slice().sort((a, b) => a.a.rank_min - b.a.rank_min);
+      const items = list.slice(0, L.max).map((d) => {
+        const ts = t.tiers[d.a.tier] || t.tiers[1];
+        const fontSize = ts.nameSize * kt;
+        const g = nameLayer.append("g");
+        const rect = g.append("rect").attr("rx", 3).attr("fill", t.plate).attr("fill-opacity", t.plateOpacity);
+        const text = g.append("text").text(d.a.name)
+          .attr("font-family", t.font).attr("font-size", fontSize.toFixed(2))
+          .attr("font-weight", ts.nameWeight).attr("fill", ts.nameInk);
+        return { d, rect, text, x: d.sq[0], y: d.sq[1], w: text.node().getComputedTextLength() + 8, h: fontSize * 1.35, fontSize };
+      });
+      const spots = ClimbMap.lensLayout(items, { cx: px, cy: py, r: L.radius, width: size[0], height: size[1] });
+      items.forEach((it, i) => {
+        const s = spots[i];
+        it.rect.attr("x", s.x.toFixed(1)).attr("y", s.y.toFixed(1)).attr("width", it.w.toFixed(1)).attr("height", it.h.toFixed(1));
+        it.text.attr("x", (s.align === "end" ? s.x + it.w - 4 : s.x + 4).toFixed(1))
+          .attr("y", (s.y + it.h / 2 + it.fontSize * 0.35).toFixed(1))
+          .attr("text-anchor", s.align);
+        lineLayer.append("line")
+          .attr("x1", it.x.toFixed(1)).attr("y1", it.y.toFixed(1)).attr("x2", s.ax.toFixed(1)).attr("y2", s.ay.toFixed(1))
+          .attr("stroke", L.stroke).attr("stroke-width", 0.8);
+        lineLayer.append("circle").attr("cx", it.x.toFixed(1)).attr("cy", it.y.toFixed(1))
+          .attr("r", (it.d.r + 2).toFixed(1)).attr("fill", "none").attr("stroke", L.stroke).attr("stroke-width", 1);
+      });
+      if (list.length > items.length) {
+        nameLayer.append("text").text(`and ${list.length - items.length} more: zoom in`)
+          .attr("x", px).attr("y", Math.min(size[1] - 6, py + L.radius + 14))
+          .attr("text-anchor", "middle").attr("font-family", t.font).attr("font-size", (10 * kt).toFixed(2))
+          .attr("fill", t.subInk).attr("stroke", t.halo).attr("stroke-width", t.haloWidth).attr("paint-order", "stroke");
+      }
+      return true;
+    }
+
+    function hideLens() {
+      lensLayer.selectAll("*").remove();
+      hoverLayer.attr("display", null);
+      return false;
     }
 
     function render(width, height) {
@@ -283,7 +390,7 @@
     }
 
     setTheme(theme);
-    return { render, setTheme, setAreas, setTransform, relayout, projection };
+    return { render, setTheme, setAreas, setTransform, relayout, highlight, lensAt, hideLens, projection };
   }
 
   window.ClimbMap = Object.assign(window.ClimbMap || {}, { createMap });

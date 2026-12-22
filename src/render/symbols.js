@@ -1,7 +1,8 @@
 // Marker symbols and the legend's groups, shared by the map, the web page's legend and the poster.
 //
 // Shape = climbing type: triangle for routes, circle for bouldering, triangle with a dot for both.
-// Colour = the area's primary rock (rock[0]), by rock group. The eight rock keys in areas.yaml are
+// Colour = the area's primary rock (rock[0]), by rock group. Size = tier: callers pass `k` times
+// the theme's marker.tierScale for the area's tier. The eight rock keys in areas.yaml are
 // shown as six colours: on a map any two markers can sit side by side, and no set of seven or eight
 // marker colours stays distinguishable for colour-blind readers (DESIGN.md, Marker colour).
 (function () {
@@ -14,6 +15,9 @@
     { key: "other", label: "Other", rocks: ["conglomerate", "other"] },
   ];
   const GROUP_OF = Object.fromEntries(ROCK_GROUPS.flatMap((g) => g.rocks.map((r) => [r, g.key])));
+
+  // Tier names (DESIGN.md, Selecting the areas), for the legend, the list of areas and the hover label.
+  const TIER_NAMES = { 1: "Iconic", 2: "Major", 3: "Regional" };
 
   const TYPES = [
     { kind: "route", label: "Routes" },
@@ -71,6 +75,6 @@
   }
 
   window.ClimbMap = Object.assign(window.ClimbMap || {}, {
-    ROCK_GROUPS, TYPES, kindOf, rockGroup, rockColour, drawSymbol, symbolRadius, symbolBox,
+    ROCK_GROUPS, TIER_NAMES, TYPES, kindOf, rockGroup, rockColour, drawSymbol, symbolRadius, symbolBox,
   });
 })();
