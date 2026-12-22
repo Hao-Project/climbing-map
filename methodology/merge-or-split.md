@@ -23,6 +23,11 @@ For scale: the Red River Gorge is about 15 miles end to end, and Summersville La
 | Horseshoe Canyon Ranch | Sam's Throne | 17 | The two main areas of the Arkansas Ozarks. "Ozarks" would also be a fair name. |
 | Flagstaff | Paradise Forks, Priest Draw, The Pit | 24 | None is a national name alone, and together they are what a Flagstaff trip means. Paradise Forks is the outlier, west of town. |
 | North Shore | Palisade Head, Shovel Point | 2 | Two cliffs in one state park. "Palisade Head" would also be a fair name, since it has most of the climbing. |
+| Wild Iris | Sinks Canyon | 12 | Both are "Lander" to most climbers, and Sinks Canyon wasn't on the list on its own. |
+
+Sinks Canyon was on the list of areas left off in `ranking.md` until Claude proposed this merge and the owner agreed (2026-12-22). It has twice the climbs listed (717 against 340), and the two are 12 miles apart with Lander between them. The case for keeping them apart is their seasons: Wild Iris, at 9,000 feet, is a summer crag, while Sinks Canyon is lower and climbed all year. Opposite seasons are why Red Rock and Mount Charleston stay separate, but Mount Charleston is strong enough to have a dot of its own and Sinks Canyon wasn't. The merged entry's season is now year-round, with the description saying which crag is for which time of year.
+
+The entry keeps the name Wild Iris, because that is the name climbers outside Wyoming know. Eldorado Canyon kept its name for the same reason, though Boulder Canyon has more climbs. "Lander" was the other choice. It names the trip and fits the year-round season better, but on the map it would hide the name of the crag most people are looking for.
 
 ## Kept separate on purpose
 

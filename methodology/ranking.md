@@ -13,7 +13,7 @@ Four questions decided where an area went, in roughly this order of weight:
 3. **How much and how good?** Size and quality of the climbing. OpenBeta's climb counts (in the lists below) are one rough signal, but a weak one: they reward dense sport and bouldering areas and areas with keen data entry, and they undercount alpine areas. The Grand Teton has 33 entries and the Bishop area has 2,969; that says more about how each is recorded than about importance.
 4. **How wide is the appeal?** Areas with something for most climbers (many grades, many styles, easy access) are placed above specialist areas: hard-only sport (Rifle), committing trad (Black Canyon), long approaches or alpine (Wind Rivers, Tetons). The map's slider is for a general climbing audience, so a small number should show the places most climbers would recognise.
 
-Tier 3 also has a different job: **the best area in a region**. That is why Michigan, Minnesota, Oklahoma and Connecticut show up, while some stronger areas sitting next to a bigger neighbour were left off (Sinks Canyon, Black Mountain, Hyalite, Big Bend).
+Tier 3 also has a different job: **the best area in a region**. That is why Michigan, Minnesota, Oklahoma and Connecticut show up, while some stronger areas sitting next to a bigger neighbour were left off (Black Mountain, Hyalite, Big Bend; see "Considered and left off" below).
 
 ## How the ranks work
 
@@ -76,7 +76,7 @@ Grand Teton was 21st in the first draft. It moved to tier 2 to make this a top 2
 | Owens River Gorge | 935 | A major sport area, though often climbed as part of a Bishop trip. |
 | Seneca Rocks | 352 | Historic, unusual (a true summit), and known nationally. |
 | Shelf Road | 1,196 | Colorado's main winter sport area, with a lot of routes. |
-| Wild Iris | 340 | A summer sport destination, and the Lander area adds depth. |
+| Wild Iris | 340 (plus 717 in Sinks Canyon) | A summer sport destination, with Sinks Canyon for the rest of the year. |
 
 ### Ranks 31–40: strong, drawing mostly from their own region
 
@@ -193,8 +193,24 @@ Claude's calls among the thirteen, for the owner to check:
 - **North Shore** is named for the region, though by the naming rule "Palisade Head" has a claim.
 - **Which range each went in.** Five went into 51–75 and eight into 76–100, which fills both ranges to 25 without moving any earlier area.
 
+## Considered and left off
+
+Areas that were weighed for the list and left off. Each has a fair case, so the table gives both sides: what could put it on the list, and what kept it off. Climb counts are OpenBeta's, December 2026, and distances are to the nearest listed area.
+
+| Area | Climbs | Case for including it | Why it's left off |
+|---|---|---|---|
+| Big Bend | 93 | The best-known bouldering near Moab: sandstone boulders beside the Colorado River, right off the road. Nothing on the map marks bouldering around Moab. | Five miles from Castle Valley, so its marker would sit on top of it. Joe's Valley, already listed, is the bouldering trip in Utah. |
+| Black Mountain | 300 | Southern California's summer bouldering, on granite high in the San Jacinto Mountains. More climbs listed than many areas on the list. | Seven miles from Tahquitz and Suicide Rocks, which already put a dot on Idyllwild. It draws mostly from Southern California. |
+| Canyonlands National Park | about 60 (52 in Island in the Sky) | Century Crack on the White Rim, often called the world's hardest offwidth (5.14b, first freed in 2011). The park also has early desert-tower first ascents, such as Standing Rock and the Taylor Canyon towers. | Few routes, most of them towers at the end of a 4WD road or a long walk, and few climbers go to the park to climb. Castle Valley already covers desert towers, and Vedauwoo wide cracks. Its districts are 15 to 32 miles from Indian Creek and Castle Valley, so a dot would crowd both. Merging it into Castle Valley was considered, but a backcountry tower trip isn't the same trip as roadside Castleton. |
+| Clark Mountain | 2 | Home of Jumbo Love, which Chris Sharma climbed in 2008 as the world's first 5.15b. | It is known almost only for routes at the top of the grade scale, which few climbers will try. OpenBeta lists just two climbs, Jumbo Love and Suprême Jumbo Love. Red Rock is 41 miles away. |
+| Exit 32 / Little Si | 157 | One of Seattle's local sport crags along I-90, about half an hour from the city. | A crag for climbing after work more than a place people travel to. Seattle already has Index, a bigger name 24 miles away, and Washington already has four areas on the list. Exit 38, the bigger of the two I-90 crags, would be the one to add first. |
+| Exit 38 | 501 | The bigger of the two I-90 crags near North Bend, with sport routes and bouldering, and more climbs listed than most areas on the list. Merged with Exit 32, ten miles west, as one North Bend entry, the two have about 660. | Mostly a draw for Seattle climbers, and few come from other states for it. The bottom range of the list is for the best area in a region, and around Seattle that is Index, 27 miles away. Washington already has four areas on the list. |
+| Governor Stable | 136 | One of Pennsylvania's best-known bouldering areas, in a state with no dot. Great Falls, the nearest listed area, is 84 miles away. | Private land. Members of Friends of Governor Stable can climb there only from January to August, because the landowners hunt the rest of the year, and access was lost once before, in 2007. For the last places in the 100 the owner chose quality over coverage. |
+| Hyalite | 79 | Bozeman's canyon, and one of the best-known ice climbing areas in the country. It has rock routes too. | Its name comes from ice, and this is a map of rock climbing. Gallatin Canyon, 13 miles away, is Bozeman's main rock. |
+| Mad River Gorge | 269 | Ohio's biggest climbing area, with sport, trad and bouldering near Springfield, between Dayton and Columbus. Ohio has no dot, and the nearest listed area is the Red River Gorge, 153 miles away. | It opened officially only in 2017, after many years closed to climbers, and is little known outside Ohio. For the last places in the 100 the owner chose quality over coverage. |
+| Stone Mountain | 69 | A big granite dome in a state park, known for friction climbing on its slabs. | North Carolina already has four areas (Looking Glass Rock, Linville Gorge, Rumbling Bald and Moore's Wall), and Moore's Wall is 42 miles away. Grayson Highlands, over the Virginia line, is closer still at 29 miles. |
+
 ## Gaps
 
 - **States with nothing:** mostly the Plains and parts of the Midwest and Southeast, where there's little rock worth travelling for. Missouri, Pennsylvania, Ohio and South Carolina have climbing that could earn a tier-3 spot if the owner wants wider coverage.
-- **Considered and left off:** Clark Mountain (OpenBeta has no climbs listed), Sinks Canyon, Black Mountain, Hyalite, Big Bend (each crowds a bigger neighbour on the map), Exit 32 / Little Si and Exit 38 (rock type unclear, and 24 miles from Index), Governor Stable (private land with pass access), Mad River Gorge (new, and little known outside Ohio), Stone Mountain (North Carolina already has four). Sinks Canyon has more climbs listed than Wild Iris (717 against 340) and would fit as an `includes` under it.
 - **Bishop's source still contains the gorge.** OpenBeta's "Bishop Area" includes Owens River Gorge (935 of its 2,969 climbs). The entry's point and link are unchanged; only the count above leaves the gorge out.
