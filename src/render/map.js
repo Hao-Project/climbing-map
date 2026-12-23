@@ -72,6 +72,7 @@
     const lensLayer = svg.append("g").attr("class", "lens").attr("pointer-events", "none");
     let labelInfo = new Map();   // area name → its label's lines, sizes and spot, for hover
     let hovered = null;          // the label info of the area highlighted
+    let hoverPlate = null;       // the plate drawn for it, with its measured size (placeHover)
     let selected = null;         // the name of the area selected
     const lastSpot = new Map();  // area name → the spot its label took last time (labels.js, prefer)
 
@@ -170,7 +171,7 @@
         .call((g) => g.select("circle").attr("cx", (d) => d.sp[0].toFixed(1)).attr("cy", (d) => d.sp[1].toFixed(1)));
       markerLayer.selectAll("g.marker").attr("transform", (d) => `translate(${xy(d.sq)})`);
       labelLayer.selectAll("g.label").attr("transform", shift);
-      if (hovered) hoverLayer.attr("transform", shift(hovered.d));
+      placeHover();
       drawSelected();
     }
 
@@ -316,27 +317,46 @@
       const d = info.d;
       // The lens may have hidden this layer, and hidden text can't be measured: show it for now.
       const display = hoverLayer.attr("display");
-      hoverLayer.attr("display", null).attr("transform", shift(d));
+      hoverLayer.attr("display", null);
       hoverLayer.append("circle")
         .attr("cx", d.q[0].toFixed(1)).attr("cy", d.q[1].toFixed(1)).attr("r", (d.r + 3).toFixed(1))
         .attr("fill", "none").attr("stroke", t.ring).attr("stroke-width", t.ringWidth);
-      d3.select(info.node).attr("display", "none");   // its label on the map, while the plate shows
       const rect = hoverLayer.append("rect");
       const g = hoverLayer.append("g");
       const lines = hoverLines(d.a);
       const heights = writeLabel(g, lines, info.kt, t.hover);
       const w = Math.max(...g.selectAll("text").nodes().map((n) => n.getComputedTextLength())) + t.haloWidth;
       const plate = { w: w + 2 * padX, h: heights.reduce((s, v) => s + v, 0) + 2 * padY, lineH: heights[0] + 2 * padY };
+      rect.attr("width", plate.w.toFixed(1)).attr("height", plate.h.toFixed(1)).attr("rx", 4)
+        .attr("fill", t.plate).attr("stroke", edge).attr("stroke-width", 0.8);
+      hoverPlate = { rect, g, heights, plate, text: { w, lines: lines.length } };
+      placeHover();
+      hoverLayer.attr("display", display);
+    }
+
+    // Put the ring and the plate where the highlighted marker is on screen now, the plate inside the
+    // part of the map on screen. Runs again whenever the map moves, so a drag can't carry the plate
+    // off the edge. With the marker itself off screen there is no plate: at the edge of the window
+    // it would look like the facts of a place that is there.
+    function placeHover() {
+      if (!hovered) return;
+      const t = theme.label;
+      const { d, node } = hovered;
+      const { rect, g, heights, plate, text } = hoverPlate;
+      const onScreen = d.sq[0] >= 0 && d.sq[0] <= size[0] && d.sq[1] >= 0 && d.sq[1] <= size[1];
+      hoverLayer.attr("transform", shift(d));
+      rect.attr("display", onScreen ? null : "none");
+      g.attr("display", onScreen ? null : "none");
+      // Its label on the map makes way for the plate.
+      d3.select(node).attr("display", onScreen || !hovered.spot ? "none" : null);
+      if (!onScreen) return;
       // The part of the map on screen, in layout coordinates.
       const dx = d.sq[0] - d.q[0];
       const dy = d.sq[1] - d.q[1];
       const spot = ClimbMap.hoverSpot({ x: d.q[0], y: d.q[1], box: d.box }, plate,
         { x0: t.pad - dx, y0: t.pad - dy, x1: size[0] - t.pad - dx, y1: size[1] - t.pad - dy }, t.gap + 3);
-      rect.attr("x", spot.x.toFixed(1)).attr("y", spot.y.toFixed(1))
-        .attr("width", plate.w.toFixed(1)).attr("height", plate.h.toFixed(1)).attr("rx", 4)
-        .attr("fill", t.plate).attr("stroke", edge).attr("stroke-width", 0.8);
-      moveLabel(g, { heights }, { x: spot.x + padX, y: spot.y + padY, align: "start" }, { w, lines: lines.length });
-      hoverLayer.attr("display", display);
+      rect.attr("x", spot.x.toFixed(1)).attr("y", spot.y.toFixed(1));
+      moveLabel(g, { heights }, { x: spot.x + t.hover.padX, y: spot.y + t.hover.padY, align: "start" }, text);
     }
 
     // The lens (DESIGN.md, Behaviour): with the pointer at (px, py) on screen, the names of the

@@ -233,6 +233,9 @@
       if (inside) list.focus(name);
     }
 
+    // Double-clicking a row near the top of the list: the first click opens the card there, which
+    // can put the link under the pointer. The second click must not follow it.
+    document.getElementById("card-link").addEventListener("click", (event) => { if (event.detail > 1) event.preventDefault(); });
     document.getElementById("card-close").addEventListener("click", (event) => (event.detail ? close() : closeByKey()));
     document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeByKey(); });
     const update = (shown) => { if (current != null && !shown.some((a) => a.name === current)) close(); };
