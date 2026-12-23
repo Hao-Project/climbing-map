@@ -13,6 +13,8 @@ from pathlib import Path
 
 import yaml
 
+from build_data import FEATURES
+
 ROOT = Path(__file__).resolve().parent.parent
 AREAS = ROOT / "data" / "areas.yaml"
 RANKING = ROOT / "data" / "ranking.yaml"
@@ -67,6 +69,24 @@ def check_pitches(areas, errors):
         errors.append(f"{path}: says \"of {total}\" areas with `pitches`; areas.yaml has {have}")
     if checked > total:
         errors.append(f"{path}: says {checked} checked, more than the {total} areas with `pitches`")
+
+
+def check_features(areas, errors):
+    path = "methodology/features.md"
+    text = (METHODOLOGY / "features.md").read_text()
+    tags = next((body for _, h, body in sections(text) if h == "The tags"), "")
+    listed = [r.get("Tag", "").strip("`") for r in first_table(tags)]
+    if listed != FEATURES:
+        errors.append(f"{path}: the table under \"The tags\" lists {listed}; build_data.py allows {FEATURES}")
+    m = re.search(r"Checked against a source: (\d+) of (\d+)", text)
+    if not m:
+        errors.append(f"{path}: can't find the line \"Checked against a source: N of M\"")
+        return
+    checked, total = int(m.group(1)), int(m.group(2))
+    if total != len(areas):
+        errors.append(f"{path}: says \"of {total}\" areas; areas.yaml has {len(areas)}")
+    if checked > total:
+        errors.append(f"{path}: says {checked} checked, more than the {total} areas")
 
 
 def check_merge_or_split(areas, errors):
@@ -139,6 +159,7 @@ def main():
     errors = []
     check_known_for(areas, errors)
     check_pitches(areas, errors)
+    check_features(areas, errors)
     check_merge_or_split(areas, errors)
     check_ranking(groups, errors)
     if errors:
