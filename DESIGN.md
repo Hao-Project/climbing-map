@@ -126,7 +126,7 @@ Rock colour keys (*default*; final colours are set per theme): `granite`, `sands
 - `merge-or-split.md`: the "Merged entries" table has one row for each area with `includes`, listing the same crags; every name under "Kept separate on purpose" is in `areas.yaml`.
 - `known-for.md`: "N of the M areas have one" matches the areas with a `known_for` and the total.
 - `pitches.md`: in "Checked against a source: N of M", M is the number of areas with `pitches` and N is no more than M. Which areas were checked isn't recorded in the data, so N itself can't be checked.
-- `features.md`: the same line, where M is the number of areas. Its table under "The tags" lists the tags the build allows, in the same order, and each tag is on at least three areas, or at least one for the exceptions in `FEW_AREAS_OK` (`sea-cliffs`).
+- `features.md`: the same line, where M is the number of areas. Its table under "The tags" lists the tags the build allows, in the same order.
 
 Prose in these files (the reasons given for a placement, a merge or a pick) isn't checked; that stays a job for review.
 

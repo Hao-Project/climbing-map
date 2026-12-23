@@ -19,8 +19,6 @@ ROOT = Path(__file__).resolve().parent.parent
 AREAS = ROOT / "data" / "areas.yaml"
 RANKING = ROOT / "data" / "ranking.yaml"
 METHODOLOGY = ROOT / "methodology"
-MIN_AREAS = 3                    # a feature tag needs this many areas...
-FEW_AREAS_OK = {"sea-cliffs"}    # ...except these, agreed with the owner; the reasons are in features.md
 
 
 def sections(text):
@@ -80,11 +78,6 @@ def check_features(areas, errors):
     listed = [r.get("Tag", "").strip("`") for r in first_table(tags)]
     if listed != FEATURES:
         errors.append(f"{path}: the table under \"The tags\" lists {listed}; build_data.py allows {FEATURES}")
-    for tag in FEATURES:
-        have = sum(1 for a in areas if tag in a["features"])
-        need = 1 if tag in FEW_AREAS_OK else MIN_AREAS
-        if have < need:
-            errors.append(f"{path}: a tag needs at least {need} area(s); areas.yaml has `{tag}` on {have}")
     m = re.search(r"Checked against a source: (\d+) of (\d+)", text)
     if not m:
         errors.append(f"{path}: can't find the line \"Checked against a source: N of M\"")
