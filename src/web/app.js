@@ -33,6 +33,8 @@
     types.replaceChildren();
     tiers.replaceChildren();
     rocks.replaceChildren();
+    const cities = document.getElementById("legend-city");
+    cities.replaceChildren();
     const ranks = tierRanks(groups);
     for (const tier of [1, 2, 3]) {
       legendRow(tiers, `${ClimbMap.TIER_NAMES[tier]}, ${ranks[tier]}`,
@@ -46,6 +48,7 @@
       legendRow(rocks, g.label, (svg) => svg.append("rect").attr("x", -6).attr("y", -6).attr("width", 12)
         .attr("height", 12).attr("rx", 2.5).attr("fill", theme.rock[g.key]));
     }
+    legendRow(cities, "Major city", (svg) => ClimbMap.drawCity(svg, theme, 1.5));
   }
 
   // The list of areas (DESIGN.md, Behaviour): the areas on the map, one section per group of ranks

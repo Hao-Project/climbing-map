@@ -13,7 +13,7 @@
 //   map.hideLens();
 //
 // `geo` is build/geo/lower48.json (TopoJSON with one object, `states`). Needs d3, topojson-client,
-// symbols.js, facts.js, spread.js, labels.js and lens.js. `onHover(name)`, if given, is called with
+// symbols.js, facts.js, spread.js, labels.js, cities.js and lens.js. `onHover(name)`, if given, is called with
 // an area's name when the pointer enters its marker, and with null when it leaves; `onSelect(name)`
 // when its marker is clicked. The map doesn't select the area by itself: the caller does, with
 // `select`.
@@ -30,6 +30,11 @@
 // it and shows the area's facts on a plate, inside the part of the map on screen. In a crowded spot
 // the lens sets out the names around the pointer instead.
 //
+// Major cities (cities.js) are drawn under the areas, for orientation. They are placed last, in the
+// room the areas' markers and labels leave, so they never move a marker or cover a label. With the
+// whole map in view only the largest cities show, and a label gives way to one only in a tie, between
+// equally good spots; zoomed in, smaller cities show too, and labels keep off their squares.
+//
 // Pan and zoom (used by the web page; the poster stays at t = identity): the base map is scaled by
 // t.k and moved by (t.x, t.y). Markers, leader lines and labels move with it but keep their size on
 // screen. setTransform only moves things, so it can run on every frame of a gesture; relayout
@@ -41,6 +46,9 @@
   const BASE_WIDTH = 1100;   // map width (px) at which markers are drawn at the theme's size
   const DETAIL_MAX = 20;     // labels carry their `includes` callout and style line with this many areas or fewer
   const DETAIL_ZOOM = 2;     // ... or at this zoom or more
+  const CITY_ZOOM = 2;       // from this zoom, labels keep off the cities' squares; before it, only in a tie
+  // The smallest metro area whose city may show, by zoom: a few cities on the whole map, more closer in.
+  const CITY_STEPS = [{ zoom: 4, metro: 1e6 }, { zoom: 2, metro: 2e6 }, { zoom: 0, metro: 4e6 }];
 
   function createMap(svgNode, { geo, theme, onHover = () => {}, onSelect = () => {} }) {
     const svg = d3.select(svgNode);
@@ -64,6 +72,7 @@
     const coastPath = base.append("path").attr("class", "coast").attr("fill", "none");
     // Line widths stay the same at any scale, including when the web page zooms.
     base.selectAll("path").attr("vector-effect", "non-scaling-stroke").attr("stroke-linejoin", "round");
+    const cityLayer = svg.append("g").attr("class", "cities").attr("pointer-events", "none");
     const leaderLayer = svg.append("g").attr("class", "leaders");
     const markerLayer = svg.append("g").attr("class", "markers");
     const selectLayer = svg.append("g").attr("class", "selected").attr("pointer-events", "none");
@@ -145,7 +154,19 @@
         })
         .order();
 
-      drawLabels(shown, k, zk);
+      // The cities go in last, but the labels are told where they are, to keep off them.
+      const least = CITY_STEPS.find((s) => zk >= s.zoom - 1e-6).metro;
+      const cities = ClimbMap.CITIES.filter((city) => city.metro >= least).map((city) => {
+        const [x, y] = projection([city.lon, city.lat]);
+        return { city, x: x * zk, y: y * zk };
+      });
+      const taken = {
+        boxes: shown.map(({ q, box }) => ({ x0: q[0] - box.left, x1: q[0] + box.right, y0: q[1] - box.up, y1: q[1] + box.down })),
+        lines: shown.filter((d) => d.leader).map(({ p, q }) => ({ x1: p[0], y1: p[1], x2: q[0], y2: q[1] })),
+      };
+      const open = ClimbMap.openCities(cities, taken, { half: citySize(k), apart: theme.city.apart * k });
+      drawLabels(shown, k, zk, zk >= CITY_ZOOM - 1e-6 ? { reserved: open } : { avoid: open });
+      drawCities(cities, taken, shown, k, zk);
       layout = { k: zk, shown };
       place();
     }
@@ -170,6 +191,7 @@
         .call((g) => g.select("path").attr("d", (d) => `M${xy(d.sp)}L${xy(d.sq)}`))
         .call((g) => g.select("circle").attr("cx", (d) => d.sp[0].toFixed(1)).attr("cy", (d) => d.sp[1].toFixed(1)));
       markerLayer.selectAll("g.marker").attr("transform", (d) => `translate(${xy(d.sq)})`);
+      cityLayer.selectAll("g.city").attr("transform", (d) => `translate(${xy(at([d.x, d.y]))})`);
       labelLayer.selectAll("g.label").attr("transform", shift);
       placeHover();
       drawSelected();
@@ -244,7 +266,8 @@
       });
     }
 
-    function drawLabels(shown, k, zk) {
+    // `cityBoxes` is { avoid } or { reserved }: the cities' squares, as placeLabels takes them.
+    function drawLabels(shown, k, zk, cityBoxes) {
       const t = theme.label;
       const kt = Math.max(0.85, Math.min(1.15, k));
       // The `includes` callout and the style line only while few areas show or the map is zoomed
@@ -280,7 +303,7 @@
           tether: d.a.tier === 1,
           leader: d.leader ? { x1: d.p[0], y1: d.p[1], x2: d.q[0], y2: d.q[1] } : null,
         })),
-        { width: size[0] * zk, height: size[1] * zk, gap: t.gap, pad: t.pad, assoc: t.assoc * kt, reach: t.reach * kt });
+        { width: size[0] * zk, height: size[1] * zk, gap: t.gap, pad: t.pad, assoc: t.assoc * kt, reach: t.reach * kt, ...cityBoxes });
       ordered.forEach((info, i) => {
         Object.assign(info, spots[i], { kt });
         if (spots[i].index != null) lastSpot.set(info.d.a.name, spots[i].index);
@@ -302,6 +325,53 @@
         else g.attr("display", "none");
       });
     }
+
+    // The cities, in the room left by the markers and labels just laid out. `cities` and `taken`
+    // come from drawMarkers: the cities' points, and the markers and leader lines in the way.
+    function drawCities(cities, taken, shown, k, zk) {
+      const c = theme.city;
+      const t = theme.label;
+      const fontSize = c.nameSize * Math.max(0.85, Math.min(1.15, k));
+      const h = fontSize * 1.2;
+      const groups = cityLayer.selectAll("g.city")
+        .data(cities, (d) => d.city.name)
+        .join((enter) => {
+          const g = enter.append("g").attr("class", "city");
+          g.append("text").text((d) => d.city.name);
+          return g;
+        })
+        .attr("display", null);   // hidden text can't be measured
+      groups.each(function (d) {
+        const g = d3.select(this);
+        ClimbMap.drawCity(g, theme, k);
+        const text = g.select("text").attr("font-family", t.font).attr("font-size", fontSize.toFixed(2))
+          .attr("font-weight", c.nameWeight).attr("fill", c.ink)
+          .attr("stroke", t.halo).attr("stroke-width", t.haloWidth).attr("stroke-opacity", t.haloOpacity)
+          .attr("stroke-linejoin", "round").attr("paint-order", "stroke");
+        Object.assign(d, { w: text.node().getComputedTextLength() + t.haloWidth, h });
+      });
+      const boxes = taken.boxes.slice();
+      const lines = taken.lines.slice();
+      for (const { a } of shown) {
+        const { spot, size: i, sizes, tether } = labelInfo.get(a.name);
+        if (spot) boxes.push({ x0: spot.x, y0: spot.y, x1: spot.x + sizes[i].w, y1: spot.y + sizes[i].h });
+        if (tether) lines.push(tether);
+      }
+      const spots = ClimbMap.placeCities(cities, { boxes, lines },
+        { width: size[0] * zk, height: size[1] * zk, half: citySize(k), gap: c.gap, pad: c.pad, apart: c.apart * k });
+      groups.each(function (d, i) {
+        const s = spots[i];
+        const g = d3.select(this).attr("display", s ? null : "none");
+        if (!s) return;
+        const inset = t.haloWidth / 2;
+        const x = s.align === "start" ? s.x + inset : s.align === "end" ? s.x + d.w - inset : s.x + d.w / 2;
+        g.select("text").attr("text-anchor", s.align)
+          .attr("x", (x - d.x).toFixed(1)).attr("y", (s.y + h * 0.8 - d.y).toFixed(1));
+      });
+    }
+
+    // Half the side of a city's square, its outline included.
+    const citySize = (k) => (theme.city.size * k + theme.city.strokeWidth) / 2;
 
     // Show which marker an area is: a ring around it, and its facts on a plate beside it, in place
     // of its label on the map. For hovering a marker, and on the web page a row of the area list.
