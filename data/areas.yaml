@@ -138,7 +138,7 @@
   rock: [sandstone]
   styles: [trad]
   pitches: [multi]
-  features: [towers]
+  features: [towers, loose]
   season: Mar–May, Sep–Nov
   description: Red sandstone spires and walls around the town, climbed by adventurous trad routes to small summits. The Mace is the best-known tower.
   known_for: The Mace
@@ -234,7 +234,7 @@
   rock: [volcanic]
   styles: [sport, trad]
   pitches: [single]
-  features: [knobs]
+  features: [knobs, loose]
   season: Nov–Apr
   description: Volcanic breccia spires in a national park south of San Jose. Knobby rock, solid to loose; best in the cool months.
   source: https://openbeta.io/area/da25b985-1c4e-503d-9c4f-5713cbb30c43
@@ -328,7 +328,7 @@
   rock: [metamorphic]
   styles: [trad]
   pitches: [multi]
-  features: []
+  features: [loose]
   season: Apr–May, Sep–Oct
   description: Steep gneiss walls up to 2,000 feet tall. You descend a gully first and then climb out, with no easy way to retreat.
   known_for: The Painted Wall
@@ -688,7 +688,7 @@
   rock: [granite]
   styles: [alpine, trad]
   pitches: [multi]
-  features: []
+  features: [loose]
   season: Jun–Sep
   description: About a thousand feet of granite in Franconia Notch, the biggest cliff in the Northeast. Long routes with some loose rock.
   known_for: Whitney-Gilman Ridge
@@ -740,7 +740,7 @@
   rock: [volcanic]
   styles: [sport, trad]
   pitches: [single]
-  features: [columns]
+  features: [columns, loose]
   season: Oct–Apr
   description: Basalt columns in an arroyo northwest of Santa Fe. Bolted and trad routes, best in the cooler months.
   source: https://openbeta.io/area/fc2a7710-5b6f-5225-9823-e2a909c33c24
@@ -1170,7 +1170,7 @@
   rock: [volcanic]
   styles: [trad, sport]
   pitches: [single]
-  features: [columns]
+  features: [columns, loose]
   season: Mar–May, Sep–Nov
   description: Columnar basalt above the Columbia River in Frenchman Coulee. Cracks and bolted columns, often dry when Seattle is wet.
   source: https://openbeta.io/area/c69b046c-cf9b-54e7-9eb6-ac9f013afbfa
