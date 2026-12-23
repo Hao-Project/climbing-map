@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rock climbing areas of the lower 48</title>
-<meta name="claude:search" content="A map of 100 important rock climbing areas in the lower 48 US states. Each area is a marker shaped by climbing type (routes, bouldering or both), coloured by rock type and sized by tier, on light grey state outlines. Names are set in three weights by tier, so the iconic areas stand out; with few areas showing, or zoomed in, each label also gives the climbing styles. Markers that would overlap are moved apart with thin leader lines. A side panel lists the areas on the map by group of ranks (Iconic 1–20 down to Regional 76–100), linked to the markers on hover, above a legend. In a crowded spot, the names of the markers around the pointer are set out beside it. A stepped slider in the top bar shows only the top 10, 20, 30, 40, 50, 75 or all of them. The map zooms and pans, with buttons in its corner to zoom and to reset the view. Hover over a marker or a name in the list to see where it is, its full label and its rank; like an atlas or guidebook overview map.">
+<meta name="claude:search" content="A map of 100 important rock climbing areas in the lower 48 US states. Each area is a marker shaped by climbing type (routes, bouldering or both), coloured by rock type and sized by tier, on light grey state outlines. Names are set in three weights by tier, so the iconic areas stand out; with few areas showing, or zoomed in, each label also gives the climbing styles. Markers that would overlap are moved apart with thin leader lines. A side panel lists the areas on the map by group of ranks (Iconic 1–20 down to Regional 76–100), linked to the markers on hover, above a legend. In a crowded spot, the names of the markers around the pointer are set out beside it. A stepped slider in the top bar shows only the top 10, 20, 30, 40, 50, 75 or all of them. The map zooms and pans, with buttons in its corner to zoom and to reset the view. Hover over a marker or a name in the list to see where it is and its facts: rock, climbing styles, single or multi-pitch, what it is known for, season and rank. Click it to keep the area selected and read its description, with a link to its OpenBeta page, in a card at the top of the panel; like an atlas or guidebook overview map.">
 <!-- Shell of the web page. scripts/build_web.py copies it to dist/web/; edit this file, not the output. -->
 <link rel="stylesheet" href="style.css">
 </head>
@@ -30,7 +30,18 @@
     </div>
   </div>
   <aside class="panel" id="panel" aria-label="Areas and legend">
-    <p class="hint" id="hint">Hover over a marker or a name below to find an area. Scroll or pinch to zoom; drag to move the map.</p>
+    <p class="hint" id="hint">Hover over a marker or a name below for an area's facts; click it to read more. Scroll or pinch to zoom; drag to move the map.</p>
+    <section class="card" id="card" aria-label="Selected area" aria-live="polite" hidden>
+      <div class="card-head">
+        <svg id="card-symbol" width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true"></svg>
+        <h2 id="card-name"></h2>
+        <button type="button" id="card-close" title="Close (Esc)" aria-label="Close">&times;</button>
+      </div>
+      <p class="card-rank" id="card-rank"></p>
+      <dl id="card-facts"></dl>
+      <p class="card-text" id="card-text"></p>
+      <p class="card-link"><a id="card-link" target="_blank" rel="noopener"></a></p>
+    </section>
     <nav class="areas" id="area-list" aria-label="Areas on the map"></nav>
     <section class="legend" aria-label="Legend">
       <div>
@@ -53,6 +64,7 @@
 <script src="data/areas.js"></script>
 <script src="render/themes.js"></script>
 <script src="render/symbols.js"></script>
+<script src="render/facts.js"></script>
 <script src="render/spread.js"></script>
 <script src="render/labels.js"></script>
 <script src="render/lens.js"></script>

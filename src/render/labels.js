@@ -1,13 +1,12 @@
 // Labels (DESIGN.md, Behaviour): where each marker's label goes, or whether it is hidden.
 //
 //   const spots = ClimbMap.placeLabels(items, { width, height, gap, pad, assoc, reach });
+//   const spot = ClimbMap.hoverSpot(item, size, bounds, gap);   // the hover label's place
 //
-// `items` come highest rank first, each { x, y, box, leader, rank, sizes, hoverSize, prefer,
-// tether }: the marker's centre, its box (extents left, right, up and down from the centre), its
+// `items` come highest rank first, each { x, y, box, leader, rank, sizes, prefer, tether }: the marker's centre, its box (extents left, right, up and down from the centre), its
 // leader line { x1, y1, x2, y2 } if it has one (else null), its rank (a number, 1 the highest;
 // areas in one range of ranks share it), and the label's sizes to try, longest first, each
-// { w, h, lineH }: the block's width and height and the height of its first line. `hoverSize` is
-// the size of the full label shown on hover. `prefer` is the index of the spot the label took last
+// { w, h, lineH }: the block's width and height and the height of its first line. `prefer` is the index of the spot the label took last
 // time (in the order `candidates` lists them), or null. `tether` says whether the label may move
 // away from its marker, tied to it by a thin line (the map allows it for the top 20).
 //
@@ -27,11 +26,11 @@
 // slider or a zoom changes what is around it, as long as that spot is still clear (Been, Daiches
 // and Yap, "Dynamic map labeling", 2006: labels shouldn't jump about as the view changes).
 //
-// Returns one { spot, size, index, hover, tether } per item: the spot taken (null if none was
-// found, and the label is hidden), the index of the size used, the spot's index for `prefer` next
-// time (null for a tethered label), the spot to show the full label in on hover, and the tether
-// { x1, y1, x2, y2 } if the label sits away from its marker (else null). A spot is { x, y, align }: the block's top-left
-// corner, and how its lines align ("start", "middle" or "end"). Pure geometry: no d3, no DOM.
+// Returns one { spot, size, index, tether } per item: the spot taken (null if none was found, and
+// the label is hidden), the index of the size used, the spot's index for `prefer` next time (null
+// for a tethered label), and the tether { x1, y1, x2, y2 } if the label sits away from its marker
+// (else null). A spot is { x, y, align }: the block's top-left corner, and how its lines align
+// ("start", "middle" or "end"). Pure geometry: no d3, no DOM.
 (function () {
   // The spots tried beside a marker, in order of preference. `gap` is the space between the
   // marker and its label. First the four sides: right and left with the first line centred on the
@@ -86,6 +85,17 @@
     return spots;
   }
 
+  // Where the hover label goes: the first spot beside the marker that keeps it inside `bounds`
+  // { x0, y0, x1, y1 }, the part of the map on screen. It may cover other markers. If no spot fits
+  // (a marker at the very edge of the window), the first one, pushed inside.
+  function hoverSpot({ x, y, box }, z, bounds, gap = 3) {
+    const spots = candidates({ x, y, box, ...z }, gap);
+    const fits = (s) => s.x >= bounds.x0 && s.y >= bounds.y0 && s.x + z.w <= bounds.x1 && s.y + z.h <= bounds.y1;
+    const inside = (v, size, lo, hi) => Math.max(lo, Math.min(v, hi - size));
+    return spots.find(fits)
+      || { ...spots[0], x: inside(spots[0].x, z.w, bounds.x0, bounds.x1), y: inside(spots[0].y, z.h, bounds.y0, bounds.y1) };
+  }
+
   const overlaps = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
   const grow = (r, dx, dy) => ({ x0: r.x0 - dx, y0: r.y0 - dy, x1: r.x1 + dx, y1: r.y1 + dy });
 
@@ -124,7 +134,7 @@
     };
     const placed = [];   // the label blocks placed so far
     const lines = [];    // the tethers drawn so far
-    const out = items.map(() => ({ spot: null, size: 0, index: null, hover: null, tether: null }));
+    const out = items.map(() => ({ spot: null, size: 0, index: null, tether: null }));
     const inMap = (s, z) => s.x >= pad && s.y >= pad && s.x + z.w <= width - pad && s.y + z.h <= height - pad;
     const block = (spot, z) => ({ x0: spot.x - pad, y0: spot.y - pad, x1: spot.x + z.w + pad, y1: spot.y + z.h + pad });
     const free = (r) => placed.every((p) => !overlaps(r, p)) && lines.every((l) => !crosses(r, l.x1, l.y1, l.x2, l.y2));
@@ -141,8 +151,6 @@
     };
 
     items.forEach((item, i) => {
-      const hoverSpots = candidates({ ...item, ...(item.hoverSize || item.sizes[0]) }, gap);
-      out[i].hover = hoverSpots.find((s) => inMap(s, item.hoverSize || item.sizes[0])) || hoverSpots[0];
       // Every spot beside the marker, at every size, in the order tried, that stays on the map and
       // clear of the labels and tethers already placed. The spot taken last time goes first
       // within each size.
@@ -204,5 +212,5 @@
   }
 
   const root = typeof window !== "undefined" ? window : globalThis;
-  root.ClimbMap = Object.assign(root.ClimbMap || {}, { placeLabels });
+  root.ClimbMap = Object.assign(root.ClimbMap || {}, { placeLabels, hoverSpot });
 })();
