@@ -62,6 +62,7 @@ One entry per area, sorted by state, then name. No tier or rank here.
   types: [boulder]                 # marker shape; [boulder, route] => combined icon
   rock: [granite, volcanic]        # first entry is the primary rock => marker colour
   styles: [bouldering]
+  features: []                     # every area: up to three tags, the most defining first; [] if it isn't known for any
   season: Oct–Apr
   description: Granite highballs in the Buttermilks and volcanic tuff boulders in the Happy and Sad canyons.
   known_for: The Buttermilks       # optional: the one part most climbers would name first
@@ -71,7 +72,6 @@ One entry per area, sorted by state, then name. No tier or rank here.
   includes: ["Lover's Leap", Donner Summit]   # optional: neighbouring crags merged into this entry
   types: [route, boulder]
   pitches: [single, multi]         # areas with routes only (so not Bishop): a set of single and multi
-  features: [cracks, edges]        # every area: up to three tags, the most defining first; [] if none stands out
   ...
 ```
 
