@@ -37,8 +37,7 @@ Agreed with the owner on 2026-12-13, 2026-12-22 and 2026-12-23. `rock` says what
 
 ## Left out on purpose
 
-- `offwidths`: inside `cracks`. Only Vedauwoo is clearly known for them.
-- `chimneys`: inside `cracks`. Counted on 2026-12-23: only Castle Valley comes close to being known for them (the Kor-Ingalls and North Chimney routes on Castleton Tower). At Vedauwoo they come second to the offwidths, and at Red Rock (Epinephrine), Sedona (The Mace) and Yosemite Valley (the Steck-Salathé) it is single routes that are known for them, not the area.
+- `chimneys`, `offwidths`: widths of crack, so they are inside `cracks`, as finger and hand cracks are. They usually define a route, not an area: Epinephrine is known for its chimneys, Red Rock isn't. Vedauwoo is the exception, known for its offwidths, and its description says so. Leaving them out loses little.
 - `stemming`: a way of moving, not a shape of the rock, and people stem in any corner. It is part of what `columns` means.
 - `highballs`: a bouldering style, so it belongs in `styles`.
 - `committing`: only the Black Canyon of the Gunnison is clearly known for it.
