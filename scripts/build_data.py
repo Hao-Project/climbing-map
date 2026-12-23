@@ -37,8 +37,7 @@ LAT, LON = (24.4, 49.4), (-125.0, -66.9)   # bounding box of the lower 48
 MAX_DESCRIPTION = 160                      # so a description fits the poster's side list
 PITCHES = ["single", "multi"]              # a set; written out in this order whatever the order in areas.yaml
 FEATURES = ["cracks", "slab", "steep", "edges", "pockets", "slopers", "roofs", "columns", "knobs",
-            "towers", "moderates", "stiff"]
-MAX_FEATURES = 3                           # kept in the order of areas.yaml, the most defining first
+            "towers", "moderates", "stiff", "slick", "sharp"]   # kept in the order of areas.yaml
 MAX_KNOWN_FOR = 40                         # one name, short enough for a line of its own
 STEP = 10                                  # slider stops inside a group that is ranked one by one
 
@@ -94,13 +93,13 @@ def check_areas(areas, errors):
         elif has_routes:
             err("missing `pitches`")
         if "features" not in a:
-            err("missing `features` (use [] if the area isn't known for any one shape)")
+            err("missing `features` (use [] if the area isn't known for any)")
         else:
             f = a["features"]
             if not (f == [] or is_list_of_strings(f)) or not set(f) <= set(FEATURES):
                 err(f"`features` must be a list from {FEATURES}, or []")
-            elif len(f) > MAX_FEATURES or len(set(f)) < len(f):
-                err(f"`features` must be at most {MAX_FEATURES} tags, each at most once")
+            elif len(set(f)) < len(f):
+                err("`features` must have each tag at most once")
         k = a.get("known_for")
         if k is not None:
             if not (isinstance(k, str) and k.strip()):

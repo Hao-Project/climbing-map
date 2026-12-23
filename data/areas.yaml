@@ -9,7 +9,7 @@
 # methodology/known-for.md has the rules.
 # `pitches` is single, multi or both: the route lengths an area is known for. Areas with routes must have it;
 # bouldering-only areas must not. methodology/pitches.md has the rules.
-# `features` is up to three tags for what the climbing in an area is known for, the most defining first;
+# `features` is tags for what the climbing in an area is known for, the most defining first;
 # [] if it isn't known for any. methodology/features.md has the tags and the rules.
 
 - name: Horse Pens 40
@@ -86,7 +86,7 @@
   rock: [granite]
   styles: [trad]
   pitches: [multi]
-  features: []
+  features: [stiff]
   season: Aug–Jan
   description: A big granite face above Prescott with long trad routes. Closed part of each year for nesting falcons.
   source: https://openbeta.io/area/610b6c09-8da0-5617-a8a7-957327c43162
@@ -166,7 +166,7 @@
   rock: [granite]
   styles: [sport, bouldering]
   pitches: [single]
-  features: []
+  features: [moderates]
   season: Oct–Apr
   description: Rounded granite below Mount Whitney near Lone Pine. Short sport routes and boulders, often a rest day from Bishop.
   known_for: "The Shark's Fin"
@@ -179,7 +179,7 @@
   types: [boulder]
   rock: [granite, volcanic]
   styles: [bouldering]
-  features: []
+  features: [sharp]
   season: Oct–Apr
   description: Granite highballs in the Buttermilks and volcanic tuff boulders in the Happy and Sad canyons.
   known_for: The Buttermilks
@@ -193,7 +193,7 @@
   rock: [granite]
   styles: [trad, bouldering]
   pitches: [single]
-  features: [cracks, slab, stiff]
+  features: [cracks, slab, stiff, sharp]
   season: Oct–Apr
   description: Thousands of short routes and boulders on rough quartz monzonite in the desert. Known for cracks, slabs and stiff old-school grades.
   known_for: Intersection Rock
@@ -314,7 +314,7 @@
   rock: [granite]
   styles: [trad, big wall]
   pitches: [single, multi]
-  features: [cracks]
+  features: [cracks, stiff]
   season: Apr–Jun, Sep–Nov
   description: El Capitan and Half Dome. The home of American big-wall climbing, with granite cracks from one pitch to three thousand feet.
   known_for: El Capitan
@@ -356,7 +356,7 @@
   rock: [sandstone, granite]
   styles: [trad, sport]
   pitches: [single, multi]
-  features: []
+  features: [stiff]
   season: Year-round
   description: Steep sandstone outside Boulder, with trad routes that have shaped Front Range climbing since the 1950s. Boulder Canyon's granite crags are minutes away.
   known_for: The Bastille
@@ -408,7 +408,7 @@
   rock: [limestone]
   styles: [sport]
   pitches: [single]
-  features: [steep]
+  features: [steep, slick]
   season: May–Oct
   description: A narrow limestone canyon full of steep, polished, hard sport routes. Short approaches, summer shade, and not much under 5.11.
   source: https://openbeta.io/area/22dac198-10d8-5ebf-94d5-6e503a0753a0
@@ -435,7 +435,7 @@
   rock: [limestone]
   styles: [sport]
   pitches: [single]
-  features: [pockets, moderates]
+  features: [pockets, sharp, moderates]
   season: Oct–Apr
   description: Sharp, vertical limestone near Cañon City. A winter sport area with hundreds of moderate routes on sunny walls.
   source: https://openbeta.io/area/198facc2-f25b-5ee9-a386-df4e3c4c5ee2
@@ -974,7 +974,7 @@
   rock: [limestone]
   styles: [sport]
   pitches: [single]
-  features: [steep, pockets]
+  features: [steep, pockets, slick]
   season: May–Oct
   description: Steep limestone sport routes in a Wasatch canyon near Salt Lake City. Caves for hard climbing and shady walls for summer.
   source: https://openbeta.io/area/fd4bdf19-31e6-5699-aa87-ad8d896594db
@@ -1118,7 +1118,7 @@
   rock: [metamorphic]
   styles: [toprope, trad]
   pitches: [single]
-  features: []
+  features: [slick]
   season: Year-round
   description: Short metamorphic cliffs in the Potomac Gorge just outside Washington, DC. Mostly top-roping, and often crowded.
   source: https://openbeta.io/area/665b9f5d-ceb5-5039-905c-6959d321598a
@@ -1143,7 +1143,7 @@
   rock: [granite]
   styles: [trad, sport]
   pitches: [single, multi]
-  features: [cracks]
+  features: [cracks, stiff]
   season: May–Oct
   description: Steep granite cracks and faces above the Skykomish River, an hour from Seattle. It rains a lot; summer is the reliable season.
   known_for: Lower Town Wall
@@ -1197,7 +1197,7 @@
   rock: [quartzite]
   styles: [trad, toprope, bouldering]
   pitches: [single]
-  features: [stiff, moderates]
+  features: [slick, stiff, moderates]
   season: Apr–Jun, Sep–Oct
   description: "Purple Baraboo quartzite bluffs above a lake. One of the Midwest's busiest areas: short, stiff trad and lots of top-roping."
   source: https://openbeta.io/area/bf4481e8-d698-5b5f-a46d-81f807c26d7d
@@ -1303,7 +1303,7 @@
   rock: [granite]
   styles: [trad]
   pitches: [single]
-  features: [cracks]
+  features: [cracks, sharp]
   season: May–Sep
   description: Coarse granite towers between Laramie and Cheyenne. Known for offwidths and wide cracks, and for rock that takes skin.
   known_for: The Nautilus

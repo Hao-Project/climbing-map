@@ -18,7 +18,7 @@
     a.rock.map((r) => (r === "other" ? "other rock" : r)).join(", "), a.styles.join(", "), pitchText(a),
   ].filter(Boolean).join(" · ");
 
-  // "Features: steep, pockets"; empty for an area not known for any one shape of climbing.
+  // "Features: steep, pockets"; empty for an area not known for any of them.
   const featuresText = (a) => (a.features.length ? `Features: ${a.features.join(", ")}` : "");
 
   // "Best Oct–Apr", "Good year-round".
