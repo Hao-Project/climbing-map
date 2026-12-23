@@ -37,8 +37,46 @@ Agreed with the owner on 2026-12-13 and 2026-12-22. `rock` says what the rock is
 - `stemming`: a way of moving, not a shape of the rock, and people stem in any corner. It is part of what `columns` means.
 - `highballs`: a bouldering style, so it belongs in `styles`.
 - `committing`: only the Black Canyon of the Gunnison is clearly known for it.
-- `soft`: climbers would read it as easy for the grade. Rock that breaks when wet is a warning, so it goes in the description.
+- `soft`: climbers would read it as easy for the grade. Rock that breaks when wet, as at Zion and Sedona, is a warning, so it goes in the description.
 - `cobbles`: only Maple Canyon, and its rock already says it.
+- History: it fits Eldorado Canyon, but also Yosemite, Smith Rock, Tahquitz, Hueco Tanks and more, so it wouldn't narrow anything down.
+- A mix of everything: an empty list already says that.
+
+## Close calls
+
+Tags that were considered for an area and left off:
+
+| Area | Left off | Why |
+|---|---|---|
+| The Gunks | `stiff` | Climbers disagree. Some call the grades below 5.10 sandbagged; others say they match other areas, and many of the classics have been upgraded since they were first graded. |
+| Vedauwoo | `stiff` | Only one source clearly says so. |
+| Queen Creek | `sharp`, `pockets`, `edges` | The rock is described with all three, but the area is known as the sport climbing and bouldering near Phoenix. |
+| Little Cottonwood Canyon | `sharp` | The granite is called abrasive, but the canyon is known for its cracks and slabs. |
+| Red Rock | `edges`, `cracks` | It has plenty of both, but it is known for long moderate routes and for variety. |
+| City of Rocks | `edges`, `cracks`, `knobs` | It is known for good granite with a bit of everything. |
+| Black Canyon of the Gunnison | `cracks` | It is known for being serious, more than for what the climbing is like. |
+| Eldorado Canyon | `edges`, `roofs` | It is known for its history and its old-school grades. |
+| Smith Rock | `pockets`, `knobs` | Both are there, but it is known for thin face climbing. |
+| Tuolumne Meadows | `cracks` | It has good ones, but it is known for runout slabs and knobs. |
+| The Needles (CA) | `knobs` | They make the faces climbable, but it is famous for its cracks. |
+| Owens River Gorge | `edges`, `pockets` | It is known for how many bolted routes it has. |
+| Rumney | `steep`, `edges` | It is known as New England's main sport crag, with routes at every angle. |
+| Great Falls | `moderates` | Most routes are easy to moderate, but it is known for top-roping on slick rock. |
+
+Tags that are in, but are the least certain, so check these first:
+
+| Area | Tag | Why |
+|---|---|---|
+| American Fork Canyon | `slick` | Several sources call the limestone slick or polished, but the canyon is known first for steep pockets. |
+| Rifle | `slick` | From our own description ("polished"); the searches didn't mention it. |
+| Shelf Road | `sharp` | From our own description; climbers also call the rock grippy. |
+| Penitente Canyon | `pockets` | From our own description; the searches didn't mention them. |
+| Joe's Valley | `edges` | From our own description ("crimpy"); the searches didn't mention them. |
+| Tahquitz and Suicide Rocks | `slab` | True of Suicide; Tahquitz is known more for its history. |
+
+## Still open
+
+`choss`, or loose rock. Unlike `soft`, it is something climbers name an area for, and enough areas fit: Vantage, the Black Canyon of the Gunnison, Cannon Cliff, Sedona, Pinnacles and Diablo Canyon. Not Maple Canyon, Seneca Rocks or Rifle, where only one or two climbers say so.
 
 ## Sources and checking
 
