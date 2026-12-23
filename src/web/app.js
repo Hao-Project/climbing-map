@@ -1,5 +1,6 @@
 // Web page: puts the shared renderer's map in the page, keeps it fitted to the window, fills
-// the legend and the list of areas, and runs the "show top N" slider, pan and zoom, and the lens.
+// the legend, the list of areas and the details card, and runs the "show top N" slider, pan and
+// zoom, and the lens.
 {
   const pane = document.getElementById("map");
   const fail = (msg) => {
@@ -51,15 +52,17 @@
   // in ranking.yaml (Iconic 1–20, Major 21–30, ..., Regional 76–100), each under a heading that
   // stays at the top of the list while its rows scroll past. The top 20 are listed by rank; the
   // areas of a range, which have no order, from west to east. Hovering a row (or focusing it) rings
-  // its marker and shows its full label; hovering a marker marks its row and, once the pointer has
+  // its marker and shows its facts; hovering a marker marks its row and, once the pointer has
   // rested there REVEAL_DELAY ms, scrolls the row to the middle of the list if it is out of view.
-  // Returns { update(shown), mark(name) }.
+  // Clicking a row (or pressing Enter or Space on it) calls `onSelect(name)`.
+  // Returns { update(shown), mark(name), select(name), hold(change), focus(name) }.
   const REVEAL_DELAY = 150;   // so the list doesn't jump for every marker the pointer passes over
 
-  function setupList(theme, groups, highlight) {
+  function setupList(theme, groups, highlight, onSelect) {
     const root = document.getElementById("area-list");
     const rows = new Map();   // area name → its <li>
     let on = null;
+    let selected = null;      // the name of the area selected
     let reveal = 0;
 
     function mark(name, scroll = true) {
@@ -70,6 +73,27 @@
       on.classList.add("on");
       const li = on;
       if (scroll) reveal = setTimeout(() => centre(li), REVEAL_DELAY);
+    }
+
+    // Mark the selected area's row, and bring it into view; null for none.
+    function select(name) {
+      clearTimeout(reveal);
+      const old = rows.get(selected);
+      if (old) { old.classList.remove("selected"); old.removeAttribute("aria-current"); }
+      selected = name;
+      const li = rows.get(name);
+      if (!li) return;
+      li.classList.add("selected");
+      li.setAttribute("aria-current", "true");
+      centre(li);
+    }
+
+    // Run `change`, which may move the top of the list (the card above it opening, closing or
+    // changing height), and scroll the list by as much, so its rows stay where they are on screen.
+    function hold(change) {
+      const top = root.getBoundingClientRect().top;
+      change();
+      root.scrollTop += root.getBoundingClientRect().top - top;
     }
 
     // Scroll the list so the row is in the middle, unless it is in view already, below its
@@ -107,7 +131,14 @@
       li.addEventListener("pointerenter", enter);
       li.addEventListener("pointerleave", leave);
       li.addEventListener("focus", enter);
-      li.addEventListener("blur", leave);
+      // Clicking a marker takes the focus off a row, but the marker's own highlight stays.
+      li.addEventListener("blur", () => { if (on === li) leave(); });
+      li.addEventListener("click", () => onSelect(a.name));
+      li.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();   // Space would scroll the list
+        onSelect(a.name);
+      });
       rows.set(a.name, li);
       return li;
     }
@@ -131,14 +162,90 @@
         section.append(h, list);
         root.append(section);
       }
+      if (rows.has(selected)) select(selected);
     }
-    return { update, mark };
+    const focus = (name) => { const li = rows.get(name); if (li) li.focus({ preventScroll: true }); };
+    return { update, mark, select, hold, focus };
+  }
+
+  // The details card (DESIGN.md, Behaviour): everything about the area selected, at the top of the
+  // panel in place of the hint. Clicking a marker or a row of the list opens it; it stays until
+  // another area is selected, it is closed (×, or Esc), or the slider takes the area off the map.
+  // Returns { open(name), close(), update(shown) }.
+  function setupCard(theme, areas, map, list) {
+    const card = document.getElementById("card");
+    const hint = document.getElementById("hint");
+    const byName = new Map(areas.map((a) => [a.name, a]));
+    let current = null;
+
+    function fill(a) {
+      ClimbMap.drawSymbol(d3.select("#card-symbol"), ClimbMap.kindOf(a.types), ClimbMap.rockColour(a, theme), theme);
+      const state = document.createElement("span");
+      state.textContent = a.state;
+      document.getElementById("card-name").replaceChildren(`${a.name} `, state);
+      document.getElementById("card-rank").textContent = ClimbMap.rankText(a);
+      const facts = [
+        ["Includes", a.includes.join(", ")],
+        ["Rock", a.rock.join(", ")],
+        ["Style", a.styles.join(", ")],
+        ["Pitches", a.pitches.join(" and ")],
+        ["Season", a.season],
+        ["Known for", a.known_for],
+      ].filter(([, value]) => value);
+      document.getElementById("card-facts").replaceChildren(...facts.flatMap(([label, value]) => {
+        const dt = document.createElement("dt");
+        const dd = document.createElement("dd");
+        dt.textContent = label;
+        dd.textContent = value;
+        return [dt, dd];
+      }));
+      document.getElementById("card-text").textContent = a.description;
+      // Not called "source": the page is where the coordinates come from, not the description.
+      const link = document.getElementById("card-link");
+      const host = new URL(a.source).hostname.replace(/^www\./, "");
+      link.textContent = `See it on ${host === "openbeta.io" ? "OpenBeta" : host} ↗`;
+      link.href = a.source;
+    }
+
+    function open(name) {
+      const a = byName.get(name);
+      if (!a) return;
+      if (name !== current) list.hold(() => { fill(a); card.hidden = false; hint.hidden = true; });
+      current = name;
+      map.select(name);
+      list.select(name);
+    }
+
+    function close() {
+      if (current == null) return;
+      list.hold(() => { card.hidden = true; hint.hidden = false; });
+      current = null;
+      map.select(null);
+      list.select(null);
+    }
+
+    // Closing from the keyboard with the focus in the card hands it back to the area's row, rather
+    // than losing it with the card.
+    function closeByKey() {
+      const name = current;
+      const inside = card.contains(document.activeElement);
+      close();
+      if (inside) list.focus(name);
+    }
+
+    // Double-clicking a row near the top of the list: the first click opens the card there, which
+    // can put the link under the pointer. The second click must not follow it.
+    document.getElementById("card-link").addEventListener("click", (event) => { if (event.detail > 1) event.preventDefault(); });
+    document.getElementById("card-close").addEventListener("click", (event) => (event.detail ? close() : closeByKey()));
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeByKey(); });
+    const update = (shown) => { if (current != null && !shown.some((a) => a.name === current)) close(); };
+    return { open, close, update };
   }
 
   // "Show top N": a slider that moves in steps, one per stop in build/ranked-areas.json (10, 20,
   // 30, 40, 50, 75, all). Each stop ends a group in ranking.yaml, so a range of ranks such as
   // 41–50 is shown whole or not at all. It starts at all (DESIGN.md, Behaviour).
-  function setupTopN(map, list, { stops, areas }) {
+  function setupTopN(map, list, card, { stops, areas }) {
     const range = document.getElementById("top-n-range");
     const ticks = document.getElementById("top-n-ticks");
     const count = document.getElementById("top-n-count");
@@ -151,6 +258,7 @@
       const shown = areas.filter((a) => a.rank_max <= n);
       map.setAreas(shown);
       list.update(shown);
+      card.update(shown);
       count.textContent = n >= total ? `All ${total} areas` : `${shown.length} of ${total} areas`;
       range.setAttribute("aria-valuetext", n >= total ? `all ${total} areas` : `top ${n} areas`);
       range.style.setProperty("--p", i / last);
@@ -187,6 +295,7 @@
 
     const zoom = d3.zoom()
       .scaleExtent([1, MAX_ZOOM])
+      .clickDistance(4)   // a click on a marker still counts if the pointer slips a little
       .on("zoom", (event) => {
         const t = event.transform;
         map.setTransform(t);
@@ -240,11 +349,14 @@
     const theme = ClimbMap.themes[ClimbMap.defaultTheme];
     pane.style.setProperty("--map-bg", theme.background);
     let list = null;
+    let card = null;
+    const open = (name) => card.open(name);
     const map = ClimbMap.createMap(document.getElementById("map-svg"), {
-      geo: window.GEO, theme, onHover: (name) => list && list.mark(name),
+      geo: window.GEO, theme, onHover: (name) => list && list.mark(name), onSelect: open,
     });
-    list = setupList(theme, window.AREAS.groups, map.highlight);
-    setupTopN(map, list, window.AREAS);
+    list = setupList(theme, window.AREAS.groups, map.highlight, open);
+    card = setupCard(theme, window.AREAS.areas, map, list);
+    setupTopN(map, list, card, window.AREAS);
     fillLegend(theme, window.AREAS.groups);
     const fit = setupZoom(map, document.getElementById("map-svg"));
     const mapResize = new ResizeObserver(fit);

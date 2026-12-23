@@ -66,6 +66,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .map svg { position: absolute; inset: 0; display: block; }
 .map.zoomed svg { cursor: grab; }
 .map.zoomed svg:active { cursor: grabbing; }
+.map svg .marker { cursor: pointer; }
 
 /* Zoom buttons, in the map's bottom-right corner: + and − stacked, then Reset. */
 .zoom-controls {
@@ -85,13 +86,36 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .zoom-controls button:disabled { color: var(--muted); opacity: 0.55; cursor: default; }
 .zoom-controls button:focus { outline: none; }
 .zoom-controls button:focus-visible { box-shadow: 0 0 0 3px light-dark(#9ec5fe, #3a6fb5); }
-/* Side panel: a short hint, the list of areas (which scrolls and takes the room left), the legend
+/* Side panel: a short hint (or the selected area's card), the list of areas (which scrolls and takes the room left), the legend
    in two columns, and the credit. */
 .panel {
   display: flex; flex-direction: column; gap: 10px; padding: 16px 20px;
   background: var(--panel); border-left: 1px solid var(--line); overflow: hidden;
 }
 .hint { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.4; }
+
+/* The details card: the area selected, in place of the hint. */
+.card { flex: none; font-size: 13px; line-height: 1.4; }
+.card[hidden] { display: none; }
+.card p { margin: 0; }
+.card-head { display: flex; align-items: flex-start; gap: 6px; }
+.card-head svg { flex: none; margin-top: 2px; }
+.card-head h2 { flex: 1; margin: 0; font-size: 16px; font-weight: 600; line-height: 1.5; }
+.card-head h2 span { color: var(--muted); font-size: 13px; font-weight: 400; }
+.card-head button {
+  flex: none; width: 24px; height: 24px; margin-right: -6px; padding: 0; border: 0; border-radius: 4px;
+  background: transparent; color: var(--muted); font: inherit; font-size: 18px; line-height: 1; cursor: pointer;
+}
+.card-head button:hover { background: light-dark(#f0eee8, #2a2c30); color: var(--ink); }
+.card .card-rank { margin-left: 26px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.card dl { display: grid; grid-template-columns: max-content 1fr; gap: 1px 12px; margin: 8px 0; }
+.card dt { color: var(--muted); }
+.card dd { margin: 0; }
+.card .card-link { margin-top: 6px; }
+.card a { color: light-dark(#1f5fae, #8ab8f2); }
+.card :is(a, button):focus { outline: none; }
+.card :is(a, button):focus-visible { border-radius: 4px; box-shadow: 0 0 0 3px light-dark(#9ec5fe, #3a6fb5); }
+
 .credit { margin: 0; font-size: 12px; line-height: 1.4; color: var(--muted); }
 
 .areas {
@@ -108,7 +132,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .areas ol, .areas ul { margin: 0; padding: 0; list-style: none; }
 .areas li {
   display: flex; align-items: center; gap: 6px; margin: 0 -6px; padding: 0 6px; border-radius: 4px;
-  font-size: 13px; line-height: 21px; cursor: default;
+  font-size: 13px; line-height: 21px; cursor: pointer;
 }
 .areas li svg { flex: none; }
 .areas li .rank { flex: none; width: 1.5em; text-align: right; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
@@ -116,6 +140,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .areas li.t1 .name { font-weight: 600; }
 .areas li .state { flex: none; margin-left: auto; color: var(--muted); font-size: 12px; }
 .areas li:hover, .areas li.on { background: light-dark(#f0eee8, #2a2c30); }
+.areas li.selected { background: light-dark(#e4e0d6, #3a3d43); }
 .areas li:focus { outline: none; }
 .areas li:focus-visible { box-shadow: inset 0 0 0 2px light-dark(#9ec5fe, #3a6fb5); }
 
