@@ -9,7 +9,7 @@
 # methodology/known-for.md has the rules.
 # `pitches` is single, multi or both: the route lengths an area is known for. Areas with routes must have it;
 # bouldering-only areas must not. methodology/pitches.md has the rules.
-# `features` is up to three tags for the shape of the climbing an area is known for, the most defining first;
+# `features` is up to three tags for what the climbing in an area is known for, the most defining first;
 # [] if it isn't known for any. methodology/features.md has the tags and the rules.
 
 - name: Horse Pens 40
@@ -138,7 +138,7 @@
   rock: [sandstone]
   styles: [trad]
   pitches: [multi]
-  features: []
+  features: [towers]
   season: Mar–May, Sep–Nov
   description: Red sandstone spires and walls around the town, climbed by adventurous trad routes to small summits. The Mace is the best-known tower.
   known_for: The Mace
@@ -193,7 +193,7 @@
   rock: [granite]
   styles: [trad, bouldering]
   pitches: [single]
-  features: [cracks, slab]
+  features: [cracks, slab, stiff]
   season: Oct–Apr
   description: Thousands of short routes and boulders on rough quartz monzonite in the desert. Known for cracks, slabs and stiff old-school grades.
   known_for: Intersection Rock
@@ -208,7 +208,7 @@
   rock: [granite]
   styles: [trad, sport, bouldering]
   pitches: [single, multi]
-  features: []
+  features: [moderates]
   season: May–Oct
   description: Granite on every side of the lake. Lover's Leap has moderate multipitch on dike-crossed walls; Donner Summit has roadside crags and boulders.
   source: https://openbeta.io/area/6d6152bc-0bbc-501a-9891-f11b5d49c911
@@ -435,7 +435,7 @@
   rock: [limestone]
   styles: [sport]
   pitches: [single]
-  features: [pockets]
+  features: [pockets, moderates]
   season: Oct–Apr
   description: Sharp, vertical limestone near Cañon City. A winter sport area with hundreds of moderate routes on sunny walls.
   source: https://openbeta.io/area/198facc2-f25b-5ee9-a386-df4e3c4c5ee2
@@ -778,7 +778,7 @@
   rock: [sandstone]
   styles: [trad, sport, bouldering]
   pitches: [single, multi]
-  features: []
+  features: [moderates]
   season: Oct–Apr
   description: Aztec sandstone canyons just outside Las Vegas. Long moderate trad routes, busy sport walls and good bouldering.
   known_for: Epinephrine
@@ -805,7 +805,7 @@
   rock: [quartzite]
   styles: [trad]
   pitches: [single, multi]
-  features: [roofs]
+  features: [roofs, moderates]
   season: Apr–Jun, Sep–Oct
   description: Horizontal roofs and ledges on white quartz conglomerate. Steep-looking but well-protected trad, two hours from New York City.
   known_for: High Exposure
@@ -884,7 +884,7 @@
   rock: [granite]
   styles: [trad]
   pitches: [single]
-  features: [knobs]
+  features: [towers, knobs]
   season: May–Oct
   description: Thin granite spires in Custer State Park in the Black Hills. Runout climbing to tiny summits, with few bolts.
   source: https://openbeta.io/area/eb71723c-d454-5686-9f66-8bbd19c7143e
@@ -987,7 +987,7 @@
   rock: [sandstone]
   styles: [trad]
   pitches: [multi]
-  features: [cracks]
+  features: [towers, cracks]
   season: Mar–May, Sep–Nov
   description: Desert towers near Moab, Castleton Tower the best known. Wingate sandstone summits reached by cracks and chimneys.
   known_for: Castleton Tower
@@ -1197,7 +1197,7 @@
   rock: [quartzite]
   styles: [trad, toprope, bouldering]
   pitches: [single]
-  features: []
+  features: [stiff, moderates]
   season: Apr–Jun, Sep–Oct
   description: "Purple Baraboo quartzite bluffs above a lake. One of the Midwest's busiest areas: short, stiff trad and lots of top-roping."
   source: https://openbeta.io/area/bf4481e8-d698-5b5f-a46d-81f807c26d7d
@@ -1209,7 +1209,7 @@
   types: [boulder]
   rock: [sandstone]
   styles: [bouldering]
-  features: []
+  features: [stiff]
   season: Mar–May, Sep–Nov
   description: Sandstone boulders and short cliffs in a state forest above the Cheat River, near Morgantown. Mostly bouldering, with some top-roping and sport routes.
   source: https://openbeta.io/area/cc8bc30a-6e39-5488-8dca-e8414e26a1cf
@@ -1236,7 +1236,7 @@
   rock: [quartzite]
   styles: [trad]
   pitches: [single, multi]
-  features: []
+  features: [stiff]
   season: Apr–Jun, Sep–Oct
   description: A thin fin of Tuscarora quartzite with a real summit. Steep, exposed trad at most grades, and few bolts.
   source: https://openbeta.io/area/3cb64de3-1c23-5350-abdb-baefd7fbf103

@@ -2,7 +2,7 @@
 
 How the `features` field in `data/areas.yaml` is filled in. Where the field is shown, and the limits the build checks, are in `DESIGN.md`.
 
-Agreed with the owner on 2026-12-13 and 2026-12-22. `rock` says what the rock is; `features` says what the climbing on it is shaped like. That is much of what a climber wants to know when choosing a trip, and the rock key can't carry it: the same sandstone gives Indian Creek its splitter cracks and the Red River Gorge its steep pockets.
+Agreed with the owner on 2026-12-13 and 2026-12-22. `rock` says what the rock is; `features` says what the climbing on it is known for: its shape, its towers or its grades. That is much of what a climber wants to know when choosing a trip, and the rock key can't carry it: the same sandstone gives Indian Creek its splitter cracks and the Red River Gorge its steep pockets.
 
 ## The tags
 
@@ -17,22 +17,25 @@ Agreed with the owner on 2026-12-13 and 2026-12-22. `rock` says what the rock is
 | `roofs` | Horizontal roofs and breaks | The Gunks, Obed, Chattanooga (Tennessee Wall) |
 | `columns` | Columnar rock: stemming between the columns, the cracks that split them, or bolted routes on their faces | Devils Tower, Trout Creek, Vantage, Diablo Canyon |
 | `knobs` | Knobs and crystals that stick out of the face (big ones are called chickenheads) | Tuolumne Meadows, Cochise Stronghold, Pinnacles, The Needles (SD) |
+| `towers` | Free-standing towers and spires, climbed to a small summit | Castle Valley, Sedona, The Needles (SD) |
+| `moderates` | Many good routes at easier grades | Red Rock, The Gunks, Lake Tahoe (Lover's Leap), Shelf Road |
+| `stiff` | Hard for the grade, or "sandbagged" | Seneca Rocks, Devil's Lake, Joshua Tree, Coopers Rock |
 
 ## Rules
 
 - **Known for, not found at.** Give a tag only if climbers would name that feature when asked what the area is known for. Yosemite has slabs, but it is known for cracks.
 - **Up to three, the most defining first,** as with `rock`.
-- **On every area, but the list can be empty.** `[]` says the area isn't known for any of these shapes. Red Rock has cracks and edges, but it is known for its long moderate routes.
+- **On every area, but the list can be empty.** `[]` says the area isn't known for any of these. Eldorado Canyon has edges and roofs, but it is known for its historic trad routes.
 - **A tag needs at least three areas.** That keeps the list short enough to filter on. A tag only one area uses says less than the description already does.
-- **Don't repeat other fields.** Maple Canyon's cobbles are already said by its rock, `conglomerate`. Highball bouldering belongs in `styles`.
-- **Shape, not surface.** How the rock feels (soft, sharp, slick) is not a feature.
+- **Don't repeat other fields.** Maple Canyon's cobbles are already said by its rock, `conglomerate`. Long routes are in `pitches`; alpine, big wall and highball climbing belong in `styles`.
+- **Not the surface.** How the rock feels (soft, sharp, slick) is not a feature.
 
 ## Left out on purpose
 
 - `offwidths`: inside `cracks`. Only Vedauwoo is clearly known for them.
 - `stemming`: a way of moving, not a shape of the rock, and people stem in any corner. It is part of what `columns` means.
-- `towers`: an objective, not the shape of the climbing.
 - `highballs`: a bouldering style, so it belongs in `styles`.
+- `committing`: only the Black Canyon of the Gunnison is clearly known for it.
 - `cobbles`: only Maple Canyon, and its rock already says it.
 
 ## Sources and checking

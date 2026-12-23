@@ -36,7 +36,8 @@ LOWER_48 = set(
 LAT, LON = (24.4, 49.4), (-125.0, -66.9)   # bounding box of the lower 48
 MAX_DESCRIPTION = 160                      # so a description fits the poster's side list
 PITCHES = ["single", "multi"]              # a set; written out in this order whatever the order in areas.yaml
-FEATURES = ["cracks", "slab", "steep", "edges", "pockets", "slopers", "roofs", "columns", "knobs"]
+FEATURES = ["cracks", "slab", "steep", "edges", "pockets", "slopers", "roofs", "columns", "knobs",
+            "towers", "moderates", "stiff"]
 MAX_FEATURES = 3                           # kept in the order of areas.yaml, the most defining first
 MAX_KNOWN_FOR = 40                         # one name, short enough for a line of its own
 STEP = 10                                  # slider stops inside a group that is ranked one by one
