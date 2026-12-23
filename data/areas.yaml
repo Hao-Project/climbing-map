@@ -32,7 +32,7 @@
   rock: [sandstone]
   styles: [toprope, sport, trad]
   pitches: [single]
-  features: []
+  features: [moderates]
   season: Oct–Apr
   description: A sandstone outcrop where most routes are easy to top-rope. A popular place to learn in northeast Alabama.
   source: https://openbeta.io/area/b81f8942-4e04-56eb-a681-84568676c681
@@ -59,7 +59,7 @@
   rock: [granite]
   styles: [trad, sport]
   pitches: [multi]
-  features: [knobs]
+  features: [knobs, runout]
   season: Oct–Apr
   description: Granite domes and spires in the Dragoon Mountains. Long, knobby face routes with spaced bolts, and mild winter weather.
   source: https://openbeta.io/area/d89ead8f-ea94-5fc1-9170-13bf8dd94398
@@ -259,7 +259,7 @@
   rock: [granite]
   styles: [trad]
   pitches: [single, multi]
-  features: [slab]
+  features: [slab, runout]
   season: Apr–Jun, Sep–Nov
   description: Two granite crags above Idyllwild. The Yosemite Decimal System was first worked out on Tahquitz in the 1950s.
   known_for: Open Book
@@ -300,7 +300,7 @@
   rock: [granite]
   styles: [trad, alpine]
   pitches: [single, multi]
-  features: [slab, knobs]
+  features: [slab, knobs, runout]
   season: Jun–Sep
   description: Granite domes at 8,600 feet above Yosemite Valley. Runout knob slabs and clean cracks, in season when the valley is too hot.
   known_for: Cathedral Peak
@@ -554,7 +554,7 @@
   rock: [granite]
   styles: [trad, toprope]
   pitches: [single]
-  features: []
+  features: [sea-cliffs]
   season: May–Oct
   description: Granite sea cliffs on Mount Desert Island. Otter Cliff and Great Head drop straight into the Atlantic.
   known_for: Otter Cliffs
@@ -595,7 +595,7 @@
   rock: [volcanic]
   styles: [trad, toprope]
   pitches: [single]
-  features: []
+  features: [sea-cliffs]
   season: May–Oct
   description: Rhyolite cliffs that drop straight into Lake Superior in Tettegouche State Park. Most routes are reached by rappel or top-roped from above.
   source: https://openbeta.io/area/d3d9ce52-7c0b-555e-8146-3e834e3921a4
@@ -884,7 +884,7 @@
   rock: [granite]
   styles: [trad]
   pitches: [single]
-  features: [towers, knobs]
+  features: [towers, knobs, runout]
   season: May–Oct
   description: Thin granite spires in Custer State Park in the Black Hills. Runout climbing to tiny summits, with few bolts.
   source: https://openbeta.io/area/eb71723c-d454-5686-9f66-8bbd19c7143e

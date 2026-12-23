@@ -19,7 +19,7 @@ This file covers how the map is built. How its content is chosen (which areas ar
 | On the map | Name, its type set by tier: tier 1 large and bold, tier 2 medium, tier 3 small and grey (2026-12-18). While 20 areas or fewer show, or the map is zoomed to 2× or more, also the climbing style (sport, trad, etc.) as a small line under it, and for an entry that merges neighbouring crags, those crags as a callout under the name ("Tennessee Wall · Foster Falls" under "Chattanooga"); otherwise the name alone (2026-12-18). Hovering shows the area's facts (see Behaviour). Every top-20 area has a label at every slider stop (2026-12-18) |
 | Side panel (web) | The list of the areas on the map, by group of ranks, linked to their markers on hover (2026-12-18). Click an area, on the map or in the list, and a card at the top of the panel shows everything about it: name, state, tier and rank, included crags, rock, styles, pitches, features, season, known for, description, and a link to its OpenBeta page (2026-12-22) |
 | Known for | An optional one-name field: the formation, wall or route most climbers would name first (Castleton Tower for Castle Valley). Shown on hover, in the side panel's card, the poster side list and the table page; not on the map's own labels, which already carry the name, style and `includes` callout |
-| Features | Tags for what the climbing in an area is known for: cracks, slab, steep, edges, pockets, slopers, roofs, columns, knobs, towers, moderates, stiff, slick, sharp, loose (2026-12-22). `rock` can't say this: the same sandstone gives Indian Creek its cracks and the Red River Gorge its steep pockets. Shown on hover, in the side panel's card and on the table page, where the filter finds them; not on the markers, whose shape and colour are taken, nor on the poster's side list, which has little room |
+| Features | Tags for what the climbing in an area is known for: cracks, slab, steep, edges, pockets, slopers, roofs, columns, knobs, towers, sea-cliffs, moderates, stiff, runout, slick, sharp, loose (2026-12-22; `sea-cliffs` and `runout` added 2026-12-23). `rock` can't say this: the same sandstone gives Indian Creek its cracks and the Red River Gorge its steep pockets. Shown on hover, in the side panel's card and on the table page, where the filter finds them; not on the markers, whose shape and colour are taken, nor on the poster's side list, which has little room |
 | Side list (poster) | Markers are numbered; a column beside the map lists each area with season, known for, and a one-line description |
 | Renderer | One renderer for both: D3, drawing SVG. The poster is a print layout of the same code, exported to vector PDF (and PNG) with Playwright |
 | Extent | Lower 48 only. Projection: Albers equal-area conic (`d3.geoAlbers`), *default* |
@@ -107,7 +107,7 @@ To change the ranking, move a name. Moving an area between ranges means moving a
 - `rock[0]` is one of the colour keys below.
 - `includes`, where present, is a non-empty list of names.
 - `pitches` is a non-empty set from `{single, multi}`. An area whose `types` include `route` must have it; a bouldering-only area must not. Order in `areas.yaml` doesn't matter; the build writes `single` before `multi`.
-- `features` is on every area: any number of tags, none twice, from `{cracks, slab, steep, edges, pockets, slopers, roofs, columns, knobs, towers, moderates, stiff, slick, sharp, loose}`, or an empty list. The build keeps their order.
+- `features` is on every area: any number of tags, none twice, from `{cracks, slab, steep, edges, pockets, slopers, roofs, columns, knobs, towers, sea-cliffs, moderates, stiff, runout, slick, sharp, loose}`, or an empty list. The build keeps their order.
 - `known_for`, where present, is one name of at most 40 characters, not the area's own name and not one of its `includes`.
 - `description` no longer than 160 characters, so it fits the poster side list.
 - Every entry has a `source`, and no fields other than the ones above.
@@ -126,7 +126,7 @@ Rock colour keys (*default*; final colours are set per theme): `granite`, `sands
 - `merge-or-split.md`: the "Merged entries" table has one row for each area with `includes`, listing the same crags; every name under "Kept separate on purpose" is in `areas.yaml`.
 - `known-for.md`: "N of the M areas have one" matches the areas with a `known_for` and the total.
 - `pitches.md`: in "Checked against a source: N of M", M is the number of areas with `pitches` and N is no more than M. Which areas were checked isn't recorded in the data, so N itself can't be checked.
-- `features.md`: the same line, where M is the number of areas.
+- `features.md`: the same line, where M is the number of areas. Its table under "The tags" lists the tags the build allows, in the same order, and each tag is on at least three areas, or at least one for the exceptions in `FEW_AREAS_OK` (`sea-cliffs`).
 
 Prose in these files (the reasons given for a placement, a merge or a pick) isn't checked; that stays a job for review.
 
