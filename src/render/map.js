@@ -202,6 +202,7 @@
       const lines = [{ text: `${a.name}, ${a.state}`, kind: "name" }];
       if (a.includes.length) lines.push({ text: a.includes.join(" · "), kind: "includes" });
       lines.push({ text: ClimbMap.climbingText(a), kind: "climbing" });
+      if (a.features.length) lines.push({ text: ClimbMap.featuresText(a), kind: "features" });
       if (a.known_for) lines.push({ text: `Known for ${a.known_for}`, kind: "known" });
       lines.push({ text: ClimbMap.seasonText(a), kind: "season" }, { text: ClimbMap.rankText(a), kind: "rank" });
       return lines;

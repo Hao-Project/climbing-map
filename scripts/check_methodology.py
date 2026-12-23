@@ -69,6 +69,19 @@ def check_pitches(areas, errors):
         errors.append(f"{path}: says {checked} checked, more than the {total} areas with `pitches`")
 
 
+def check_features(areas, errors):
+    path = "methodology/features.md"
+    m = re.search(r"Checked against a source: (\d+) of (\d+)", (METHODOLOGY / "features.md").read_text())
+    if not m:
+        errors.append(f"{path}: can't find the line \"Checked against a source: N of M\"")
+        return
+    checked, total = int(m.group(1)), int(m.group(2))
+    if total != len(areas):
+        errors.append(f"{path}: says \"of {total}\" areas; areas.yaml has {len(areas)}")
+    if checked > total:
+        errors.append(f"{path}: says {checked} checked, more than the {total} areas")
+
+
 def check_merge_or_split(areas, errors):
     path = "methodology/merge-or-split.md"
     by_name = {a["name"]: a for a in areas}
@@ -139,6 +152,7 @@ def main():
     errors = []
     check_known_for(areas, errors)
     check_pitches(areas, errors)
+    check_features(areas, errors)
     check_merge_or_split(areas, errors)
     check_ranking(groups, errors)
     if errors:

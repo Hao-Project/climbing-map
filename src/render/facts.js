@@ -18,8 +18,11 @@
     a.rock.map((r) => (r === "other" ? "other rock" : r)).join(", "), a.styles.join(", "), pitchText(a),
   ].filter(Boolean).join(" · ");
 
+  // "Features: steep, pockets"; empty for an area not known for any one shape of climbing.
+  const featuresText = (a) => (a.features.length ? `Features: ${a.features.join(", ")}` : "");
+
   // "Best Oct–Apr", "Good year-round".
   const seasonText = (a) => (a.season === "Year-round" ? "Good year-round" : `Best ${a.season}`);
 
-  window.ClimbMap = Object.assign(window.ClimbMap || {}, { pitchText, rankText, climbingText, seasonText });
+  window.ClimbMap = Object.assign(window.ClimbMap || {}, { pitchText, rankText, climbingText, featuresText, seasonText });
 })();

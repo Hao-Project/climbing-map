@@ -25,7 +25,8 @@ OUT_JSON = ROOT / "build" / "ranked-areas.json"
 OUT_HTML = ROOT / "dist" / "ranked-areas.html"
 
 REQUIRED = ["name", "state", "lat", "lon", "types", "rock", "styles", "season", "description", "source"]
-OPTIONAL = ["includes", "known_for", "pitches"]   # `pitches` is required for areas with routes; see check_areas
+# `pitches` is required for areas with routes, and `features` for all but may be empty; see check_areas.
+OPTIONAL = ["includes", "known_for", "pitches", "features"]
 TYPES = {"boulder", "route"}
 ROCKS = {"granite", "sandstone", "limestone", "quartzite", "volcanic", "metamorphic", "conglomerate", "other"}
 LOWER_48 = set(
@@ -35,6 +36,8 @@ LOWER_48 = set(
 LAT, LON = (24.4, 49.4), (-125.0, -66.9)   # bounding box of the lower 48
 MAX_DESCRIPTION = 160                      # so a description fits the poster's side list
 PITCHES = ["single", "multi"]              # a set; written out in this order whatever the order in areas.yaml
+FEATURES = ["cracks", "slab", "steep", "edges", "pockets", "slopers", "roofs", "columns", "knobs"]
+MAX_FEATURES = 3                           # kept in the order of areas.yaml, the most defining first
 MAX_KNOWN_FOR = 40                         # one name, short enough for a line of its own
 STEP = 10                                  # slider stops inside a group that is ranked one by one
 
@@ -89,6 +92,14 @@ def check_areas(areas, errors):
                 err(f"`pitches` must be a non-empty set from {PITCHES}, each at most once")
         elif has_routes:
             err("missing `pitches`")
+        if "features" not in a:
+            err("missing `features` (use [] if the area isn't known for any one shape)")
+        else:
+            f = a["features"]
+            if not (f == [] or is_list_of_strings(f)) or not set(f) <= set(FEATURES):
+                err(f"`features` must be a list from {FEATURES}, or []")
+            elif len(f) > MAX_FEATURES or len(set(f)) < len(f):
+                err(f"`features` must be at most {MAX_FEATURES} tags, each at most once")
         k = a.get("known_for")
         if k is not None:
             if not (isinstance(k, str) and k.strip()):
@@ -170,7 +181,7 @@ def join(by_name, ranked_groups):
                 else {"rank_min": g["lo"], "rank_max": g["hi"], "rank_label": label}
             areas.append({"name": n, "includes": a.get("includes", []), "known_for": a.get("known_for"), "state": a["state"],
                           "tier": g["tier"], **rank,
-                          "pitches": [p for p in PITCHES if p in a.get("pitches", [])],
+                          "pitches": [p for p in PITCHES if p in a.get("pitches", [])], "features": a["features"],
                           **{k: a[k] for k in ("lat", "lon", "types", "rock", "styles", "season", "description", "source")}})
     return {"stops": stops, "groups": groups, "areas": areas}
 

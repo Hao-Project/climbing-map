@@ -189,6 +189,7 @@
         ["Rock", a.rock.join(", ")],
         ["Style", a.styles.join(", ")],
         ["Pitches", a.pitches.join(" and ")],
+        ["Features", a.features.join(", ")],
         ["Season", a.season],
         ["Known for", a.known_for],
       ].filter(([, value]) => value);
