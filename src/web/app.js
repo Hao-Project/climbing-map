@@ -384,19 +384,39 @@
 
     const animate = () => svg.transition().duration(250);
 
-    // "+" zooms in on the area whose card is open, if it is on screen, or else on the middle of the areas
-    // on screen. The middle of the map is Kansas, with nothing to see.
+    // The view of `areas` at zoom `k`: around the middle of them, or up to NUDGE px from there if that gets
+    // more of them on screen with their names whole, the higher tiers first. ROOM is what a name can take
+    // up between its marker and the map's edge: its width at the sides, about a line above and below.
+    const ROOM = [140, 24];
+    const NUDGE = 130;
+    function viewOf(areas, k) {
+      const size = [pane.clientWidth, pane.clientHeight];
+      const spots = areas.map((a) => ({ at: place(a).map((v) => v * k), worth: 4 - a.tier }));
+      // Where the view's left edge can go, and its top edge: the middle first, then wherever an area just fits.
+      const [lefts, tops] = [0, 1].map((i) => {
+        const onMap = (v) => Math.max(0, Math.min(v, size[i] * (k - 1)));
+        const middle = onMap(d3.median(spots, (s) => s.at[i]) - size[i] / 2);
+        const fits = spots.flatMap((s) => [s.at[i] - ROOM[i], s.at[i] - size[i] + ROOM[i]]).map(onMap);
+        return [middle, ...fits.filter((v) => Math.abs(v - middle) <= NUDGE)];
+      });
+      const whole = (s, corner) => [0, 1].every((i) => Math.abs(s.at[i] - corner[i] - size[i] / 2) <= size[i] / 2 - ROOM[i] + 0.5);
+      const views = d3.cross(lefts, tops, (...corner) => ({
+        corner,
+        worth: d3.sum(spots, (s) => (whole(s, corner) ? s.worth : 0)),
+        off: Math.hypot(corner[0] - lefts[0], corner[1] - tops[0]),
+      }));
+      const [x, y] = views.sort((a, b) => b.worth - a.worth || a.off - b.off)[0].corner;
+      return d3.zoomIdentity.translate(-x, -y).scale(k);
+    }
+
+    // "+" zooms in on the area whose card is open, if it is on screen, or else on the areas on screen. The
+    // middle of the map is Kansas, with nothing to see.
     zoomIn.addEventListener("click", () => {
       const t = d3.zoomTransform(svgNode);
       const seen = topN.shown().filter((a) => onScreen(a, t));
       const open = seen.filter((a) => a.name === card.current());
-      const points = (open.length ? open : seen).map(place);
-      if (!points.length) { animate().call(zoom.scaleBy, 2); return; }
-      const w = pane.clientWidth;
-      const h = pane.clientHeight;
-      const to = d3.zoomIdentity.translate(w / 2, h / 2).scale(Math.min(2 * t.k, maxZoom()))
-        .translate(-d3.median(points, (p) => p[0]), -d3.median(points, (p) => p[1]));
-      animate().call(zoom.transform, zoom.constrain()(to, [[0, 0], [w, h]], zoom.translateExtent()));
+      if (!seen.length) animate().call(zoom.scaleBy, 2);
+      else animate().call(zoom.transform, viewOf(open.length ? open : seen, Math.min(2 * t.k, maxZoom())));
     });
     zoomOut.addEventListener("click", () => animate().call(zoom.scaleBy, 0.5));
     reset.addEventListener("click", () => { topN.reset(); animate().call(zoom.transform, d3.zoomIdentity); });
