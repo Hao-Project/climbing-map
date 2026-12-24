@@ -24,5 +24,23 @@
   // "Best Oct–Apr", "Good year-round".
   const seasonText = (a) => (a.season === "Year-round" ? "Good year-round" : `Best ${a.season}`);
 
-  window.ClimbMap = Object.assign(window.ClimbMap || {}, { pitchText, rankText, climbingText, featuresText, seasonText });
+  // A long name on two lines, broken where the lines come out most even: ["Rocky Mountain",
+  // "National Park"]. A state in brackets stays with the word before it, a longer bracket starts the
+  // second line, and "The" is never left on a line of its own. Null for a name too short to break.
+  function wrapName(name) {
+    if (name.length < 12) return null;
+    const words = name.replace(/ (\([A-Z]{2}\))/g, "\u00a0$1").split(" ");
+    const bracket = words.findIndex((w) => w.startsWith("("));
+    let best = null;
+    for (let i = 1; i < words.length; i++) {
+      if (bracket > 0 && i !== bracket) continue;
+      const lines = [words.slice(0, i).join(" "), words.slice(i).join(" ")];
+      if (lines[0] === "The") continue;
+      const longest = Math.max(lines[0].length, lines[1].length);
+      if (!best || longest <= best.longest) best = { lines, longest };
+    }
+    return best && best.lines;
+  }
+
+  window.ClimbMap = Object.assign(window.ClimbMap || {}, { wrapName, pitchText, rankText, climbingText, featuresText, seasonText });
 })();

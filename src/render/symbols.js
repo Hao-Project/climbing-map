@@ -30,22 +30,32 @@
   const rockGroup = (area) => GROUP_OF[area.rock[0]] || "other";
   const rockColour = (area, theme) => theme.rock[rockGroup(area)];
 
+  // The outline of a symbol centred on (0, 0). d3 centres the triangle on its centroid.
+  const outline = (kind, theme, k) => (kind === "boulder"
+    ? d3.symbol(d3.symbolCircle, theme.marker.circleArea * k * k)()
+    : d3.symbol(d3.symbolTriangle, theme.marker.triangleArea * k * k)());
+
   // Draw one symbol centred on (0, 0) inside the d3 selection `g`, replacing any drawn before.
   // `k` scales it with the map (1 at a map about 1,100 px wide).
   function drawSymbol(g, kind, fill, theme, k = 1) {
     const m = theme.marker;
     g.selectAll(".sym").remove();
     const s = g.append("g").attr("class", "sym");
-    const shape = kind === "boulder" ? d3.symbolCircle : d3.symbolTriangle;
-    const area = (kind === "boulder" ? m.circleArea : m.triangleArea) * k * k;
     s.append("path")
-      .attr("d", d3.symbol(shape, area)())   // d3 centres the triangle on its centroid
+      .attr("d", outline(kind, theme, k))
       .attr("fill", fill)
       .attr("stroke", m.stroke)
       .attr("stroke-width", m.strokeWidth)
       .attr("stroke-linejoin", "round")
       .attr("vector-effect", "non-scaling-stroke");
     if (kind === "both") s.append("circle").attr("r", m.dotRadius * k).attr("fill", m.dot);
+  }
+
+  // Draw a ring `width` px wide around that symbol, right outside its white one and following its shape.
+  // It goes under the symbol, so before it in `g`.
+  function drawRing(g, kind, colour, width, theme, k = 1) {
+    g.append("path").attr("d", outline(kind, theme, k)).attr("fill", colour)
+      .attr("stroke", colour).attr("stroke-width", theme.marker.strokeWidth + 2 * width).attr("stroke-linejoin", "round");
   }
 
   // Draw a city's square centred on (0, 0) inside `g`, replacing any drawn before.
@@ -68,6 +78,11 @@
     return r * k + m.strokeWidth / 2;
   }
 
+  // Radius of the circle to keep clear around it (spread.js). A triangle fills less than half of the
+  // circle that holds it, so it makes do with a smaller one: two markers side by side may then touch
+  // with their rings, never with their colours.
+  const symbolSpace = (kind, theme, k = 1) => symbolRadius(kind, theme, k) * (kind === "boulder" ? 1 : 0.85);
+
   // The box around that symbol, ring included, as distances from (0, 0): { left, right, up, down }.
   // The triangle's apex is 2e above its centroid and its base e below, with e = √(A / 3√3); its
   // base is 2√3·e wide.
@@ -84,6 +99,7 @@
   }
 
   window.ClimbMap = Object.assign(window.ClimbMap || {}, {
-    ROCK_GROUPS, TIER_NAMES, TYPES, kindOf, rockGroup, rockColour, drawSymbol, drawCity, symbolRadius, symbolBox,
+    ROCK_GROUPS, TIER_NAMES, TYPES, kindOf, rockGroup, rockColour, drawSymbol, drawRing, drawCity,
+    symbolRadius, symbolSpace, symbolBox,
   });
 })();
