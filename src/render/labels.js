@@ -1,6 +1,6 @@
 // Which areas are drawn, and where their names go (DESIGN.md, Behaviour).
 //
-//   const placed = ClimbMap.placeAreas(items, { width, height, gap, pad, assoc, reach, markerGap, avoid });
+//   const placed = ClimbMap.placeAreas(items, { width, height, gap, pad, assoc, markerGap, avoid });
 //   const spot = ClimbMap.hoverSpot(item, size, bounds, gap);   // the hover label's place
 //
 // An area is drawn with its marker and its name, or not at all: a marker without a name says little,
@@ -13,60 +13,34 @@
 //   x, y     the area's true point
 //   r, box   its marker's radius, and the marker's extents left, right, up and down from its centre
 //   rank     a number, 1 the highest; areas in one range of ranks share it
-//   limit    what its way in may cost (below) before it waits; Infinity for an area that must be drawn
+//   limit    what its way in may cost (below) before it waits; Infinity for one that gets in wherever
+//            there is a way
 //   sizes    the forms its name can take, each { w, h, lineH, cost }: the block's width and height, the
 //            height of a line, and what that form costs (the name on one line, or on two)
 //   more     for each of `sizes`, the same name with the details under it, { w, h, lineH }; or null
 //
 // Areas are taken by rank, so a higher rank always comes first; within a range, which has no order,
-// the area that fits best comes first. Each takes the cheapest spot beside its marker that is clear
-// of every other marker, leader line and name drawn. If there is none, the names in the way may
-// move, as long as each still gets a clear spot of its own. "Cheapest" means nearest to how a reader
-// expects to find it (Imhof, "Positioning Names on Maps", 1975): right of the marker, then left, then
-// below and above; no other marker near enough to be taken for its own; no city under it. An area
-// whose cheapest way in costs more than its limit waits, so a minor area never pushes the names
-// around it into poor spots.
-//
-// An area that must be drawn, but has no clear spot, gets its name further out, up to `reach` px from
-// the marker and tied to it by a thin line (a tether).
+// the area that fits best comes first. A marker that would overlap one drawn already moves aside
+// (spread.js), but never so far that it no longer marks its own point. The name takes the cheapest
+// spot beside its marker that is clear of every other marker and name drawn. If there is none, the
+// names in the way may move, as long as each still gets a clear spot of its own. "Cheapest" means
+// nearest to how a reader expects to find it (Imhof, "Positioning Names on Maps", 1975): right of the
+// marker, then left, then below and above; no other marker near enough to be taken for its own; no
+// city under it. An area whose cheapest way in costs more than its limit waits, so a minor area never
+// pushes the names around it into poor spots.
 //
 // `avoid` is a list of boxes { x0, y0, x1, y1 } a name keeps off where it can: the major cities.
 //
-// Returns one entry per item: null if the area waits, else { x, y, mark, leader, spot, label, size,
-// detail, tether }: where its marker goes, and the marker's box; the line back to its true point if it
-// was moved far enough from it, or null; where its name goes ({ x, y, align }: the block's top-left
-// corner, and how its lines align, "start", "middle" or "end"), and the block's box; which of `sizes`
-// it takes; whether the details fit under the name too; and the tether { x1, y1, x2, y2 }, or null.
-// The same items always get the same places: nothing depends on what was drawn before (Been, Daiches
-// and Yap, "Dynamic map labeling", 2006, desideratum D4). Pure geometry: no d3, no DOM.
+// Returns one entry per item: null if the area waits, else { x, y, mark, spot, label, size, detail }:
+// where its marker goes, and the marker's box; where its name goes ({ x, y, align }: the block's
+// top-left corner, and how its lines align, "start", "middle" or "end"), and the block's box; which
+// of `sizes` it takes; and whether the details fit under the name too. The same items always get the
+// same places: nothing depends on what was drawn before (Been, Daiches and Yap, "Dynamic map
+// labeling", 2006, desideratum D4). Pure geometry: no d3, no DOM.
 (function () {
   const overlaps = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
   const grow = (r, dx, dy) => ({ x0: r.x0 - dx, y0: r.y0 - dy, x1: r.x1 + dx, y1: r.y1 + dy });
   const rect = (spot, z) => ({ x0: spot.x, y0: spot.y, x1: spot.x + z.w, y1: spot.y + z.h });
-
-  // Does the segment from (x1, y1) to (x2, y2) pass through rectangle r? (Liang–Barsky clipping.)
-  function crosses(r, { x1, y1, x2, y2 }) {
-    let t0 = 0;
-    let t1 = 1;
-    const dx = x2 - x1;
-    const dy = y2 - y1;
-    for (const [p, q] of [[-dx, x1 - r.x0], [dx, r.x1 - x1], [-dy, y1 - r.y0], [dy, r.y1 - y1]]) {
-      if (p === 0) {
-        if (q < 0) return false;
-      } else {
-        const t = q / p;
-        if (p < 0) { if (t > t1) return false; if (t > t0) t0 = t; }
-        else { if (t < t0) return false; if (t < t1) t1 = t; }
-      }
-    }
-    return true;
-  }
-
-  // Do two segments cross? Touching at an end doesn't count.
-  function cut(a, b) {
-    const side = (s, px, py) => Math.sign((s.x2 - s.x1) * (py - s.y1) - (s.y2 - s.y1) * (px - s.x1));
-    return side(b, a.x1, a.y1) * side(b, a.x2, a.y2) < 0 && side(a, b.x1, b.y1) * side(a, b.x2, b.y2) < 0;
-  }
 
   // The spots beside a marker, and what each costs. `gap` is the space between the marker and its
   // name. Right and left, level with the marker, then raised or lowered by half a line; then below
@@ -96,28 +70,6 @@
     return spots;
   }
 
-  // The spots tried away from a marker, for a tether: rings 10 px apart out to `reach`, each trying
-  // right, left, below, above and then the four diagonals. (ax, ay) is where the line meets the name:
-  // the middle of its near side, or its near corner on a diagonal.
-  function tetherSpots({ x, y, box }, { w, h }, gap, reach) {
-    const spots = [];
-    const r = Math.max(box.left, box.right, box.up, box.down);
-    for (let d = r + gap + 6; d <= reach; d += 6) {
-      const e = d * Math.SQRT1_2;
-      spots.push(
-        { x: x + d, y: y - h / 2, align: "start", ax: x + d, ay: y },
-        { x: x - d - w, y: y - h / 2, align: "end", ax: x - d, ay: y },
-        { x: x - w / 2, y: y + d, align: "middle", ax: x, ay: y + d },
-        { x: x - w / 2, y: y - d - h, align: "middle", ax: x, ay: y - d },
-        { x: x + e, y: y + e, align: "start", ax: x + e, ay: y + e },
-        { x: x - e - w, y: y + e, align: "end", ax: x - e, ay: y + e },
-        { x: x + e, y: y - e - h, align: "start", ax: x + e, ay: y - e },
-        { x: x - e - w, y: y - e - h, align: "end", ax: x - e, ay: y - e },
-      );
-    }
-    return spots;
-  }
-
   // Where the hover label goes: the first spot beside the marker that keeps it inside `bounds`
   // { x0, y0, x1, y1 }, the part of the map on screen. It may cover other markers. If no spot fits
   // (a marker at the very edge of the window), the first one, pushed inside.
@@ -140,39 +92,33 @@
   // (spotsBeside): 1 is about the difference between right of the marker and below it.
   const NEAR_MARKER = 2.5;    // another marker right beside the name, less the further away it is
   const OVER_AVOID = 0.6;     // each box in `avoid` it covers
-  const ON_TETHER = 2;        // a name away from its marker
   const FOR_DETAILS = 1;      // how much more a name's spot may cost if its details fit there
   const MAX_MOVED = 4;        // how many names may move to let one area in
-  const LEADER_FROM = 2;      // a marker gets a leader line from this many radii away from its point:
-                              // closer than that, the line would be a speck between two markers
+  const ASIDE = 1;            // how far a marker may move from its true point, in its own radii: with one
+  const ASIDE_MUST = 2;       // the point is still under it. An area with no limit may move twice that.
 
   function placeAreas(items, {
-    width = Infinity, height = Infinity, gap = 3, pad = 2, assoc = 0, reach = 0, markerGap = 0, avoid = [],
+    width = Infinity, height = Infinity, gap = 3, pad = 2, assoc = 0, markerGap = 0, avoid = [],
   } = {}) {
-    // The areas drawn so far: index → { x, y, mark, leader, spot, z, size, label, room, cost, tether }.
+    // The areas drawn so far: index → { x, y, mark, spot, z, size, label, room, cost, detail }.
     const on = new Map();
-    const must = (m) => m.limit === Infinity;
     const inMap = (r) => r.x0 >= pad && r.y0 >= pad && r.x1 <= width - pad && r.y1 <= height - pad;
 
     // For each item, the others close enough to get in its way, wherever their names go.
     const spans = items.map((m) => {
-      const far = 2 * m.r + gap + pad + assoc + (must(m) ? reach : 0);
+      const far = (1 + ASIDE_MUST) * m.r + gap + pad + assoc;
       const blocks = m.more || m.sizes;
       return grow({ x0: m.x, y0: m.y, x1: m.x, y1: m.y }, far + Math.max(...blocks.map((z) => z.w)), far + Math.max(...blocks.map((z) => z.h)));
     });
     const near = spans.map((a, i) => spans.flatMap((c, j) => (j !== i && overlaps(a, c) ? [j] : [])));
 
     // Where item i's marker would go: its true point, or the nearest point clear of the markers drawn
-    // (spread.js). An area that isn't a must moves only as far as leaves its marker over its true point.
+    // (spread.js); null if that is too far away.
     function markerAt(i) {
       const m = items[i];
       const [x, y] = ClimbMap.freePoint(m.x, m.y, m.r, [...on].map(([j, a]) => ({ x: a.x, y: a.y, r: items[j].r })), width, height, markerGap);
-      const away = Math.hypot(x - m.x, y - m.y);
-      if (!must(m) && away > m.r) return null;
-      return {
-        x, y, mark: { x0: x - m.box.left, x1: x + m.box.right, y0: y - m.box.up, y1: y + m.box.down },
-        leader: away > LEADER_FROM * m.r ? { x1: m.x, y1: m.y, x2: x, y2: y } : null,
-      };
+      if (Math.hypot(x - m.x, y - m.y) > (m.limit === Infinity ? ASIDE_MUST : ASIDE) * m.r) return null;
+      return { x, y, mark: { x0: x - m.box.left, x1: x + m.box.right, y0: y - m.box.up, y1: y + m.box.down } };
     }
 
     // What a name pays for a marker near it, which could be taken for its own. One level with the name
@@ -182,11 +128,10 @@
       const dy = Math.max(0, mark.y0 - label.y1, label.y0 - mark.y1);
       return NEAR_MARKER * Math.max(0, 1 - Math.hypot(dx, 3 * dy) / assoc);
     }
-    const blocks = (a, room) => overlaps(room, a.mark) || (a.leader && crosses(room, a.leader));
 
     // The spots for item i's name beside its marker at `at`, cheapest first: those on the map, and clear
-    // of every marker and leader line drawn, whatever names are in the way. They only change when a
-    // marker is drawn nearby, so they are kept until then.
+    // of every marker drawn, whatever names are in the way. They only change when a marker is drawn
+    // nearby, so they are kept until then.
     const kept = new Map();
     function spotsFor(i, at) {
       if (kept.has(i)) return kept.get(i);
@@ -195,7 +140,7 @@
       const found = m.sizes.flatMap((z, size) => spotsBeside({ ...at, box: m.box }, z, gap).map((spot) => {
         const label = rect(spot, z);
         const room = grow(label, pad, pad / 2);
-        if (!inMap(label) || others.some((a) => blocks(a, room)) || (at.leader && crosses(room, at.leader))) return null;
+        if (!inMap(label) || others.some((a) => overlaps(room, a.mark))) return null;
         const cost = spot.cost + z.cost + others.reduce((sum, a) => sum + crowding(label, a.mark), 0)
           + OVER_AVOID * avoid.filter((box) => overlaps(label, box)).length;
         return { spot, z, size, label, room, cost };
@@ -204,7 +149,7 @@
       return found;
     }
 
-    const inWay = (o, a) => overlaps(o.room, a.label) || (a.tether && crosses(o.room, a.tether));
+    const inWay = (o, a) => overlaps(o.room, a.label);
 
     // The cheapest way to draw item i for less than `limit`: { cost, at, names }, where `names` has the
     // new spot of its name and of each name that has to move for it; or null. A name moves to its next
@@ -213,15 +158,12 @@
       const at = markerAt(i);
       if (!at) return null;
       const around = near[i].filter((j) => on.has(j));
-      const under = around.filter((j) => {
-        const a = on.get(j);
-        return overlaps(a.room, at.mark) || (at.leader && crosses(a.room, at.leader)) || (a.tether && crosses(at.mark, a.tether));
-      });
+      const under = around.filter((j) => overlaps(on.get(j).room, at.mark));
       // Each name's spots, with the new marker there too.
       const choices = new Map([[i, spotsFor(i, at)]]);
       const choicesOf = (j) => {
         if (!choices.has(j)) {
-          choices.set(j, spotsFor(j, on.get(j)).filter((o) => !blocks(at, o.room))
+          choices.set(j, spotsFor(j, on.get(j)).filter((o) => !overlaps(o.room, at.mark))
             .map((o) => ({ ...o, cost: o.cost + crowding(o.label, at.mark) })).sort((a, c) => a.cost - c.cost));
         }
         return choices.get(j);
@@ -256,7 +198,7 @@
         kept.delete(j);
         if (on.has(j) && !names.has(j)) on.set(j, { ...on.get(j), cost: on.get(j).cost + crowding(on.get(j).label, at.mark) });
       }
-      for (const [j, o] of names) on.set(j, { ...(j === i ? at : on.get(j)), ...o, tether: null });
+      for (const [j, o] of names) on.set(j, { ...(j === i ? at : on.get(j)), ...o });
       kept.delete(i);
     }
 
@@ -267,37 +209,9 @@
         const a = on.get(i);
         const names = near[i].filter((j) => on.has(j)).map((j) => on.get(j));
         const o = spotsFor(i, a).find((c) => c.cost >= a.cost - 1e-9 || !names.some((n) => inWay(c, n)));
-        if (o && o.cost < a.cost - 1e-9) { on.set(i, { ...a, ...o, tether: null }); moved = true; }
+        if (o && o.cost < a.cost - 1e-9) { on.set(i, { ...a, ...o }); moved = true; }
       }
       return moved;
-    }
-
-    // The way in of last resort, for an area that must be drawn: its name away from its marker, on a
-    // tether that crosses no marker, name or other line. The nearest such spot.
-    function tethered(i) {
-      const m = items[i];
-      const at = markerAt(i);
-      const r0 = Math.max(m.box.left, m.box.right, m.box.up, m.box.down) + 1;
-      const others = [...on.values()];
-      const lines = others.flatMap((a) => [a.leader, a.tether].filter(Boolean));
-      let best = null;
-      m.sizes.forEach((z, size) => {
-        for (const spot of tetherSpots({ ...at, box: m.box }, z, gap, reach)) {
-          const label = rect(spot, z);
-          const room = grow(label, pad, pad / 2);
-          const len = Math.hypot(spot.ax - at.x, spot.ay - at.y);
-          if (best && len >= best.len) break;
-          if (!inMap(label) || others.some((a) => blocks(a, room) || inWay({ room }, a))) continue;
-          const tether = {
-            x1: at.x + ((spot.ax - at.x) / len) * r0, y1: at.y + ((spot.ay - at.y) / len) * r0, x2: spot.ax, y2: spot.ay,
-          };
-          if (others.some((a) => crosses(a.mark, tether) || crosses(a.label, tether)) || lines.some((l) => cut(l, tether))) continue;
-          best = { len, o: { spot, z, size, label, room, cost: ON_TETHER }, tether };
-        }
-      });
-      if (!best) return;
-      drawIn(i, { at, names: new Map([[i, best.o]]) });
-      on.set(i, { ...on.get(i), tether: best.tether });
     }
 
     // By rank; within a range, the area that fits best first. When no more fit, the names are put in
@@ -319,7 +233,6 @@
           waiting.delete(next.i);
         }
       } while (improve() && waiting.size);
-      for (const i of waiting) if (must(items[i])) tethered(i);
       from = to;
     }
 
@@ -327,7 +240,7 @@
     // details, to a spot that costs a little more, but no other name does.
     for (const i of [...on.keys()].sort((a, c) => a - c)) {
       const a = on.get(i);
-      if (!items[i].more || a.tether) continue;
+      if (!items[i].more) continue;
       const around = near[i].filter((j) => on.has(j)).map((j) => on.get(j));
       for (const o of spotsFor(i, a)) {
         if (o.cost > a.cost + FOR_DETAILS) break;
@@ -342,7 +255,7 @@
         const label = rect(spot, z);
         const room = grow(label, pad, pad / 2);
         if (!inMap(label) || overlaps(label, a.mark) || avoid.some((box) => overlaps(label, box))) continue;
-        if (around.some((c) => blocks(c, room) || inWay({ room }, c))) continue;
+        if (around.some((c) => overlaps(room, c.mark) || inWay({ room }, c))) continue;
         on.set(i, { ...a, ...o, spot, label, room, detail: true });
         break;
       }
@@ -350,14 +263,12 @@
 
     return items.map((_, i) => {
       const a = on.get(i);
-      return a ? {
-        x: a.x, y: a.y, mark: a.mark, leader: a.leader, spot: a.spot, label: a.label, size: a.size, detail: !!a.detail, tether: a.tether || null,
-      } : null;
+      return a ? { x: a.x, y: a.y, mark: a.mark, spot: a.spot, label: a.label, size: a.size, detail: !!a.detail } : null;
     });
   }
 
   const root = typeof window !== "undefined" ? window : globalThis;
   // The geometry cities.js shares, to place the cities' names around these.
-  const labelGeometry = { spotsBeside, overlaps, crosses };
+  const labelGeometry = { spotsBeside, overlaps };
   root.ClimbMap = Object.assign(root.ClimbMap || {}, { placeAreas, hoverSpot, labelGeometry });
 })();

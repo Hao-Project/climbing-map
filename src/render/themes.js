@@ -39,15 +39,9 @@
         // variable left, and the one read most readily as "more" and "less".
         tierScale: { 1: 1, 2: 0.86, 3: 0.72 },
       },
-      // A marker moved off its true point by spread.js: a thin line back to the point, and a dot on it.
-      leader: {
-        stroke: "#6b6b66",
-        width: 0.8,
-        dotRadius: 1.6,        // at a map about 1,100 px wide, like the markers
-      },
       // Major cities (cities.js): a small open square and a light, cool grey name, so they read as
-      // part of the base map and not as areas. A square, because circles and triangles are areas and
-      // a grey dot ends a leader line. The ink keeps 4.5:1 on the land colour.
+      // part of the base map and not as areas. A square, because circles and triangles are areas. The
+      // ink keeps 4.5:1 on the land colour.
       city: {
         size: 4,               // px, the side of the square, at a map about 1,100 px wide
         fill: "#ffffff",
@@ -80,8 +74,6 @@
         wrapFrom: 118,         // px: a name longer than this goes on two lines where it can
         limits: { 1: Infinity, 2: 3, 3: 2.4 },   // what an area's way in may cost, by tier (labels.js); past it, it waits
         assoc: 16,             // px beside a name kept free of other markers where it can be, so it reads as its own marker's
-        reach: 60,             // px: how far a top-20 label may move from its marker, tied to it by a tether
-        tether: { stroke: "#8a8a84", width: 0.7 },
         // The hover label: an area's facts on a plate. It is read, not scanned, so its type is one
         // size for every tier, and a little larger than the map's labels, and its plate is solid.
         hover: { nameSize: 13, nameWeight: 700, nameInk: "#1d1d1a", subSize: 11, padX: 7, padY: 5, edge: "#c4c2bb" },

@@ -8,8 +8,8 @@
 //
 // `placeCities` says which cities show, and where each name goes. `items` come largest city first,
 // each { x, y, w, h }: the city's point and the size of its name. `taken` is what is on the map
-// already, and always wins: { boxes, lines }, the areas' markers and names as { x0, y0, x1, y1 },
-// and their leader lines and tethers as { x1, y1, x2, y2 }. A city shows only if
+// already, and always wins: the boxes { x0, y0, x1, y1 } of the areas' markers and names. A city shows
+// only if
 //   - it is at least `apart` px from every larger city shown, so a cluster of cities is named by
 //     its largest, and the others appear as the map is zoomed in;
 //   - its square, `half` px either side of its point, is clear of everything on the map;
@@ -82,10 +82,7 @@
   ];
 
   const squareAt = (x, y, half) => ({ x0: x - half, y0: y - half, x1: x + half, y1: y + half });
-  const isFree = (r, boxes, lines) => {
-    const { overlaps, crosses } = ClimbMap.labelGeometry;
-    return boxes.every((b) => !overlaps(r, b)) && lines.every((l) => !crosses(r, l));
-  };
+  const isFree = (r, boxes) => boxes.every((b) => !ClimbMap.labelGeometry.overlaps(r, b));
 
   function openCities(items, taken, { half = 2, apart = 0 } = {}) {
     const open = [];
@@ -93,15 +90,15 @@
       const { x, y } = item;
       if (open.some((c) => Math.hypot(c.x - x, c.y - y) < apart)) continue;
       const square = squareAt(x, y, half);
-      if (isFree(square, taken.boxes, taken.lines)) open.push({ x, y, item, square });
+      if (isFree(square, taken)) open.push({ x, y, item, square });
     }
     return open.map(({ item, square }) => ({ item, square }));
   }
 
   function placeCities(items, taken, { width = Infinity, height = Infinity, half = 2, gap = 3, pad = 2, apart = 0 } = {}) {
     const { spotsBeside } = ClimbMap.labelGeometry;
-    const boxes = taken.boxes.slice();
-    const free = (r) => isFree(r, boxes, taken.lines);
+    const boxes = taken.slice();
+    const free = (r) => isFree(r, boxes);
     const inMap = (r) => r.x0 >= 0 && r.y0 >= 0 && r.x1 <= width && r.y1 <= height;
     const shown = [];
     return items.map(({ x, y, w, h }) => {

@@ -51,14 +51,15 @@
     legendRow(cities, "Major city", (svg) => ClimbMap.drawCity(svg, theme, 1.5));
   }
 
-  // The list of areas (DESIGN.md, Behaviour): the areas on the map, one section per group of ranks
-  // in ranking.yaml (Iconic 1–20, Major 21–30, ..., Regional 76–100), each under a heading that
-  // stays at the top of the list while its rows scroll past. The top 20 are listed by rank; the
-  // areas of a range, which have no order, from west to east. Hovering a row (or focusing it) rings
-  // its marker and shows its facts; hovering a marker marks its row and, once the pointer has
-  // rested there REVEAL_DELAY ms, scrolls the row to the middle of the list if it is out of view.
-  // Clicking a row (or pressing Enter or Space on it) calls `onSelect(name)`.
-  // Returns { update(shown), mark(name), select(name), hold(change), focus(name) }.
+  // The list of areas (DESIGN.md, Behaviour): the top areas the slider stands at, one section per
+  // group of ranks in ranking.yaml (Iconic 1–20, Major 21–30, ..., Regional 76–100), each under a
+  // heading that stays at the top of the list while its rows scroll past. The top 20 are listed by
+  // rank; the areas of a range, which have no order, from west to east. The row of an area the map
+  // has no room for at this zoom is greyed. Hovering a row (or focusing it) rings its marker and
+  // shows its facts; hovering a marker marks its row and, once the pointer has rested there
+  // REVEAL_DELAY ms, scrolls the row to the middle of the list if it is out of view. Clicking a row
+  // (or pressing Enter or Space on it) calls `onSelect(name)`.
+  // Returns { update(shown), drawn(names), mark(name), select(name), hold(change), focus(name) }.
   const REVEAL_DELAY = 150;   // so the list doesn't jump for every marker the pointer passes over
 
   function setupList(theme, groups, highlight, onSelect) {
@@ -66,6 +67,7 @@
     const rows = new Map();   // area name → its <li>
     let on = null;
     let selected = null;      // the name of the area selected
+    let onMap = new Set();    // the names of the areas drawn on the map
     let reveal = 0;
 
     function mark(name, scroll = true) {
@@ -146,6 +148,20 @@
       return li;
     }
 
+    // Whether there are more rows below the list's bottom edge: it gets a shade there (style.css).
+    const more = () => root.classList.toggle("more", root.scrollHeight - root.scrollTop - root.clientHeight > 6);
+    root.addEventListener("scroll", more, { passive: true });
+    new ResizeObserver(more).observe(root);
+
+    // Grey the rows of the areas that aren't in `names`, the areas drawn on the map.
+    function drawn(names) {
+      onMap = names;
+      for (const [name, li] of rows) {
+        li.classList.toggle("waits", !names.has(name));
+        li.title = names.has(name) ? "" : "Zoom in to see it on the map";
+      }
+    }
+
     // List the areas in `shown`. The list keeps its place: the areas a zoom adds come at the end.
     function update(shown) {
       clearTimeout(reveal);
@@ -168,10 +184,12 @@
         root.append(section);
       }
       root.scrollTop = top;
+      more();
+      drawn(onMap);
       if (rows.has(selected)) select(selected);
     }
     const focus = (name) => { const li = rows.get(name); if (li) li.focus({ preventScroll: true }); };
-    return { update, mark, select, hold, focus };
+    return { update, drawn, mark, select, hold, focus };
   }
 
   // The details card (DESIGN.md, Behaviour): everything about the area selected, at the top of the
@@ -394,7 +412,7 @@
     let zoom = null;
     const open = (name) => card.open(name);
     const map = ClimbMap.createMap(document.getElementById("map-svg"), {
-      geo: window.GEO, theme, onHover: (name) => list && list.mark(name), onSelect: open,
+      geo: window.GEO, theme, onHover: (name) => list.mark(name), onSelect: open, onDraw: (names) => list.drawn(names),
     });
     list = setupList(theme, window.AREAS.groups, map.highlight, open);
     card = setupCard(theme, window.AREAS.areas, map, list, () => topN.selected());
