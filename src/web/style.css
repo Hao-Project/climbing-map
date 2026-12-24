@@ -67,6 +67,11 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .map.zoomed svg { cursor: grab; }
 .map.zoomed svg:active { cursor: grabbing; }
 .map svg .marker { cursor: pointer; }
+/* Areas that turn up on zooming in, or with the slider. */
+@media (prefers-reduced-motion: no-preference) {
+  .map svg .new { animation: appear 0.3s ease-out; }
+  @keyframes appear { from { opacity: 0; } }
+}
 
 /* Zoom buttons, in the map's bottom-right corner: + and − stacked, then Reset. */
 .zoom-controls {
