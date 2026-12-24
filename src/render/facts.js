@@ -28,7 +28,7 @@
   // "National Park"]. A state in brackets stays with the word before it, a longer bracket starts the
   // second line, and "The" is never left on a line of its own. Null for a name too short to break.
   function wrapName(name) {
-    if (name.length < 14) return null;
+    if (name.length < 12) return null;
     const words = name.replace(/ (\([A-Z]{2}\))/g, "\u00a0$1").split(" ");
     const bracket = words.findIndex((w) => w.startsWith("("));
     let best = null;
