@@ -42,7 +42,7 @@
 (function () {
   const BASE_WIDTH = 1100;   // map width (px) at which markers are drawn at the theme's size
   const DETAIL_MAX = 20;     // names carry their `includes` callout and style line with this many areas or fewer
-  const DETAIL_ZOOM = 2;     // ... or at this zoom or more
+  const DETAIL_ZOOM = 3;     // ... or at this zoom or more
   // The smallest metro area whose city may show, by zoom: a few cities on the whole map, more closer in.
   const CITY_STEPS = [{ zoom: 4, metro: 1e6 }, { zoom: 2, metro: 2e6 }, { zoom: 0, metro: 4e6 }];
 

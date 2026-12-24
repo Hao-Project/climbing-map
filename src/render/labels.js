@@ -138,10 +138,13 @@
 
   // What a name's spot costs beyond its place beside the marker. The units are the spots' own
   // (spotsBeside): 1 is about the difference between right of the marker and below it.
-  const NEAR_MARKER = 1.2;    // another marker right beside the name, less the further away it is
+  const NEAR_MARKER = 2.5;    // another marker right beside the name, less the further away it is
   const OVER_AVOID = 0.6;     // each box in `avoid` it covers
   const ON_TETHER = 2;        // a name away from its marker
+  const FOR_DETAILS = 1;      // how much more a name's spot may cost if its details fit there
   const MAX_MOVED = 4;        // how many names may move to let one area in
+  const LEADER_FROM = 2;      // a marker gets a leader line from this many radii away from its point:
+                              // closer than that, the line would be a speck between two markers
 
   function placeAreas(items, {
     width = Infinity, height = Infinity, gap = 3, pad = 2, assoc = 0, reach = 0, markerGap = 0, avoid = [],
@@ -154,7 +157,8 @@
     // For each item, the others close enough to get in its way, wherever their names go.
     const spans = items.map((m) => {
       const far = 2 * m.r + gap + pad + assoc + (must(m) ? reach : 0);
-      return grow({ x0: m.x, y0: m.y, x1: m.x, y1: m.y }, far + Math.max(...m.sizes.map((z) => z.w)), far + Math.max(...m.sizes.map((z) => z.h)));
+      const blocks = m.more || m.sizes;
+      return grow({ x0: m.x, y0: m.y, x1: m.x, y1: m.y }, far + Math.max(...blocks.map((z) => z.w)), far + Math.max(...blocks.map((z) => z.h)));
     });
     const near = spans.map((a, i) => spans.flatMap((c, j) => (j !== i && overlaps(a, c) ? [j] : [])));
 
@@ -167,15 +171,16 @@
       if (!must(m) && away > m.r) return null;
       return {
         x, y, mark: { x0: x - m.box.left, x1: x + m.box.right, y0: y - m.box.up, y1: y + m.box.down },
-        leader: away > m.r ? { x1: m.x, y1: m.y, x2: x, y2: y } : null,
+        leader: away > LEADER_FROM * m.r ? { x1: m.x, y1: m.y, x2: x, y2: y } : null,
       };
     }
 
-    // What a name pays for a marker near it, which could be taken for its own.
+    // What a name pays for a marker near it, which could be taken for its own. One level with the name
+    // is the most misleading, since that is where its own would be; one above or below counts less.
     function crowding(label, mark) {
       const dx = Math.max(0, mark.x0 - label.x1, label.x0 - mark.x1);
-      const dy = Math.max(0, mark.y0 - label.y1, label.y0 - mark.y1) * 2;   // lines sit closer than words
-      return NEAR_MARKER * Math.max(0, 1 - Math.hypot(dx, dy) / assoc);
+      const dy = Math.max(0, mark.y0 - label.y1, label.y0 - mark.y1);
+      return NEAR_MARKER * Math.max(0, 1 - Math.hypot(dx, 3 * dy) / assoc);
     }
     const blocks = (a, room) => overlaps(room, a.mark) || (a.leader && crosses(room, a.leader));
 
@@ -318,19 +323,29 @@
       from = to;
     }
 
-    // Last, the details under each name that has room for them, by rank. The name stays where it is.
+    // Last, the details under each name that has room for them, by rank. A name may move for its own
+    // details, to a spot that costs a little more, but no other name does.
     for (const i of [...on.keys()].sort((a, c) => a - c)) {
       const a = on.get(i);
-      const z = items[i].more && items[i].more[a.size];
-      if (!z || a.tether) continue;
-      const x = a.spot.align === "start" ? a.spot.x : a.spot.align === "end" ? a.spot.x + a.z.w - z.w : a.spot.x + (a.z.w - z.w) / 2;
-      const above = a.label.y1 <= a.mark.y0;
-      const spot = { ...a.spot, x, y: above ? a.spot.y - (z.h - a.z.h) : a.spot.y };
-      const label = rect(spot, z);
-      const room = grow(label, pad, pad / 2);
-      if (!inMap(label) || overlaps(label, a.mark) || avoid.some((box) => overlaps(label, box))) continue;
-      if ([...on].some(([j, c]) => j !== i && (blocks(c, room) || inWay({ room }, c)))) continue;
-      on.set(i, { ...a, spot, label, room, detail: true });
+      if (!items[i].more || a.tether) continue;
+      const around = near[i].filter((j) => on.has(j)).map((j) => on.get(j));
+      for (const o of spotsFor(i, a)) {
+        if (o.cost > a.cost + FOR_DETAILS) break;
+        const z = items[i].more[o.size];
+        const above = o.label.y1 <= a.mark.y0;   // the block grows up, away from the marker
+        const slack = o.z.w - z.w;
+        const spot = {
+          ...o.spot,
+          x: o.spot.x + (o.spot.align === "start" ? 0 : o.spot.align === "end" ? slack : slack / 2),
+          y: o.spot.y + (above ? o.z.h - z.h : 0),
+        };
+        const label = rect(spot, z);
+        const room = grow(label, pad, pad / 2);
+        if (!inMap(label) || overlaps(label, a.mark) || avoid.some((box) => overlaps(label, box))) continue;
+        if (around.some((c) => blocks(c, room) || inWay({ room }, c))) continue;
+        on.set(i, { ...a, ...o, spot, label, room, detail: true });
+        break;
+      }
     }
 
     return items.map((_, i) => {

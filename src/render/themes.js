@@ -67,9 +67,9 @@
       label: {
         font: '-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif',
         tiers: {
-          1: { nameSize: 12.5, nameWeight: 700, nameInk: "#1d1d1a", subSize: 10 },
-          2: { nameSize: 11, nameWeight: 600, nameInk: "#3b3b37", subSize: 9.5 },
-          3: { nameSize: 10, nameWeight: 500, nameInk: "#5f5f59", subSize: 9.5 },
+          1: { nameSize: 13.5, nameWeight: 700, nameInk: "#1d1d1a", subSize: 10 },
+          2: { nameSize: 11.5, nameWeight: 500, nameInk: "#3b3b37", subSize: 9.5 },
+          3: { nameSize: 10.5, nameWeight: 400, nameInk: "#5f5f59", subSize: 9.5 },
         },
         subInk: "#5f5f5a",
         halo: "#f6f6f4",       // a soft outline in the background colour keeps text readable over state lines
@@ -78,8 +78,8 @@
         gap: 3,                // px between a marker and its label
         pad: 2,                // px kept clear around each label
         wrapFrom: 118,         // px: a name longer than this goes on two lines where it can
-        limits: { 1: Infinity, 2: 2.6, 3: 2 },   // what an area's way in may cost, by tier (labels.js); past it, it waits
-        assoc: 10,             // px beside a label kept free of other markers where it can be, so it reads as its own marker's
+        limits: { 1: Infinity, 2: 3, 3: 2.4 },   // what an area's way in may cost, by tier (labels.js); past it, it waits
+        assoc: 16,             // px beside a name kept free of other markers where it can be, so it reads as its own marker's
         reach: 60,             // px: how far a top-20 label may move from its marker, tied to it by a tether
         tether: { stroke: "#8a8a84", width: 0.7 },
         // The hover label: an area's facts on a plate. It is read, not scanned, so its type is one
