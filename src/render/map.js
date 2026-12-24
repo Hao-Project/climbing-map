@@ -8,7 +8,7 @@
 //   map.setTransform(t);         // pan and zoom: t is { k, x, y }, like a d3.zoom transform
 //   map.relayout();              // choose what is drawn, and place it, again for t's scale
 //   map.highlight(name);         // ring an area's marker and show its facts; null to clear
-//   map.select(name);            // keep a heavier ring on an area's marker; null to clear
+//   map.select(name);            // keep an area on the map, with a heavier ring; null to clear
 //
 // `geo` is build/geo/lower48.json (TopoJSON with one object, `states`). Needs d3, topojson-client,
 // symbols.js, facts.js, spread.js, labels.js and cities.js. `onHover(name)`, if given, is called with
@@ -18,9 +18,9 @@
 // areas drawn.
 //
 // Of the areas it is given, the map draws those it has room for (labels.js): each with its marker and
-// its name, clear of the others. The top 20 are always drawn. Any other that would crowd its
-// neighbours waits, and turns up once the map is zoomed in far enough. Highlighting or selecting an
-// area that waits draws its marker for the time being.
+// its name, clear of the others. The top 20 are always drawn, and so is the area selected. Any other
+// that would crowd its neighbours waits, and turns up once the map is zoomed in far enough.
+// Highlighting an area that waits draws its marker for the time being.
 //
 // Markers are sized by tier, tier 1 largest (themes.js, marker.tierScale), and so is the names' type.
 // Two markers that would overlap are moved apart (spread.js): the higher-ranked one keeps its true
@@ -125,15 +125,25 @@
       const cityOpts = { half: citySize(k), gap: theme.city.gap, pad: theme.city.pad, apart: theme.city.apart * k };
 
       const detail = areas.length <= DETAIL_MAX || zk >= DETAIL_ZOOM - 1e-6;
-      const placed = ClimbMap.placeAreas(shown.map((d) => ({
-        x: d.p[0], y: d.p[1], r: d.r, box: d.box, rank: d.a.rank_min, limit: t.limits[d.a.tier],
-        sizes: d.forms, more: detail ? d.forms.map((f) => withDetails(d.a, f, kt)) : null,
-      })), {
+      const opts = {
         ...bounds, gap: t.gap, pad: t.pad, assoc: t.assoc * kt, markerGap: theme.marker.gap,
         avoid: ClimbMap.openCities(cities, [], cityOpts).map((c) => c.square),
-      });
-      shown.forEach((d, i) => {
-        d.on = placed[i];   // null while the area waits for room
+      };
+      const layOut = (first) => ClimbMap.placeAreas(shown.map((d) => ({
+        x: d.p[0], y: d.p[1], r: d.r, box: d.box,
+        rank: d === first ? 0 : d.a.rank_min, limit: d.a.name === selected ? Infinity : t.limits[d.a.tier],
+        sizes: d.forms, more: detail ? d.forms.map((f) => withDetails(d.a, f, kt)) : null,
+      })), opts);
+      let placed = layOut();
+      // The area selected gets in wherever there is a way. If there is none, it goes first, and the
+      // others find room around it.
+      const i = shown.findIndex((d) => d.a.name === selected);
+      if (i >= 0 && !placed[i]) {
+        shown.unshift(...shown.splice(i, 1));
+        placed = layOut(shown[0]);
+      }
+      shown.forEach((d, j) => {
+        d.on = placed[j];   // null while the area waits for room
         d.q = d.on ? [d.on.x, d.on.y] : d.p;
       });
 
@@ -223,10 +233,13 @@
       if (d) ring(selectLayer.append("g").datum(d), d, theme.label.selectedWidth);
     }
 
+    // Laid out again, since the area selected may have been waiting, or the one before it on the map
+    // only for being selected.
     function select(name) {
+      const over = hovered && hovered.a.name;
       selected = name;
-      drawSelected();
-      place();
+      draw();
+      if (over) highlight(over);
     }
 
     const textWidth = (text, fontSize, weight, italic) => {
