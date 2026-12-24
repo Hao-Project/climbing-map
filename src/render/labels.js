@@ -40,19 +40,20 @@
   const grow = (r, dx, dy) => ({ x0: r.x0 - dx, y0: r.y0 - dy, x1: r.x1 + dx, y1: r.y1 + dy });
   const rect = (spot, z) => ({ x0: spot.x, y0: spot.y, x1: spot.x + z.w, y1: spot.y + z.h });
 
-  // Lines: how much further below or above its marker a name may go, to clear another marker. One that has
-  // to be written (limit Infinity) may go further, rather than be left out.
+  // Lines: how much further below or above its marker a name may go, to clear another marker. Past
+  // DROP it could be taken for a different marker's, so that costs LAST_RESORT more, which only a name
+  // that has to be written (limit Infinity) can pay.
   const DROP = 0.5;
   const DROP_MOST = 1;
+  const LAST_RESORT = 10;
 
   // The spots beside a marker for a block of text, cheapest first, each { x, y, align, cost }. `gap` is
   // the space between the two. Right and left of the marker the block goes level with it, or higher or
   // lower as long as it still touches the marker's side; below and above, centred on it, or slid
   // sideways as long as some of it is still in line with the marker. In between, a few regular steps
   // are tried, and every place where the block just clears one of `others`, the boxes of the markers
-  // around: that is how a name gets into a narrow gap. `pad` is the space kept beside those, and `most`
-  // the furthest it may drop.
-  function spotsBeside({ x, y, box }, { w, h, lineH }, gap, others = [], pad = 0, most = DROP) {
+  // around: that is how a name gets into a narrow gap. `pad` is the space kept beside those.
+  function spotsBeside({ x, y, box }, { w, h, lineH }, gap, others = [], pad = 0) {
     const spots = [];
     const level = y - h / 2;
     const steps = [0, 0.25, 0.5, 0.75, 1];
@@ -71,7 +72,7 @@
       for (const c of others) {
         const top = away > 0 ? c.y1 : c.y0 - h;
         const drop = (top - near) * away;
-        if (c.x0 < x + w + box.right && c.x1 > x - w - box.left && drop > 0 && drop <= most * lineH) tops.push(top);
+        if (c.x0 < x + w + box.right && c.x1 > x - w - box.left && drop > 0 && drop <= DROP_MOST * lineH) tops.push(top);
       }
       for (const top of tops) {
         const lefts = slides.flatMap((s) => [middle + s, middle - s]);
@@ -79,9 +80,10 @@
         for (const left of lefts) {
           if (left > x + box.right || left + w < x - box.left) continue;
           const slid = (left - middle) / w;
+          const drop = Math.abs(top - near) / lineH;
           spots.push({
             x: left, y: top, align: slid > 0.45 ? "start" : slid < -0.45 ? "end" : "middle",
-            cost: cost + Math.abs(slid) + 0.9 * Math.abs(top - near) / lineH,
+            cost: cost + Math.abs(slid) + 0.9 * drop + (drop > DROP ? LAST_RESORT : 0),
           });
         }
       }
@@ -127,13 +129,11 @@
     }));
     const inMap = (r) => r.x0 >= pad && r.y0 >= pad && r.x1 <= width - pad && r.y1 <= height - pad;
 
-    const drop = items.map((m) => (m.limit === Infinity ? DROP_MOST : DROP));
-
     // For each item, the names that can get in its name's way, and the markers near enough to matter to
     // it, wherever the two names go.
     const reach = items.map((m, i) => {
       const blocks = m.more || m.sizes;
-      return grow(marks[i], gap + pad + Math.max(...blocks.map((z) => z.w)), gap + pad + Math.max(...blocks.map((z) => z.h + drop[i] * z.lineH)));
+      return grow(marks[i], gap + pad + Math.max(...blocks.map((z) => z.w)), gap + pad + Math.max(...blocks.map((z) => z.h + DROP_MOST * z.lineH)));
     });
     const near = reach.map((a, i) => reach.flatMap((b, j) => (j !== i && overlaps(a, b) ? [j] : [])));
     const others = reach.map((a, i) => marks.filter((b, j) => j !== i && overlaps(grow(a, assoc, assoc), b)));
@@ -162,7 +162,7 @@
 
     // The spots for each name that are on the map and clear of every marker, cheapest first.
     const byCost = (a, b) => a.cost - b.cost;
-    const spots = items.map((m, i) => m.sizes.flatMap((z, size) => spotsBeside(m, z, gap, others[i], pad, drop[i]).flatMap((spot) => {
+    const spots = items.map((m, i) => m.sizes.flatMap((z, size) => spotsBeside(m, z, gap, others[i], pad).flatMap((spot) => {
       const label = rect(spot, z);
       if (!inMap(label) || onMarker(label, i)) return [];
       const cost = spot.cost + z.cost + others[i].reduce((sum, mark) => sum + crowding(label, mark), 0);
