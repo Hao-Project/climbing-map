@@ -48,6 +48,15 @@
     if (kind === "both") s.append("circle").attr("r", m.dotRadius * k).attr("fill", m.dot);
   }
 
+  // Draw a city's square centred on (0, 0) inside `g`, replacing any drawn before.
+  function drawCity(g, theme, k = 1) {
+    const c = theme.city;
+    const side = c.size * k;
+    g.selectAll("rect.city-square").data([0]).join("rect").attr("class", "city-square")
+      .attr("x", -side / 2).attr("y", -side / 2).attr("width", side).attr("height", side)
+      .attr("fill", c.fill).attr("stroke", c.ink).attr("stroke-width", c.strokeWidth);
+  }
+
   // Radius of the smallest circle about (0, 0) that holds the symbol drawSymbol draws, its ring
   // included. d3 puts a triangle of area A on its centroid, with its corners 2·√(A / 3√3) away; a
   // circle of area A has radius √(A / π). The ring doesn't scale with k.
@@ -75,6 +84,6 @@
   }
 
   window.ClimbMap = Object.assign(window.ClimbMap || {}, {
-    ROCK_GROUPS, TIER_NAMES, TYPES, kindOf, rockGroup, rockColour, drawSymbol, symbolRadius, symbolBox,
+    ROCK_GROUPS, TIER_NAMES, TYPES, kindOf, rockGroup, rockColour, drawSymbol, drawCity, symbolRadius, symbolBox,
   });
 })();

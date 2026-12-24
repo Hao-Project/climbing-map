@@ -1,6 +1,6 @@
 // Labels (DESIGN.md, Behaviour): where each marker's label goes, or whether it is hidden.
 //
-//   const spots = ClimbMap.placeLabels(items, { width, height, gap, pad, assoc, reach });
+//   const spots = ClimbMap.placeLabels(items, { width, height, gap, pad, assoc, reach, avoid, reserved });
 //   const spot = ClimbMap.hoverSpot(item, size, bounds, gap);   // the hover label's place
 //
 // `items` come highest rank first, each { x, y, box, leader, rank, sizes, prefer, tether }: the marker's centre, its box (extents left, right, up and down from the centre), its
@@ -25,6 +25,12 @@
 // Within 1 and 2 the spot taken last time is tried first, so a label stays where it was when the
 // slider or a zoom changes what is around it, as long as that spot is still clear (Been, Daiches
 // and Yap, "Dynamic map labeling", 2006: labels shouldn't jump about as the view changes).
+//
+// `reserved` and `avoid` are lists of boxes { x0, y0, x1, y1 }: the major cities' squares
+// (cities.js). No label may cover a `reserved` box, whatever its rank. An `avoid` box only settles
+// ties: within 1 and within 2, among the spots for the same size of label, the first that covers
+// none of them is taken, if there is one. So it never shortens the label itself or sends it to a
+// worse kind of spot, though a label that moves can take room from one ranked below it.
 //
 // Returns one { spot, size, index, tether } per item: the spot taken (null if none was found, and
 // the label is hidden), the index of the size used, the spot's index for `prefer` next time (null
@@ -123,7 +129,7 @@
     return side(b, a.x1, a.y1) * side(b, a.x2, a.y2) < 0 && side(a, b.x1, b.y1) * side(a, b.x2, b.y2) < 0;
   }
 
-  function placeLabels(items, { width = Infinity, height = Infinity, gap = 3, pad = 2, assoc = 0, reach = 0 } = {}) {
+  function placeLabels(items, { width = Infinity, height = Infinity, gap = 3, pad = 2, assoc = 0, reach = 0, avoid = [], reserved = [] } = {}) {
     const marks = items.map((m) => ({
       x0: m.x - m.box.left, x1: m.x + m.box.right, y0: m.y - m.box.up, y1: m.y + m.box.down,
     }));
@@ -132,7 +138,7 @@
       const l = items[j].leader;
       return overlaps(r, marks[j]) || (l != null && crosses(r, l.x1, l.y1, l.x2, l.y2));
     };
-    const placed = [];   // the label blocks placed so far
+    const placed = reserved.slice();   // the boxes no label may cover: `reserved`, and the labels placed so far
     const lines = [];    // the tethers drawn so far
     const out = items.map(() => ({ spot: null, size: 0, index: null, tether: null }));
     const inMap = (s, z) => s.x >= pad && s.y >= pad && s.x + z.w <= width - pad && s.y + z.h <= height - pad;
@@ -161,7 +167,12 @@
       }).filter((t) => inMap(t.spot, t.z)).map((t) => ({ ...t, r: block(t.spot, t.z) })).filter((t) => free(t.r));
       const clear = (t) => items.every((_, j) => !touches(t.r, j));
       const alone = (t) => items.every((_, j) => j === i || !overlaps(grow(t.r, assoc, assoc / 2), marks[j]));
-      let pick = open.find((t) => clear(t) && alone(t)) || open.find(clear);
+      const uncovers = (t) => avoid.every((b) => !overlaps(t.r, b));
+      const first = (ok) => {
+        const t = open.find(ok);
+        return t && (open.find((u) => u.size === t.size && uncovers(u) && ok(u)) || t);
+      };
+      let pick = first((t) => clear(t) && alone(t)) || first(clear);
       if (!pick) {
         let fewest = Infinity;
         for (const t of open) {
@@ -212,5 +223,7 @@
   }
 
   const root = typeof window !== "undefined" ? window : globalThis;
-  root.ClimbMap = Object.assign(root.ClimbMap || {}, { placeLabels, hoverSpot });
+  // The geometry cities.js shares, to place the cities' names around these labels.
+  const labelGeometry = { labelSpots: candidates, overlaps, crosses };
+  root.ClimbMap = Object.assign(root.ClimbMap || {}, { placeLabels, hoverSpot, labelGeometry });
 })();

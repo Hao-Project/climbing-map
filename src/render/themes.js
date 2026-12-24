@@ -45,6 +45,20 @@
         width: 0.8,
         dotRadius: 1.6,        // at a map about 1,100 px wide, like the markers
       },
+      // Major cities (cities.js): a small open square and a light, cool grey name, so they read as
+      // part of the base map and not as areas. A square, because circles and triangles are areas and
+      // a grey dot ends a leader line. The ink keeps 4.5:1 on the land colour.
+      city: {
+        size: 4,               // px, the side of the square, at a map about 1,100 px wide
+        fill: "#ffffff",
+        ink: "#51657a",        // the square's outline and the name
+        strokeWidth: 1.1,
+        nameSize: 10,
+        nameWeight: 400,
+        gap: 3,                // px between the square and the name
+        pad: 2,                // px kept clear around the name
+        apart: 45,             // px between two cities shown: closer than that, only the larger shows
+      },
       // Map labels: the name, then the `includes` callout and the style line, smaller. Sizes are px
       // at a map about 1,100 px wide; they scale with the map less than markers do (85–115%).
       // The name's type follows the tier (DESIGN.md, Behaviour): tier 1 large and bold, tier 3

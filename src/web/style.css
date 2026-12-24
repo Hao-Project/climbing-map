@@ -149,6 +149,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .legend ul { margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.3; }
 .legend li { display: flex; align-items: center; gap: 6px; padding: 1px 0; }
 .legend svg { flex: none; }
+.legend .legend-base { margin-top: 6px; }   /* the base map's row, set apart from the rock colours above it */
 .error { margin: 0; color: light-dark(#a3261b, #f08a7e); }
 
 /* Narrow windows and phones: the map takes the full width, the panel goes below it.
