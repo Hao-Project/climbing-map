@@ -66,8 +66,8 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .map svg { position: absolute; inset: 0; display: block; }
 .map.zoomed svg { cursor: grab; }
 .map.zoomed svg:active { cursor: grabbing; }
-.map svg .marker { cursor: pointer; }
-/* Areas that turn up on zooming in, or with the slider. */
+.map svg.on-area { cursor: pointer; }   /* the pointer is on a marker or a name */
+/* Markers that turn up with the slider or on zooming in, and names that do or change places. */
 @media (prefers-reduced-motion: no-preference) {
   .map svg .new { animation: appear 0.3s ease-out; }
   @keyframes appear { from { opacity: 0; } }
@@ -152,8 +152,6 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .areas li .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .areas li.t1 .name { font-weight: 600; }
 .areas li .state { flex: none; margin-left: auto; color: var(--muted); font-size: 12px; }
-.areas li.waits .name { color: var(--muted); }   /* no room for it on the map at this zoom */
-.areas li.waits svg { opacity: 0.45; }
 .areas li:hover, .areas li.on { background: light-dark(#f0eee8, #2a2c30); }
 .areas li.selected { background: light-dark(#e4e0d6, #3a3d43); }
 .areas li:focus { outline: none; }

@@ -1,37 +1,33 @@
 // Shared renderer: draws the map into an <svg>. The web page uses it now; the poster will use the
 // same code, so nothing here may depend on the web page's controls or layout.
 //
-//   const map = ClimbMap.createMap(svgElement, { geo, theme, onHover, onSelect, onDraw });
+//   const map = ClimbMap.createMap(svgElement, { geo, theme, onHover, onSelect });
 //   map.setAreas(areas);         // the areas to show: entries of build/ranked-areas.json's `areas`
 //   map.render(width, height);   // fit the lower 48 to this size and draw; call again on resize
 //   map.setTheme(theme);
 //   map.setTransform(t);         // pan and zoom: t is { k, x, y }, like a d3.zoom transform
-//   map.relayout();              // choose what is drawn, and place it, again for t's scale
+//   map.relayout();              // place the markers and names again, for t's scale
 //   map.highlight(name);         // ring an area's marker and show its facts; null to clear
-//   map.select(name);            // keep an area on the map, with a heavier ring; null to clear
+//   map.select(name);            // ring an area's marker, heavier, until another is selected; null to clear
 //
 // `geo` is build/geo/lower48.json (TopoJSON with one object, `states`). Needs d3, topojson-client,
 // symbols.js, facts.js, spread.js, labels.js and cities.js. `onHover(name)`, if given, is called with
-// an area's name when the pointer enters its marker, and with null when it leaves; `onSelect(name)`
-// when its marker is clicked. The map doesn't select the area by itself: the caller does, with
-// `select`. `onDraw(names)` is called each time the map is laid out, with a Set of the names of the
-// areas drawn.
+// an area's name when the pointer comes to its marker or its name, and with null when it leaves;
+// `onSelect(name)` when either is clicked. The map doesn't select the area by itself: the caller does,
+// with `select`.
 //
-// Of the areas it is given, the map draws those it has room for (labels.js): each with its marker and
-// its name, clear of the others. The top 20 are always drawn, and so is the area selected. Any other
-// that would crowd its neighbours waits, and turns up once the map is zoomed in far enough.
-// Highlighting an area that waits draws its marker for the time being.
-//
-// Markers are sized by tier, tier 1 largest (themes.js, marker.tierScale), and so is the names' type.
-// Two markers that would overlap are moved apart (spread.js): the higher-ranked one keeps its true
-// point, and the other moves by its own width at most. A long name goes on two lines. While few areas
-// show, or once the map is zoomed in, a name with room under it has its `includes` callout and style
-// line too. Hovering a marker rings it and shows the area's facts on a plate, inside the part of the
-// map on screen.
+// Every area it is given has its marker on the map. Markers are sized by tier, tier 1 largest (themes.js,
+// marker.tierScale), and so is the names' type. Two markers that would overlap are moved apart
+// (spread.js): the higher-ranked one keeps its true point, and the other goes to the nearest free one.
+// An area's name is beside its marker wherever there is room for it (labels.js): on the whole map a few
+// markers in crowded spots have none, and zoomed in all of them do. A long name goes on two lines.
+// While few areas show, or once the map is zoomed in, a name with room under it has its `includes`
+// callout and style line too. Hovering a marker or a name rings the marker and shows the area's facts
+// on a plate, inside the part of the map on screen.
 //
 // Major cities (cities.js) are drawn under the areas, for orientation, in the room the areas leave.
-// They never move a marker or keep an area off the map. With the whole map in view only the largest
-// cities show; zoomed in, smaller ones do too.
+// They never move a marker or cost an area its name. With the whole map in view only the largest cities
+// show; zoomed in, smaller ones do too.
 //
 // Pan and zoom (used by the web page; the poster stays at t = identity): the base map is scaled by
 // t.k and moved by (t.x, t.y). Markers and names move with it but keep their size on screen.
@@ -44,10 +40,15 @@
   const BASE_WIDTH = 1100;   // map width (px) at which markers are drawn at the theme's size
   const DETAIL_MAX = 20;     // names carry their `includes` callout and style line with this many areas or fewer
   const DETAIL_ZOOM = 3;     // ... or at this zoom or more
-  // The smallest metro area whose city may show, by zoom: a few cities on the whole map, more closer in.
-  const CITY_STEPS = [{ zoom: 4, metro: 1e6 }, { zoom: 2, metro: 2e6 }, { zoom: 0, metro: 4e6 }];
+  const REACH = 6;           // px: how near a marker's edge the pointer has to be to be on it
+  // The cities, by zoom: the smallest metro area whose city may show, and how much an area's name gives up
+  // to keep off one (labels.js, `avoid`). A few on the whole map, where the areas have little room to
+  // give; more closer in, where they have, and a reader wants to know what an area is near.
+  const CITY_STEPS = [
+    { zoom: 3, metro: 1e6, cost: 2 }, { zoom: 1.5, metro: 2e6, cost: 2 }, { zoom: 0, metro: 4e6, cost: 0.6 },
+  ];
 
-  function createMap(svgNode, { geo, theme, onHover = () => {}, onSelect = () => {}, onDraw = () => {} }) {
+  function createMap(svgNode, { geo, theme, onHover = () => {}, onSelect = () => {} }) {
     const svg = d3.select(svgNode);
     const land = topojson.merge(geo, geo.objects.states.geometries);
     const borders = topojson.mesh(geo, geo.objects.states, (a, b) => a !== b);
@@ -59,7 +60,7 @@
     let size = null;
     let areas = [];
     let view = { k: 1, x: 0, y: 0 };   // the current pan and zoom
-    let layout = null;                 // the map as last laid out: { k, kt, shown, names }, at scale k (draw)
+    let layout = null;                 // the map as last laid out: { k, kt, shown }, at scale k (draw)
 
     svg.selectAll("*").remove();
     const bg = svg.append("rect").attr("class", "background");
@@ -95,8 +96,8 @@
       draw();
     }
 
-    // Lay the map out for the current scale, and draw it: which areas are drawn, and where their markers
-    // and names go (labels.js), then the cities in the room left (cities.js). Positions here are layout
+    // Lay the map out for the current scale, and draw it: the markers (spread.js), the areas' names around
+    // them (labels.js), then the cities in the room left (cities.js). Positions here are layout
     // coordinates: the projection's, times the zoom scale zk, with no panning. `k` is the markers' size,
     // which follows the map's fitted width, not the zoom, and `kt` the type's, which changes less.
     function draw() {
@@ -111,80 +112,69 @@
 
       const shown = areas.map((a) => {
         const kind = ClimbMap.kindOf(a.types);
-        const scale = k * (theme.marker.tierScale[a.tier] || 1);
-        return {
-          a, kind, scale, p: at(a), r: ClimbMap.symbolRadius(kind, theme, scale), box: ClimbMap.symbolBox(kind, theme, scale),
-          forms: nameForms(a, kt),
-        };
+        return { a, kind, scale: k * (theme.marker.tierScale[a.tier] || 1), p: at(a) };
       }).filter((d) => d.p);
-      const least = CITY_STEPS.find((c) => zk >= c.zoom - 1e-6).metro;
-      const cities = ClimbMap.CITIES.filter((city) => city.metro >= least).map((city) => {
-        const [x, y] = at(city);
-        return { city, x, y };
+      const points = ClimbMap.spread(shown.map((d) => ({ x: d.p[0], y: d.p[1], r: ClimbMap.symbolSpace(d.kind, theme, d.scale) })), bounds);
+      shown.forEach((d, i) => {
+        const [x, y] = d.q = points[i];
+        d.r = ClimbMap.symbolRadius(d.kind, theme, d.scale);
+        d.box = ClimbMap.symbolBox(d.kind, theme, d.scale);
+        d.mark = { x0: x - d.box.left, y0: y - d.box.up, x1: x + d.box.right, y1: y + d.box.down };
       });
-      const cityOpts = { half: citySize(k), gap: theme.city.gap, pad: theme.city.pad, apart: theme.city.apart * k };
+      const marks = shown.map((d) => d.mark);
+
+      const step = CITY_STEPS.find((c) => zk >= c.zoom - 1e-6);
+      const citySize = theme.city.nameSize * kt;
+      const cities = ClimbMap.CITIES.filter((city) => city.metro >= step.metro).map((city) => {
+        const [x, y] = at(city);
+        return { city, x, y, w: textWidth(city.name, citySize, theme.city.nameWeight) + t.haloWidth, h: citySize * 1.2 };
+      });
+      const cityOpts = {
+        half: (theme.city.size * k + theme.city.strokeWidth) / 2,   // half the side of a square, its outline included
+        gap: theme.city.gap, pad: theme.city.pad, apart: theme.city.apart * k,
+      };
 
       const detail = areas.length <= DETAIL_MAX || zk >= DETAIL_ZOOM - 1e-6;
-      const opts = {
-        ...bounds, gap: t.gap, pad: t.pad, assoc: t.assoc * kt, markerGap: theme.marker.gap,
-        avoid: ClimbMap.openCities(cities, [], cityOpts).map((c) => c.square),
-      };
-      const layOut = (first) => ClimbMap.placeAreas(shown.map((d) => ({
-        x: d.p[0], y: d.p[1], r: d.r, box: d.box,
-        rank: d === first ? 0 : d.a.rank_min, limit: d.a.name === selected ? Infinity : t.limits[d.a.tier],
-        sizes: d.forms, more: detail ? d.forms.map((f) => withDetails(d.a, f, kt)) : null,
-      })), opts);
-      let placed = layOut();
-      // The area selected gets in wherever there is a way. If there is none, it goes first, and the
-      // others find room around it.
-      const i = shown.findIndex((d) => d.a.name === selected);
-      if (i >= 0 && !placed[i]) {
-        shown.unshift(...shown.splice(i, 1));
-        placed = layOut(shown[0]);
-      }
-      shown.forEach((d, j) => {
-        d.on = placed[j];   // null while the area waits for room
-        d.q = d.on ? [d.on.x, d.on.y] : d.p;
+      for (const d of shown) d.forms = nameForms(d.a, kt);
+      const names = ClimbMap.placeNames(shown.map(({ a, q, box, forms }) => ({
+        x: q[0], y: q[1], box, rank: a.rank_min, limit: t.limits[a.tier],
+        sizes: forms, more: detail ? forms.map((f) => withDetails(a, f, kt)) : null,
+      })), {
+        ...bounds, gap: t.gap, pad: t.pad, assoc: t.assoc * kt,
+        avoid: ClimbMap.openCities(cities, marks, cityOpts).map((box) => ({ ...box, cost: step.cost })),
       });
+      shown.forEach((d, i) => { d.on = names[i]; });   // null for a name with no room
 
+      const over = hovered && hovered.a.name;
       highlight(null);
-      const before = layout ? layout.names : new Set();
-      const drawn = shown.filter((d) => d.on);
-      layout = { k: zk, kt, shown, names: new Set(drawn.map(key)) };
-      drawMarkers(drawn, before);
-      drawNames(drawn, kt, before);
-      const groups = writeCities(cities, k);
-      moveCities(groups, ClimbMap.placeCities(cities, drawn.flatMap(({ on }) => [on.mark, on.label]), { ...bounds, ...cityOpts }));
+      layout = { k: zk, kt, shown };
+      drawMarkers(shown);
+      drawNames(shown.filter((d) => d.on), kt);
+      const labels = shown.flatMap((d) => (d.on ? [d.on.label] : []));
+      drawCities(cities, ClimbMap.placeCities(cities, [...marks, ...labels], { ...bounds, ...cityOpts }), k, citySize);
       drawSelected();
       place();
-      onDraw(layout.names);
+      highlight(over);
     }
 
-    const key = (d) => d.a.name;
-    const symbol = (g, d) => ClimbMap.drawSymbol(g, d.kind, ClimbMap.rockColour(d.a, theme), theme, d.scale);
-
-    // The markers. `before` has the names of the areas drawn last time: the others get the class "new",
-    // for the web page to fade in.
-    function drawMarkers(drawn, before) {
+    // The markers. One that wasn't there before has the class "new", for the web page to fade in.
+    function drawMarkers(shown) {
       // Lowest rank drawn first, so higher ranks stay on top.
       markerLayer.selectAll("g.marker")
-        .data(drawn.slice().reverse(), key)
-        .join((enter) => enter.append("g").attr("class", "marker")
-          .on("pointerenter", (event, d) => { highlight(d.a.name); onHover(d.a.name); })
-          .on("pointerleave", () => { highlight(null); onHover(null); })
-          .on("click", (event, d) => onSelect(d.a.name)))
-        .classed("new", (d) => !before.has(d.a.name))
+        .data(shown.slice().reverse(), (d) => d.a.name)
+        .join((enter) => enter.append("g").attr("class", "marker new"))
         .each(function (d) { symbol(d3.select(this), d); })
         .order();
     }
 
-    // The names, each where labels.js put it, with its details under it if they fit.
-    function drawNames(drawn, kt, before) {
+    // The names, each where labels.js put it, with its details under it if they fit. A name that has
+    // changed its place beside its marker, or its lines, is a new one here: it fades in at its new place.
+    function drawNames(named, kt) {
+      const place = ({ a, q, forms, on: { spot, size: form, detail } }) =>
+        [a.name, form, detail, spot.align, Math.round((2 * (spot.y - q[1])) / forms[form].lineH)].join();
       labelLayer.selectAll("g.label")
-        .data(drawn, key)
-        .join((enter) => enter.append("g").attr("class", "label"))
-        .classed("new", (d) => !before.has(d.a.name))
-        .attr("display", null)
+        .data(named, place)
+        .join((enter) => enter.append("g").attr("class", "label new"))
         .each(function (d) {
           d.node = this;
           const g = d3.select(this);
@@ -200,46 +190,80 @@
     // A name is laid out next to its marker's spot at the layout's scale; this moves it to where that
     // marker is on screen now.
     const shift = (d) => `translate(${xy([d.sq[0] - d.q[0], d.sq[1] - d.q[1]])})`;
+    const onScreen = ({ sq: [x, y] }) => x >= 0 && x <= size[0] && y >= 0 && y <= size[1];
 
     // Put the markers and names on screen for the current view. They were laid out at scale layout.k,
     // and the map is now view.k / layout.k times that size: each marker's spot scales with the map, and
-    // each name moves with its marker.
+    // each name moves with its marker, and leaves the screen with it.
     function place() {
       if (!layout) return;
       const s = view.k / layout.k;
       const at = (pt) => [pt[0] * s + view.x, pt[1] * s + view.y];
       for (const d of layout.shown) d.sq = at(d.q);
       markerLayer.selectAll("g.marker").attr("transform", (d) => `translate(${xy(d.sq)})`);
-      selectLayer.selectChildren("g").attr("transform", (d) => `translate(${xy(d.sq)})`);
+      selectLayer.selectAll("g.ringed").attr("transform", (d) => `translate(${xy(d.sq)})`);
       cityLayer.selectAll("g.city").attr("transform", (d) => `translate(${xy(at([d.x, d.y]))})`);
-      labelLayer.selectAll("g.label").attr("transform", shift);
+      labelLayer.selectAll("g.label").attr("transform", shift).attr("display", (d) => (onScreen(d) ? null : "none"));
       placeHover();
     }
 
+    // The area at a point on screen: the one whose marker or name is there, or else the one whose marker
+    // is nearest, within REACH. So a small marker is as easy to hit as a large one, and two side by side
+    // share the space between them.
+    function areaAt(x, y) {
+      let best = null;
+      let least = REACH;
+      for (const d of layout ? layout.shown : []) {
+        if (!onScreen(d)) continue;
+        const px = x - d.sq[0] + d.q[0];
+        const py = y - d.sq[1] + d.q[1];
+        const box = d.on && d.on.label;
+        const onName = box && px >= box.x0 && px <= box.x1 && py >= box.y0 && py <= box.y1;
+        const away = Math.min(Math.hypot(px - d.q[0], py - d.q[1]) - d.r, onName ? 0 : Infinity);
+        if (away < least) { best = d; least = away; }
+      }
+      return best;
+    }
+
+    let pointed = null;          // the name of the area the pointer is on
+    function point(d) {
+      const name = d ? d.a.name : null;
+      if (name === pointed) return;
+      pointed = name;
+      svg.classed("on-area", name != null);
+      highlight(name);
+      onHover(name);
+    }
+    svg.on("pointermove.area", (event) => {
+      if (event.buttons || event.pointerType === "touch") return;   // a drag, or a finger
+      point(areaAt(...d3.pointer(event, svgNode)));
+    }).on("pointerleave.area", () => point(null)).on("click.area", (event) => {
+      const d = areaAt(...d3.pointer(event, svgNode));
+      if (d) onSelect(d.a.name);
+    });
+
     const find = (name) => (name != null && layout ? layout.shown.find((d) => d.a.name === name) : undefined);
 
-    // A ring around area d's marker, in the group `g` centred on it. An area that waits for room has no
-    // marker on the map, so it gets one here.
+    const symbol = (g, d) => ClimbMap.drawSymbol(g, d.kind, ClimbMap.rockColour(d.a, theme), theme, d.scale);
+    // Area d's marker once more, on top of the others and with a ring around it, in the layer `g`.
     function ring(g, d, width) {
-      if (!d.on) symbol(g.append("g"), d);
-      g.append("circle").attr("r", (d.r + 3).toFixed(1))
-        .attr("fill", "none").attr("stroke", theme.label.ring).attr("stroke-width", width);
+      const s = g.append("g").attr("class", "ringed").datum(d);
+      ClimbMap.drawRing(s, d.kind, theme.label.ring, width, theme, d.scale);
+      symbol(s, d);
+      return s;
     }
 
     // The ring around the selected area's marker, if that area is among those shown.
     function drawSelected() {
       selectLayer.selectAll("*").remove();
       const d = find(selected);
-      if (d) ring(selectLayer.append("g").datum(d), d, theme.label.selectedWidth);
+      if (d) ring(selectLayer, d, theme.label.selectedWidth);
     }
 
-    // Laid out again, since the area selected may have been waiting, or the one before it on the map
-    // only for being selected.
     function select(name) {
-      const over = hovered && hovered.a.name;
       selected = name;
-      draw();
-      if (over) highlight(over);
+      drawSelected();
+      place();
     }
 
     const textWidth = (text, fontSize, weight, italic) => {
@@ -326,60 +350,42 @@
       });
     }
 
-    // Draw the cities' squares and names, and measure the names: sets each city's w and h.
-    function writeCities(cities, k) {
+    // The cities that have a spot, square and name; one with none isn't drawn.
+    function drawCities(cities, spots, k, fontSize) {
       const c = theme.city;
       const t = theme.label;
-      const fontSize = c.nameSize * Math.max(0.85, Math.min(1.15, k));
-      const h = fontSize * 1.2;
-      const groups = cityLayer.selectAll("g.city")
-        .data(cities, (d) => d.city.name)
+      cityLayer.selectAll("g.city")
+        .data(cities.map((d, i) => ({ ...d, spot: spots[i] })).filter((d) => d.spot), (d) => d.city.name)
         .join((enter) => {
-          const g = enter.append("g").attr("class", "city");
+          const g = enter.append("g").attr("class", "city new");
           g.append("text").text((d) => d.city.name);
           return g;
         })
-        .attr("display", null);   // hidden text can't be measured
-      groups.each(function (d) {
-        const g = d3.select(this);
-        ClimbMap.drawCity(g, theme, k);
-        const text = g.select("text").attr("font-family", t.font).attr("font-size", fontSize.toFixed(2))
-          .attr("font-weight", c.nameWeight).attr("fill", c.ink)
-          .attr("stroke", t.halo).attr("stroke-width", t.haloWidth).attr("stroke-opacity", t.haloOpacity)
-          .attr("stroke-linejoin", "round").attr("paint-order", "stroke");
-        Object.assign(d, { w: text.node().getComputedTextLength() + t.haloWidth, h });
-      });
-      return groups;
+        .each(function ({ x, y, w, h, spot }) {
+          const g = d3.select(this);
+          const inset = t.haloWidth / 2;
+          const left = spot.align === "start" ? spot.x + inset : spot.align === "end" ? spot.x + w - inset : spot.x + w / 2;
+          ClimbMap.drawCity(g, theme, k);
+          g.select("text").attr("font-family", t.font).attr("font-size", fontSize.toFixed(2))
+            .attr("font-weight", c.nameWeight).attr("fill", c.ink)
+            .attr("stroke", t.halo).attr("stroke-width", t.haloWidth).attr("stroke-opacity", t.haloOpacity)
+            .attr("stroke-linejoin", "round").attr("paint-order", "stroke").attr("text-anchor", spot.align)
+            .attr("x", (left - x).toFixed(1)).attr("y", (spot.y + h * 0.8 - y).toFixed(1));
+        });
     }
-
-    // Put each city's name at its spot; a city with none is hidden, square and name.
-    function moveCities(groups, spots) {
-      groups.each(function (d, i) {
-        const s = spots[i];
-        const g = d3.select(this).attr("display", s ? null : "none");
-        if (!s) return;
-        const inset = theme.label.haloWidth / 2;
-        const x = s.align === "start" ? s.x + inset : s.align === "end" ? s.x + d.w - inset : s.x + d.w / 2;
-        g.select("text").attr("text-anchor", s.align)
-          .attr("x", (x - d.x).toFixed(1)).attr("y", (s.y + d.h * 0.8 - d.y).toFixed(1));
-      });
-    }
-
-    // Half the side of a city's square, its outline included.
-    const citySize = (k) => (theme.city.size * k + theme.city.strokeWidth) / 2;
 
     // Show which marker an area is: a ring around it, and its facts on a plate beside it, in place
-    // of its name on the map. For hovering a marker, and on the web page a row of the area list.
+    // of its name on the map. For hovering the map, and on the web page a row of the area list.
     // Null clears it.
     function highlight(name) {
       hoverLayer.selectAll("*").remove();
-      if (hovered) d3.select(hovered.node).attr("display", null);
+      if (hovered && hovered.node) d3.select(hovered.node).attr("visibility", null);
       hovered = find(name) || null;
       const d = hovered;
       if (!d) return;
       const t = theme.label;
       const { padX, padY, edge } = t.hover;
-      ring(hoverLayer.append("g").attr("transform", `translate(${xy(d.q)})`), d, t.ringWidth);
+      ring(hoverLayer, d, t.ringWidth).attr("transform", `translate(${xy(d.q)})`);
       const rect = hoverLayer.append("rect");
       const g = hoverLayer.append("g");
       const heights = writeLabel(g, hoverLines(d.a), layout.kt, t.hover);
@@ -387,31 +393,37 @@
       const plate = { w: w + 2 * padX, h: heights.reduce((s, v) => s + v, 0) + 2 * padY, lineH: heights[0] + 2 * padY };
       rect.attr("width", plate.w.toFixed(1)).attr("height", plate.h.toFixed(1)).attr("rx", 4)
         .attr("fill", t.plate).attr("stroke", edge).attr("stroke-width", 0.8);
-      hoverPlate = { rect, g, heights, plate, w };
+      hoverPlate = { rect, g, heights, plate, w, spot: null };
       placeHover();
     }
 
     // Put the ring and the plate where the highlighted marker is on screen now, the plate inside the
-    // part of the map on screen. Runs again whenever the map moves, so a drag can't carry the plate
-    // off the edge. With the marker itself off screen there is no plate: at the edge of the window
-    // it would look like the facts of a place that is there.
+    // part of the map on screen, on the side of the marker where it covers the fewest others. Runs again
+    // whenever the map moves, so a drag can't carry the plate off the edge; it changes sides only then.
+    // With the marker itself off screen there is no plate: at the edge of the window it would look like
+    // the facts of a place that is there.
     function placeHover() {
       const d = hovered;
       if (!d) return;
       const t = theme.label;
       const { rect, g, heights, plate, w } = hoverPlate;
-      const onScreen = d.sq[0] >= 0 && d.sq[0] <= size[0] && d.sq[1] >= 0 && d.sq[1] <= size[1];
+      const seen = onScreen(d);
       hoverLayer.attr("transform", shift(d));
-      rect.attr("display", onScreen ? null : "none");
-      g.attr("display", onScreen ? null : "none");
+      rect.attr("display", seen ? null : "none");
+      g.attr("display", seen ? null : "none");
       // Its name on the map makes way for the plate.
-      d3.select(d.node).attr("display", onScreen ? "none" : null);
-      if (!onScreen) return;
+      if (d.node) d3.select(d.node).attr("visibility", seen ? "hidden" : null);
+      if (!seen) return;
       // The part of the map on screen, in layout coordinates.
       const dx = d.sq[0] - d.q[0];
       const dy = d.sq[1] - d.q[1];
-      const spot = ClimbMap.hoverSpot({ x: d.q[0], y: d.q[1], box: d.box }, plate,
-        { x0: t.pad - dx, y0: t.pad - dy, x1: size[0] - t.pad - dx, y1: size[1] - t.pad - dy }, t.gap + 3);
+      const bounds = { x0: t.pad - dx, y0: t.pad - dy, x1: size[0] - t.pad - dx, y1: size[1] - t.pad - dy };
+      let { spot } = hoverPlate;
+      if (!spot || spot.x < bounds.x0 || spot.y < bounds.y0 || spot.x + plate.w > bounds.x1 || spot.y + plate.h > bounds.y1) {
+        const marks = layout.shown.filter((e) => e !== d && onScreen(e)).map((e) => e.mark);
+        spot = ClimbMap.hoverSpot({ x: d.q[0], y: d.q[1], box: d.box }, plate, bounds, t.gap + 3, marks);
+        hoverPlate.spot = spot;
+      }
       rect.attr("x", spot.x.toFixed(1)).attr("y", spot.y.toFixed(1));
       moveLabel(g, heights, { x: spot.x + t.hover.padX, y: spot.y + t.hover.padY, align: "start" }, w);
     }

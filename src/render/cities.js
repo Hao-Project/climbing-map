@@ -3,7 +3,7 @@
 // nothing about an area depends on them.
 //
 //   ClimbMap.CITIES;             // [{ name, metro, lat, lon }], largest metro area first
-//   const open = ClimbMap.openCities(items, taken, { half, apart });
+//   const boxes = ClimbMap.openCities(items, taken, { half, gap, pad, apart });
 //   const spots = ClimbMap.placeCities(items, taken, { width, height, half, gap, pad, apart });
 //
 // `placeCities` says which cities show, and where each name goes. `items` come largest city first,
@@ -17,9 +17,9 @@
 // Otherwise it is left out, square and name together: a square with no name says nothing.
 // Returns one spot per item, { x, y, align } as in labels.js, or null.
 //
-// `openCities` is asked first, before the areas are placed: the boxes of the squares that could show
-// with `taken` on the map, which the areas' names then keep off where they can (labels.js, `avoid`).
-// Returns { item, square } for each. Pure geometry: no d3, no DOM.
+// `openCities` is asked first, before the areas' names are placed, with their markers in `taken`: for each
+// city that could still show, the box of its square with its name in the usual place, right of it, which
+// the areas' names then keep off where they can (labels.js, `avoid`). Pure geometry: no d3, no DOM.
 (function () {
   // Populations: 2020 census, metropolitan statistical areas (US Census Bureau, public domain).
   // Points: the main city of each, from Natural Earth's 1:10m populated places (public domain).
@@ -84,15 +84,14 @@
   const squareAt = (x, y, half) => ({ x0: x - half, y0: y - half, x1: x + half, y1: y + half });
   const isFree = (r, boxes) => boxes.every((b) => !ClimbMap.labelGeometry.overlaps(r, b));
 
-  function openCities(items, taken, { half = 2, apart = 0 } = {}) {
+  function openCities(items, taken, { half = 2, gap = 3, pad = 2, apart = 0 } = {}) {
     const open = [];
     for (const item of items) {
       const { x, y } = item;
       if (open.some((c) => Math.hypot(c.x - x, c.y - y) < apart)) continue;
-      const square = squareAt(x, y, half);
-      if (isFree(square, taken)) open.push({ x, y, item, square });
+      if (isFree(squareAt(x, y, half), taken)) open.push(item);
     }
-    return open.map(({ item, square }) => ({ item, square }));
+    return open.map(({ x, y, w, h }) => ({ x0: x - half - pad, y0: y - h / 2 - pad, x1: x + half + gap + w + pad, y1: y + h / 2 + pad }));
   }
 
   function placeCities(items, taken, { width = Infinity, height = Infinity, half = 2, gap = 3, pad = 2, apart = 0 } = {}) {

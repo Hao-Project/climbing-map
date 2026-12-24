@@ -33,7 +33,6 @@
         strokeWidth: 1.2,
         dot: "#ffffff",        // the dot inside the triangle for "routes and bouldering"
         dotRadius: 1.8,
-        gap: 1,                // px kept clear between the rings of markers spread apart
         // Size by tier (DESIGN.md, Marker size): a scale on the marker's width, so tier 3's markers
         // have about half the area of tier 1's. Shape and colour are taken; size is the one
         // variable left, and the one read most readily as "more" and "less".
@@ -61,9 +60,9 @@
       label: {
         font: '-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif',
         tiers: {
-          1: { nameSize: 13.5, nameWeight: 700, nameInk: "#1d1d1a", subSize: 10 },
-          2: { nameSize: 11.5, nameWeight: 500, nameInk: "#3b3b37", subSize: 9.5 },
-          3: { nameSize: 10.5, nameWeight: 400, nameInk: "#5f5f59", subSize: 9.5 },
+          1: { nameSize: 14, nameWeight: 700, nameInk: "#1d1d1a", subSize: 10 },
+          2: { nameSize: 12, nameWeight: 500, nameInk: "#3b3b37", subSize: 9.5 },
+          3: { nameSize: 11, nameWeight: 400, nameInk: "#5f5f59", subSize: 9.5 },
         },
         subInk: "#5f5f5a",
         halo: "#f6f6f4",       // a soft outline in the background colour keeps text readable over state lines
@@ -72,7 +71,7 @@
         gap: 3,                // px between a marker and its label
         pad: 2,                // px kept clear around each label
         wrapFrom: 118,         // px: a name longer than this goes on two lines where it can
-        limits: { 1: Infinity, 2: 3, 3: 2.4 },   // what an area's way in may cost, by tier (labels.js); past it, it waits
+        limits: { 1: Infinity, 2: 2.7, 3: 1.8 },   // what writing a name may cost, by tier (labels.js); past it, it is left out
         assoc: 16,             // px beside a name kept free of other markers where it can be, so it reads as its own marker's
         // The hover label: an area's facts on a plate. It is read, not scanned, so its type is one
         // size for every tier, and a little larger than the map's labels, and its plate is solid.

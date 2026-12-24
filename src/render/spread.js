@@ -1,20 +1,32 @@
-// Room for a marker (DESIGN.md, Crowded markers): the nearest point where it overlaps no other.
+// Crowded markers (DESIGN.md, Crowded markers): moves markers apart so that no two overlap.
 //
-//   const [x, y] = ClimbMap.freePoint(x, y, r, placed, width, height, gap);
+//   const at = ClimbMap.spread(items, { width, height, gap });   // [[x, y], ...], one per item
 //
-// (x, y) is the marker's true point, r the radius of a circle that holds the whole marker, and
-// `placed` the markers already there, { x, y, r }, to be kept clear of by `gap` px. The marker stays on
-// its true point if nothing is in the way. labels.js asks for the areas one at a time, highest rank
-// first, so of two markers that would overlap the higher-ranked one stays put. The result is the
-// same every time (no randomness, no iterations to converge), and the marker stays inside the
-// width × height box. Pure geometry: no d3, no DOM.
+// `items` come highest rank first, each { x, y, r }: the marker's true point and the radius of the
+// circle to keep clear around it. Markers are placed one at a time, in that order. Each stays
+// on its true point if nothing placed before it is in the way; otherwise it moves to the nearest
+// point where it is clear of all of them, by `gap` px. So:
+//   - of two overlapping markers, the higher-ranked one stays put;
+//   - a marker's place depends only on the markers ranked above it, so showing more areas never
+//     moves the ones already shown;
+//   - the result is the same every time (no randomness, no iterations to converge).
+// Markers also stay inside the width × height box. Pure geometry: no d3, no DOM.
 (function () {
+  function spread(items, { width = Infinity, height = Infinity, gap = 0 } = {}) {
+    const placed = [];
+    return items.map(({ x, y, r }) => {
+      const at = nearestFree(x, y, r, placed, width, height, gap);
+      placed.push({ x: at[0], y: at[1], r });
+      return at;
+    });
+  }
+
   // The point nearest (x, y) where a circle of radius r overlaps none of `placed`. Each placed
   // circle keeps the new centre out of a disc of radius r + its own radius + gap. The nearest point
   // outside a set of discs is either the nearest point on one disc's edge, or a point where two
   // edges cross, so only those are tried. Discs too far away to matter are left out of the
   // candidates (but not of the check), and the search widens until a free point turns up.
-  function freePoint(x, y, r, placed, width, height, gap) {
+  function nearestFree(x, y, r, placed, width, height, gap) {
     const inBox = (px, py) => px >= r && px <= width - r && py >= r && py <= height - r;
     const discs = placed.map((c) => ({ x: c.x, y: c.y, R: r + c.r + gap }));
     const free = (px, py) => inBox(px, py) &&
@@ -70,5 +82,5 @@
   }
 
   const root = typeof window !== "undefined" ? window : globalThis;
-  root.ClimbMap = Object.assign(root.ClimbMap || {}, { freePoint });
+  root.ClimbMap = Object.assign(root.ClimbMap || {}, { spread });
 })();
