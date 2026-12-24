@@ -25,11 +25,12 @@
 // spot beside its marker that is clear of every other marker and name drawn. If there is none, the
 // names in the way may move, as long as each still gets a clear spot of its own. "Cheapest" means
 // nearest to how a reader expects to find it (Imhof, "Positioning Names on Maps", 1975): right of the
-// marker, then left, then below and above; no other marker near enough to be taken for its own; no
-// city under it. An area whose cheapest way in costs more than its limit waits, so a minor area never
-// pushes the names around it into poor spots.
+// marker, then left, then below and above; no other marker near enough to be taken for its own. An
+// area whose cheapest way in costs more than its limit waits, so a minor area never pushes the names
+// around it into poor spots.
 //
-// `avoid` is a list of boxes { x0, y0, x1, y1 } a name keeps off where it can: the major cities.
+// `avoid` is a list of boxes { x0, y0, x1, y1 }, the major cities. They have no say in which areas
+// are drawn: once all are placed, a name on top of one moves off it if it has a spot nearly as good.
 //
 // Returns one entry per item: null if the area waits, else { x, y, mark, spot, label, size, detail }:
 // where its marker goes, and the marker's box; where its name goes ({ x, y, align }: the block's
@@ -129,6 +130,10 @@
       return NEAR_MARKER * Math.max(0, 1 - Math.hypot(dx, 3 * dy) / assoc);
     }
 
+    // What a name pays for the boxes in `avoid` it covers: nothing until every area is placed.
+    let keepOff = [];
+    const covered = (label) => OVER_AVOID * keepOff.filter((box) => overlaps(label, box)).length;
+
     // The spots for item i's name beside its marker at `at`, cheapest first: those on the map, and clear
     // of every marker drawn, whatever names are in the way. They only change when a marker is drawn
     // nearby, so they are kept until then.
@@ -141,8 +146,7 @@
         const label = rect(spot, z);
         const room = grow(label, pad, pad / 2);
         if (!inMap(label) || others.some((a) => overlaps(room, a.mark))) return null;
-        const cost = spot.cost + z.cost + others.reduce((sum, a) => sum + crowding(label, a.mark), 0)
-          + OVER_AVOID * avoid.filter((box) => overlaps(label, box)).length;
+        const cost = spot.cost + z.cost + others.reduce((sum, a) => sum + crowding(label, a.mark), 0) + covered(label);
         return { spot, z, size, label, room, cost };
       })).filter(Boolean).sort((a, c) => a.cost - c.cost);
       kept.set(i, found);
@@ -235,6 +239,12 @@
       } while (improve() && waiting.size);
       from = to;
     }
+
+    // Every area that gets in is in. Now the names move off the boxes in `avoid` where they can.
+    keepOff = avoid;
+    kept.clear();
+    for (const a of on.values()) a.cost += covered(a.label);
+    while (improve());
 
     // Last, the details under each name that has room for them, by rank. A name may move for its own
     // details, to a spot that costs a little more, but no other name does.
