@@ -30,10 +30,10 @@
 // it and shows the area's facts on a plate, inside the part of the map on screen. In a crowded spot
 // the lens sets out the names around the pointer instead.
 //
-// Major cities (cities.js) are drawn under the areas, for orientation. They are placed last, in the
-// room the areas' markers and labels leave, so they never move a marker or cover a label. With the
-// whole map in view only the largest cities show, and a label gives way to one only in a tie, between
-// equally good spots; zoomed in, smaller cities show too, and labels keep off their squares.
+// Major cities (cities.js) are drawn under the areas, for orientation. They never move a marker,
+// cover a label or hide one. With the whole map in view only the largest cities show, and a label
+// gives way to one only in a tie, between equally good spots; zoomed in, smaller cities show too,
+// and labels keep off their squares unless that would leave an area without its label.
 //
 // Pan and zoom (used by the web page; the poster stays at t = identity): the base map is scaled by
 // t.k and moved by (t.x, t.y). Markers, leader lines and labels move with it but keep their size on
@@ -83,7 +83,7 @@
     let hovered = null;          // the label info of the area highlighted
     let hoverPlate = null;       // the plate drawn for it, with its measured size (placeHover)
     let selected = null;         // the name of the area selected
-    const lastSpot = new Map();  // area name → the spot its label took last time (labels.js, prefer)
+    const lastSpot = new Map();  // area name → the spot its label took last time, cities aside (labels.js, prefer)
 
     function setTheme(t) {
       theme = t;
@@ -154,19 +154,16 @@
         })
         .order();
 
-      // The cities go in last, but the labels are told where they are, to keep off them.
       const least = CITY_STEPS.find((s) => zk >= s.zoom - 1e-6).metro;
       const cities = ClimbMap.CITIES.filter((city) => city.metro >= least).map((city) => {
         const [x, y] = projection([city.lon, city.lat]);
         return { city, x: x * zk, y: y * zk };
       });
-      const taken = {
+      const markers = {
         boxes: shown.map(({ q, box }) => ({ x0: q[0] - box.left, x1: q[0] + box.right, y0: q[1] - box.up, y1: q[1] + box.down })),
         lines: shown.filter((d) => d.leader).map(({ p, q }) => ({ x1: p[0], y1: p[1], x2: q[0], y2: q[1] })),
       };
-      const open = ClimbMap.openCities(cities, taken, { half: citySize(k), apart: theme.city.apart * k });
-      drawLabels(shown, k, zk, zk >= CITY_ZOOM - 1e-6 ? { reserved: open } : { avoid: open });
-      drawCities(cities, taken, shown, k, zk);
+      drawNames(shown, cities, markers, k, zk);
       layout = { k: zk, shown };
       place();
     }
@@ -266,9 +263,12 @@
       });
     }
 
-    // `cityBoxes` is { avoid } or { reserved }: the cities' squares, as placeLabels takes them.
-    function drawLabels(shown, k, zk, cityBoxes) {
+    // The areas' labels and the cities. Both are written first, to be measured, then placed together
+    // (cities.js, placeNames). `cities` and `markers` come from drawMarkers: the cities' points, and
+    // the areas' markers and leader lines.
+    function drawNames(shown, cities, markers, k, zk) {
       const t = theme.label;
+      const c = theme.city;
       const kt = Math.max(0.85, Math.min(1.15, k));
       // The `includes` callout and the style line only while few areas show or the map is zoomed
       // in; otherwise the name alone. Hovering shows the rest (DESIGN.md, Behaviour).
@@ -296,17 +296,22 @@
       });
       const byName = new Map(infos.map((info) => [info.d.a.name, info]));
       const ordered = shown.map((d) => byName.get(d.a.name));
-      const spots = ClimbMap.placeLabels(
+      const cityGroups = writeCities(cities, k);
+      const { labels: spots, bare, cities: citySpots } = ClimbMap.placeNames(
         ordered.map(({ d, sizes }) => ({
           x: d.q[0], y: d.q[1], box: d.box, rank: d.a.rank_min, sizes,
           prefer: lastSpot.has(d.a.name) ? lastSpot.get(d.a.name) : null,
           tether: d.a.tier === 1,
           leader: d.leader ? { x1: d.p[0], y1: d.p[1], x2: d.q[0], y2: d.q[1] } : null,
         })),
-        { width: size[0] * zk, height: size[1] * zk, gap: t.gap, pad: t.pad, assoc: t.assoc * kt, reach: t.reach * kt, ...cityBoxes });
+        cities, markers, {
+          width: size[0] * zk, height: size[1] * zk, reserve: zk >= CITY_ZOOM - 1e-6,
+          label: { gap: t.gap, pad: t.pad, assoc: t.assoc * kt, reach: t.reach * kt },
+          city: { half: citySize(k), gap: c.gap, pad: c.pad, apart: c.apart * k },
+        });
       ordered.forEach((info, i) => {
         Object.assign(info, spots[i], { kt });
-        if (spots[i].index != null) lastSpot.set(info.d.a.name, spots[i].index);
+        if (bare[i].index != null) lastSpot.set(info.d.a.name, bare[i].index);
       });
       labelInfo = byName;
       groups.each(function (d) {
@@ -324,11 +329,11 @@
         if (info.spot) moveLabel(g, info, info.spot, info.sizes[info.size]);
         else g.attr("display", "none");
       });
+      moveCities(cityGroups, citySpots);
     }
 
-    // The cities, in the room left by the markers and labels just laid out. `cities` and `taken`
-    // come from drawMarkers: the cities' points, and the markers and leader lines in the way.
-    function drawCities(cities, taken, shown, k, zk) {
+    // Draw the cities' squares and names, and measure the names: sets each city's w and h.
+    function writeCities(cities, k) {
       const c = theme.city;
       const t = theme.label;
       const fontSize = c.nameSize * Math.max(0.85, Math.min(1.15, k));
@@ -350,23 +355,19 @@
           .attr("stroke-linejoin", "round").attr("paint-order", "stroke");
         Object.assign(d, { w: text.node().getComputedTextLength() + t.haloWidth, h });
       });
-      const boxes = taken.boxes.slice();
-      const lines = taken.lines.slice();
-      for (const { a } of shown) {
-        const { spot, size: i, sizes, tether } = labelInfo.get(a.name);
-        if (spot) boxes.push({ x0: spot.x, y0: spot.y, x1: spot.x + sizes[i].w, y1: spot.y + sizes[i].h });
-        if (tether) lines.push(tether);
-      }
-      const spots = ClimbMap.placeCities(cities, { boxes, lines },
-        { width: size[0] * zk, height: size[1] * zk, half: citySize(k), gap: c.gap, pad: c.pad, apart: c.apart * k });
+      return groups;
+    }
+
+    // Put each city's name at its spot; a city with none is hidden, square and name.
+    function moveCities(groups, spots) {
       groups.each(function (d, i) {
         const s = spots[i];
         const g = d3.select(this).attr("display", s ? null : "none");
         if (!s) return;
-        const inset = t.haloWidth / 2;
+        const inset = theme.label.haloWidth / 2;
         const x = s.align === "start" ? s.x + inset : s.align === "end" ? s.x + d.w - inset : s.x + d.w / 2;
         g.select("text").attr("text-anchor", s.align)
-          .attr("x", (x - d.x).toFixed(1)).attr("y", (s.y + h * 0.8 - d.y).toFixed(1));
+          .attr("x", (x - d.x).toFixed(1)).attr("y", (s.y + d.h * 0.8 - d.y).toFixed(1));
       });
     }
 

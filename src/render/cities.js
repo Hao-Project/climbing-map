@@ -5,6 +5,7 @@
 //   ClimbMap.CITIES;             // [{ name, metro, lat, lon }], largest metro area first
 //   const open = ClimbMap.openCities(items, taken, { half, apart });
 //   const spots = ClimbMap.placeCities(items, taken, { width, height, half, gap, pad, apart });
+//   const { labels, bare, cities } = ClimbMap.placeNames(labelItems, items, markers, { width, height, reserve, label, city });
 //
 // `placeCities` says which cities show, and where each name goes. `items` come largest city first,
 // each { x, y, w, h }: the city's point and the size of its name. `taken` is what is on the map
@@ -19,7 +20,18 @@
 //
 // `openCities` is asked first, before the areas' labels are placed, with only the markers and
 // leader lines in `taken`: the boxes of the squares that could still show, which the labels then
-// keep off where they have an equally good spot (labels.js, `avoid`). Pure geometry: no d3, no DOM.
+// keep off (labels.js, `avoid` and `reserved`). Returns { item, square } for each.
+//
+// `placeNames` places the areas' labels and the cities together, so that no area loses its label to
+// a city. `labelItems` are as placeLabels takes them, `markers` is the `taken` for openCities, and
+// `label` and `city` are the options of placeLabels and placeCities. It places the labels as if there
+// were no cities (`bare`), then again keeping off the open cities' squares, always if `reserve`, else
+// only in a tie. If that hides a label `bare` shows, the city nearest that label is no longer kept
+// clear, and neither is a city that doesn't show in the end; then the labels are placed again, until
+// neither happens. With no city kept clear the labels are as in `bare`, so it always ends. A city not
+// kept clear still shows if there happens to be room. The labels prefer their spots in `bare`, so they
+// differ from it only because of a city, and `bare` is what the caller should remember for `prefer`.
+// Pure geometry: no d3, no DOM.
 (function () {
   // Populations: 2020 census, metropolitan statistical areas (US Census Bureau, public domain).
   // Points: the main city of each, from Natural Earth's 1:10m populated places (public domain).
@@ -89,12 +101,13 @@
 
   function openCities(items, taken, { half = 2, apart = 0 } = {}) {
     const open = [];
-    for (const { x, y } of items) {
+    for (const item of items) {
+      const { x, y } = item;
       if (open.some((c) => Math.hypot(c.x - x, c.y - y) < apart)) continue;
       const square = squareAt(x, y, half);
-      if (isFree(square, taken.boxes, taken.lines)) open.push({ x, y, square });
+      if (isFree(square, taken.boxes, taken.lines)) open.push({ x, y, item, square });
     }
-    return open.map((c) => c.square);
+    return open.map(({ item, square }) => ({ item, square }));
   }
 
   function placeCities(items, taken, { width = Infinity, height = Infinity, half = 2, gap = 3, pad = 2, apart = 0 } = {}) {
@@ -117,6 +130,36 @@
     });
   }
 
+  function placeNames(labelItems, items, markers, { width, height, reserve = false, label = {}, city = {} } = {}) {
+    const place = (list, squares) => ClimbMap.placeLabels(list,
+      { width, height, ...label, [reserve ? "reserved" : "avoid"]: squares });
+    const bare = place(labelItems, []);
+    const again = labelItems.map((item, i) => ({ ...item, prefer: bare[i].index }));
+    let kept = openCities(items, markers, city);
+    for (;;) {
+      const labels = kept.length ? place(again, kept.map((c) => c.square)) : bare;
+      const lost = labels.findIndex((l, i) => !l.spot && bare[i].spot);
+      if (lost >= 0) {
+        const { x, y } = labelItems[lost];
+        const far = (c) => Math.hypot(c.item.x - x, c.item.y - y);
+        const nearest = kept.reduce((a, b) => (far(b) < far(a) ? b : a));
+        kept = kept.filter((c) => c !== nearest);
+        continue;
+      }
+      const boxes = markers.boxes.slice();
+      const lines = markers.lines.slice();
+      labels.forEach(({ spot, size, tether }, i) => {
+        const z = labelItems[i].sizes[size];
+        if (spot) boxes.push({ x0: spot.x, y0: spot.y, x1: spot.x + z.w, y1: spot.y + z.h });
+        if (tether) lines.push(tether);
+      });
+      const cities = placeCities(items, { boxes, lines }, { width, height, ...city });
+      const shown = new Set(items.filter((_, i) => cities[i]));
+      if (kept.every((c) => shown.has(c.item))) return { labels, bare, cities };
+      kept = kept.filter((c) => shown.has(c.item));
+    }
+  }
+
   const root = typeof window !== "undefined" ? window : globalThis;
-  root.ClimbMap = Object.assign(root.ClimbMap || {}, { CITIES, openCities, placeCities });
+  root.ClimbMap = Object.assign(root.ClimbMap || {}, { CITIES, openCities, placeCities, placeNames });
 })();
