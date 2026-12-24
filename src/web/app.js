@@ -276,6 +276,7 @@
     const range = document.getElementById("top-n-range");
     const ticks = document.getElementById("top-n-ticks");
     const count = document.getElementById("top-n-count");
+    const zoomHint = document.getElementById("hint-zoom");
     const total = areas.length;
     const last = stops.length - 1;
     let at = -1;          // the stop the slider is at
@@ -298,6 +299,7 @@
       range.setAttribute("aria-valuetext", n >= total ? `all ${total} areas` : `top ${n} areas`);
       range.style.setProperty("--p", i / last);
       ticks.querySelectorAll("span").forEach((t, j) => t.classList.toggle("on", j === i));
+      zoomHint.hidden = byHand || i === last;   // "Zoom in and more areas appear": not then
     }
 
     function follow(zoom) {
