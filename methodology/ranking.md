@@ -26,7 +26,7 @@ Only the top 20 have a rank of their own. Below that, a single number would clai
 | 3, regional | 51–75 | 25 | One range: strong regional areas |
 | 3, regional | 76–100 | 25 | One range: the best area in its region |
 
-The slider on the map stops at the end of each range (10, 20, 30, 40, 50, 75, and all 100), so a range is shown whole or not at all.
+The slider on the map stops at the end of each range (10, 20, 30, 40, 50, 75, and all 100), so a range is listed whole or not at all. On the map itself, an area next to a bigger name may have to wait until the reader zooms in; that is about room, and says nothing about its rank (`DESIGN.md`, Behaviour).
 
 The tier-2 ranges were cut from the first draft's order, which ran from areas with a national name and broad appeal, through areas that draw mostly from their own region, to areas that are excellent but specialised or out of the way. The two tier-3 ranges are new. The first draft listed tier 3 by region with no order of importance, which put Great Falls above Alabama Hills; the split fixes that. The ranges were 51–70 and 71–87 until the list grew to 100; they are now 51–75 and 76–100, and no area that was already listed changed range.
 
@@ -192,6 +192,8 @@ Claude's calls among the thirteen, for the owner to check:
 - **The Incredible Hulk** stands in for High Sierra alpine rock. Any choice crowds something: the Hulk is 18 miles from Tuolumne Meadows, and Mount Whitney, the other candidate, is about 10 miles from Alabama Hills.
 - **North Shore** is named for the region, though by the naming rule "Palisade Head" has a claim.
 - **Which range each went in.** Five went into 51–75 and eight into 76–100, which fills both ranges to 25 without moving any earlier area.
+
+On 2026-12-23 the total was looked at again, because the map felt too full with all 100 on it, and it stays at 100. The trouble was drawing all of them on the whole country at once. Zoomed in to about 2.7×, every area has room for its marker and its name, so a shorter list would lose areas and gain nothing. The map opens with the top 50 instead (`DESIGN.md`, Behaviour, How many show).
 
 ## Considered and left off
 
