@@ -1,17 +1,16 @@
-/* Web page shell. The map's own colours come from the theme (src/render/themes.js);
-   these colours are for the bar and panel, and follow the viewer's light or dark setting. */
+/* Web page shell. The map's own colours come from the theme (src/render/themes.js); these are for the
+   bar and panel. They are light whatever the viewer's setting, like the map: a dark bar and panel put
+   a black frame around it (DESIGN.md, Behaviour). */
 :root {
-  color-scheme: light dark;
-  --bg: light-dark(#fbfaf8, #17181a);
-  --panel: light-dark(#ffffff, #1d1f22);
-  --ink: light-dark(#1f2328, #e6e4df);
-  --muted: light-dark(#6b7280, #9a9ca3);
-  --line: light-dark(#e3e0d8, #2e3035);
+  color-scheme: light;
+  --bg: #fbfaf8;
+  --panel: #ffffff;
+  --ink: #1f2328;
+  --muted: #6b7280;
+  --line: #e3e0d8;
   --bar-h: 48px;
   --panel-w: 360px;
 }
-:root[data-theme=light] { color-scheme: light; }
-:root[data-theme=dark] { color-scheme: dark; }
 * { box-sizing: border-box; min-width: 0; }
 html, body { height: 100%; }
 body {
@@ -59,8 +58,8 @@ h1 { margin: 0; font-size: 17px; font-weight: 600; white-space: nowrap; overflow
   background: var(--ink); box-sizing: border-box;
 }
 .top-n input:focus { outline: none; }
-.top-n input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px light-dark(#9ec5fe, #3a6fb5); }
-.top-n input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px light-dark(#9ec5fe, #3a6fb5); }
+.top-n input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #9ec5fe; }
+.top-n input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px #9ec5fe; }
 main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) var(--panel-w); }
 .map { position: relative; min-height: 0; overflow: hidden; background: var(--map-bg, transparent); }
 .map svg { position: absolute; inset: 0; display: block; }
@@ -87,10 +86,10 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .zoom-controls #zoom-in { border-radius: 6px 6px 0 0; margin-bottom: -7px; }   /* one shared border with − */
 .zoom-controls #zoom-out { border-radius: 0 0 6px 6px; }
 .zoom-controls button.reset { width: auto; padding: 0 10px; font-size: 13px; }
-.zoom-controls button:hover:not(:disabled) { background: light-dark(#f2f0eb, #26282c); }
+.zoom-controls button:hover:not(:disabled) { background: #f2f0eb; }
 .zoom-controls button:disabled { color: var(--muted); opacity: 0.55; cursor: default; }
 .zoom-controls button:focus { outline: none; }
-.zoom-controls button:focus-visible { box-shadow: 0 0 0 3px light-dark(#9ec5fe, #3a6fb5); }
+.zoom-controls button:focus-visible { box-shadow: 0 0 0 3px #9ec5fe; }
 /* Side panel: a short hint (or the selected area's card), the list of areas (which scrolls and takes the room left), the legend
    in two columns, and the credit. */
 .panel {
@@ -111,15 +110,15 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
   flex: none; width: 24px; height: 24px; margin-right: -6px; padding: 0; border: 0; border-radius: 4px;
   background: transparent; color: var(--muted); font: inherit; font-size: 18px; line-height: 1; cursor: pointer;
 }
-.card-head button:hover { background: light-dark(#f0eee8, #2a2c30); color: var(--ink); }
+.card-head button:hover { background: #f0eee8; color: var(--ink); }
 .card .card-rank { margin-left: 26px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .card dl { display: grid; grid-template-columns: max-content 1fr; gap: 1px 12px; margin: 8px 0; }
 .card dt { color: var(--muted); }
 .card dd { margin: 0; }
 .card .card-link { margin-top: 6px; }
-.card a { color: light-dark(#1f5fae, #8ab8f2); }
+.card a { color: #1f5fae; }
 .card :is(a, button):focus { outline: none; }
-.card :is(a, button):focus-visible { border-radius: 4px; box-shadow: 0 0 0 3px light-dark(#9ec5fe, #3a6fb5); }
+.card :is(a, button):focus-visible { border-radius: 4px; box-shadow: 0 0 0 3px #9ec5fe; }
 
 .credit { margin: 0; font-size: 12px; line-height: 1.4; color: var(--muted); }
 
@@ -131,7 +130,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
    and in some windows the edge falls right between two sections. */
 .areas::after {
   content: ""; position: sticky; bottom: -6px; z-index: 2; display: block; height: 18px; margin: -18px -20px 0;
-  background: linear-gradient(transparent, light-dark(rgb(0 0 0 / 0.09), rgb(0 0 0 / 0.4)));
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.09));
   pointer-events: none; opacity: 0; transition: opacity 0.15s;
 }
 .areas.more::after { opacity: 1; }
@@ -152,10 +151,10 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .areas li .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .areas li.t1 .name { font-weight: 600; }
 .areas li .state { flex: none; margin-left: auto; color: var(--muted); font-size: 12px; }
-.areas li:hover, .areas li.on { background: light-dark(#f0eee8, #2a2c30); }
-.areas li.selected { background: light-dark(#e4e0d6, #3a3d43); }
+.areas li:hover, .areas li.on { background: #f0eee8; }
+.areas li.selected { background: #e4e0d6; }
 .areas li:focus { outline: none; }
-.areas li:focus-visible { box-shadow: inset 0 0 0 2px light-dark(#9ec5fe, #3a6fb5); }
+.areas li:focus-visible { box-shadow: inset 0 0 0 2px #9ec5fe; }
 
 .legend { flex: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; }
 .legend h2 { margin: 6px 0 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
@@ -163,7 +162,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .legend li { display: flex; align-items: center; gap: 6px; padding: 1px 0; }
 .legend svg { flex: none; }
 .legend .legend-base { margin-top: 6px; }   /* the base map's row, set apart from the rock colours above it */
-.error { margin: 0; color: light-dark(#a3261b, #f08a7e); }
+.error { margin: 0; color: #a3261b; }
 
 /* Narrow windows and phones: the map takes the full width, the panel goes below it.
    (The bottom sheet comes with the side panel's content.) */

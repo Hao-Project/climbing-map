@@ -212,7 +212,7 @@ Each theme is one object (colours, fonts, relief on/off, marker stroke) read by 
 
 Web page:
 - Style switcher (three themes). Remember the last choice in `localStorage`, guarded by try/catch.
-- The map keeps its theme's own colours whatever the viewer's light or dark setting; the top bar and side panel follow that setting (*default*).
+- The page is light whatever the viewer's light or dark setting (*default*). The map always keeps its theme's own colours, and all three themes are light. The top bar and side panel used to follow the setting (until *area count*), which in dark mode put a black frame around a light map.
 - "Show top N" slider, plus tier checkboxes. The slider is stepped: it stops at 10, at 20, and at the end of each range (30, 40, 50, 75, all), so a range is shown whole or not at all. The stops come from `build/ranked-areas.json`, not from the map code. It sits in the top bar, with the stops labelled under it and a count beside it ("20 of 100 areas"), and starts at 50 (*area count*; at all before).
 - How many show (*area count*, 2026-12-23). The map opens with the top 50. From 1.5× it shows the top 75 and from 2× all 100, as far as each area has room (`SHOW_BY_ZOOM` in app.js); the slider and the list follow. Moving the slider sets the number by hand, and it then holds at every zoom until Reset, which goes back to how the page opened. Zooming out doesn't take away the area whose card is open.
 
