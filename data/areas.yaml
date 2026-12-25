@@ -1,5 +1,5 @@
 # Important rock climbing areas of the lower 48: what each area is. See DESIGN.md.
-# Tiers and ranks are not here; they are in ranking.yaml. Entries are sorted by state, then name.
+# Tiers are not here; they are in tiers.yaml. Entries are sorted by state, then name.
 #
 # Coordinates from OpenBeta (openbeta.io, which carries Mountain Project's area data); each `source`
 # links the area page used.
@@ -185,6 +185,20 @@
   known_for: The Buttermilks
   source: https://openbeta.io/area/58a4c1de-fc5b-5e0c-89ad-ab28ac59e4fe
 
+- name: High Sierra
+  state: CA
+  lat: 37.1240   # median of the source's climbs; its averaged point is pulled off by outliers
+  lon: -118.5680
+  types: [route]
+  rock: [granite]
+  styles: [alpine, trad]
+  pitches: [multi]
+  features: []
+  season: Jul–Sep
+  description: Alpine granite along the crest of the Sierra, hours of walking from the road. The Incredible Hulk, Mount Whitney and the Palisades are the best known.
+  known_for: The Incredible Hulk
+  source: https://openbeta.io/area/7a68eb3f-1d6f-5bdf-863a-b1eeea8dad89
+
 - name: Joshua Tree
   state: CA
   lat: 34.0167
@@ -264,20 +278,6 @@
   description: Two granite crags above Idyllwild. The Yosemite Decimal System was first worked out on Tahquitz in the 1950s.
   known_for: Open Book
   source: https://openbeta.io/area/08e49e2f-9145-54f6-823f-36ad193735af
-
-- name: The Incredible Hulk
-  state: CA
-  lat: 38.1219
-  lon: -119.4152
-  types: [route]
-  rock: [granite]
-  styles: [alpine, trad]
-  pitches: [multi]
-  features: [cracks]
-  season: Jul–Sep
-  description: A tall white granite wall in the Sawtooth Ridge above Bridgeport, a few hours' hike from the road. Long, clean crack routes such as the Red Dihedral.
-  known_for: Red Dihedral
-  source: https://openbeta.io/area/5d19e8ed-0a01-54c9-9978-deca90032446
 
 - name: The Needles (CA)
   state: CA
@@ -1176,16 +1176,17 @@
   source: https://openbeta.io/area/c69b046c-cf9b-54e7-9eb6-ac9f013afbfa
 
 - name: Washington Pass
+  includes: [Mazama]
   state: WA
   lat: 48.5272
   lon: -120.6425
   types: [route]
-  rock: [granite]
-  styles: [alpine, trad]
-  pitches: [multi]
+  rock: [granite, volcanic]
+  styles: [alpine, trad, sport]
+  pitches: [single, multi]
   features: []
-  season: Jun–Sep
-  description: Granite spires right off the North Cascades Highway. Liberty Bell and the Early Winters Spires make short-approach alpine days.
+  season: Apr–Oct
+  description: Granite spires off the North Cascades Highway, such as Liberty Bell, for summer. Mazama, down the east side, has long sport routes for spring and fall.
   known_for: Liberty Bell
   source: https://openbeta.io/area/63085d13-a2a7-5cea-bcea-bf0407ea8856
 

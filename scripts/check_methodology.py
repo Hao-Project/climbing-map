@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that the notes in methodology/ still match data/areas.yaml and data/ranking.yaml.
+"""Check that the notes in methodology/ still match data/areas.yaml and data/tiers.yaml.
 
     make check         # runs `make data` first; or: .venv/bin/python scripts/check_methodology.py
 
@@ -13,12 +13,13 @@ from pathlib import Path
 
 import yaml
 
-from build_data import FEATURES
+from build_data import FEATURES, KINDS
 
 ROOT = Path(__file__).resolve().parent.parent
 AREAS = ROOT / "data" / "areas.yaml"
-RANKING = ROOT / "data" / "ranking.yaml"
+TIERS = ROOT / "data" / "tiers.yaml"
 METHODOLOGY = ROOT / "methodology"
+TIER_NAMES = {1: "Worth a flight", 2: "Worth a road trip", 3: "Regional"}   # the headings in tiers.md
 
 
 def sections(text):
@@ -117,51 +118,55 @@ def check_merge_or_split(areas, errors):
                     errors.append(f"{path}: \"Kept separate on purpose\" names {name!r}, which is not in areas.yaml")
 
 
-def check_ranking(groups, errors):
-    """Every group in ranking.yaml has a section in ranking.md, under the right tier, listing the same areas."""
-    path = "methodology/ranking.md"
-    tier, found = None, {}
-    for level, heading, body in sections((METHODOLOGY / "ranking.md").read_text()):
+def check_tiers(groups, errors):
+    """Every tier and every group in tiers.yaml has a section in tiers.md, headed with its size and listing the same areas."""
+    path = "methodology/tiers.md"
+    tiers = {name: tier for tier, name in TIER_NAMES.items()}
+    kinds = {k.capitalize(): k for k in KINDS}
+    said, tables, tier = {}, {}, None
+    for level, heading, body in sections((METHODOLOGY / "tiers.md").read_text()):
+        name, size = (m.group(1), int(m.group(2))) if (m := re.fullmatch(r"(.+) \((\d+)\)", heading)) else (heading, None)
         if level == 2:
-            m = re.match(r"Tier (\d)\b", heading)
-            tier = int(m.group(1)) if m else None
-        m = re.search(r"\branks (\d+)[–-](\d+)", heading, re.I)
-        if m and tier is not None:
-            found.setdefault((int(m.group(1)), int(m.group(2))), (tier, heading, body))
-    for g in groups:
-        lo, hi = (int(x) for x in str(g["ranks"]).split("-"))
-        label = f"ranks {lo}–{hi}"
-        if (lo, hi) not in found:
-            errors.append(f"{path}: no section headed \"... {label}\" under \"## Tier {g['tier']}\"")
+            tier = tiers.get(name)
+            if tier:
+                said[tier] = size
+        elif level == 3 and tier and name in kinds:
+            said[(tier, kinds[name])] = size
+            tables[(tier, kinds[name])] = [r.get("Area", "") for r in first_table(body)]
+    have = {(g["tier"], g["kind"]): g["areas"] for g in groups}
+    for t, name in TIER_NAMES.items():
+        size = sum(len(a) for (tier, _), a in have.items() if tier == t)
+        if t not in said:
+            errors.append(f"{path}: no section headed \"## {name} ({size})\"")
+        elif said[t] != size:
+            errors.append(f"{path}: the heading \"{name}\" gives {said[t]}; tiers.yaml has {size} areas in that tier")
+    for (t, kind), areas in have.items():
+        label = f"\"{TIER_NAMES[t]}\", {kind}"
+        if (t, kind) not in tables:
+            errors.append(f"{path}: no section headed \"### {kind.capitalize()} ({len(areas)})\" under \"{TIER_NAMES[t]}\"")
             continue
-        tier, heading, body = found[(lo, hi)]
-        if tier != g["tier"]:
-            errors.append(f"{path}: \"{heading}\" is under tier {tier}; ranking.yaml puts {label} in tier {g['tier']}")
-        rows = first_table(body)
-        listed = [r.get("Area", "") for r in rows]
-        if not listed:
-            errors.append(f"{path}: \"{heading}\" has no table with an Area column")
-            continue
-        for n in sorted(set(g["areas"]) - set(listed)):
-            errors.append(f"{path}: \"{heading}\" is missing {n}, which ranking.yaml puts in {label}")
-        for n in sorted(set(listed) - set(g["areas"])):
-            errors.append(f"{path}: \"{heading}\" lists {n}, which ranking.yaml doesn't put in {label}")
-        if g.get("ranked") is True and set(listed) == set(g["areas"]):
-            for i, n in enumerate(g["areas"]):
-                r = next(r for r in rows if r.get("Area") == n)
-                if r.get("Rank") != str(lo + i):
-                    errors.append(f"{path}: gives {n} rank {r.get('Rank')}; ranking.yaml has {lo + i}")
+        if said[(t, kind)] != len(areas):
+            errors.append(f"{path}: {label}: the heading gives {said[(t, kind)]}; tiers.yaml has {len(areas)}")
+        listed = tables[(t, kind)]
+        for n in sorted(set(areas) - set(listed)):
+            errors.append(f"{path}: {label}: the table is missing {n}, which tiers.yaml puts there")
+        for n in sorted(set(listed) - set(areas)):
+            errors.append(f"{path}: {label}: the table lists {n!r}, which tiers.yaml doesn't put there")
+        for n in sorted({n for n in listed if listed.count(n) > 1}):
+            errors.append(f"{path}: {label}: the table lists {n} twice")
+    for t, kind in tables.keys() - have.keys():
+        errors.append(f"{path}: a section on {kind} under \"{TIER_NAMES[t]}\", which has no such group in tiers.yaml")
 
 
 def main():
     areas = yaml.safe_load(AREAS.read_text())
-    groups = yaml.safe_load(RANKING.read_text())
+    groups = yaml.safe_load(TIERS.read_text())
     errors = []
     check_known_for(areas, errors)
     check_pitches(areas, errors)
     check_features(areas, errors)
     check_merge_or_split(areas, errors)
-    check_ranking(groups, errors)
+    check_tiers(groups, errors)
     if errors:
         print(f"{len(errors)} problem(s) in methodology/:", file=sys.stderr)
         for e in errors:

@@ -9,7 +9,7 @@ Agreed with the owner on 2026-12-12. `known_for` is one name: the formation, wal
 - **Fame decides it, not size.** Climb counts help spot the "bulk of the area" case, but the Motherlode is one 65-climb wall and still stands out in the Red River Gorge.
 - **Known for its climbing,** not as a sightseeing landmark (Devil's Doorway at Devil's Lake was left out for this).
 
-Prefer a formation over a route on it where both qualify (El Capitan, not The Nose), since more people recognise it. When the area is a single formation, that formation can't be the pick, because it is the area's own name. The pick, if there is one, is then a route on it: Durrance Route on Devils Tower, Exum Ridge on the Grand Teton, Red Dihedral on The Incredible Hulk, Mountaineers Route on Elephant's Perch.
+Prefer a formation over a route on it where both qualify (El Capitan, not The Nose), since more people recognise it. When the area is a single formation, that formation can't be the pick, because it is the area's own name. The pick, if there is one, is then a route on it: Durrance Route on Devils Tower, Exum Ridge on the Grand Teton, Mountaineers Route on Elephant's Perch.
 
 Leave the field empty when nothing passes, including areas whose `includes` already carry the names. One name only: a list would bring back the "several of similar standing" cases.
 

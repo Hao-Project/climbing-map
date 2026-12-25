@@ -30,7 +30,7 @@ Agreed with the owner on 2026-12-13, 2026-12-22 and 2026-12-23. `rock` says what
 
 - **Known for, not found at.** Give a tag only if climbers would name that feature when asked what the area is known for. Yosemite has slabs, but it is known for cracks.
 - **The most defining first,** as with `rock`. There is no limit, but few areas are known for more than two or three.
-- **On every area, but the list can be empty.** `[]` says the area isn't known for any of these. Rocky Mountain National Park has cracks, but it is known for its alpine walls.
+- **On every area, but the list can be empty.** `[]` says the area isn't known for any of these. Rocky Mountain National Park has cracks, but it is known for its alpine walls. The same goes for High Sierra.
 - **A tag needs at least three areas.** That keeps the list short enough to filter on. A tag only one area uses says less than the description already does.
 - **One exception: `sea-cliffs`,** with two areas (owner, 2026-12-23). Climbing above the water is the first thing people name at both Acadia and North Shore, no other tag covers it, and no other area on the list has it. A new exception needs the owner's agreement and a reason here.
 - **Don't repeat other fields.** Maple Canyon's cobbles are already said by its rock, `conglomerate`. Long routes are in `pitches`; alpine, big wall and highball climbing belong in `styles`.

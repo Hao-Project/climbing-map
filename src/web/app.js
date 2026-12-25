@@ -1,6 +1,6 @@
 // Web page: puts the shared renderer's map in the page, keeps it fitted to the window, fills
-// the legend, the list of areas and the details card, and runs the "show top N" slider and pan
-// and zoom.
+// the legend, the list of areas and the details card, and runs the slider that sets how many areas
+// show, and pan and zoom.
 {
   const pane = document.getElementById("map");
   const fail = (msg) => {
@@ -20,13 +20,7 @@
     list.append(li);
   };
 
-  // Each tier's ranks, from build/ranked-areas.json's groups: { 1: "1–20", ... }.
-  const tierRanks = (groups) => Object.fromEntries([1, 2, 3].map((tier) => {
-    const gs = groups.filter((g) => g.tier === tier);
-    return [tier, `${Math.min(...gs.map((g) => g.rank_min))}–${Math.max(...gs.map((g) => g.rank_max))}`];
-  }));
-
-  function fillLegend(theme, groups) {
+  function fillLegend(theme) {
     const types = document.getElementById("legend-type");
     const tiers = document.getElementById("legend-tier");
     const rocks = document.getElementById("legend-rock");
@@ -35,9 +29,8 @@
     rocks.replaceChildren();
     const cities = document.getElementById("legend-city");
     cities.replaceChildren();
-    const ranks = tierRanks(groups);
     for (const tier of [1, 2, 3]) {
-      legendRow(tiers, `${ClimbMap.TIER_NAMES[tier]}, ${ranks[tier]}`,
+      legendRow(tiers, ClimbMap.TIER_NAMES[tier],
         (svg) => ClimbMap.drawSymbol(svg, "route", theme.legendInk, theme, theme.marker.tierScale[tier]));
     }
     for (const t of ClimbMap.TYPES) {
@@ -51,13 +44,13 @@
     legendRow(cities, "Major city", (svg) => ClimbMap.drawCity(svg, theme, 1.5));
   }
 
-  // The list of areas (DESIGN.md, Behaviour): the top areas the slider stands at, one section per
-  // group of ranks in ranking.yaml (Iconic 1–20, Major 21–30, ..., Regional 76–100), each under a
-  // heading that stays at the top of the list while its rows scroll past. The top 20 are listed by
-  // rank; the areas of a range, which have no order, from west to east, as its heading says. Hovering
-  // a row (or focusing it) rings its marker and shows its facts; hovering a marker marks its row and,
-  // once the pointer has rested there REVEAL_DELAY ms, scrolls the row to the middle of the list if
-  // it is out of view. Clicking a row (or pressing Enter or Space on it) calls `onSelect(name)`.
+  // The list of areas (DESIGN.md, Behaviour): the areas on the map, one section per group in
+  // tiers.yaml (Worth a flight, multi-pitch trad; ...; Regional, bouldering), each under a heading that
+  // stays at the top of the list while its rows scroll past. The areas of a group, which have no order,
+  // are listed from west to east, as its heading says. Hovering a row (or focusing it) rings its marker
+  // and shows its facts; hovering a marker marks its row and, once the pointer has rested there
+  // REVEAL_DELAY ms, scrolls the row to the middle of the list if it is out of view. Clicking a row (or
+  // pressing Enter or Space on it) calls `onSelect(name)`.
   // Returns { update(shown), mark(name), select(name), hold(change), focus(name) }.
   const REVEAL_DELAY = 150;   // so the list doesn't jump for every marker the pointer passes over
 
@@ -109,16 +102,10 @@
       root.scrollTop += r.top - box.top - (root.clientHeight - r.height) / 2;
     }
 
-    function row(a, ranked) {
+    function row(a) {
       const li = document.createElement("li");
       li.className = `t${a.tier}`;
       li.tabIndex = 0;
-      if (ranked) {
-        const rank = document.createElement("span");
-        rank.className = "rank";
-        rank.textContent = a.rank_label;
-        li.append(rank);
-      }
       const svg = d3.select(li).append("svg").attr("width", 16).attr("height", 16).attr("viewBox", "-10 -10 20 20")
         .attr("aria-hidden", "true");
       ClimbMap.drawSymbol(svg, ClimbMap.kindOf(a.types), ClimbMap.rockColour(a, theme), theme, theme.marker.tierScale[a.tier]);
@@ -159,16 +146,16 @@
       rows.clear();
       on = null;
       for (const g of groups) {
-        const members = shown.filter((a) => a.rank_min >= g.rank_min && a.rank_max <= g.rank_max);
+        const members = shown.filter((a) => a.tier === g.tier && a.kind === g.kind);
         if (!members.length) continue;
         const section = document.createElement("section");
         const h = document.createElement("h2");
-        const ranks = document.createElement("span");
-        ranks.textContent = g.ranked ? g.label : `${g.label}, west to east`;
-        h.append(`${ClimbMap.TIER_NAMES[g.tier]} `, ranks);
-        members.sort(g.ranked ? (a, b) => a.rank_min - b.rank_min : (a, b) => a.lon - b.lon);
-        const list = document.createElement(g.ranked ? "ol" : "ul");
-        for (const a of members) list.append(row(a, g.ranked));
+        const kind = document.createElement("span");
+        kind.textContent = `${g.kind}, west to east`;
+        h.append(`${ClimbMap.TIER_NAMES[g.tier]} `, kind);
+        members.sort((a, b) => a.lon - b.lon);
+        const list = document.createElement("ul");
+        for (const a of members) list.append(row(a));
         section.append(h, list);
         root.append(section);
       }
@@ -195,7 +182,7 @@
       const state = document.createElement("span");
       state.textContent = a.state;
       document.getElementById("card-name").replaceChildren(`${a.name} `, state);
-      document.getElementById("card-rank").textContent = ClimbMap.rankText(a);
+      document.getElementById("card-tier").textContent = ClimbMap.tierText(a);
       const facts = [
         ["Includes", a.includes.join(", ")],
         ["Rock", a.rock.join(", ")],
@@ -257,28 +244,32 @@
     return { open, current: () => current, update };
   }
 
-  // How many areas show, by zoom, until the reader sets a number (DESIGN.md, How many show): the map
-  // opens with the top 50, and the rest join them as zooming in makes room. Each step shows the
-  // slider's highest stop that is no more than `top`.
-  const SHOW_BY_ZOOM = [{ zoom: 2, top: Infinity }, { zoom: 1.5, top: 75 }, { zoom: 0, top: 50 }];
+  // How many areas show, by zoom, until the reader sets it (DESIGN.md, How many show): the map opens with
+  // the areas worth a flight or a road trip, and the regional ones join them as zooming in makes room.
+  const SHOW_BY_ZOOM = [{ zoom: 2, tier: 3 }, { zoom: 0, tier: 2 }];
 
-  // "Show top N": a slider that moves in steps, one per stop in build/ranked-areas.json (10, 20,
-  // 30, 40, 50, 75, all). Each stop ends a group in ranking.yaml, so a range of ranks such as
-  // 41–50 is shown whole or not at all. It follows the zoom (SHOW_BY_ZOOM) until the reader moves it;
-  // a number set by hand stays, whatever the zoom, until `reset`, or until the reader puts the slider
+  // The slider's stops. Each shows every area down to one tier.
+  const STOPS = [
+    { tier: 1, tick: "Flights", says: "areas worth a flight" },
+    { tier: 2, tick: "+ road trips", says: "areas worth a flight or a road trip" },
+    { tier: 3, tick: "+ regional", says: "areas worth a flight or a road trip, and regional ones" },
+  ];
+
+  // The slider that sets which tiers show. It follows the zoom (SHOW_BY_ZOOM) until the reader moves it;
+  // a stop set by hand stays, whatever the zoom, until `reset`, or until the reader puts the slider
   // back where the zoom would have it. `onMove` is called when the reader moves it.
   //
   // Zooming out doesn't take the area whose card is open off the map: it stays until the card closes
   // or another area is selected (`selected`).
   // Returns { follow(zoom), reset(), byHand(), selected(), shown() }; `follow` says whether it drew
   // the map.
-  function setupTopN(map, list, card, { stops, areas }, onMove) {
-    const range = document.getElementById("top-n-range");
-    const ticks = document.getElementById("top-n-ticks");
-    const count = document.getElementById("top-n-count");
+  function setupShow(map, list, card, areas, onMove) {
+    const range = document.getElementById("show-range");
+    const ticks = document.getElementById("show-ticks");
+    const count = document.getElementById("show-count");
     const zoomHint = document.getElementById("hint-zoom");
     const total = areas.length;
-    const last = stops.length - 1;
+    const last = STOPS.length - 1;
     let at = -1;          // the stop the slider is at
     let byZoom = 0;       // the stop the zoom would have it at
     let byHand = false;   // whether the reader has it at another
@@ -286,25 +277,26 @@
     let shown = [];
 
     function show(i) {
-      const n = stops[i];
+      const { tier, says } = STOPS[i];
+      const n = areas.filter((a) => a.tier <= tier).length;
       const open = byHand ? undefined : areas.find((a) => a.name === card.current());
-      kept = open && open.rank_max > n ? open.name : null;
-      shown = areas.filter((a) => a.rank_max <= n || a.name === kept);
+      kept = open && open.tier > tier ? open.name : null;
+      shown = areas.filter((a) => a.tier <= tier || a.name === kept);
       at = i;
       range.value = i;
       map.setAreas(shown);
       list.update(shown);
       card.update(shown);
-      count.textContent = n >= total ? `All ${total} areas` : `${n} of ${total} areas`;
-      range.setAttribute("aria-valuetext", n >= total ? `all ${total} areas` : `top ${n} areas`);
+      count.textContent = n === total ? `All ${total} areas` : `${n} of ${total} areas`;
+      range.setAttribute("aria-valuetext", says);
       range.style.setProperty("--p", i / last);
       ticks.querySelectorAll("span").forEach((t, j) => t.classList.toggle("on", j === i));
-      zoomHint.hidden = byHand || i === last;   // "Zoom in and more areas appear": not then
+      zoomHint.hidden = byHand || i === last;   // "Zoom in and regional areas appear": not then
     }
 
     function follow(zoom) {
-      const { top } = SHOW_BY_ZOOM.find((s) => zoom >= s.zoom - 1e-6);
-      byZoom = Math.max(0, stops.filter((n) => n <= top).length - 1);
+      const { tier } = SHOW_BY_ZOOM.find((s) => zoom >= s.zoom - 1e-6);
+      byZoom = STOPS.findIndex((s) => s.tier === tier);
       if (byHand || byZoom === at) return false;
       show(byZoom);
       return true;
@@ -317,15 +309,15 @@
     }
 
     range.max = last;
-    stops.forEach((n, i) => {
+    STOPS.forEach(({ tick }, i) => {
       const t = document.createElement("span");
-      t.textContent = n >= total ? "All" : n;
+      t.textContent = tick;
       t.style.setProperty("--p", i / last);
       t.addEventListener("click", () => move(i));
       ticks.append(t);
     });
     range.addEventListener("input", () => move(Number(range.value)));
-    document.getElementById("top-n").hidden = false;
+    document.getElementById("show").hidden = false;
     return {
       follow,
       reset: () => { byHand = false; },
@@ -338,7 +330,7 @@
   // Pan and zoom (DESIGN.md, Behaviour), with d3.zoom: scroll or pinch to zoom, drag to pan,
   // double-click to zoom in (shift-double-click to zoom out), and the buttons in the map's corner.
   // While a gesture runs the base map scales and the markers and labels move with it, keeping
-  // their size; when it ends the map is laid out again for the new scale, and `topN` may bring up
+  // their size; when it ends the map is laid out again for the new scale, and the slider may bring up
   // more areas. Zoom runs from 1 (the whole lower 48) to MAX_ZOOM, or further in a small window, until
   // the map is MAX_WIDTH px wide: by then every marker is on its true point with its name beside it, and
   // there is nothing more to see. The map can't be panned past the edges of the lower 48. "Reset" goes
@@ -348,7 +340,7 @@
   const MAX_ZOOM = 4;
   const MAX_WIDTH = 4000;
 
-  function setupZoom(map, svgNode, topN, card) {
+  function setupZoom(map, svgNode, slider, card) {
     const svg = d3.select(svgNode);
     const zoomIn = document.getElementById("zoom-in");
     const zoomOut = document.getElementById("zoom-out");
@@ -363,14 +355,14 @@
         pane.classList.toggle("zoomed", event.transform.k > 1);
         buttons();
       })
-      .on("end", (event) => { if (!topN.follow(event.transform.k)) map.relayout(); });
+      .on("end", (event) => { if (!slider.follow(event.transform.k)) map.relayout(); });
     svg.call(zoom);
 
     function buttons() {
       const { k } = d3.zoomTransform(svgNode);
       zoomIn.disabled = k >= maxZoom() - 1e-6;
       zoomOut.disabled = k <= 1 + 1e-6;
-      reset.disabled = zoomOut.disabled && !topN.byHand();
+      reset.disabled = zoomOut.disabled && !slider.byHand();
     }
 
     // Where an area is on the fitted map (at zoom 1), and whether that is on screen at `t`, not right at
@@ -413,13 +405,13 @@
     // middle of the map is Kansas, with nothing to see.
     zoomIn.addEventListener("click", () => {
       const t = d3.zoomTransform(svgNode);
-      const seen = topN.shown().filter((a) => onScreen(a, t));
+      const seen = slider.shown().filter((a) => onScreen(a, t));
       const open = seen.filter((a) => a.name === card.current());
       if (!seen.length) animate().call(zoom.scaleBy, 2);
       else animate().call(zoom.transform, viewOf(open.length ? open : seen, Math.min(2 * t.k, maxZoom())));
     });
     zoomOut.addEventListener("click", () => animate().call(zoom.scaleBy, 0.5));
-    reset.addEventListener("click", () => { topN.reset(); animate().call(zoom.transform, d3.zoomIdentity); });
+    reset.addEventListener("click", () => { slider.reset(); animate().call(zoom.transform, d3.zoomIdentity); });
     buttons();
     document.getElementById("zoom-controls").hidden = false;
 
@@ -451,7 +443,7 @@
     pane.style.setProperty("--map-bg", theme.background);
     let list = null;
     let card = null;
-    let topN = null;
+    let slider = null;
     let zoom = null;
     const { areas, groups } = window.AREAS;
     const map = ClimbMap.createMap(document.getElementById("map-svg"), {
@@ -461,11 +453,11 @@
       card.open(name);
       zoom.show(areas.find((a) => a.name === name));
     });
-    card = setupCard(theme, areas, map, list, () => topN.selected());
-    topN = setupTopN(map, list, card, window.AREAS, () => zoom.buttons());
-    topN.follow(1);
-    zoom = setupZoom(map, document.getElementById("map-svg"), topN, card);
-    fillLegend(theme, groups);
+    card = setupCard(theme, areas, map, list, () => slider.selected());
+    slider = setupShow(map, list, card, areas, () => zoom.buttons());
+    slider.follow(1);
+    zoom = setupZoom(map, document.getElementById("map-svg"), slider, card);
+    fillLegend(theme);
     const mapResize = new ResizeObserver(zoom.fit);
     mapResize.observe(pane);
   }

@@ -2,7 +2,7 @@
 // same code, so nothing here may depend on the web page's controls or layout.
 //
 //   const map = ClimbMap.createMap(svgElement, { geo, theme, onHover, onSelect });
-//   map.setAreas(areas);         // the areas to show: entries of build/ranked-areas.json's `areas`
+//   map.setAreas(areas);         // the areas to show: entries of build/areas.json's `areas`
 //   map.render(width, height);   // fit the lower 48 to this size and draw; call again on resize
 //   map.setTheme(theme);
 //   map.setTransform(t);         // pan and zoom: t is { k, x, y }, like a d3.zoom transform
@@ -18,7 +18,7 @@
 //
 // Every area it is given has its marker on the map. Markers are sized by tier, tier 1 largest (themes.js,
 // marker.tierScale), and so is the names' type. Two markers that would overlap are moved apart
-// (spread.js): the higher-ranked one keeps its true point, and the other goes to the nearest free one.
+// (spread.js): the one in the higher tier keeps its true point, and the other goes to the nearest free one.
 // An area's name is beside its marker wherever there is room for it (labels.js): on the whole map a few
 // markers in crowded spots have none, and zoomed in all of them do. A long name goes on two lines.
 // While few areas show, or once the map is zoomed in, a name with room under it has its `includes`
@@ -38,7 +38,7 @@
 // doesn't depend on where the map is panned to.
 (function () {
   const BASE_WIDTH = 1100;   // map width (px) at which markers are drawn at the theme's size
-  const DETAIL_MAX = 20;     // names carry their `includes` callout and style line with this many areas or fewer
+  const DETAIL_MAX = 30;     // names carry their `includes` callout and style line with this many areas or fewer
   const DETAIL_ZOOM = 3;     // ... or at this zoom or more
   const REACH = 6;           // px: how near a marker's edge the pointer has to be to be on it
   // The cities, by zoom: the smallest metro area whose city may show, and how much an area's name gives up
@@ -89,10 +89,10 @@
       draw();
     }
 
-    // Highest rank first: the order they are given room in. The sort is stable, so areas in the same
-    // range of ranks keep the data's order.
+    // By tier: the order they are given room in. The sort is stable, so the areas of a tier keep the
+    // data's order.
     function setAreas(list) {
-      areas = list.slice().sort((a, b) => a.rank_min - b.rank_min);
+      areas = list.slice().sort((a, b) => a.tier - b.tier);
       draw();
     }
 
@@ -137,7 +137,7 @@
       const detail = areas.length <= DETAIL_MAX || zk >= DETAIL_ZOOM - 1e-6;
       for (const d of shown) d.forms = nameForms(d.a, kt);
       const names = ClimbMap.placeNames(shown.map(({ a, q, box, forms }) => ({
-        x: q[0], y: q[1], box, rank: a.rank_min, limit: t.limits[a.tier],
+        x: q[0], y: q[1], box, tier: a.tier, limit: t.limits[a.tier],
         sizes: forms, more: detail ? forms.map((f) => withDetails(a, f, kt)) : null,
       })), {
         ...bounds, gap: t.gap, pad: t.pad, assoc: t.assoc * kt,
@@ -159,7 +159,7 @@
 
     // The markers. One that wasn't there before has the class "new", for the web page to fade in.
     function drawMarkers(shown) {
-      // Lowest rank drawn first, so higher ranks stay on top.
+      // The lowest tier is drawn first, so the higher ones stay on top.
       markerLayer.selectAll("g.marker")
         .data(shown.slice().reverse(), (d) => d.a.name)
         .join((enter) => enter.append("g").attr("class", "marker new"))
@@ -314,7 +314,7 @@
       lines.push({ text: ClimbMap.climbingText(a), kind: "climbing" });
       if (a.features.length) lines.push({ text: ClimbMap.featuresText(a), kind: "features" });
       if (a.known_for) lines.push({ text: `Known for ${a.known_for}`, kind: "known" });
-      lines.push({ text: ClimbMap.seasonText(a), kind: "season" }, { text: ClimbMap.rankText(a), kind: "rank" });
+      lines.push({ text: ClimbMap.seasonText(a), kind: "season" }, { text: ClimbMap.tierText(a), kind: "tier" });
       return lines;
     }
 

@@ -24,42 +24,44 @@ body {
 }
 h1 { margin: 0; font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* "Show top N" slider. The tick labels sit under the stops: a thumb of width --thumb travels from
-   half its width to the end less half its width, and --p (0 to 1) is a stop's place along it. */
-.top-n { flex: none; margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: 14px; }
-.top-n[hidden] { display: none; }
-.top-n label { color: var(--muted); white-space: nowrap; }
-.top-n-slider { --thumb: 16px; position: relative; width: 260px; padding-bottom: 13px; }
-.top-n output { min-width: 8.5em; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.top-n-ticks span {
+/* The slider that sets how many areas show. The tick labels sit under the stops: a thumb of width
+   --thumb travels from half its width to the end less half its width, and --p (0 to 1) is a stop's
+   place along it. The first and last labels reach past the slider's ends, into its margins. */
+.show { flex: none; margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.show[hidden] { display: none; }
+.show label { color: var(--muted); white-space: nowrap; }
+.show-slider { --thumb: 16px; position: relative; width: 220px; margin: 0 20px 0 14px; padding-bottom: 13px; }
+.show output { min-width: 8.5em; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.show-ticks span {
   position: absolute; top: 15px; left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p));
-  transform: translateX(-50%); font-size: 11px; line-height: 1; color: var(--muted); cursor: pointer;
+  transform: translateX(-50%); font-size: 11px; line-height: 1; white-space: nowrap; color: var(--muted);
+  cursor: pointer;
 }
-.top-n-ticks span.on { color: var(--ink); font-weight: 600; }
-.top-n input {
+.show-ticks span.on { color: var(--ink); font-weight: 600; }
+.show input {
   --fill: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p, 1));
   -webkit-appearance: none; appearance: none; display: block; width: 100%; height: var(--thumb);
   margin: 0; background: transparent; cursor: pointer;
 }
-.top-n input::-webkit-slider-runnable-track {
+.show input::-webkit-slider-runnable-track {
   height: 4px; border-radius: 2px;
   background: linear-gradient(to right, var(--ink) var(--fill), var(--line) var(--fill));
 }
-.top-n input::-moz-range-track {
+.show input::-moz-range-track {
   height: 4px; border-radius: 2px;
   background: linear-gradient(to right, var(--ink) var(--fill), var(--line) var(--fill));
 }
-.top-n input::-webkit-slider-thumb {
+.show input::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none; width: var(--thumb); height: var(--thumb); margin-top: -6px;
   border: 2px solid var(--bg); border-radius: 50%; background: var(--ink); box-sizing: border-box;
 }
-.top-n input::-moz-range-thumb {
+.show input::-moz-range-thumb {
   width: var(--thumb); height: var(--thumb); border: 2px solid var(--bg); border-radius: 50%;
   background: var(--ink); box-sizing: border-box;
 }
-.top-n input:focus { outline: none; }
-.top-n input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #9ec5fe; }
-.top-n input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px #9ec5fe; }
+.show input:focus { outline: none; }
+.show input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #9ec5fe; }
+.show input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px #9ec5fe; }
 main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) var(--panel-w); }
 .map { position: relative; min-height: 0; overflow: hidden; background: var(--map-bg, transparent); }
 .map svg { position: absolute; inset: 0; display: block; }
@@ -111,7 +113,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
   background: transparent; color: var(--muted); font: inherit; font-size: 18px; line-height: 1; cursor: pointer;
 }
 .card-head button:hover { background: #f0eee8; color: var(--ink); }
-.card .card-rank { margin-left: 26px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.card .card-tier { margin-left: 26px; color: var(--muted); }
 .card dl { display: grid; grid-template-columns: max-content 1fr; gap: 1px 12px; margin: 8px 0; }
 .card dt { color: var(--muted); }
 .card dd { margin: 0; }
@@ -134,20 +136,19 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
   pointer-events: none; opacity: 0; transition: opacity 0.15s;
 }
 .areas.more::after { opacity: 1; }
-/* One section per group of ranks; its heading sticks to the top of the list while the section's
+/* One section per group of tiers.yaml; its heading sticks to the top of the list while the section's
    rows scroll past, and the next section's heading pushes it out. */
 .areas h2 {
   position: sticky; top: 0; z-index: 1; margin: 0; padding: 10px 0 3px; background: var(--panel);
   font-size: 13px; font-weight: 600;
 }
-.areas h2 span { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
-.areas ol, .areas ul { margin: 0; padding: 0; list-style: none; }
+.areas h2 span { color: var(--muted); font-weight: 400; }
+.areas ul { margin: 0; padding: 0; list-style: none; }
 .areas li {
   display: flex; align-items: center; gap: 6px; margin: 0 -6px; padding: 0 6px; border-radius: 4px;
   font-size: 13px; line-height: 21px; cursor: pointer;
 }
 .areas li svg { flex: none; }
-.areas li .rank { flex: none; width: 1.5em; text-align: right; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .areas li .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .areas li.t1 .name { font-weight: 600; }
 .areas li .state { flex: none; margin-left: auto; color: var(--muted); font-size: 12px; }
@@ -176,7 +177,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 /* Phones: the slider gets a row of its own under the title. */
 @media (max-width: 640px) {
   .bar { height: auto; flex-wrap: wrap; row-gap: 6px; padding: 10px 16px 8px; }
-  .top-n { margin-left: 0; width: 100%; }
-  .top-n-slider { flex: 1; width: auto; }
-  .top-n output { min-width: 0; }
+  .show { margin-left: 0; width: 100%; }
+  .show-slider { flex: 1; width: auto; }
+  .show output { min-width: 0; }
 }
