@@ -11,14 +11,14 @@ A tier says how far climbers travel for an area.
 | Tier | Areas | Means |
 |---|---|---|
 | Worth a flight | 29 | Reason enough to fly across the country. |
-| Worth a road trip | 36 | Worth a long drive or a stop on a longer trip, but rarely the one reason for a flight. |
-| Regional | 35 | Among the best climbing around for the people who live near it. |
+| Worth a road trip | 37 | Worth a long drive or a stop on a longer trip, but rarely the one reason for a flight. |
+| Regional | 72 | Among the best climbing around for the people who live near it. |
 
 - **Nothing is ranked inside a tier.** No source settles whether Rifle comes before Smith Rock, so areas are listed by name.
 - **No tier has a set size** (owner, 2026-12-25). An area gets in on its own evidence, and none has to leave to make room.
 - **Regional areas aren't compared with the whole country.** Each is compared with what else there is near it. That is why the East has so many, and why a western crag with more climbing than some of them can have no dot.
 - **A tier is about travel, and quality is only part of that.** A superb area beside a city can be regional because most of the people climbing there live nearby. Little Cottonwood Canyon is the clearest case.
-- **The kinds aren't balanced.** Of the 65 areas in the first two tiers, 34 are counted under trad, 16 under sport and 15 under bouldering. The owner has seen this and left it.
+- **The kinds aren't balanced.** Of the 66 areas in the first two tiers, 35 are counted under trad, 16 under sport and 15 under bouldering. The owner has seen this and left it.
 
 Travel is the measure because it can be checked, at least in part. Climbers say in print where they would go, and visitor surveys count who came. It was also the first of the four questions behind the old ranks. Grading a place by the trip it deserves is the Michelin guides' idea: [their stars](https://guide.michelin.com/us/en/faq-frequently-asked-questions-us) mean worth a stop, worth a detour and worth a special journey.
 
@@ -38,6 +38,13 @@ Some areas could be counted under another kind. None of these would change tier:
 | Devil's Lake | single-pitch trad | bouldering | The two national lists that name it are about bouldering, and more problems are on record (1,436) than trad climbs (969). Its entry describes short trad and a lot of top-roping, so it is counted there. |
 | Flagstaff | bouldering | trad, sport | Both state-by-state bouldering threads name Priest Draw. The 2014 list names Paradise Forks, for its cracks, and most of the climbs on its OpenBeta page are routes. |
 | Unaweep Canyon | single-pitch trad | bouldering | 2,174 of its climbs on record are boulder problems, but its entry has routes only. The entry may need `boulder` in its `types`. |
+| Clifton | single-pitch sport | trad | 92 sport climbs are on record and 75 trad. The proposal the owner saw had it as trad; the count moved it. |
+| Mickey's Beach | single-pitch sport | bouldering | 89 sport climbs, 52 problems. |
+| Mad River Gorge | single-pitch sport | bouldering | More problems are listed (164) than sport climbs (86), and it leads Ohio in both. |
+| Bolton | single-pitch sport | trad, bouldering | About 150 to 170 of each. The two threads that name it for Vermont were asking about sport and about crags in general. |
+| Chatfield Hollow | single-pitch sport | trad | More trad (33) than sport (14) is listed, but one of the two threads that name it was about sport. |
+| Guest River Gorge | bouldering | sport | 699 problems, 209 sport climbs. |
+| Cowell | bouldering | sport | 101 problems, 81 sport climbs. |
 
 ## How the tiers were worked out
 
@@ -60,7 +67,7 @@ Three is a choice. The counts fall away gradually, with no gap to mark the place
 
 **6. Compare with who lives nearby.** For each area, the drive from the nearest city of 500,000 people or more, and how many people live in cities within five hours. Where climbers across the country name a place and almost nobody lives near it, they must be travelling: the Wind River Range, Ten Sleep Canyon, Devils Tower. This is a check and not part of the rule. The cities within five hours of the Gunks hold forty million people, and it is still a flight, because climbers from everywhere else name it too.
 
-**7. Sort the rest into road trips and regional by judgement.** Below the line for a flight there is too little to count: nine of the 36 road trips are named by no list and none of the 38 climbers. So each area was asked two things. Do climbers from elsewhere name it for its kind? Did most of the people climbing there have to travel? The evidence was the lists it is on, two threads that name bouldering areas state by state, and a forum list of 101 areas to climb at, from 2014. That last list names all 29 flights, 30 of the 36 road trips and 13 of the 35 regional areas, so it helps but doesn't settle anything. This is the least certain step.
+**7. Sort the rest into road trips and regional by judgement.** Below the line for a flight there is too little to count: nine of the 37 road trips are named by no list and none of the 38 climbers. So each area was asked two things. Do climbers from elsewhere name it for its kind? Did most of the people climbing there have to travel? The evidence was the lists it is on, two threads that name bouldering areas state by state, and a forum list of 101 areas to climb at, from 2014. That last list names all 29 flights, 31 of the 37 road trips and 16 of the 72 regional areas, so it helps but doesn't settle anything. This is the least certain step.
 
 **8. Choose the regional areas region by region.** See "How the regional areas were chosen".
 
@@ -117,11 +124,11 @@ Three is a choice. The counts fall away gradually, with no gap to mark the place
 | Leavenworth | 3 | 3 | Seattle, 2.1 h | 5.5M | The Northwest's bouldering trip, with trad beside it. Exactly three lists. |
 | Stone Fort | 4 | 2 | Knoxville, 1.8 h | 9.3M | Chattanooga's main bouldering, on the Tennessee side of the state line. |
 
-## Worth a road trip (36)
+## Worth a road trip (37)
 
 The columns are the same.
 
-### Multi-pitch trad (11)
+### Multi-pitch trad (12)
 
 All of these are on the 2014 list of 101 areas. For Washington Pass, the two climbers include the one who names Mazama and not the pass itself.
 
@@ -133,6 +140,7 @@ All of these are on the 2014 list of 101 areas. For Washington Pass, the two cli
 | Cathedral and Whitehorse Ledges | 1 | 3 | 0 | Boston, 2.8 h | 7.8M | New England's classic trad cliffs. Three of the long-route climbers name them, but no national list does. |
 | Cochise Stronghold | 0 | 3 | 0 | Tucson, 2.2 h | 4.4M | Granite domes to climb in winter. Three of the long-route climbers name it, but no national list does. |
 | Elephant's Perch | 0 | 1 | 1 | Salt Lake City, 5.5 h | 0.9M | Idaho's best-known wall, in the Sawtooths, five and a half hours from a big city. |
+| Laurel Knob | 0 | 1 | 0 | Atlanta, 2.5 h | 9.6M | The tallest cliff in the East, over 1,000 feet, on land climbers own. |
 | Linville Gorge | 0 | 0 | 0 | Charlotte, 3.3 h | 3.5M | Long routes in a wilderness gorge. Named nowhere but the 2014 list. |
 | Looking Glass Rock | 0 | 0 | 0 | Charlotte, 2.7 h | 8.3M | The best-known multi-pitch rock in the Southeast. Named nowhere but the 2014 list. |
 | Seneca Rocks | 0 | 0 | 0 | Washington, DC, 2.7 h | 19.9M | A thin fin with a true summit, historic and known nationally. Named nowhere but the 2014 list. |
@@ -179,62 +187,99 @@ All of these are on the 2014 list of 101 areas. For Washington Pass, the two cli
 | Roy | 0 | 0 | Albuquerque, 3.7 h | 3.8M | Sandstone canyons on the high plains, a name that has spread in recent years. Named in a state-by-state bouldering thread. |
 | Rumbling Bald | 1 | 1 | Charlotte, 1.8 h | 8.5M | A big winter boulder field, with granite cliffs above it. |
 
-## Regional (35)
+## Regional (72)
 
 "Climbs" is OpenBeta's count for the area's `source`, December 2026. It depends on how much volunteers have entered, so it is a rough guide. The last column works as above.
 
-### Multi-pitch trad (5)
+### Multi-pitch trad (9)
 
 | Area | State | Climbs | Nearest big city | Why |
 |---|---|---|---|---|
 | Blodgett Canyon | MT | 35 | Salt Lake City, 7.5 h | Western Montana's granite walls, in the Bitterroot. |
+| Delaware Water Gap | NJ | 120 | New York, 2.0 h | The most trad in New Jersey, two hours from New York City. |
 | Granite Mountain | AZ | 118 | Phoenix, 2.0 h | Prescott's big trad face. Closed part of each year for falcons. |
 | Moore's Wall | NC | 317 | Charlotte, 1.9 h | Often called the best cragging in North Carolina. |
 | Sedona | AZ | 525 | Phoenix, 1.8 h | Sandstone towers. People do travel for them, so this is one of the closer calls. |
 | South Platte | CO | 3,019 | Denver, 2.6 h | A very large granite area near Denver. Both sport threads name Devil's Head, which is part of it, so this is a closer call too. |
+| Stone Mountain | NC | 69 | Charlotte, 1.7 h | Friction climbing on a 600-foot dome. On the 2014 list. |
+| Table Rock (SC) | SC | 79 | Charlotte, 2.4 h | The most trad in South Carolina, with routes of up to seven pitches. |
+| Tallulah Gorge | GA | 35 | Atlanta, 1.5 h | Long routes an hour and a half from Atlanta. A contender in the 2014 thread. |
 
-### Single-pitch trad (12)
+### Single-pitch trad (17)
 
 | Area | State | Climbs | Nearest big city | Why |
 |---|---|---|---|---|
 | Acadia | ME | 296 | Boston, 4.7 h | Maine's sea cliffs, in a national park. |
+| Blue Mounds | MN | 350 | Omaha, 3.2 h | Red quartzite on the prairie, about 190 miles from the nearest area on the map. Third in Minnesota for trad, plus a lot of top-roping. |
+| Crow Hill | MA | 43 | Providence, 1.1 h | Trad walls west of Boston, climbed for over a century. A contender in the 2014 thread. |
+| Crowders Mountain | NC | 305 | Charlotte, 0.6 h | Charlotte's crag, and a good one to learn on. On America's State Parks' climbing list, though five North Carolina areas have more trad. |
 | Enchanted Rock | TX | 366 | San Antonio, 1.8 h | The best granite in Texas; mostly a Texas draw. |
 | Fremont Canyon | WY | 119 | Denver, 4.7 h | Central Wyoming granite, straight up out of the North Platte River. |
 | Gallatin Canyon | MT | 396 | Salt Lake City, 5.6 h | Montana's main roadside area, south of Bozeman. |
 | Grand Ledge | MI | 178 | Detroit, 1.6 h | The main crag in Michigan's Lower Peninsula. |
 | Great Falls | VA | 254 | Washington, DC, 0.6 h | The climbing for Washington, DC; mostly top-roping. |
 | Interstate Park (Taylors Falls) | MN | 166 | Minneapolis, 0.8 h | Basalt cliffs less than an hour from Minneapolis. |
+| Mississippi Palisades | IL | 142 | Chicago, 2.7 h | The most trad in Illinois. |
 | North Shore | MN | 102 (Palisade Head 80, Shovel Point 22) | Minneapolis, 3.4 h | Cliffs over Lake Superior; nothing else in the Midwest looks like it. |
+| Old Rag | VA | 173 | Richmond, 2.0 h | Granite cracks about two hours from Washington and Richmond. On the 2014 list, and second in Virginia for trad after Great Falls. |
 | Ragged Mountain | CT | 89 | Hartford, 0.4 h | Connecticut traprock, half an hour from Hartford. |
 | Sand Rock | AL | 206 | Birmingham, 1.6 h | Alabama's main place to learn and top-rope. |
 | Unaweep Canyon | CO | 2,721 | Denver, 4.9 h | Western Colorado granite; a very large count, and not many people. |
 | Wichita Mountains | OK | 829 | Oklahoma City, 1.4 h | Oklahoma granite, an hour and a half from Oklahoma City. |
 
-### Single-pitch sport (13)
+### Single-pitch sport (29)
 
 | Area | State | Climbs | Nearest big city | Why |
 |---|---|---|---|---|
 | Alabama Hills | CA | 430 | Los Angeles, 3.4 h | Short routes and boulders below Mount Whitney, often a rest day from Bishop. Nearly a road trip; see "Closest calls". |
 | American Fork Canyon | UT | 613 | Salt Lake City, 1.2 h | Utah's main limestone sport canyon, an hour or so from Salt Lake City. None of the eight sport lists names it. |
+| Birdsboro | PA | 160 | Philadelphia, 1.2 h | A bolted quarry an hour or so from Philadelphia. Second in Pennsylvania for sport, after Safe Harbor. |
+| Bolton | VT | 492 | Boston, 3.2 h | The most sport and the most trad in Vermont. Named in the 2011 and 2023 state-by-state threads. |
+| The Breaks | VA | 348 | Knoxville, 3.2 h | The most sport in Virginia. Two climbers name it in the 2023 thread on must-do crags. |
+| Chatfield Hollow | CT | 48 | Hartford, 0.7 h | Named for Connecticut in the 2011 sport thread and the 2023 thread on must-do crags. |
 | Clear Creek Canyon | CO | 1,287 | Denver, 0.5 h | A lot of sport climbing half an hour from Denver; a local crag more than a destination. |
+| Clifton | ME | 170 | Boston, 4.0 h | The most sport in Maine, on cliffs climbers own. |
 | Diablo Canyon | NM | 343 | Albuquerque, 1.4 h | Basalt for Santa Fe and Albuquerque. |
+| Hidden Valley | VA | none listed | Knoxville, 2.2 h | Named in the 2023 thread on must-do crags. Climbers own part of it. |
 | Independence Pass | CO | 737 | Denver, 2.9 h | Summer granite above Aspen. |
 | Jacks Canyon | AZ | 225 | Phoenix, 2.6 h | Northern Arizona limestone sport. |
+| King's Bluff | TN | 176 | Nashville, 0.7 h | One of the four places in the 2023 Tennessee study. Third in the state for sport, on land climbers own. |
+| Little River Canyon | AL | 171 | Birmingham, 1.8 h | The most sport in Alabama. On the 2014 list, and named in the 2023 thread on must-do crags. |
 | Logan Canyon | UT | 312 | Salt Lake City, 1.5 h | Northern Utah sport. |
+| Mad River Gorge | OH | 269 | Columbus, 0.8 h | The most sport and the most bouldering in Ohio. |
+| Mickey's Beach | CA | 150 | San Francisco, 0.6 h | Hard sport and bouldering on the sand, less than an hour from San Francisco. The only climbing by the Pacific on the map. |
 | Mount Charleston | NV | 357 | Las Vegas, 0.7 h | Limestone for Las Vegas when Red Rock is too hot. |
 | Penitente Canyon | CO | 142 | Denver, 3.6 h | Tuff sport climbing in southern Colorado. |
+| Pictured Rocks (IA) | IA | 82 | Milwaukee, 3.4 h | The most sport in Iowa. Named in the 2023 thread on must-do crags. |
+| Pilot Mountain | NC | 112 | Charlotte, 1.7 h | One of the busiest crags in North Carolina, in a state with little sport climbing. On America's State Parks' climbing list. |
 | Pinnacles | CA | 319 | San Francisco, 2.4 h | Volcanic crags for the Bay Area, in a national park. |
 | Queen Creek | AZ | 926 | Phoenix, 1.2 h | Phoenix's main area: a lot of climbing, mostly used by the city. |
+| Red Wing | MN | 157 | Minneapolis, 1.1 h | The most sport in Minnesota, an hour from Minneapolis. Named in the 2023 thread on must-do crags. |
 | Reimers Ranch | TX | 309 | Austin, 0.7 h | Limestone sport west of Austin. |
+| Robinson Bluff | MO | 218 | St. Louis, 1.2 h | The most sport in Missouri, an hour or so from St. Louis. |
+| Safe Harbor | PA | 358 | Baltimore, 1.5 h | The most sport in Pennsylvania. |
+| Shagg Crag | ME | 89 | Boston, 3.3 h | Named for Maine in the 2011 sport thread and the 2023 thread on must-do crags. |
 | Vantage | WA | 585 | Seattle, 2.2 h | Basalt in central Washington, dry when Seattle is wet. |
 
-### Bouldering (5)
+### Bouldering (17)
 
 | Area | State | Climbs | Nearest big city | Why |
 |---|---|---|---|---|
+| Boat Rock | GA | 198 | Atlanta, 0.3 h | Atlanta's own bouldering, on land climbers own. Named in the 2007 and 2011 bouldering threads. |
+| Boone | NC | 36 | Charlotte, 1.8 h | Boulder fields in the North Carolina mountains, named in the 2007 and 2011 bouldering threads. The count is for one of about seven fields; together they have about 190 listed, and more than that on the ground. |
+| Cape Ann | MA | 1,417 | Boston, 0.7 h | The most bouldering in Massachusetts by a long way, 40 minutes from Boston. |
 | Coopers Rock | WV | 572 | Pittsburgh, 1.4 h | Sandstone bouldering for northern West Virginia and Pittsburgh. |
+| Cowell | AR | 197 | Tulsa, 3.5 h | The most bouldering in Arkansas. On Climb Europe's list, and named in the 2023 bouldering thread. |
+| Duluth | MN | 381 | Minneapolis, 2.3 h | The most bouldering in Minnesota. Named in the 2023 bouldering thread. |
+| Elephant Rocks | MO | 85 | St. Louis, 1.6 h | John Gill climbed here in the 1960s, and it is the one Missouri state park where bouldering is allowed. Third in the state by count. |
+| Governor Dodge | WI | 351 | Milwaukee, 2.2 h | Second in Wisconsin for bouldering, after Devil's Lake. Named in the 2011 and 2023 bouldering threads. |
+| Guest River Gorge | VA | 956 | Knoxville, 2.6 h | Second in Virginia for bouldering, after Grayson Highlands. Named in the 2023 thread on must-do crags. |
+| Haycock Mountain | PA | 240 | Philadelphia, 1.2 h | Second in Pennsylvania for bouldering. Named in the 2023 bouldering thread. |
+| Holy Boulders | IL | 216 | St. Louis, 2.2 h | The most bouldering in Illinois, counted with Giant City nearby. Climbers own it. Named in both 2023 threads. |
 | Lincoln Woods | RI | 897 | Providence, 0.3 h | The bouldering for Providence and Boston; a big count. |
 | Little Cottonwood Canyon | UT | 1,827 | Salt Lake City, 0.5 h | Granite and boulders half an hour from Salt Lake City. Well known outside Utah, but mostly climbed by people who live in the valley. |
+| Marquette | MI | 519 | Milwaukee, 5.0 h | The most bouldering in Michigan. Named in the 2023 bouldering thread. |
+| Mount Gretna | PA | 171 | Philadelphia, 1.3 h | Diabase boulders between Lebanon and Lancaster. Named in the 2023 bouldering thread. |
 | Smugglers' Notch | VT | 389 | Boston, 3.5 h | Vermont's best-known bouldering. |
 | Stoney Point | CA | 293 | Los Angeles, 0.5 h | Historic bouldering in a Los Angeles city park. |
 
@@ -259,6 +304,7 @@ All of these are on the 2014 list of 101 areas. For Washington Pass, the two cli
 - **Mount Lemmon** is the weakest of the sport road trips. It is on the 2014 list and nothing else, and probably climbed mostly by people from Tucson and Phoenix.
 - **American Fork Canyon, Little Cottonwood Canyon and Queen Creek** were in the old top 50 and are regional now. Each is beside a big city, and none of the lists of its kind names it.
 - **Sedona and South Platte** have the best case of the regional areas for moving up. People travel for Sedona's towers. Two sport lists name Devil's Head, which is part of the South Platte.
+- **Pilot Mountain and Mickey's Beach** were added because the owner asked about them (2026-12-25). Pilot Mountain is [one of the busiest crags](https://www.carolinaclimbers.org/node/839) in North Carolina, in a state short of sport climbing. Mickey's Beach is beside Stinson Beach and has the only climbing by the Pacific on the map. Castle Rock State Park, with more climbs (473), was the other choice for a second dot near San Francisco. In a [2012 thread](https://www.mountainproject.com/forum/message/107470548) asking where to climb near the city, two climbers recommended each, and one advised against Castle Rock.
 
 ## What else would earn a tier
 
@@ -277,7 +323,35 @@ An area has one tier, for the kind it is counted under. These would earn one for
 
 ## How the regional areas were chosen
 
-These are the areas from the old list that didn't reach the other two tiers. None was dropped. They aren't compared with the whole country, so there is room for more, above all in the East.
+Thirty-five of the 72 were on the map already, and none was dropped. The other 37 are new. All but one of them are in the East, where the owner asked for more; Laurel Knob, a road trip, was found the same way.
+
+1. OpenBeta's climbs in 31 eastern states were grouped, kind by kind, into crags within ten miles of each other.
+2. For each state, the biggest groups were looked at, along with any group more than 15 miles from a dot.
+3. An area was kept if climbers name it in a thread or a list, if it has the most climbs of its kind in its state or close to it, or if it is the crag a big city uses. The table gives the reason for each.
+4. Access was checked for each one, and `tiers-sources.md` has what was found and where. Places that are closed, or where access is in doubt, were held back.
+
+No count draws this line, so it is the easiest part of the list for the owner to change. The West wasn't searched this way.
+
+### Held back over access
+
+| Area | Why |
+|---|---|
+| Muscatatuck, IN | [Mountain Project](https://www.mountainproject.com/area/112389571/indiana) says climbing has not been permitted since 2024. |
+| Tishomingo, MS | The [state park](https://www.americasstateparks.org/state-park/tishomingo/) closed after an ice storm in January 2026. No word found of it reopening. |
+| Farley Ledge, MA | Closed in April 2026 when a landowner withdrew permission. [Partly open again](https://climbgneiss.org/farley-ledge-updates/) by October, with new parking expected by summer 2027. The best case for adding later. |
+| Great Barrington, MA | Much of it is on private land, and [access is a problem](https://www.climbing.com/news/berkshire-boulders-gym/). |
+| Harpers Ferry, WV and MD | The [park](https://www.nps.gov/hafe/planyourvisit/climbing.htm) has closed the West Virginia side to climbing until it finishes a plan. |
+| Willow River, WI | [No climbing on Saturdays](https://www.mountainproject.com/area/105795588/willow-river-state-park), and limits on Fridays and Sundays, in the warm months. |
+
+### Big enough, but not added
+
+The biggest groups in the East that still have no dot, for the next time the list is looked at. The numbers are climbs of that kind on OpenBeta.
+
+- **Trad:** Crane Mountain and Indian Lake, NY (273), New Durham, NH (187), Powerlinez, NY (148), Crawford Notch, NH (124), Camden Hills, ME (121), Quincy Quarries, MA (104), Cumberland Narrows, MD (95).
+- **Sport:** north-west Arkansas around Fern (178), Monegaw Springs, MO (131), Ohiopyle, PA (129), southern Missouri around Providence and Wilton (112), Crane Lake, MN (103).
+- **Bouldering:** Hammond Pond and Middlesex Fells, MA (557), Beach Pond and Arcadia, RI (381), Bald Rock, CT (322), the Merrimack Valley and Townsend, MA (290), Ohiopyle and Coll's Cove, PA (262), Charlottesville, VA (255).
+
+Nine states still have no dot: Delaware, Florida, Indiana, Kansas, Louisiana, Maryland, Mississippi, Nebraska and North Dakota.
 
 ## Considered and left off
 
@@ -291,10 +365,8 @@ Areas that were weighed for the list and left off. Each has a fair case, so the 
 | Clark Mountain | 2 | Home of Jumbo Love, which Chris Sharma climbed in 2008 as the world's first 5.15b. | It is known almost only for routes at the top of the grade scale, which few climbers will try. OpenBeta lists just two climbs, Jumbo Love and Suprême Jumbo Love. Red Rock is 41 miles away. |
 | Exit 32 / Little Si | 157 | One of Seattle's local sport crags along I-90, about half an hour from the city. | A crag for climbing after work more than a place people travel to. Seattle already has Index, a bigger name 24 miles away. Exit 38, the bigger of the two I-90 crags, would be the one to add first. |
 | Exit 38 | 501 | The bigger of the two I-90 crags near North Bend, with sport routes and bouldering, and more climbs listed than most areas on the list. Merged with Exit 32, ten miles west, as one North Bend entry, the two have about 660. | Mostly a draw for Seattle climbers, and few come from other states for it. Index, 27 miles away, is the best climbing near the city. Washington already has four areas on the list. |
-| Governor Stable | 136 | One of Pennsylvania's best-known bouldering areas, in a state with no dot. Great Falls, the nearest listed area, is 84 miles away. | Private land. Members of Friends of Governor Stable can climb there only from January to August, because the landowners hunt the rest of the year, and access was lost once before, in 2007. |
+| Governor Stable | 136 | One of Pennsylvania's best-known bouldering areas, 15 miles from Mount Gretna. | Private land. Members of Friends of Governor Stable can climb there only from January to August, because the landowners hunt the rest of the year, and access was lost once before, in 2007. |
 | Hyalite | 79 | Bozeman's canyon, and one of the best-known ice climbing areas in the country. It has rock routes too. | Its name comes from ice, and this is a map of rock climbing. Gallatin Canyon, 13 miles away, is Bozeman's main rock. |
-| Mad River Gorge | 269 | Ohio's biggest climbing area, with sport, trad and bouldering near Springfield, between Dayton and Columbus. Ohio has no dot, and the nearest listed area is the Red River Gorge, 153 miles away. | It opened officially only in 2017, after many years closed to climbers, and is little known outside Ohio. |
-| Stone Mountain | 69 | A big granite dome in a state park, known for friction climbing on its slabs. | North Carolina already has four areas (Looking Glass Rock, Linville Gorge, Rumbling Bald and Moore's Wall), and Moore's Wall is 42 miles away. |
 
 ## What this replaced
 
@@ -304,7 +376,7 @@ Until 2026-12-25 the areas were ranked: 1 to 20 one by one, the rest in ranges u
 - Of the 30 areas from 21 to 50, eight are flights (Grand Teton, Horse Pens 40, Lake Tahoe, Leavenworth, Maple Canyon, Stone Fort, Wild Iris and the Wind River Range), nineteen are road trips and three are regional.
 - Of the 50 areas from 51 to 100, two are flights: The Needles (CA), and the High Sierra, which had been The Incredible Hulk alone. Sixteen are road trips and 32 are regional.
 
-Two entries were widened at the same time (`merge-or-split.md`): The Incredible Hulk became High Sierra, and Washington Pass took in Mazama.
+Two entries were widened at the same time (`merge-or-split.md`): The Incredible Hulk became High Sierra, and Washington Pass took in Mazama. Then the 38 new areas came in: Laurel Knob as a road trip and 37 regional ones.
 
 ## Limits
 

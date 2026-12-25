@@ -50,9 +50,23 @@ Claude proposed both with the new tiers, and the owner agreed.
 | Tuolumne Meadows, High Sierra | 69 | Domes beside a road against walls that take hours to walk to. The Hulk, part of the High Sierra entry, is 18 miles from Tuolumne. |
 | High Sierra, Bishop | 14 | The peaks are above the town, but one trip is alpine climbing in summer and the other bouldering in winter. |
 | High Sierra, Alabama Hills | 44 | Short sport routes in the desert. Mount Whitney, part of High Sierra, is 9 miles from them. |
+| Pilot Mountain, Moore's Wall | 11 | Two state parks: short sport routes and top-roping at one, longer trad at the other. |
+| Bolton, Smugglers' Notch | 12 | Mostly routes at one, bouldering at the other. |
+| Cowell, Horseshoe Canyon Ranch | 13 | Mostly bouldering against mostly sport. Sam's Throne, part of the ranch's entry, is nearer to Cowell than the ranch is, so this is the closest call of the new pairs. |
+| Little River Canyon, Sand Rock | 15 | Steep sport in a canyon against easy top-roping. |
+| Table Rock (SC), Looking Glass Rock | 18 | Different states, and each has its own name. |
+| Laurel Knob, Looking Glass Rock | 18 | Each has its own name for long routes. |
+| Guest River Gorge, Hidden Valley | 18 | Mostly bouldering at one, sport routes at the other. |
+| Boone, Linville Gorge | 20 | Bouldering against long trad in a wilderness gorge. |
 
 American Fork Canyon and Little Cottonwood Canyon (10 miles apart) and Virgin River Gorge and Moe's Valley (16 miles) were also considered for merging, as "Wasatch" and "St. George". The owner kept both pairs separate: each is two different kinds of climbing.
+
+The pairs with an area added on 2026-12-25 were drafted by Claude, and the owner hasn't gone through them one by one. Whiteside Mountain, 73 climbs and about 7 miles from Laurel Knob, isn't on the map. It could join Laurel Knob's `includes`.
 
 ## Names
 
 The two entries called The Needles carry their state in the name, "The Needles (SD)" and "The Needles (CA)", so they can be told apart on the map.
+
+Two of the areas added on 2026-12-25 carry their state for the same reason, though their namesakes aren't areas here. Table Rock (SC) is easily taken for the Table Rock in Linville Gorge, which is that area's `known_for`. Pictured Rocks (IA) is easily taken for the national lakeshore in Michigan.
+
+Mickey's Beach is named after the crag. Stinson Beach, the town beside it, is the name more people know, and would also be fair.

@@ -84,6 +84,7 @@ The numbers are those of the two tables above. "Climbs" is OpenBeta's count for 
 | Cathedral and Whitehorse Ledges | multi-pitch trad | 18 | – | 218 |
 | Cochise Stronghold | multi-pitch trad | – | – | 597 |
 | Elephant's Perch | multi-pitch trad | – | 17 | 18 |
+| Laurel Knob | multi-pitch trad | – | – | 86 |
 | Linville Gorge | multi-pitch trad | – | – | 335 |
 | Looking Glass Rock | multi-pitch trad | – | – | 158 |
 | Seneca Rocks | multi-pitch trad | – | – | 352 |
@@ -171,7 +172,7 @@ Used to sort road trips from regional areas, and to choose the regional areas. T
 | [Must-do bouldering areas in each state](https://www.mountainproject.com/forum/topic/124835589/must-do-and-even-second-tier-bouldering-areas-per-state) | 2023 | 23 people. |
 | [Must-climb sport crags in each state](https://www.mountainproject.com/forum/topic/107403451/must-climb-sport-crags-in-each-state) | 2011 | |
 | [Must-do crags by state](https://www.mountainproject.com/forum/topic/124527094/must-do-crags-by-state) | 2023 | |
-| [America's State Parks' climbing list](https://www.americasstateparks.org/activity/rock-climbing/) | 2026 | State parks only. |
+| [America's State Parks' climbing list](https://www.americasstateparks.org/activity/rock-climbing/) | 2026 | Names Pilot Mountain and Crowders Mountain. |
 
 ## Visitor surveys
 
@@ -184,7 +185,7 @@ Used to sort road trips from regional areas, and to choose the regional areas. T
 | Lander (Wild Iris) | [Survey of 2021](https://static1.squarespace.com/static/52d067f7e4b0309df5e103de/t/635808730d38433db0fc8354/1666713722165/lander+final+eis+52722+1115.pdf) | About 80% of visits were by people from outside Fremont County, and 98% of those people stayed overnight. |
 | New River Gorge | [Maples and others, 2018](https://d1w9vyym276tvm.cloudfront.net/assets/Maples-and-associates-2019-New-River-Gorge-study.pdf) | About 5% local, which is the climbers' group's estimate and not a count. Visitors stayed about three nights. |
 | Chattanooga | [Bailey and Hungenberg, 2018](https://www.utc.edu/sites/default/files/2024-12/managing-the-rock-climbing-economy-a-case-from-chattanooga.pdf), *Annals of Leisure Research*, doi 10.1080/11745398.2018.1488146 | 70% came from 30 miles away or more, for two days on average. |
-| Chattanooga and the Obed | [Tennessee, 2023](https://seclimbers.org/wp-content/uploads/2024/07/Economic-Impact-of-Climbing-Destinations-in-Tennessee-2023.pdf) | Visits by people from outside the counties around each: 66,740 of 94,000 at Chattanooga, 8,520 of 12,000 at the Obed. Of those people, 70% stayed overnight at Chattanooga and 62% at the Obed, there for about three nights. |
+| Chattanooga, the Obed and King's Bluff | [Tennessee, 2023](https://seclimbers.org/wp-content/uploads/2024/07/Economic-Impact-of-Climbing-Destinations-in-Tennessee-2023.pdf) | Visits by people from outside the counties around each: 66,740 of 94,000 at Chattanooga, 8,520 of 12,000 at the Obed, 3,550 of 5,000 at King's Bluff. Of those people, 70% stayed overnight at Chattanooga and 62% at the Obed, there for about three nights. |
 | Horseshoe Canyon Ranch | [Bradley and Maples, 2023](https://www.atu.edu/business/jbao/spring2025/05%20Bradley%20Maples.pdf), for Newton County | 98% came from outside the county. About 87% stayed overnight, for three nights. They came from 48 states, but the survey was shared online, so that shows who answered more than who usually goes. |
 | Western North Carolina | [Maples and Bradley, 2017](https://static1.squarespace.com/static/54aabb14e4b01142027654ee/t/59d5452c12abd93de5f7b021/1507149106153/OA_NPNF_ClimbingStudy.pdf) | About 200,000 climbing visits a year, 60% of them by residents (the Access Fund's estimate). |
 | Devils Tower | [Climbing plan, 1995](https://www.nps.gov/deto/planyourvisit/upload/DETO-FCMP-1995-accessible.pdf) | 5,742 climbers a year on average from 1989 to 1994. Nothing on where they came from. |
@@ -203,14 +204,65 @@ Two more were looked for. The [2015 study of the Red River Gorge](https://d1w9vy
 
 ## Climb counts
 
-From [OpenBeta](https://openbeta.io), December 2026, for the page in each area's `source` field. Volunteers enter the climbs, so a count says as much about them as about the rock: the Grand Teton has 33 and Mount Lemmon 2,586. Bishop's page includes the Owens River Gorge (935 of its 2,969), which is left out of its count here.
+From [OpenBeta](https://openbeta.io), December 2026, for the page in each area's `source` field. Volunteers enter the climbs, so a count says as much about them as about the rock: the Grand Teton has 33 and Mount Lemmon 2,586. Hidden Valley has a band of cliff up to 70 feet high and none listed. Bishop's page includes the Owens River Gorge (935 of its 2,969), which is left out of its count here.
 
 Counts were used to find candidates in the East and to settle close calls on kind. No area is a flight or a road trip because of its count.
 
-## The two widened entries
+## The 38 new areas
 
-- **High Sierra** uses OpenBeta's page for the whole High Sierra. A few outliers pull the page's averaged point more than 4 km off, so the entry's point is the median of the climbs on it, with a note beside `lat`.
-- **Washington Pass** keeps its page and its point. Mazama is about 11 miles east, with 175 climbs on its own page, 166 of them sport.
+### Access
+
+What was found on 2026-12-25. Access changes, so check again before relying on it.
+
+| Area | Access | Source |
+|---|---|---|
+| Birdsboro | Public land with its own rules. Some areas are cleared when the police use their shooting range. | [Mountain Project](https://mountainproject.com/area/106214658/birdsboro-quarry) |
+| Blue Mounds | State park. Climbers need a free yearly permit. | [park brochure](https://icoat.de/mn/brochure/mn-sp-blmo-climbing) |
+| Boat Rock | Bought for climbers in 2002 by the Southeastern Climbers Coalition. Needs a gate code. | [the coalition](https://www.seclimbers.org/project/boat-rock/) |
+| Bolton | Climbers own Bolton Dome, with more than 75 routes. The other crags have other owners. | [Access Fund](https://www.accessfund.org/capabilities/land-holdings/bolton-dome-conservation-easement) |
+| Boone | Seven or so fields, most on national forest or Blue Ridge Parkway land. Access is delicate at Blowing Rock and tenuous at Grandmother, and Hound Ears is private. Climbers bought Buckeye Knob in 2017. | [Access Fund](https://www.accessfund.org/latest-news/news-and-events/news/carolina-climbers-coalition-and-access-fund-purchase-buckeye-knob-and-protect-barn-boulders), [Blue Ridge Outdoors](https://blueridgeoutdoors.com/?p=57553), [Mountain Project](https://www.mountainproject.com/area/106817923/blowing-rock-boulders) |
+| The Breaks | Interstate park. Climbers sign a free waiver each calendar year. The park counts 300 routes and the guidebook 350. | [the park](https://www.breakspark.com/rock-climbing) |
+| Cape Ann | No closure found. | [Mountain Project](https://www.mountainproject.com/area/106327854/cape-ann) |
+| Chatfield Hollow | State park, listed for climbing by the state's tourism office. | [CTvisit](https://ctvisit.com/articles/rock-climbing-connecticut) |
+| Clifton | Climbers have owned Eagle Bluff, the main cliff, since 2014. | [Access Fund](https://www.accessfund.org/capabilities/acquisition-history/eagle-bluff-maine-2014), [Clifton](https://www.mountainproject.com/area/106269467/clifton-crags), [Eagle Bluff](https://www.mountainproject.com/area/106269542/eagle-bluff) |
+| Cowell | No statement on access found, so check this one first. | [Mountain Project](https://www.mountainproject.com/area/119476674/cowell) |
+| Crow Hill | State forest. The old permit is no longer needed. | [Mountain Project](https://www.mountainproject.com/area/105905492/crow-hill), [GoEast](https://goeast.ems.com/?p=23943) |
+| Crowders Mountain | State park, free permit. | [Carolina Climbers Coalition](https://carolinaclimbers.org/climbing-areas/crowders-mountain.html) |
+| Delaware Water Gap | National recreation area. Mount Minsi, on the Pennsylvania side, is closed from February to July. | [park service](https://www.nps.gov/dewa/planyourvisit/rock-ice-climbing.htm), [Mountain Project](https://mountainproject.com/area/106359937/mttammany) |
+| Duluth | No general closure found. OpenBeta marks one small area, Tiger Blood, as closed. | [Mountain Project](https://www.mountainproject.com/area/111642705/duluth-area) |
+| Elephant Rocks | State park. Bouldering needs no permit, and ropes aren't allowed. | [state parks](https://mostateparks.com/park/elephant-rocks/bouldering), [Terrain](https://terrain-mag.com/climbing-elephant-rocks-state-park-belleview-mo/) |
+| Governor Dodge | State park, climbing allowed. A state plan out for comment in late 2026 proposes a climbing management plan, not a ban. | [forum thread](https://www.mountainproject.com/forum/message/204316116) |
+| Guest River Gorge | National forest, with one legal place to park. Access is called tenuous. | [Mountain Project](https://www.mountainproject.com/v/108649375) |
+| Haycock Mountain | State game land. The Game Commission has ended climbing on two other game lands, in Fayette County, but nothing found says so of this one. | [Game Commission](https://www.pa.gov/agencies/pgc/newsroom/rock-climbing-activities-to-end-on-two-state-game-lands) |
+| Hidden Valley | Climbers bought part of it in 2014–15. Needs a state access permit, and dogs aren't allowed. | [Carolina Climbers Coalition](https://www.carolinaclimbers.org/climbing-areas/hidden-valley.html) |
+| Holy Boulders | Owned by the Illinois Climbers Association. | [Access Fund](https://www.accessfund.org/capabilities/land-holdings/holy-boulders-conservation-easement) |
+| King's Bluff | Owned by the Southeastern Climbers Coalition since 2002. Needs a gate code. | [the coalition](https://www.seclimbers.org/?p=409) |
+| Laurel Knob | Owned by the Carolina Climbers Coalition since 2006. Part closes from February 1 to August 15; all of the 2026 closures have been lifted. | [the coalition](https://www.carolinaclimbers.org/climbing-areas/laurel-knob.html) |
+| Little River Canyon | National preserve, open to climbing. | [park service](https://www.nps.gov/liri/planyourvisit/rock-climbing-and-rappelling.htm) |
+| Mad River Gorge | County nature preserve, open to climbers since 2017. | [Mountain Project](https://mountainproject.com/area/111817013/mad-river-gorge-nature-preserve) |
+| Marquette | Nothing stated either way. | [Mountain Project](https://www.mountainproject.com/area/120752474/marquette-and-central-up-bouldering) |
+| Mickey's Beach | No closure stated. | [Mountain Project](https://www.mountainproject.com/area/105733884/mickeys-beach) |
+| Mississippi Palisades | State park. Climbing is allowed at Sentinel, Twin Sisters and Indian Head only, with no fixed anchors. | [Illinois DNR](https://dnr.illinois.gov/parks/activity/park.mississippipalisades.html) |
+| Mount Gretna | Governor Dick Park, which sells the bouldering guidebook. | [the park](https://visitlebanonvalley.com/business/clarence-schock-park-governor-dick-environmental-center/) |
+| Old Rag | National park. A day ticket is needed from March 1 to November 30. | [park service](https://www.nps.gov/shen/planyourvisit/faqs-oldrag.htm), [Potomac Mountain Club](https://potomacmountainclub.org/?p=688) |
+| Pictured Rocks (IA) | County park, open. | [the county](https://jonescountyiowa.gov/conservation/parks/pictured_rocks) |
+| Pilot Mountain | State park. Climbers register at the summit. The Big Pinnacle is closed to climbing. | [Carolina Climbers Coalition](https://www.carolinaclimbers.org/node/839), [Mountain Project](https://www.mountainproject.com/area/106039493/pilot-mountain) |
+| Red Wing | City park, open. | [the city](https://redwing.org/rock-climbing/) |
+| Robinson Bluff | Private land run for climbers: $10 a day and a waiver, no dogs. | [Terrain](https://terrain-mag.com/robinson-bluff-climbing-retreat) |
+| Safe Harbor | One wall closes from February 15 to July 31 for nesting raptors. | [Potomac Mountain Club](https://potomacmountainclub.org/climbing-crags-beta/pennsylvania-crags/safe-harbor-sport/) |
+| Shagg Crag | Part closes for nesting falcons until about mid-July, and did again in 2026. | [forum thread](https://www.mountainproject.com/forum/message/202762534) |
+| Stone Mountain | State park, with a permit. Mountain Project carries an access note from after Hurricane Helene. | [Mountain Project](https://mountainproject.com/area/105873297/stone-mountain), [state parks](https://www.ncparks.gov/media/913/open) |
+| Table Rock (SC) | State park. The part east of Walker Buttress closes from February 1 to August 15. | [Carolina Climbers Coalition](https://carolinaclimbers.org/node/844) |
+| Tallulah Gorge | State park. Twenty permits a day, for the Main Wall only, none on days when the dam releases water, and a closure for falcons. | [Mountain Project](https://www.mountainproject.com/area/105897996/tallulah-gorge) |
+
+### Where their other fields come from
+
+Everything below is a draft for the owner to check.
+
+- **Points** are OpenBeta's own for the page in `source`. For The Breaks, Duluth and High Sierra, a few outliers pull OpenBeta's averaged point more than 4 km off, so theirs is the median of the climbs on the page, with a note beside `lat`.
+- **Seasons** start from ten years of daily weather at each point ([Daymet](https://daymet.ornl.gov), 2014 to 2023). A good day has a high between 45 and 80°F, less than 1 mm of rain, less than 10 mm the day before, and no snow in the way. A month is in season with at least 12 good days and at least 0.7 times as many as the best month. Tried on the 100 areas already listed, that agrees with their seasons in 80% of months. The result was then adjusted to what climbers say and to the nearest area on the map.
+- **Rock** comes from the pages above where they name it. The uncertain ones are under "Open calls" in `rock.md`.
+- **Pitches, features and styles** were drafted from the same pages and from search results. None has been checked the way `pitches.md` and `features.md` ask.
 
 ## Read, and not counted
 

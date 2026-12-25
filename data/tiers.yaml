@@ -63,6 +63,7 @@
     - Cathedral and Whitehorse Ledges
     - Cochise Stronghold
     - Elephant's Perch
+    - Laurel Knob
     - Linville Gorge
     - Looking Glass Rock
     - Seneca Rocks
@@ -110,22 +111,31 @@
   kind: multi-pitch trad
   areas:
     - Blodgett Canyon
+    - Delaware Water Gap
     - Granite Mountain
     - Moore's Wall
     - Sedona
     - South Platte
+    - Stone Mountain
+    - Table Rock (SC)
+    - Tallulah Gorge
 
 - tier: 3
   kind: single-pitch trad
   areas:
     - Acadia
+    - Blue Mounds
+    - Crow Hill
+    - Crowders Mountain
     - Enchanted Rock
     - Fremont Canyon
     - Gallatin Canyon
     - Grand Ledge
     - Great Falls
     - Interstate Park (Taylors Falls)
+    - Mississippi Palisades
     - North Shore
+    - Old Rag
     - Ragged Mountain
     - Sand Rock
     - Unaweep Canyon
@@ -136,23 +146,51 @@
   areas:
     - Alabama Hills
     - American Fork Canyon
+    - Birdsboro
+    - Bolton
+    - The Breaks
+    - Chatfield Hollow
     - Clear Creek Canyon
+    - Clifton
     - Diablo Canyon
+    - Hidden Valley
     - Independence Pass
     - Jacks Canyon
+    - King's Bluff
+    - Little River Canyon
     - Logan Canyon
+    - Mad River Gorge
+    - Mickey's Beach
     - Mount Charleston
     - Penitente Canyon
+    - Pictured Rocks (IA)
+    - Pilot Mountain
     - Pinnacles
     - Queen Creek
+    - Red Wing
     - Reimers Ranch
+    - Robinson Bluff
+    - Safe Harbor
+    - Shagg Crag
     - Vantage
 
 - tier: 3
   kind: bouldering
   areas:
+    - Boat Rock
+    - Boone
+    - Cape Ann
     - Coopers Rock
+    - Cowell
+    - Duluth
+    - Elephant Rocks
+    - Governor Dodge
+    - Guest River Gorge
+    - Haycock Mountain
+    - Holy Boulders
     - Lincoln Woods
     - Little Cottonwood Canyon
+    - Marquette
+    - Mount Gretna
     - Smugglers' Notch
     - Stoney Point
