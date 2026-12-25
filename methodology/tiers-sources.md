@@ -87,6 +87,7 @@ The numbers are those of the two tables above. "Climbs" is OpenBeta's count for 
 | Laurel Knob | multi-pitch trad | – | – | 86 |
 | Linville Gorge | multi-pitch trad | – | – | 335 |
 | Looking Glass Rock | multi-pitch trad | – | – | 158 |
+| Sedona | multi-pitch trad | – | – | 525 |
 | Seneca Rocks | multi-pitch trad | – | – | 352 |
 | Tahquitz and Suicide Rocks | multi-pitch trad | – | – | 619 |
 | Washington Pass | multi-pitch trad | 8 | 8, 16 | 99 (plus 175 at Mazama) |
@@ -97,6 +98,7 @@ The numbers are those of the two tables above. "Climbs" is OpenBeta's count for 
 | The Needles (SD) | single-pitch trad | – | 14, 17 | 615 |
 | Trout Creek | single-pitch trad | – | – | 114 |
 | Vedauwoo | single-pitch trad | – | 16, 17 | 1,110 |
+| Alabama Hills | single-pitch sport | – | – | 430 |
 | Horseshoe Canyon Ranch | single-pitch sport | – | 16 | 651 (plus 410 at Sam's Throne) |
 | Jackson Falls | single-pitch sport | – | 14 | 528 |
 | Mount Lemmon | single-pitch sport | – | – | 2,586 |
@@ -173,6 +175,56 @@ Used to sort road trips from regional areas, and to choose the regional areas. T
 | [Must-climb sport crags in each state](https://www.mountainproject.com/forum/topic/107403451/must-climb-sport-crags-in-each-state) | 2011 | |
 | [Must-do crags by state](https://www.mountainproject.com/forum/topic/124527094/must-do-crags-by-state) | 2023 | |
 | [America's State Parks' climbing list](https://www.americasstateparks.org/activity/rock-climbing/) | 2026 | Names Pilot Mountain and Crowders Mountain. |
+
+## Threads asking about a trip
+
+Used in step 8 of `tiers.md`. Searched on 2026-12-25. "Planning a trip" is the count that was used and "Worth a trip" the second wording, tried on twelve areas. The exact searches and every thread are in `trip-threads.yaml`.
+
+| Area | Was | Planning a trip | Worth a trip |
+|---|---|---|---|
+| City of Rocks | road trip | 10 | |
+| Mount Lemmon | undecided | 10 | 5 |
+| Vedauwoo | road trip | 10 | 1 |
+| Linville Gorge | road trip | 8 | |
+| Owens River Gorge | undecided | 8 | 6 |
+| Sedona | undecided | 8 | 3 |
+| Seneca Rocks | road trip | 8 | |
+| Horseshoe Canyon Ranch | road trip | 7 | |
+| Moore's Wall | regional | 7 | |
+| Shelf Road | road trip | 7 | 3 |
+| Clear Creek Canyon | regional | 5 | 1 |
+| Enchanted Rock | regional | 5 | |
+| Queen Creek | undecided | 5 | 0 |
+| Trout Creek | road trip | 5 | |
+| Vantage | regional | 5 | |
+| Wichita Mountains | regional | 5 | |
+| Acadia | regional | 4 | |
+| Looking Glass Rock | road trip | 4 | |
+| Alabama Hills | undecided | 3 | 5 |
+| Jacks Canyon | regional | 3 | |
+| Little Cottonwood Canyon | undecided | 3 | 1 |
+| Pinnacles | regional | 3 | |
+| American Fork Canyon | undecided | 2 | 1 |
+| South Platte | undecided | 2 | 2 |
+| Gallatin Canyon | regional | 1 | |
+| Independence Pass | regional | 1 | |
+| Penitente Canyon | regional | 1 | 1 |
+| Mount Charleston | regional | 0 | |
+| Flagstaff | road trip, bouldering | 7 | |
+| Rocktown | road trip, bouldering | 5 | |
+| Ibex | road trip, bouldering | 4 | |
+| Joe's Valley | flight, bouldering | 1 | |
+| Grayson Highlands | road trip, bouldering | 0 | |
+| Moe's Valley | road trip, bouldering | 0 | |
+| Roy | road trip, bouldering | 0 | |
+
+"Flight", "road trip" and "regional" are the tiers when this was run. The areas marked bouldering show that the count doesn't work for them.
+
+Thirteen threads were opened, to see where people came from and whether the area was the point of the trip:
+
+- **Alabama Hills**, seven: [a family from Bakersfield](https://www.mountainproject.com/forum/topic/107335301/alabama-hills-guidemap) (2011), [a weekend from Ventura](https://www.mountainproject.com/forum/topic/111106381/alabama-hills-campground-suggestions) (2015), [this or the Owens River Gorge](https://www.mountainproject.com/forum/topic/202096664/alabama-hills-or-owens-river-gorge) (2025), [smoke](https://www.mountainproject.com/forum/topic/119575020/alabama-hills) (2020), [bouldering, from someone moving there](https://www.mountainproject.com/forum/topic/108567218/alabama-hills-bouldering) (2014), [camping](https://www.mountainproject.com/forum/topic/123762335/alabama-hills-camping) (2023) and [a trip to Whitney Portal or The Needles](https://www.mountainproject.com/forum/message/117300286) (2019). Ten answers recommend climbing there, and two say it isn't worth going for the bouldering.
+- **Sedona**, five: [two days from Salt Lake City](https://www.mountainproject.com/forum/topic/110152924/question-about-accesscamping-in-sedona-from-an-out-of-towner) (2015), [a drive from the Bay Area](https://www.mountainproject.com/forum/topic/119211194/driving-from-california-bay-area-to-sedona-looking-for-recommendations-for-place) (2020), [the climbing scene](https://www.mountainproject.com/forum/topic/114560113/sedona-climbing-scene) (2018), [must-dos](https://www.mountainproject.com/forum/topic/106121932/sedona-must-do) (2008) and [camping](https://www.mountainproject.com/forum/topic/106691818/sedona-camping) (2010).
+- **Vantage**, one, about [the closed road](https://www.mountainproject.com/forum/topic/203008885/frenchman-coulee-vantage-access-issue) (2026).
 
 ## Visitor surveys
 

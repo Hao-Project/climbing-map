@@ -69,4 +69,4 @@ The two entries called The Needles carry their state in the name, "The Needles (
 
 Two of the areas added on 2026-12-25 carry their state for the same reason, though their namesakes aren't areas here. Table Rock (SC) is easily taken for the Table Rock in Linville Gorge, which is that area's `known_for`. Pictured Rocks (IA) is easily taken for the national lakeshore in Michigan.
 
-Mickey's Beach is named after the crag. Stinson Beach, the town beside it, is the name more people know, and would also be fair.
+Mickey's Beach is named after the crag (owner, 2026-12-25). Stinson Beach, the town beside it, is the name more people know, and it is in the description.

@@ -1,0 +1,443 @@
+# Forum threads found by asking the same question about each area, for scripts/trip_questions.py.
+# methodology/tiers.md ("Do people ask about going there?") says how the counts are used.
+#
+# Searched on 2026-12-25, on mountainproject.com, first ten results each:
+#   planning: "forum topic: planning a trip to <area>, visiting from out of town, advice"
+#   worth:    "is <area> worth a climbing trip from out of state" (also supertopo.com, rockclimbing.com)
+# Only forum threads are listed; area and route pages came up too and are left out. A thread is
+# written as "number title", where the number opens it: https://www.mountainproject.com/forum/topic/<number>.
+# was: the tier the area had when this was run (2 road trip, 3 regional, 1 flight), or "open" for the
+# ones the threads were meant to help decide. names: what counts as naming the area in a title.
+
+- area: Alabama Hills
+  was: open
+  names: [Alabama Hills]
+  planning:
+    - 107335301 Alabama Hills guide/map
+    - 111106381 Alabama Hills Campground Suggestions
+    - 123762335 Alabama Hills camping
+    - 201302389 New Alabama Hills guidebook!
+    - 121462546 Camping changes at Alabama Hills.
+    - 107317046 Climbing and Camping at the Owen's River Gorge
+  worth:
+    - 108567218 Alabama Hills Bouldering??
+    - supertopo-1075103 Alabama Hills?
+    - 107335301 Alabama Hills guide/map
+    - 107317046 Climbing and Camping at the Owen's River Gorge
+    - 202096664 Alabama Hills or Owens River Gorge?
+    - 119575020 Alabama Hills?
+
+- area: Owens River Gorge
+  was: open
+  names: ["Owen'?s River Gorge"]
+  planning:
+    - 126909542 Tips for Owen's River Gorge
+    - '118355909 One Day in Owens River Gorge :: Best Area...'
+    - 114783104 Owens River Gorge temperatures - too hot to climb in summer?
+    - 121942297 Owens River Gorge for a new climber?
+    - 107317046 Climbing and Camping at the Owen's River Gorge
+    - 116995501 Shortest Approach for Owens River Gorge/Bishop
+    - 110092831 Owen's River Gorge Trip Beta
+    - 121673859 Jacket and other items taken at Owens River Gorge
+    - 108634054 Owens River Gorge - where to get water and showers when camping at the Pit.
+    - 114108492 Best sport climbing area(s) near LA
+  worth:
+    - 121942297 Owens River Gorge for a new climber?
+    - 126909542 Tips for Owen's River Gorge
+    - 107317046 Climbing and Camping at the Owen's River Gorge
+    - 114783104 Owens River Gorge temperatures - too hot to climb in summer?
+    - supertopo-23033 Best Routes In The Owens River Gorge
+    - 116073459 Owens River Gorge Rock Type
+    - supertopo-1196409 Owen's River Gorge Camping
+
+- area: Mount Lemmon
+  was: open
+  names: ["(Mt|Mount)\\.? ?Lemmon"]
+  planning:
+    - 106962946 Mt. Lemmon in may
+    - 109619854 Late November trip to Mt. Lemmon
+    - 125297099 Mount Lemmon Area in March
+    - 113903057 Climbing Late December -- Mt Lemmon vs Cochise Stronghold from Tucson
+    - 106976889 Mt Lemmon in late March
+    - 106031377 Looking for a place to camp Mt Lemmon
+    - 125289299 Beta/route & crag info @ Mount Lemmon
+    - 125313464 Mount Lemmon in December
+    - 107945488 Family Friendly at Lower Mount Lemmon
+    - 117791639 Mt.Lemmon Camping
+  worth:
+    - 106962946 Mt. Lemmon in may
+    - 106143924 moderate trail runs on mount lemmon
+    - 105798489 Climbing weather at Mt. Lemmon in Sept.
+    - 125289299 Beta/route & crag info @ Mount Lemmon
+    - 106322130 Mt. Lemmon
+    - 109619854 Late November trip to Mt. Lemmon
+
+- area: Sedona
+  was: open
+  names: [Sedona]
+  planning:
+    - 110152924 Question about access/camping in Sedona from an out-of-towner
+    - 119211194 Driving from California Bay Area to Sedona. Looking for recommendations for places to climb
+    - 114560113 Sedona climbing scene?
+    - 106121932 sedona must do?
+    - 106691818 Sedona Camping?
+    - 126641374 Any single pitch near Sedona worth climbing in August?
+    - 127412105 Primitive camping near Sedona?
+    - 123836968 Sedona Trip - Non Climbing Ideas
+    - 108510678 East Clear Creek?
+    - 106583080 Current Directions for Sedona Scenic Cruise
+  worth:
+    - 114560113 Sedona climbing scene?
+    - 126641374 Any single pitch near Sedona worth climbing in August?
+    - 112452515 Best Climbing in Arizona?
+    - 110152924 Question about access/camping in Sedona from an out-of-towner
+    - 111319592 Climbing in Arizona mid-December. Looking for places and partners!
+
+- area: Queen Creek
+  was: open
+  names: ["Queens? Creek"]
+  planning:
+    - 108629557 Queens Creek
+    - 106081787 What to want to see at Queen Creek/Oak Flat?
+    - 108653698 Queen Creek Canyon
+    - 105802923 Queen Creek/Oak Flats
+    - 106736907 Queen Creek - Lower Devil's Canyon road conditions?
+  worth: []
+
+- area: Little Cottonwood Canyon
+  was: open
+  names: [Little Cottonwood, LCC]
+  planning:
+    - 107791550 Little Cottonwood Canyon
+    - 110316080 Camping/dirtbag scene around SLC
+    - 108986113 Camping around Cottonwood Canyon
+    - 113263426 LCC Camping?
+    - 111879499 top rope areas in little cottonwood
+    - 109437280 Camping advice, Passing thru SLC area Dirtbags unite
+    - 122548988 Where to climb near SLC in July that isn't boiling hot?
+    - 119012507 Little Cottonwood Canyon UDOT Draft Transportation Alternatives - Public Comment Period
+  worth:
+    - 111879499 top rope areas in little cottonwood
+
+- area: American Fork Canyon
+  was: open
+  names: [American Fork]
+  planning:
+    - 110750893 Climbing and camping at American Fork
+    - 109457062 Easiest climbs up American Fork canyon?
+    - 115453006 Camping
+  worth:
+    - 110750893 Climbing and camping at American Fork
+
+- area: South Platte
+  was: open
+  names: ["S(outh|\\.) Platte"]
+  planning:
+    - 202787431 Dispersed free camping in the South Platte
+    - 122930423 Help us plan our CO trip
+    - 118778370 Fort Collins - Colorado Springs Trip Beta
+    - 107174908 Calling all south platte rats...
+    - 114329447 Where to climb near Denver?
+  worth:
+    - 113156035 South Platte. The best climbing area in CO?
+    - 106138498 Long Scraggy Peak? S. Platte - Colorado
+    - supertopo-1086590 South Platte Appreciation!
+
+- area: City of Rocks
+  was: 2
+  names: [City of Rocks]
+  planning:
+    - 117618026 Best guide book for City of Rocks?
+    - 113385582 Camping and climbing this weekend at City of Rocks with wife and 2 kids, one four and one one-ish...
+    - 114525071 City of Rocks TRIP September 14ish-17ish!!
+    - 107689227 City of Rocks & Castle Rock - Tips
+    - 126030308 City of Rocks Advice for 4/27-5/3
+    - 108296582 City of Rocks in October
+    - 121855017 Best campsites at City of Rocks?
+    - 106879177 City of Rocks, BLM camping recommendation?
+    - 108147735 City of Rocks/Castle Rock Route Advice and/or Partners 7/8-7/12
+    - 108989707 City of Rocks camping
+
+- area: Vedauwoo
+  was: 2
+  names: ["Ved(au|a)woo"]
+  planning:
+    - 112792312 Vedauwoo trip mid to late may
+    - 114423227 Camping in Vedauwoo...Recommended spots?
+    - 116760722 Intro Offwith routes at Vedauwoo?
+    - 110303114 Vedauwoo/cheyanne multipitch <5.7
+    - 110693830 Best intro off widths and chimneys at Vedauwoo
+    - 106695954 Vedawoo Rack
+    - 120623999 Vedauwoo route recommendations
+    - 119153707 Not mentally prepared for vedauwoo
+    - 116964496 Camping at vedauwoo during off season
+    - 108895428 Vedauwoo - Walt's Wall
+  worth:
+    - 119005451 Kid climbing Vedauwoo
+
+- area: Shelf Road
+  was: 2
+  names: ["Shelf R(oad|d)"]
+  planning:
+    - 107049298 Shelf Road and Kids
+    - 107557468 Mountain biking at Shelf Rd?
+    - 200379540 Shelf Road -April
+    - 106165651 What to do when Shelf Road's camp site are all full?
+    - 106772020 Good beginner area at Shelf Road?
+    - 119411693 Don't understand Shelf Road hype
+    - 125285934 Trad climbing at shelf road
+    - 109655726 Shelf Road Top Rope Soloing
+  worth:
+    - 119411693 Don't understand Shelf Road hype
+    - 200379540 Shelf Road -April
+    - 114000182 Shelf Road Rating
+
+- area: Horseshoe Canyon Ranch
+  was: 2
+  names: [Horseshoe, HCR]
+  planning:
+    - 123867514 Good time to visit Horseshoe Canyon Ranch?
+    - 107286311 Horseshoe Ranch Ratings?
+    - 124465336 What's the best guide book for horseshoe canyon ranch?
+    - 111557100 horseshoe canyon ranch - march
+    - 124705490 Ideal time to visit Horseshoe Canyon Ranch
+    - 115330508 HCR vs Foster Falls??
+    - 108485301 Horseshoe Canyon for New Years?
+
+- area: Linville Gorge
+  was: 2
+  names: [Linville]
+  planning:
+    - 109390237 Need advice for a Linville Gorge and surrounding areas trip.
+    - 112472862 Linville Gorge - Worth the drive?
+    - 107269371 Camping permit at Linville
+    - 112031836 Linville Gorge (Mummy/Daddy)
+    - 122008376 Linville Gorge bouldering/boulderpacking trip
+    - 108180397 Linville Gorge - Closures and Info
+    - 117687740 Linville questions
+    - 124009688 Linville Gorge Weather/Conditions This Weekend
+    - 118118718 Linville Gorge - Shortoff Mountain - January
+
+- area: Seneca Rocks
+  was: 2
+  names: [Seneca]
+  planning:
+    - 120932288 Seneca Rocks Beta
+    - 108986075 Seneca Rocks beta for the light weight traveler?
+    - 110143240 Seneca Rocks and North Carolina trip April 3-8
+    - 111753814 Seneca Rocks - summer months climbing
+    - 106619407 Seneca Rocks in late December?
+    - 112800856 Seneca Rocks - 2nd week in April
+    - 111983530 Seneca Guide Book and Related Recommendations
+    - 119739734 Is Seneca Rocks Chossy?
+
+- area: Looking Glass Rock
+  was: 2
+  names: [Looking Glass]
+  planning:
+    - 107259827 Camping at Looking Glass
+    - 114506513 Looking Glass in the summer
+    - 117826160 Looking Glass guides
+    - 119908412 Looking Glass Rock rack
+    - 120320758 Planning Trip to Moab - Favorite Routes/Multipitch Sport?
+
+- area: Trout Creek
+  was: 2
+  names: [Trout Creek]
+  planning:
+    - 116557719 Trout Creek
+    - 112538259 Best time of year for Squamish
+    - 106429807 Trout Creek on MountainProject?
+    - 126506151 USA West Coast- travelling tips and recommendations
+    - 122339067 when does trout creek open?
+    - 116082925 Trout Creek in December
+    - 121639601 Smith Rock and/or Trout Creek top rope solo access
+
+- area: Clear Creek Canyon
+  was: 3
+  names: ["Clear Creek C", CCC]
+  planning:
+    - 112933659 One day in Clear Creek Canyon. Recommendations?
+    - 126596784 Clear Creek Canyon Recommends
+    - 118338145 First time in Colorado - looking for tips and advice!
+    - 119805143 Grades at Clear Creek canyon?
+    - 107707727 Getting to New Economy Cliff in Clear Creek Canyon
+    - '119820792 Visiting from Socal: Need Recommendations.'
+    - 119927142 Playing Hooky (CCC)
+  worth:
+    - 112933659 One day in Clear Creek Canyon. Recommendations?
+
+- area: Penitente Canyon
+  was: 3
+  names: [Penitente]
+  planning:
+    - 105934610 penitente questions
+    - 108146006 Best family friendly destination
+  worth:
+    - 105934610 penitente questions
+
+- area: Jacks Canyon
+  was: 3
+  names: ["Jack'?s"]
+  planning:
+    - 120183767 Jack's Canyon Sport Climbing - AZ
+    - 106575948 suggestions for jacks canyon and queen creek?
+    - 121385588 Jacks?
+    - 106671131 Late March New Mexico Ideas
+    - 112452515 Best Climbing in Arizona?
+    - 107683809 Jacks Canyon on Fire?!
+
+- area: Vantage
+  was: 3
+  names: [Vantage, Frenchman Coulee]
+  planning:
+    - 120346328 Vantage
+    - 118861895 Camping in Vantage climbing area, Washington.
+    - 203008885 Frenchman Coulee (Vantage) Access Issue
+    - 200526686 Might be moving to Seattle. Access beta
+    - 109973380 Frenchman Coulee
+    - 112471510 New Frenchman Coulee (Vantage) guidebook? Anyone hear anything about when there will be a new edition?
+    - 108147726 Frenchman Coulee Route Advice and/or Partners 7/2-7/5
+    - 119807876 Vantage/index offwidth suggestions?
+
+- area: Acadia
+  was: 3
+  names: [Acadia]
+  planning:
+    - 107150387 Acadia Closures
+    - 111914055 Acadia Advice
+    - 109002429 Acadia National Park Guidebook
+    - 109992651 Best guide book for acadia national park
+    - 126596851 Where to camp in Acadia National Park
+    - 123734608 Road Trip Recommendations
+    - 201353049 August in the NE. A couple questions from western dirt bag desert rat.
+
+- area: Enchanted Rock
+  was: 3
+  names: [Enchanted Rock]
+  planning:
+    - 116674286 Enchanted rock
+    - 120626240 Recommendations for Enchanted Rock
+    - 110152743 Enchanted Rock General Questions and Rope Length
+    - 109516949 Enchanted Rock Instruction Recomendation and/or Climbing Partners
+    - 116722756 Enchanted Rock Beginner's Climbs
+
+- area: Pinnacles
+  was: 3
+  names: [Pinnacles]
+  planning:
+    - 111420328 Pinnacles National Park
+    - 117011118 Best things to do in Pinnacles
+    - 118168988 Pinnacles - High Peaks
+
+- area: Wichita Mountains
+  was: 3
+  names: [Wichita]
+  planning:
+    - 127311732 Wichita Mountains - Oklahoma
+    - 112242694 Wichita Mountains camping/climbing
+    - 121105559 Sport Routes in the Wichita Mountains
+    - 107955346 Wichita Mountains Wildlife Refuge Over Zealous Ranger Alert!
+    - 118100691 Wichita Mountains Weather?
+    - 127311724 Wichita Mountains, Oklahoma - best time to camp and climb
+    - 108580871 climbing in oklahoma?
+
+- area: Independence Pass
+  was: 3
+  names: [Independence Pass]
+  planning:
+    - 126403511 Independence Pass Recommendations
+
+- area: Mount Charleston
+  was: 3
+  names: [Charleston]
+  planning:
+    - 107089304 ski touring at mount charleston
+    - '125942771 PSA [UPDATED]: Mt. Charleston Climbing Access, Summer 2025'
+    - 106359812 spring mts/mt charleston hiking question
+    - 126041423 Limestone in Summer?
+    - 106359599 Mt Charleston-Spring Mts recommended hikes
+
+- area: Gallatin Canyon
+  was: 3
+  names: [Gallatin]
+  planning:
+    - 120921768 Gallatin canyon
+
+- area: "Moore's Wall"
+  was: 3
+  names: ["Moore's"]
+  planning:
+    - 109559050 Moore's Wall guidebook?
+    - 111847159 Camping at Moore's Wall/Hanging Rock
+    - 117840344 Must climb boulders at Moore's Wall
+    - 107427574 Moore's Wall Guidebook Discussion
+    - 106388869 Getting wet thinking about Moore's Wall
+    - 113842415 Moore's Wall Climbing Area Access from Top Trail?
+    - 106649437 Is Moore's Wall too Cold?
+
+- area: Flagstaff
+  was: 2
+  bouldering: true
+  names: [Flagstaff]
+  planning:
+    - 106885458 Flagstaff - Must See
+    - 116534336 What is Flagstaff like?
+    - 114074029 Flagstaff Job Beta
+    - 107493760 Information on Flagstaff
+    - 121163947 Moving to Arizona
+    - 126063924 Secure Family camping in the Sedona Flagstaff area?
+    - 111837573 Does flagstaff have a guidebook? And best spots to camp
+    - 122194692 Flagstaff - Dispersed Camping Recommendations
+    - 111994516 Flagstaff Free Camping
+
+- area: Grayson Highlands
+  was: 2
+  bouldering: true
+  names: [Grayson]
+  planning: []
+
+- area: Ibex
+  was: 2
+  bouldering: true
+  names: [Ibex]
+  planning:
+    - 111710110 Camping at Ibex?
+    - 108333094 Question regarding Ibex and weather
+    - 108037154 Ibex Camping
+    - 108516007 Winter climbing in Ibex?
+    - 200357792 UK climber - looking for advice
+
+- area: Roy
+  was: 2
+  bouldering: true
+  names: ["\\bRoy\\b"]
+  planning:
+    - 112784293 Bouldering Trip to New Mexico
+    - 123754913 May in New Mexico?
+    - 116658598 A Climbing Tour of NM
+
+- area: Rocktown
+  was: 2
+  bouldering: true
+  names: [Rocktown, Rock Town]
+  planning:
+    - 114069947 Rocktown vs Stone Fort?
+    - 108430055 Camping at Rocktown
+    - 113693298 Rocktown Pass
+    - 111625472 Camping around Chattanooga?
+    - 112345340 Is it warm enough to climb in Rock Town Georgia in the end of December/early January?
+    - 111522786 Rocktown Access
+
+- area: "Moe's Valley"
+  was: 2
+  bouldering: true
+  names: ["Moe'?s"]
+  planning: []
+
+- area: "Joe's Valley"
+  was: 1
+  bouldering: true
+  names: ["Joe'?s"]
+  planning:
+    - 112107475 Joe's Valley Bouldering Trip Questions

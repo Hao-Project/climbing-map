@@ -66,6 +66,7 @@
     - Laurel Knob
     - Linville Gorge
     - Looking Glass Rock
+    - Sedona
     - Seneca Rocks
     - Tahquitz and Suicide Rocks
     - Washington Pass
@@ -84,6 +85,7 @@
 - tier: 2
   kind: single-pitch sport
   areas:
+    - Alabama Hills
     - Horseshoe Canyon Ranch
     - Jackson Falls
     - Mount Lemmon
@@ -114,7 +116,6 @@
     - Delaware Water Gap
     - Granite Mountain
     - Moore's Wall
-    - Sedona
     - South Platte
     - Stone Mountain
     - Table Rock (SC)
@@ -144,7 +145,6 @@
 - tier: 3
   kind: single-pitch sport
   areas:
-    - Alabama Hills
     - American Fork Canyon
     - Birdsboro
     - Bolton
