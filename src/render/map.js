@@ -2,7 +2,8 @@
 // same code, so nothing here may depend on the web page's controls or layout.
 //
 //   const map = ClimbMap.createMap(svgElement, { geo, basemap, theme, onHover, onSelect });
-//   map.setAreas(areas);         // the areas to show: entries of build/areas.json's `areas`
+//   map.setAreas(areas, others); // the areas to show: entries of build/areas.json's `areas`; `others`, if
+//                                // given, are only small grey dots
 //   map.render(width, height);   // fit the lower 48 to this size and draw; call again on resize
 //   map.setTheme(theme);
 //   map.setTransform(t);         // pan and zoom: t is { k, x, y }, like a d3.zoom transform
@@ -74,6 +75,7 @@
     const path = d3.geoPath(projection);
     let size = null;
     let areas = [];
+    let others = [];                   // the areas that are only dots (setAreas)
     let view = { k: 1, x: 0, y: 0 };   // the current pan and zoom
     let layout = null;                 // the map as last laid out: { k, kt, shown }, at scale k (draw)
 
@@ -104,6 +106,7 @@
     // Line widths stay the same at any scale, including when the web page zooms.
     base.selectAll("path").attr("vector-effect", "non-scaling-stroke").attr("stroke-linejoin", "round");
     const shieldLayer = svg.append("g").attr("class", "shields").attr("pointer-events", "none");
+    const dotLayer = svg.append("g").attr("class", "dots").attr("pointer-events", "none");
     const cityLayer = svg.append("g").attr("class", "cities").attr("pointer-events", "none");
     const markerLayer = svg.append("g").attr("class", "markers");
     const selectLayer = svg.append("g").attr("class", "selected").attr("pointer-events", "none");
@@ -131,8 +134,9 @@
 
     // By tier: the order they are given room in. The sort is stable, so the areas of a tier keep the
     // data's order.
-    function setAreas(list) {
+    function setAreas(list, rest = []) {
       areas = list.slice().sort((a, b) => a.tier - b.tier);
+      others = rest;
       draw();
     }
 
@@ -189,6 +193,16 @@
       });
       shown.forEach((d, i) => { d.on = names[i]; });   // null for a name with no room
 
+      // The dots are at their true points, under the cities, markers and names, and take no room from them. Only
+      // the highways' numbers keep clear of them.
+      const dots = others.map((a) => ({ a, p: at(a) })).filter((d) => d.p);
+      const dotSize = (theme.marker.otherRadius + 0.4) * k;   // its light edge included
+      const dotBoxes = dots.map(({ p: [x, y] }) => ({ x0: x - dotSize, y0: y - dotSize, x1: x + dotSize, y1: y + dotSize }));
+      dotLayer.selectAll("circle").data(dots, (d) => d.a.name)
+        .join((enter) => enter.append("circle").attr("class", "new"))
+        .attr("r", (theme.marker.otherRadius * k).toFixed(2)).attr("fill", theme.marker.other)
+        .attr("stroke", theme.marker.stroke).attr("stroke-width", (0.8 * k).toFixed(2));
+
       const over = hovered && hovered.a.name;
       highlight(null);
       layout = { k: zk, kt, shown };
@@ -201,7 +215,7 @@
         { x0: x - cityOpts.half, y0: y - cityOpts.half, x1: x + cityOpts.half, y1: y + cityOpts.half },
         { x0: citySpots[i].x, y0: citySpots[i].y, x1: citySpots[i].x + w, y1: citySpots[i].y + h },
       ] : []));
-      drawShields(kinds, [...marks, ...labels, ...cityBoxes], bounds, zk, kt);
+      drawShields(kinds, [...marks, ...labels, ...cityBoxes, ...dotBoxes], bounds, zk, kt);
       drawSelected();
       place();
       highlight(over);
@@ -251,6 +265,7 @@
       for (const d of layout.shown) d.sq = at(d.q);
       markerLayer.selectAll("g.marker").attr("transform", (d) => `translate(${xy(d.sq)})`);
       selectLayer.selectAll("g.ringed").attr("transform", (d) => `translate(${xy(d.sq)})`);
+      dotLayer.selectAll("circle").attr("transform", (d) => `translate(${xy(at(d.p))})`);
       cityLayer.selectAll("g.city").attr("transform", (d) => `translate(${xy(at([d.x, d.y]))})`);
       // There can be hundreds of shields: a pan moves them as one, and only a zoom each by itself.
       shieldLayer.attr("transform", `translate(${xy([view.x, view.y])})`);

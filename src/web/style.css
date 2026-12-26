@@ -62,6 +62,27 @@ h1 { margin: 0; font-size: 17px; font-weight: 600; white-space: nowrap; overflow
 .show input:focus { outline: none; }
 .show input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #9ec5fe; }
 .show input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px #9ec5fe; }
+
+/* The filters: the twelve months as one strip, the kinds of climbing, and Clear, which keeps its place
+   while there is nothing to clear. */
+.filters { flex: none; display: flex; align-items: center; gap: 8px; margin-left: 8px; font-size: 13px; }
+.filters[hidden] { display: none; }
+.filters-label { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.filters button {
+  height: 26px; padding: 0 9px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel);
+  color: var(--ink); font: inherit; line-height: 1; white-space: nowrap; cursor: pointer;
+}
+.months { display: flex; margin-right: 6px; }
+.months button { width: 22px; padding: 0; border-radius: 0; margin-left: -1px; font-size: 12px; }
+.months button:first-child { margin-left: 0; border-radius: 6px 0 0 6px; }
+.months button:last-child { border-radius: 0 6px 6px 0; }
+.chips { display: flex; gap: 5px; }
+@media (hover: hover) { .filters button:hover { background: #f2f0eb; } }
+.filters button[aria-pressed="true"] { position: relative; border-color: var(--ink); background: var(--ink); color: #fff; }
+.filters button.filter-clear { padding: 0 4px; border-color: transparent; background: transparent; color: #1f5fae; }
+.filters button.filter-clear.off { visibility: hidden; }
+.filters button:focus { outline: none; }
+.filters button:focus-visible { position: relative; box-shadow: 0 0 0 3px #9ec5fe; }
 main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) var(--panel-w); }
 .map { position: relative; min-height: 0; overflow: hidden; background: var(--map-bg, transparent); }
 .map svg { position: absolute; inset: 0; display: block; }
@@ -99,6 +120,12 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
   background: var(--panel); border-left: 1px solid var(--line); overflow: hidden;
 }
 .hint { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.filter-note { flex: none; margin: 0; font-size: 13px; line-height: 1.4; }
+.filter-note[hidden] { display: none; }
+.filter-note b { font-weight: 600; }
+.filter-note button { padding: 0; border: 0; background: none; color: #1f5fae; font: inherit; text-decoration: underline; cursor: pointer; }
+.filter-note button:focus { outline: none; }
+.filter-note button:focus-visible { border-radius: 4px; box-shadow: 0 0 0 3px #9ec5fe; }
 .hint .with-finger { display: none; }
 @media (hover: none) {
   .hint .with-mouse { display: none; }
@@ -177,6 +204,19 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .legend .legend-base { margin-top: 6px; }   /* the base map's row, set apart from the rock colours above it */
 .error { margin: 0; color: #a3261b; }
 
+/* Where the bar has no room for the filters, they go on a line of their own under it. */
+@media (max-width: 1500px) {
+  .bar { height: auto; min-height: var(--bar-h); flex-wrap: wrap; row-gap: 6px; padding-top: 8px; padding-bottom: 8px; }
+  .filters { order: 1; flex-basis: 100%; margin-left: 0; }
+}
+/* Just wide enough for one line, as on a 14-inch MacBook: closer together, so the title isn't cut off. */
+@media (min-width: 1501px) and (max-width: 1600px) {
+  .bar { column-gap: 12px; }
+  .filters { gap: 6px; margin-left: 0; }
+  .months { margin-right: 2px; }
+  .chips { gap: 4px; }
+  .chips button { padding: 0 8px; }
+}
 /* Narrow windows and phones: the map takes the full width, the panel goes below it.
    (The bottom sheet comes with the side panel's content.) */
 @media (max-width: 900px) and (min-height: 501px), (max-width: 559px) {
@@ -199,6 +239,32 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
   .show { margin-left: 0; width: 100%; }
   .show-slider { flex: 1; width: auto; }
   .show output { min-width: 0; }
+}
+/* A phone on its side: months wide enough for a finger. */
+@media (max-width: 1000px) and (max-height: 500px) { .months button { width: 26px; } }
+/* A small phone on its side: the filters keep to one line, without the months' name, to leave the height
+   to the map. The months share the width left. */
+@media (min-width: 560px) and (max-width: 700px) and (max-height: 500px) {
+  .filters { gap: 6px; font-size: 12px; }
+  .filters-label { display: none; }
+  .months { flex: 1; margin-right: 0; }
+  .months button { flex: 1; width: auto; }
+  .chips { flex: none; gap: 4px; }
+  .chips button { padding: 0 7px; }
+  .filters button.filter-clear { flex: none; padding: 0 2px; }
+}
+/* A phone upright: the months take the whole width, below their name and Clear, and the kinds of
+   climbing go under them. */
+@media (max-width: 640px) and (min-height: 501px), (max-width: 559px) {
+  .filters { flex-wrap: wrap; gap: 6px 8px; }
+  .filters button.filter-clear { order: 1; margin-left: auto; height: 24px; }
+  .months { order: 2; flex: 1 0 100%; margin-right: 0; }
+  .chips { order: 3; }
+  .months button { flex: 1; width: auto; }
+  .months button, .chips button { height: 32px; border-radius: 16px; }
+  .filters .months button { border-radius: 0; }
+  .filters .months button:first-child { border-radius: 6px 0 0 6px; }
+  .filters .months button:last-child { border-radius: 0 6px 6px 0; }
 }
 /* On a phone the names of the stops need the whole width, so the slider goes on a line of its own. */
 @media (max-width: 560px) {

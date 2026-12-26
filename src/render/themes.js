@@ -54,6 +54,8 @@
         strokeWidth: 1.2,
         dot: "#ffffff",        // the dot inside the triangle for "routes and bouldering"
         dotRadius: 1.8,
+        other: "#7b786f",      // an area that a filter leaves out: a small grey dot, with a light edge
+        otherRadius: 2.2,
         // Size by tier (DESIGN.md, Marker size): a scale on the marker's width, so tier 3's markers
         // have about half the area of tier 1's. Shape and colour are taken; size is the one
         // variable left, and the one read most readily as "more" and "less".
