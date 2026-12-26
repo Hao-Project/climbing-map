@@ -16,7 +16,7 @@ build/geo/cache/. Then writes, all of it for the lower 48 only:
   data/basemap/water.json    lakes and rivers, TopoJSON, each with Natural Earth's rank (0 is the largest)
   data/basemap/roads.json    interstates, and US highways in the West, TopoJSON, one line per number
 
-methodology/water.md and methodology/highways.md say what is in and at which zoom it shows. Natural Earth
+methodology/ (terrain.md, water.md, highways.md) says what is in and at which zoom it shows. Natural Earth
 is in the public domain. The relief was drawn by hand by Tom Patterson, in 2015.
 """
 import hashlib
@@ -62,8 +62,8 @@ GREAT_LAKES = {"Lake Superior", "Lake Michigan", "Lake Huron", "Lake Erie", "Lak
                "Georgian Bay", "Whitefish Bay", "Saginaw Bay", "North Channel", "St. Marys River"}   # the outline leaves them out already
 
 # Two turnpikes whose number is wrong in Natural Earth, by `uident`: without them the interstate has a gap.
-RENUMBERED = {"146405": "35",    # Emporia to Wichita, there as 235
-              "163705": "44"}    # Tulsa to Miami, Oklahoma, there as 244
+RENUMBERED = {"146405": "35",    # El Dorado to Wichita, there as 235
+              "163705": "44"}    # Tulsa to Big Cabin, Oklahoma, there as 244
 
 
 # --- The map's projection: d3.geoAlbers, on a sphere, at scale 1 around its translate point ---

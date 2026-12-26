@@ -20,4 +20,12 @@ The owner asked on 2026-12-26 for lakes and a few rivers. Much of the climbing i
 
 ## Sources
 
-Natural Earth, 1:10m, public domain: lakes, rivers and lake centerlines, and their North America supplement for the smaller rivers (ranks 10 and 11).
+All from Natural Earth, 1:10m, version 5.0.0:
+
+- **Lakes:** [Lakes + Reservoirs](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/), file `ne_10m_lakes`. Its page says that they come mainly from World Data Bank 2, with many reservoirs added from imagery.
+- **Rivers, to rank 9 and a few smaller:** [Rivers + lake centerlines](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/), file `ne_10m_rivers_lake_centerlines`, also from World Data Bank 2 and adjusted to fit a relief made from SRTM elevation data.
+- **Smaller rivers, ranks 10 and 11:** the North America supplement on the same page, file `ne_10m_rivers_north_america`, from the North American Environmental Atlas of the Commission for Environmental Cooperation.
+- **Ranks and names** are the columns `scalerank` and `name` in those files. Natural Earth says that the ranks are by relative importance, and gives no formula.
+- **Right to use them:** public domain, the supplement included ([terms of use](https://www.naturalearthdata.com/about/terms-of-use/)).
+
+`terrain.md` says where the files were downloaded and how a changed one is noticed.

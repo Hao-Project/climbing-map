@@ -13,8 +13,16 @@ The owner asked on 2026-12-26 for highways, only when the map is zoomed in: on t
 
 ## Corrections
 
-Natural Earth has the wrong number on two turnpikes, which left a gap in the interstate: I-35 from Emporia to Wichita (there as 235) and I-44 from Tulsa to Miami, Oklahoma (there as 244). `RENUMBERED` in `scripts/basemap.py` puts them right.
+Natural Earth has the wrong number on part of two turnpikes, which left a gap in the interstate. `RENUMBERED` in `scripts/basemap.py` puts them right:
+
+- **I-35 from El Dorado to Wichita**, there as 235. The [Kansas Turnpike](https://en.wikipedia.org/wiki/Kansas_Turnpike) is I-35 from the Oklahoma line to Emporia; the real I-235 goes around Wichita.
+- **I-44 from Tulsa to Big Cabin, Oklahoma**, there as 244. The [Will Rogers Turnpike](https://en.wikipedia.org/wiki/Will_Rogers_Turnpike) is I-44 for its whole length; the real I-244 is inside Tulsa.
 
 ## Sources
 
-Natural Earth, 1:10m roads, public domain. Distances were measured on 2026-12-26 in a straight line, from each area's point to the nearest interstate in that file.
+- **The roads:** Natural Earth, 1:10m [Roads](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/roads/), version 5.0.0. File: `ne_10m_roads`. The map uses its lines, numbers (`name`) and classes (`level`: Interstate, Federal). Natural Earth's page says that its North American roads come from the North American Environmental Atlas of the Commission for Environmental Cooperation. It gives no date for them, so a new or renumbered highway may be missing.
+- **Right to use them:** public domain ([terms of use](https://www.naturalearthdata.com/about/terms-of-use/)).
+- **The two corrections:** the Wikipedia pages linked above.
+- **The distances:** measured on 2026-12-26 in a straight line, from each area's point in `areas.yaml` to the nearest interstate in that file.
+
+`terrain.md` says where the files were downloaded and how a changed one is noticed.
