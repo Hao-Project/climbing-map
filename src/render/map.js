@@ -193,8 +193,12 @@
       });
       shown.forEach((d, i) => { d.on = names[i]; });   // null for a name with no room
 
-      // The dots are at their true points, under everything, and take no room from a marker or a name.
-      dotLayer.selectAll("circle").data(others.map((a) => ({ a, p: at(a) })).filter((d) => d.p), (d) => d.a.name)
+      // The dots are at their true points, under the cities, markers and names, and take no room from them. Only
+      // the highways' numbers keep clear of them.
+      const dots = others.map((a) => ({ a, p: at(a) })).filter((d) => d.p);
+      const dotSize = (theme.marker.otherRadius + 0.4) * k;   // its light edge included
+      const dotBoxes = dots.map(({ p: [x, y] }) => ({ x0: x - dotSize, y0: y - dotSize, x1: x + dotSize, y1: y + dotSize }));
+      dotLayer.selectAll("circle").data(dots, (d) => d.a.name)
         .join((enter) => enter.append("circle").attr("class", "new"))
         .attr("r", (theme.marker.otherRadius * k).toFixed(2)).attr("fill", theme.marker.other)
         .attr("stroke", theme.marker.stroke).attr("stroke-width", (0.8 * k).toFixed(2));
@@ -211,7 +215,7 @@
         { x0: x - cityOpts.half, y0: y - cityOpts.half, x1: x + cityOpts.half, y1: y + cityOpts.half },
         { x0: citySpots[i].x, y0: citySpots[i].y, x1: citySpots[i].x + w, y1: citySpots[i].y + h },
       ] : []));
-      drawShields(kinds, [...marks, ...labels, ...cityBoxes], bounds, zk, kt);
+      drawShields(kinds, [...marks, ...labels, ...cityBoxes, ...dotBoxes], bounds, zk, kt);
       drawSelected();
       place();
       highlight(over);
