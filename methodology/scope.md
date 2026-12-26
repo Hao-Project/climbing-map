@@ -8,7 +8,7 @@ Agreed with the owner on 2026-12-13: the map stays a map of rock climbing, and t
 
 **An area can be on the map if its main draw is climbing on rock, it is in the lower 48, and climbers are allowed there.**
 
-- **Climbing on rock** means routes of any length, however they are protected, bouldering, and deep-water soloing. The `styles` in `areas.yaml` name all but the last (sport, trad, toprope, big wall, alpine, bouldering), and aid climbing comes in with big walls.
+- **Climbing on rock** means routes of any length, however they are protected, and bouldering. The `styles` in `areas.yaml` name the kinds (sport, trad, toprope, big wall, alpine, bouldering), and aid climbing comes in with big walls.
 - **The setting doesn't matter.** A rock route high in the mountains is in, just as one beside a road is. How far people travel for it sets its tier, as for any other area (`tiers.md`).
 - **The main draw decides** when an area has more than one kind of climbing. An area known first for ice, with some rock, is out (Hyalite). An area known for its rock, with ice in winter, is in for its rock (Cannon Cliff, Rocky Mountain National Park).
 - **The lower 48** is the map's extent (`DESIGN.md`). The build checks every area's point and state against it.
@@ -35,7 +35,6 @@ Areas left off for scope are listed with the other areas left off, with their re
 | Alpine rock | The goal is a rock route | The eight areas with `alpine` in `styles`: Cannon Cliff, Elephant's Perch, Grand Teton, High Sierra, Rocky Mountain National Park, Tuolumne Meadows, Washington Pass, Wind River Range |
 | Big walls and aid | Long routes on rock; they count as `multi` in `pitches` | Yosemite Valley, Zion |
 | Top-roping | Climbing on rock, however it is protected | Grand Ledge (top-rope only), Great Falls |
-| Deep-water soloing | Climbing on rock, with water below instead of a rope or pads (see the decision below) | Summersville Lake, part of the New River Gorge entry, though access for it is a grey zone |
 | Areas with standing limits | Climbers are allowed there, only not at all times (see the decision below) | Willow River, not on the map yet |
 | Rock areas that also have ice | In for their rock (see the call below) | Cannon Cliff, the Adirondacks, Rocky Mountain National Park |
 
@@ -51,12 +50,6 @@ The owner asked why the map has no ice climbing. Nothing in how areas are chosen
 | Ice as a layer of its own: a separate list and tiers, a marker shape of its own, a switch to show it, kept out of `tiers.yaml` | Not now. It needs a new list with sources of its own, new build checks, a new legend entry, and a source for coordinates (how much ice OpenBeta covers hasn't been checked). It is the way to go if the map is ever meant to be one of US climbing rather than US rock climbing. |
 | Mention ice on the rock areas that have it | It would leave out the areas known only for ice (Ouray, Lake Willoughby), and so give a false picture of ice climbing. |
 | Put ice areas in the same tiers | The tiers count lists only for their own kind of climbing, and none of the lists is about ice. |
-
-### Deep-water soloing is in (owner, 2026-12-26)
-
-A first draft of this file had deep-water soloing out as a kind of its own. The owner put it in scope: it is climbing on rock. Only the rule changes for now. No area is on the map for its deep-water soloing, `styles` has no word for it, and it is neither one of the kinds in `tiers.yaml` nor a filter on the map page. Adding any of those is a change to the area list or the data layout, so it is proposed and discussed first ([issue 31](https://github.com/Hao-Project/climbing-map/issues/31)).
-
-Summersville Lake stays as the example, though it is in a grey zone (owner, 2026-12-26). Climbing above the water isn't banned, but the Army Corps of Engineers, which runs the lake, is reported to treat a fall as cliff jumping, which can bring a fine ([Blue Ridge Outdoors](https://blueridgeoutdoors.com/?p=66421), [Unofficial Networks](https://unofficialnetworks.com/2025/01/06/falling-summersville-lake-fine); both read through search results only, on 2026-12-26). The New River Gorge entry doesn't depend on it: it is on the map for its sport and trad.
 
 ### Standing limits don't rule an area out (owner, 2026-12-26)
 
