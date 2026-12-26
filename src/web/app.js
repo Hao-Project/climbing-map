@@ -1,6 +1,6 @@
 // Web page: puts the shared renderer's map in the page, keeps it fitted to the window, fills
-// the legend, the list of areas and the details card, and runs the slider that sets how many areas
-// show, and pan and zoom.
+// the legend, the list of areas and the details card, and runs the filters, the slider that sets how
+// many areas show, and pan and zoom.
 {
   const pane = document.getElementById("map");
   const fail = (msg) => {
@@ -179,7 +179,7 @@
 
   // The details card (DESIGN.md, Behaviour): everything about the area selected, at the top of the
   // panel in place of the hint. Clicking a marker or a row of the list opens it; it stays until
-  // another area is selected, it is closed (×, or Esc), or the slider takes the area off the map.
+  // another area is selected, it is closed (×, or Esc), or the slider or a filter takes the area off the map.
   // `onChange` is called when the area selected changes. Returns { open(name), current(), update(shown) }.
   function setupCard(theme, areas, map, list, onChange) {
     const card = document.getElementById("card");
@@ -262,6 +262,53 @@
     return { open, current: () => current, update };
   }
 
+  // The filters in the top bar (DESIGN.md, Behaviour): one month, and any of CLIMBING. An area fits if it is
+  // in season that month and has every kind of climbing chosen, so each choice narrows the map.
+  // methodology/filters.md says why these. `onChange` is called when a choice changes.
+  // Returns { fits(area), active(), says(), clear() }; `says` is what is chosen, in words.
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const CLIMBING = [
+    { label: "Trad", has: (a) => a.styles.includes("trad") || a.kind.endsWith("trad") },   // top-roping crags are counted under trad
+    { label: "Sport", has: (a) => a.styles.includes("sport") },
+    { label: "Bouldering", has: (a) => a.styles.includes("bouldering") },
+    { label: "Multi-pitch", has: (a) => a.pitches.includes("multi") },
+  ];
+
+  function setupFilters(onChange) {
+    const clearButton = document.getElementById("filter-clear");
+    let month = null;             // 1 to 12, or null for any
+    const climbing = new Set();   // entries of CLIMBING
+
+    // A button that is on or off, in the group with this id.
+    const toggle = (group, text, name, isOn, press) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = text;
+      if (name !== text) { b.title = name; b.setAttribute("aria-label", name); }
+      b.addEventListener("click", () => { press(); update(); });
+      document.getElementById(group).append(b);
+      return () => b.setAttribute("aria-pressed", isOn());
+    };
+    const show = [
+      ...MONTHS.map((name, i) => toggle("filter-months", name[0], name, () => month === i + 1, () => { month = month === i + 1 ? null : i + 1; })),
+      ...CLIMBING.map((c) => toggle("filter-climbing", c.label, c.label, () => climbing.has(c), () => { if (!climbing.delete(c)) climbing.add(c); })),
+    ];
+    const active = () => month != null || climbing.size > 0;
+    const paint = () => { show.forEach((f) => f()); clearButton.classList.toggle("off", !active()); clearButton.disabled = !active(); };
+    function update() { paint(); onChange(); }
+    function clear() {
+      if (!active()) return;
+      month = null;
+      climbing.clear();
+      update();
+    }
+    clearButton.addEventListener("click", clear);
+    paint();
+    document.getElementById("filters").hidden = false;
+    const says = () => [...(month == null ? [] : [MONTHS[month - 1]]), ...CLIMBING.filter((c) => climbing.has(c)).map((c) => c.label)].join(", ");
+    return { active, says, clear, fits: (a) => (month == null || a.months.includes(month)) && [...climbing].every((c) => c.has(a)) };
+  }
+
   // How many areas show, by zoom, until the reader sets it (DESIGN.md, How many show): the map opens with
   // the top tier alone, and the other two join it, one at a time, as zooming in makes room.
   // "+" and a double-click double the zoom, so each press as far as 4× brings up one tier.
@@ -280,13 +327,17 @@
   //
   // Zooming out doesn't take the area whose card is open off the map: it stays until the card closes
   // or another area is selected (`selected`).
-  // Returns { follow(zoom), reset(), byHand(), selected(), shown() }; `follow` says whether it drew
-  // the map.
-  function setupShow(map, list, card, areas, onMove) {
+  //
+  // Of the areas at a stop, those that don't fit the filters are grey dots on the map and aren't in the list.
+  // A line above the list says how many fit, and brings up the rest of those that do.
+  // Returns { follow(zoom), reset(), byHand(), selected(), refresh(), shown() }; `follow` says whether it
+  // drew the map, and `refresh` is for when the filters change.
+  function setupShow(map, list, card, areas, filters, onMove) {
     const range = document.getElementById("show-range");
     const ticks = document.getElementById("show-ticks");
     const count = document.getElementById("show-count");
     const zoomHint = document.getElementById("hint-zoom");
+    const note = document.getElementById("filter-note");
     const total = areas.length;
     const last = STOPS.length - 1;
     let at = -1;          // the stop the slider is at
@@ -297,20 +348,41 @@
 
     function show(i) {
       const { tier, says } = STOPS[i];
-      const n = areas.filter((a) => a.tier <= tier).length;
-      const open = byHand ? undefined : areas.find((a) => a.name === card.current());
+      const atStop = areas.filter((a) => a.tier <= tier);
+      const fitting = areas.filter(filters.fits);
+      const n = fitting.filter((a) => a.tier <= tier).length;
+      const open = byHand ? undefined : fitting.find((a) => a.name === card.current());
       kept = open && open.tier > tier ? open.name : null;
-      shown = areas.filter((a) => a.tier <= tier || a.name === kept);
+      shown = fitting.filter((a) => a.tier <= tier || a.name === kept);
       at = i;
       range.value = i;
-      map.setAreas(shown);
+      map.setAreas(shown, atStop.filter((a) => !filters.fits(a)));
+      fillNote(n, atStop.length, fitting.length);
       list.update(shown);
       card.update(shown);
       count.textContent = n === total ? `All ${total} areas` : `${n} of ${total} areas`;
       range.setAttribute("aria-valuetext", says);
       range.style.setProperty("--p", i / last);
       ticks.querySelectorAll("span").forEach((t, j) => t.classList.toggle("on", j === i));
-      zoomHint.hidden = byHand || i === last;   // "Zoom in and more areas appear": not then
+      zoomHint.hidden = byHand || i === last || n === fitting.length;   // "Zoom in and more areas appear": not then
+    }
+
+    // The line above the list, while a filter is on: `n` of the `of` areas at this stop fit, and `all` of all.
+    function fillNote(n, of, all) {
+      note.hidden = !filters.active();
+      if (note.hidden) return;
+      const text = !all ? "no area fits." : n === of ? `all ${of} areas shown fit.`
+        : `${n || "none"} of these ${of} areas ${n === 1 ? "fits" : "fit"}. The grey dots don't. `;
+      const chosen = document.createElement("b");
+      chosen.textContent = `${filters.says()}:`;
+      note.replaceChildren(chosen, " ", text);
+      if (all > n) {
+        const more = document.createElement("button");
+        more.type = "button";
+        more.textContent = all === 1 ? "Show the one that does" : `Show all ${all} that ${n ? "do" : "fit"}`;
+        more.addEventListener("click", () => move(last));
+        note.append(" ", more);
+      }
     }
 
     function follow(zoom) {
@@ -340,6 +412,7 @@
     return {
       follow,
       reset: () => { byHand = false; },
+      refresh: () => { if (at >= 0) show(byHand ? at : byZoom); },   // after `reset`, not the stop it was at
       byHand: () => byHand,
       selected: () => { if (kept != null && kept !== card.current()) show(at); },
       shown: () => shown,
@@ -353,13 +426,13 @@
   // more areas. Zoom runs from 1 (the whole lower 48) to MAX_ZOOM, or further in a small window, until
   // the map is MAX_WIDTH px wide: by then every marker is on its true point with its name beside it, and
   // there is nothing more to see. The map can't be panned past the edges of the lower 48. "Reset" goes
-  // back to how the page opened: the whole map, and the number of areas it opens with.
+  // back to how the page opened: the whole map, the number of areas it opens with, and no filters.
   // Returns { fit, buttons, show }: `fit` fits the map to the pane, and keeps the view when the pane
   // resizes; `buttons` brings the buttons up to date; `show(area)` pans to an area that is off screen.
   const MAX_ZOOM = 4;
   const MAX_WIDTH = 4000;
 
-  function setupZoom(map, svgNode, slider, card) {
+  function setupZoom(map, svgNode, slider, card, filters) {
     const svg = d3.select(svgNode);
     const zoomIn = document.getElementById("zoom-in");
     const zoomOut = document.getElementById("zoom-out");
@@ -381,7 +454,7 @@
       const { k } = d3.zoomTransform(svgNode);
       zoomIn.disabled = k >= maxZoom() - 1e-6;
       zoomOut.disabled = k <= 1 + 1e-6;
-      reset.disabled = zoomOut.disabled && !slider.byHand();
+      reset.disabled = zoomOut.disabled && !slider.byHand() && !filters.active();
     }
 
     // Where an area is on the fitted map (at zoom 1), and whether that is on screen at `t`, not right at
@@ -430,7 +503,7 @@
       else animate().call(zoom.transform, viewOf(open.length ? open : seen, Math.min(2 * t.k, maxZoom())));
     });
     zoomOut.addEventListener("click", () => animate().call(zoom.scaleBy, 0.5));
-    reset.addEventListener("click", () => { slider.reset(); animate().call(zoom.transform, d3.zoomIdentity); });
+    reset.addEventListener("click", () => { slider.reset(); filters.clear(); animate().call(zoom.transform, d3.zoomIdentity); });
     buttons();
     document.getElementById("zoom-controls").hidden = false;
 
@@ -476,9 +549,10 @@
       zoom.show(areas.find((a) => a.name === name));
     });
     card = setupCard(theme, areas, map, list, () => slider.selected());
-    slider = setupShow(map, list, card, areas, () => zoom.buttons());
+    const filters = setupFilters(() => { slider.refresh(); zoom.buttons(); });
+    slider = setupShow(map, list, card, areas, filters, () => zoom.buttons());
     slider.follow(1);
-    zoom = setupZoom(map, document.getElementById("map-svg"), slider, card);
+    zoom = setupZoom(map, document.getElementById("map-svg"), slider, card, filters);
     fillLegend(theme);
     const mapResize = new ResizeObserver(zoom.fit);
     mapResize.observe(pane);
