@@ -62,7 +62,7 @@ Closures found that are over: Leavenworth, Washington Pass, Mount Blue Sky, Indi
 | Muscatatuck, IN | The county [ended climbing](https://www.indianaclimbing.org/muscatatuck/) over insurance, and nothing suggests it is coming back. |
 | Great Barrington, MA | Much of it is on private land, and [access is a problem](https://www.climbing.com/news/berkshire-boulders-gym/). |
 
-Willow River, WI was in this table until 2026-12-26, for having [no climbing on Saturdays](https://www.mountainproject.com/area/105795588/willow-river-state-park), and limits on Fridays and Sundays, in the warm months. These are standing rules, so they no longer keep it off, and they don't call for a tag. It isn't on the map yet ([issue 30](https://github.com/Hao-Project/climbing-map/issues/30)).
+Willow River, WI was in this table until 2026-12-26, for having [no climbing on Saturdays](https://www.mountainproject.com/area/105795588/willow-river-state-park), and limits on Fridays and Sundays, in the warm months. These are standing rules, so they no longer keep it off, and they don't call for a tag. It is on the map now, and its `description` gives the limits, since a reader has no other way to see them there.
 
 ## How the areas were searched
 

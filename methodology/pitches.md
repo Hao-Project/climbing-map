@@ -23,6 +23,6 @@ Agreed with the owner on 2026-12-12 and 2026-12-13. `pitches` is a set of `singl
 
 **Recording it.** Once an area is checked, keep its value or change it, and add it to the count below.
 
-Checked against a source: 0 of 116.
+Checked against a source: 0 of 117.
 
 A script can't do this from OpenBeta. It has a field for pitch counts, but on 2026-12-25 it was empty nearly everywhere: filled in for none of the 142 climbs at Devils Tower, none of the 1,127 at the Gunks, and 3 of the 1,234 at Smith Rock.

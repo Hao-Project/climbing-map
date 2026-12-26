@@ -1732,6 +1732,19 @@
   description: Soft sandstone boulders in the wooded valleys of a state park near Dodgeville, with more than 300 problems.
   source: https://openbeta.io/area/6f4b87ae-8677-5ac1-80a2-f19e627754de
 
+- name: Willow River
+  state: WI
+  lat: 45.0196
+  lon: -92.6742
+  types: [route]
+  rock: [limestone]
+  styles: [sport]
+  pitches: [single]
+  features: [steep]
+  season: Apr–Oct
+  description: Steep, hard limestone sport by a waterfall; most routes are 5.12 and up. No climbing on Saturdays, or on Friday and Sunday afternoons in summer.
+  source: https://openbeta.io/area/2699694f-4d50-5bc1-ba90-6f644a9c07c1
+
 - name: Coopers Rock
   state: WV
   lat: 39.6416

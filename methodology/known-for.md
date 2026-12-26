@@ -13,4 +13,4 @@ Prefer a formation over a route on it where both qualify (El Capitan, not The No
 
 Leave the field empty when nothing passes, including areas whose `includes` already carry the names. One name only: a list would bring back the "several of similar standing" cases.
 
-Check each name against the area's OpenBeta tree. A source can be narrower than its entry (Intersection Rock sits outside Joshua Tree's "Central Joshua Tree" source), so the build does not check this; it is done by hand when a name is added. 32 of the 141 areas have one. The 41 areas added on 2026-12-25 haven't been looked at for this yet, so none of them does.
+Check each name against the area's OpenBeta tree. A source can be narrower than its entry (Intersection Rock sits outside Joshua Tree's "Central Joshua Tree" source), so the build does not check this; it is done by hand when a name is added. 32 of the 142 areas have one. The 41 areas added on 2026-12-25 and Willow River, added the day after, haven't been looked at for this yet, so none of them does.

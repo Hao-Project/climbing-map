@@ -260,11 +260,13 @@ From [OpenBeta](https://openbeta.io), December 2026, for the page in each area's
 
 Counts were used to find candidates in the East and to settle close calls on kind. No area is a top destination or worth a trip because of its count.
 
-## The 41 new areas
+## The 42 new areas
+
+Forty-one were added on 2026-12-25, and Willow River on 2026-12-26.
 
 ### Access
 
-What was found on 2026-12-25. Access changes, so check again before relying on it. `access.md` has the closures looked for at every area on the map.
+What was found on 2026-12-25, and on 2026-12-26 for Willow River. Access changes, so check again before relying on it. `access.md` has the closures looked for at every area on the map.
 
 | Area | Access | Source |
 |---|---|---|
@@ -309,13 +311,14 @@ What was found on 2026-12-25. Access changes, so check again before relying on i
 | Table Rock (SC) | State park. The part east of Walker Buttress closes from February 1 to August 15. | [Carolina Climbers Coalition](https://carolinaclimbers.org/node/844) |
 | Tallulah Gorge | State park. Twenty permits a day, for the Main Wall only, none on days when the dam releases water, and a closure for falcons. | [Mountain Project](https://www.mountainproject.com/area/105897996/tallulah-gorge) |
 | Tishomingo | State park, reopened in February 2026 after an ice storm. Climbers need a permit from the park office. | [Darkhorse Press](https://darkhorsepressnow.com/news/2026-02-12/tishomingo-hugh-white-state-parks-to-reopen-several-facilities-remain-closed/), [Mountain Project](https://www.mountainproject.com/area/108324934/tishomingo) |
+| Willow River | State park. Climbing is closed on Saturdays all year, and from noon on Fridays and Sundays from May 15 to September 15. Wikipedia has the Friday and Sunday limit all year. Mountain Project calls access somewhat tenuous. All three were read through search results, and no page by the park itself was found, so check this with the park. | [Minnesota Climbers Association](https://www.mnclimbers.org/bolting-1), [Mountain Project](https://www.mountainproject.com/area/105795588/willow-river-state-park), [Wikipedia](https://en.wikipedia.org/wiki/Willow_River_State_Park) |
 
 ### Where their other fields come from
 
 Everything below is a draft for the owner to check.
 
 - **Points** are OpenBeta's own for the page in `source`, except Tishomingo's, which is from Mountain Project because OpenBeta has no page for it. For The Breaks, Duluth and High Sierra, a few outliers pull OpenBeta's averaged point more than 4 km off, so theirs is the median of the climbs on the page, with a note beside `lat`.
-- **Seasons** start from ten years of daily weather at each point ([Daymet](https://daymet.ornl.gov), 2014 to 2023). A good day has a high between 45 and 80°F, less than 1 mm of rain, less than 10 mm the day before, and no snow in the way. A month is in season with at least 12 good days and at least 0.7 times as many as the best month. Tried on the 100 areas already listed, that agrees with their seasons in 80% of months. The result was then adjusted to what climbers say and to the nearest area on the map.
+- **Seasons** start from ten years of daily weather at each point ([Daymet](https://daymet.ornl.gov), 2014 to 2023). A good day has a high between 45 and 80°F, less than 1 mm of rain, less than 10 mm the day before, and no snow in the way. A month is in season with at least 12 good days and at least 0.7 times as many as the best month. Tried on the 100 areas already listed, that agrees with their seasons in 80% of months. The result was then adjusted to what climbers say and to the nearest area on the map. At Willow River the weather gives only May, September and October, as it does at Interstate Park and Red Wing nearby, so it has their season, April to October.
 - **Rock** comes from the pages above where they name it. The uncertain ones are under "Open calls" in `rock.md`.
 - **Pitches, features and styles** were drafted from the same pages and from search results. None has been checked the way `pitches.md` and `features.md` ask.
 

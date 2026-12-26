@@ -35,7 +35,7 @@ Areas left off for scope are listed with the other areas left off, with their re
 | Alpine rock | The goal is a rock route | The eight areas with `alpine` in `styles`: Cannon Cliff, Elephant's Perch, Grand Teton, High Sierra, Rocky Mountain National Park, Tuolumne Meadows, Washington Pass, Wind River Range |
 | Big walls and aid | Long routes on rock; they count as `multi` in `pitches` | Yosemite Valley, Zion |
 | Top-roping | Climbing on rock, however it is protected | Grand Ledge (top-rope only), Great Falls |
-| Areas with standing limits | Climbers are allowed there, only not at all times (see the decision below) | Willow River, not on the map yet |
+| Areas with standing limits | Climbers are allowed there, only not at all times (see the decision below) | Willow River |
 | Rock areas that also have ice | In for their rock (see the call below) | Cannon Cliff, the Adirondacks, Rocky Mountain National Park |
 
 ## Decisions
@@ -53,7 +53,7 @@ The owner asked why the map has no ice climbing. Nothing in how areas are chosen
 
 ### Standing limits don't rule an area out (owner, 2026-12-26)
 
-Willow River, WI had been kept off for its limits: no climbing on Saturdays, and shorter hours on Fridays and Sundays in the warm months. The owner decided that it belongs on the map. The rule above is Claude's wording of that: an area with standing limits is in scope, since climbers are allowed there the rest of the time. It isn't on the map yet; adding it is [issue 30](https://github.com/Hao-Project/climbing-map/issues/30).
+Willow River, WI had been kept off for its limits: no climbing on Saturdays, and shorter hours on Fridays and Sundays in the warm months. The owner decided that it belongs on the map. The rule above is Claude's wording of that: an area with standing limits is in scope, since climbers are allowed there the rest of the time. It was added the same day, as a local favorite ([issue 30](https://github.com/Hao-Project/climbing-map/issues/30)), and its `description` gives the limits.
 
 ### Ice at rock areas isn't mentioned (*draft*)
 
