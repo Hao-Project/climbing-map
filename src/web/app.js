@@ -251,7 +251,12 @@
     // Double-clicking a row near the top of the list: the first click opens the card there, which
     // can put the link under the pointer. The second click must not follow it.
     document.getElementById("card-link").addEventListener("click", (event) => { if (event.detail > 1) event.preventDefault(); });
-    document.getElementById("card-close").addEventListener("click", (event) => (event.detail ? close() : closeByKey()));
+    document.getElementById("card-close").addEventListener("click", (event) => {
+      if (!event.detail) { closeByKey(); return; }
+      close();
+      map.highlight(null);   // after a tap on the map the facts are still there
+      list.mark(null);
+    });
     document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeByKey(); });
     const update = (shown) => { if (current != null && !shown.some((a) => a.name === current)) close(); };
     return { open, current: () => current, update };
@@ -461,7 +466,10 @@
     let zoom = null;
     const { areas, groups } = window.AREAS;
     const map = ClimbMap.createMap(document.getElementById("map-svg"), {
-      geo: window.GEO, theme, onHover: (name) => list.mark(name), onSelect: (name) => card.open(name),
+      geo: window.GEO, theme, onHover: (name) => list.mark(name), onSelect: (name) => {
+        card.open(name);
+        document.getElementById("panel").scrollTop = 0;   // to the card, where the panel scrolls (style.css)
+      },
     });
     list = setupList(theme, groups, map.highlight, (name) => {
       card.open(name);

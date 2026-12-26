@@ -12,7 +12,8 @@
 //
 // `geo` is build/geo/lower48.json (TopoJSON with one object, `states`). Needs d3, topojson-client,
 // symbols.js, facts.js, spread.js, labels.js and cities.js. `onHover(name)`, if given, is called with
-// an area's name when the pointer comes to its marker or its name, and with null when it leaves;
+// an area's name when the pointer comes to its marker or its name (or a finger taps it), and with null
+// when it leaves;
 // `onSelect(name)` when either is clicked. The map doesn't select the area by itself: the caller does,
 // with `select`.
 //
@@ -22,7 +23,7 @@
 // An area's name is beside its marker wherever there is room for it (labels.js): on the whole map a few
 // markers in crowded spots have none, and zoomed in all of them do. A long name goes on two lines.
 // Hovering a marker or a name rings the marker and shows the area's facts on a plate, inside the part
-// of the map on screen.
+// of the map on screen. A finger can't hover, so a tap does the same, until the next tap on the map.
 //
 // Major cities (cities.js) are drawn under the areas, for orientation, in the room the areas leave.
 // They never move a marker or cost an area its name. With the whole map in view only the largest cities
@@ -229,11 +230,20 @@
       highlight(name);
       onHover(name);
     }
-    svg.on("pointermove.area", (event) => {
+    let finger = false;          // whether the last press on the map was a finger's
+    svg.on("pointerdown.area", (event) => {
+      finger = event.pointerType === "touch";
+    }).on("pointermove.area", (event) => {
       if (event.buttons || event.pointerType === "touch") return;   // a drag, or a finger
       point(areaAt(...d3.pointer(event, svgNode)));
-    }).on("pointerleave.area", () => point(null)).on("click.area", (event) => {
+    }).on("pointerleave.area", (event) => {
+      if (event.pointerType !== "touch") point(null);   // a finger "leaves" whenever it is lifted
+    }).on("click.area", (event) => {
       const d = areaAt(...d3.pointer(event, svgNode));
+      if (finger) {
+        pointed = undefined;   // the list may have changed the highlight since the last tap
+        point(d);
+      }
       if (d) onSelect(d.a.name);
     });
 

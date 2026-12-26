@@ -5,18 +5,27 @@
 // `items` come most important first, each { x, y, r }: the marker's true point and the radius of the
 // circle to keep clear around it. Markers are placed one at a time, in that order. Each stays
 // on its true point if nothing placed before it is in the way; otherwise it moves to the nearest
-// point where it is clear of all of them, by `gap` px. So:
+// point where it is clear of all of them, by `gap` px. If that takes it round to the far side of one
+// of them, more than FLIP from its true direction, it goes to the nearest clear point within SWING of
+// its true direction from each instead, so an area west of another isn't drawn east of it. In a
+// crowd so tight that no such point is near, the nearest clear point has to do. So:
 //   - of two overlapping markers, the one that comes first stays put;
 //   - a marker's place depends only on the markers before it, so showing more areas after them never
 //     moves the ones already shown;
 //   - the result is the same every time (no randomness, no iterations to converge).
 // Markers also stay inside the width × height box. Pure geometry: no d3, no DOM.
 (function () {
+  const FLIP = Math.PI / 2;
+  const SWING = Math.PI / 3;
+  const STEPS = 120;   // points tried around each marker for one on the right side
+
   function spread(items, { width = Infinity, height = Infinity, gap = 0 } = {}) {
     const placed = [];
     return items.map(({ x, y, r }) => {
-      const at = nearestFree(x, y, r, placed, width, height, gap);
-      placed.push({ x: at[0], y: at[1], r });
+      let at = nearestFree(x, y, r, placed, width, height, gap);
+      const moved = at[0] !== x || at[1] !== y;
+      if (moved && !within(FLIP, at[0], at[1], x, y, placed)) at = nearestOnSide(x, y, r, placed, width, height, gap) || at;
+      placed.push({ x: at[0], y: at[1], r, trueX: x, trueY: y });
       return at;
     });
   }
@@ -66,6 +75,37 @@
       if (best && bestDist <= reach) return best;
       if (reach > far) return best || [x, y];
     }
+  }
+
+  // Whether a marker with its true point at (x, y), put at (px, py), is seen from every placed one within
+  // `angle` of its true direction.
+  function within(angle, px, py, x, y, placed) {
+    return placed.every((c) => {
+      const [ux, uy, vx, vy] = [x - c.trueX, y - c.trueY, px - c.x, py - c.y];
+      return ux * vx + uy * vy >= Math.cos(angle) * Math.hypot(ux, uy) * Math.hypot(vx, vy) - 1e-9;
+    });
+  }
+
+  // Like nearestFree, but within SWING of its true direction from every placed marker: the nearest of STEPS points around
+  // each marker nearby, or null if there is none within two markers' widths.
+  function nearestOnSide(x, y, r, placed, width, height, gap) {
+    const free = (px, py) => px >= r && px <= width - r && py >= r && py <= height - r &&
+      placed.every((c) => Math.hypot(px - c.x, py - c.y) >= r + c.r + gap - 1e-6);
+    let best = null;
+    let bestDist = 2 * Math.max(...placed.map((c) => r + c.r + gap));
+    for (const c of placed) {
+      const R = r + c.r + gap;
+      if (Math.hypot(x - c.x, y - c.y) > bestDist + R) continue;
+      const from = Math.atan2(y - c.trueY, x - c.trueX);
+      for (let i = 0; i < STEPS; i++) {
+        const a = from + (i * 2 * Math.PI) / STEPS;
+        const px = c.x + Math.cos(a) * R;
+        const py = c.y + Math.sin(a) * R;
+        const dist = Math.hypot(px - x, py - y);
+        if (dist < bestDist && free(px, py) && within(SWING, px, py, x, y, placed)) { best = [px, py]; bestDist = dist; }
+      }
+    }
+    return best;
   }
 
   // Where the edges of two discs cross: zero, one or two points.
