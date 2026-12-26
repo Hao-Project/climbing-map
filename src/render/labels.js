@@ -1,6 +1,6 @@
 // Where the areas' names go (DESIGN.md, Behaviour).
 //
-//   const names = ClimbMap.placeNames(items, { width, height, gap, pad, assoc, avoid });
+//   const names = ClimbMap.placeNames(items, { width, height, gap, pad, assoc, avoid, narrow });
 //   const spot = ClimbMap.hoverSpot(item, size, bounds, gap, marks);   // the hover label's place
 //
 // Every area shown has its marker on the map (spread.js). Its name goes beside the marker if there is
@@ -30,6 +30,9 @@
 // `avoid` is a list of boxes { x0, y0, x1, y1, cost }, the major cities. They have no say in which names
 // are written: once all are placed, a name on top of one moves off it, if that makes its spot no worse
 // than `cost`.
+//
+// `narrow` is for a map the width of a phone, where the markers of a column stand closer together than two
+// lines of a name: there a name on two lines goes by its first line (misread), with less air around it.
 //
 // Returns one entry per item: null without a name, else { spot, label, size }: where the name goes
 // ({ x, y, align }: the block's top-left corner, and how its lines align, "start", "middle" or "end"),
@@ -128,6 +131,7 @@
   // (spotsBeside): 1 is about the difference between right of the marker and below it.
   const NEAR_MARKER = 2.5;    // another marker right beside the name, less the further away it is
   const NAMED = 0.7;          // that, times this, if that marker can be counted on to have its own name (`named`)
+  const FIRST_LINE = 4;       // for a name on two lines, another marker nearly as level with its first line as its own is
   const MAX_MOVED = 4;        // how many names may move to let one in
   const HIGHER = 2;           // what a move costs a name of a higher tier than the one it is for counts this many times
 
@@ -137,7 +141,7 @@
   // was seen to need is 7,500: on the whole map on a phone, for an area kept there by its open card.
   const SEARCH_STEPS = 8000;
 
-  function placeNames(items, { width = Infinity, height = Infinity, gap = 3, pad = 2, assoc = 0, avoid = [] } = {}) {
+  function placeNames(items, { width = Infinity, height = Infinity, gap = 3, pad = 2, assoc = 0, avoid = [], narrow = false } = {}) {
     const marks = items.map(({ x, y, box, named }) => ({
       x0: x - box.left, y0: y - box.up, x1: x + box.right, y1: y + box.down, named,
     }));
@@ -167,21 +171,39 @@
       return NEAR_MARKER * (mark.named ? NAMED : 1) * Math.max(0, 1 - Math.hypot(dx, 3 * dy) / assoc);
     }
 
+    // A name on two lines is read from its first, and taken for the marker that line is level with. Centred on
+    // its own marker, its first line is half a line above it, which in a column of markers can be beside the
+    // next one up. So a two-line name to the side of its marker pays more the less its first line is nearer to
+    // level with its own marker than with another one there, from half a line nearer down. Where it is no
+    // nearer, the spot is one of last resort. A marker more than about half a marker further off than its own
+    // doesn't count: its own stands in front of that one.
+    function misread(label, z, own, mark) {
+      if (!narrow || z.h < 1.5 * z.lineH || (label.x0 < own.x1 && label.x1 > own.x0)) return 0;
+      const away = (r) => Math.max(0, r.x0 - label.x1, label.x0 - r.x1);
+      if (away(mark) - away(own) > 0.6 * (own.x1 - own.x0)) return 0;
+      const line = label.y0 + z.lineH / 2;
+      const off = (r) => Math.abs(line - (r.y0 + r.y1) / 2);
+      const nearer = (off(mark) - off(own)) / z.lineH;
+      return nearer <= 0 ? LAST_RESORT : FIRST_LINE * Math.max(0, 0.5 - nearer);
+    }
+
     // A name's block may touch a marker above or below it, since a line of text has some air of its own
     // there, but keeps `pad` from one beside it.
     const onMarker = (label, i) => others[i].some((mark) => overlaps(grow(label, pad - 1e-6, -1e-6), mark));
     // Names keep `pad` from each other sideways, and up and down enough to tell one name's lines from the
     // next: names of one line may stand like a list, but one of two lines needs more air.
-    const roomFor = (label, z) => grow(label, pad, z.h > 1.5 * z.lineH ? 0.35 * z.lineH : pad / 2);
+    const roomFor = (label, z) => grow(label, pad, z.h > 1.5 * z.lineH ? (narrow ? 0.2 : 0.35) * z.lineH : pad / 2);
     const inWay = (a, b) => overlaps(a.room, b.label) || overlaps(b.room, a.label);
 
     // The spots for each name that are on the map and clear of every marker, cheapest first.
     const byCost = (a, b) => a.cost - b.cost;
     const spots = items.map((m, i) => m.sizes.flatMap((z, size) => spotsBeside(m, z, gap, others[i], pad).flatMap((spot) => {
       const label = rect(spot, z);
-      const last = spot.cost >= LAST_RESORT;
-      if (!inMap(label) || onMarker(label, i) || (last && !m.first)) return [];
-      const cost = spot.cost + z.cost + others[i].reduce((sum, mark) => sum + crowding(label, mark), 0);
+      if (!inMap(label) || onMarker(label, i)) return [];
+      const wrong = Math.max(0, ...others[i].map((mark) => misread(label, z, marks[i], mark)));
+      const last = spot.cost >= LAST_RESORT || wrong >= LAST_RESORT;
+      if (last && !m.first) return [];
+      const cost = spot.cost + z.cost + wrong + others[i].reduce((sum, mark) => sum + crowding(label, mark), 0);
       return [{ spot, size, label, room: roomFor(label, z), cost, last }];
     })).sort(byCost));
 

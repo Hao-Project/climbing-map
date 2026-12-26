@@ -199,7 +199,7 @@
         limit: isFirst(a) ? Infinity : t.limits[a.tier],
         sizes: forms,
       })), {
-        ...bounds, gap: t.gap, pad: t.pad, assoc: t.assoc * kt,
+        ...bounds, gap: t.gap, pad: t.pad, assoc: t.assoc * kt, narrow: isNarrow(),
         avoid: ClimbMap.openCities(cities, marks, cityOpts).map((box) => ({ ...box, cost: step.cost })),
       });
       shown.forEach((d, i) => { d.on = names[i]; });   // null for a name with no room
@@ -360,12 +360,14 @@
       ruler.font = `${weight} ${fontSize}px ${theme.label.font}`;
       return ruler.measureText(text).width;
     };
+    const isNarrow = () => size[0] < theme.label.phone.below;   // as on a phone or a small tablet
+
     // The type an area's name is set in: its tier's, and on a narrow map a little smaller for tier 1. It depends on
     // nothing else, so two names of one tier are never of different sizes.
     function tierType(a) {
       const { tiers, phone } = theme.label;
       const ts = tiers[a.tier] || tiers[1];
-      return ts === tiers[1] && size[0] < phone.below ? { ...ts, nameSize: phone.nameSize } : ts;
+      return ts === tiers[1] && isNarrow() ? { ...ts, nameSize: phone.nameSize } : ts;
     }
 
     // The forms an area's name can take on the map (labels.js, `sizes`): on one line, and for a longer
