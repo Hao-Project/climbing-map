@@ -455,7 +455,7 @@
     return { fit, buttons, show };
   }
 
-  if (!window.d3 || !window.topojson || !window.GEO || !window.AREAS || !window.ClimbMap) {
+  if (!window.d3 || !window.topojson || !window.GEO || !window.BASEMAP || !window.AREAS || !window.ClimbMap) {
     fail("The map could not load one of its files. Rebuild with `make web`.");
   } else {
     const theme = ClimbMap.themes[ClimbMap.defaultTheme];
@@ -466,7 +466,7 @@
     let zoom = null;
     const { areas, groups } = window.AREAS;
     const map = ClimbMap.createMap(document.getElementById("map-svg"), {
-      geo: window.GEO, theme, onHover: (name) => list.mark(name), onSelect: (name) => {
+      geo: window.GEO, basemap: window.BASEMAP, theme, onHover: (name) => list.mark(name), onSelect: (name) => {
         card.open(name);
         document.getElementById("panel").scrollTop = 0;   // to the card, where the panel scrolls (style.css)
       },

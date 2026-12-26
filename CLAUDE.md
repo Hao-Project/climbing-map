@@ -13,5 +13,5 @@ Read `DESIGN.md` before changing anything: it holds the decisions agreed with th
 - Keep those files in step with the data: `tiers.md` whenever `tiers.yaml` changes, with any new source in `tiers-sources.md`, `merge-or-split.md` whenever entries are merged or split, the count of names in `known-for.md` whenever a `known_for` is added or removed, the checked counts in `pitches.md` and `features.md` whenever a `pitches` or `features` value is checked against a source, and the table in `access.md` whenever an `access_issue` is added, changed or removed.
 - New rules for choosing content go in `methodology/`, one file per topic with the rules first and the decisions below. Keep DESIGN.md to the build, the schema and the checks.
 - An idea for a field or change that isn't built yet stays on its own branch, in a methodology file that says so. It merges only with the change it describes.
-- Generated files go in `build/` and `dist/`, which are gitignored.
+- Generated files go in `build/` and `dist/`, which are gitignored. The one exception is `data/basemap/` (terrain), which `make basemap` generates and is committed; don't edit it by hand.
 - `make web` builds the map page in `dist/web/` (open `dist/web/index.html`). Code shared by the web page and the poster goes in `src/render/` and must not depend on the web page's controls or layout.

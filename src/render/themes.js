@@ -7,11 +7,11 @@
       label: "Clean minimal",
       background: "#f6f6f4",   // everything around the land: sea, Canada, Mexico
       land: "#e3e2de",
-      border: "#ffffff",       // lines between states
-      borderWidth: 1,
+      border: "#a5a299",       // lines between states: grey, since white ones get lost among the relief's lit slopes
+      borderWidth: 0.8,
       coast: "#c4c2bb",        // the lower-48 outline
       coastWidth: 0.8,
-      relief: false,
+      relief: 0.6,             // how strongly the shaded relief shows, 0 to 1; 0 leaves it out
       // Marker colour by rock group (symbols.js). Checked with the dataviz palette validator against
       // the land colour, all pairs: every pair stays apart under protan and deutan simulation
       // (worst ΔE 8.3, target 8) and under normal vision (worst 17.6, floor 15). Grey is "Other".

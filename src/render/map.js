@@ -1,7 +1,7 @@
 // Shared renderer: draws the map into an <svg>. The web page uses it now; the poster will use the
 // same code, so nothing here may depend on the web page's controls or layout.
 //
-//   const map = ClimbMap.createMap(svgElement, { geo, theme, onHover, onSelect });
+//   const map = ClimbMap.createMap(svgElement, { geo, basemap, theme, onHover, onSelect });
 //   map.setAreas(areas);         // the areas to show: entries of build/areas.json's `areas`
 //   map.render(width, height);   // fit the lower 48 to this size and draw; call again on resize
 //   map.setTheme(theme);
@@ -10,7 +10,9 @@
 //   map.highlight(name);         // ring an area's marker and show its facts; null to clear
 //   map.select(name);            // ring an area's marker, heavier, until another is selected; null to clear
 //
-// `geo` is build/geo/lower48.json (TopoJSON with one object, `states`). Needs d3, topojson-client,
+// `geo` is build/geo/lower48.json (TopoJSON with one object, `states`). `basemap` is what is drawn on the
+// land, from data/basemap/ (scripts/basemap.py): { relief: { href, x0, y0, x1, y1 } }, the shaded relief,
+// its corners in units of the projection's scale from its translate point. Needs d3, topojson-client,
 // symbols.js, facts.js, spread.js, labels.js and cities.js. `onHover(name)`, if given, is called with
 // an area's name when the pointer comes to its marker or its name (or a finger taps it), and with null
 // when it leaves;
@@ -46,7 +48,9 @@
     { zoom: 3, metro: 1e6, cost: 2 }, { zoom: 1.5, metro: 2e6, cost: 2 }, { zoom: 0, metro: 4e6, cost: 0.6 },
   ];
 
-  function createMap(svgNode, { geo, theme, onHover = () => {}, onSelect = () => {} }) {
+  let maps = 0;   // maps made on this page, for an id of each one's own
+
+  function createMap(svgNode, { geo, basemap, theme, onHover = () => {}, onSelect = () => {} }) {
     const svg = d3.select(svgNode);
     const land = topojson.merge(geo, geo.objects.states.geometries);
     const borders = topojson.mesh(geo, geo.objects.states, (a, b) => a !== b);
@@ -64,6 +68,12 @@
     const bg = svg.append("rect").attr("class", "background");
     const base = svg.append("g").attr("class", "base");
     const landPath = base.append("path").attr("class", "land");
+    // What lies on the land, cut off at its coast and borders.
+    const clipId = `climbmap-land-${++maps}`;
+    const clipPath = base.append("clipPath").attr("id", clipId).append("path");
+    const ground = base.append("g").attr("class", "ground").attr("clip-path", `url(#${clipId})`);
+    const reliefImage = ground.append("image").attr("class", "relief").attr("href", basemap.relief.href)
+      .attr("preserveAspectRatio", "none");
     const borderPath = base.append("path").attr("class", "borders").attr("fill", "none");
     const coastPath = base.append("path").attr("class", "coast").attr("fill", "none");
     // Line widths stay the same at any scale, including when the web page zooms.
@@ -82,6 +92,7 @@
       theme = t;
       bg.attr("fill", t.background);
       landPath.attr("fill", t.land);
+      reliefImage.attr("opacity", t.relief).attr("display", t.relief ? null : "none");
       borderPath.attr("stroke", t.border).attr("stroke-width", t.borderWidth);
       coastPath.attr("stroke", t.coast).attr("stroke-width", t.coastWidth);
       draw();
@@ -425,9 +436,16 @@
       projection.fitExtent([[pad, pad], [width - pad, height - pad]], land);
       svg.attr("viewBox", `0 0 ${width} ${height}`).attr("width", width).attr("height", height);
       bg.attr("width", width).attr("height", height);
-      landPath.attr("d", path(land));
+      const shape = path(land);
+      landPath.attr("d", shape);
+      clipPath.attr("d", shape);
+      const { relief } = basemap;
+      const s = projection.scale();
+      const [tx, ty] = projection.translate();
+      reliefImage.attr("x", tx + s * relief.x0).attr("y", ty + s * relief.y0)
+        .attr("width", s * (relief.x1 - relief.x0)).attr("height", s * (relief.y1 - relief.y0));
       borderPath.attr("d", path(borders));
-      coastPath.attr("d", path(land));
+      coastPath.attr("d", shape);
       draw();
     }
 
