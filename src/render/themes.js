@@ -7,11 +7,32 @@
       label: "Clean minimal",
       background: "#f6f6f4",   // everything around the land: sea, Canada, Mexico
       land: "#e3e2de",
-      border: "#ffffff",       // lines between states
-      borderWidth: 1,
+      border: "#a5a299",       // lines between states: grey, since white ones get lost among the relief's lit slopes
+      borderWidth: 0.8,
       coast: "#c4c2bb",        // the lower-48 outline
       coastWidth: 0.8,
-      relief: false,
+      relief: 0.6,             // how strongly the shaded relief shows, 0 to 1; 0 leaves it out
+      // Lakes and rivers: pale, and greyer than limestone's blue, so they stay behind the markers.
+      water: {
+        lake: "#c3d3de",
+        shore: "#9db4c4",
+        shoreWidth: 0.5,
+        river: "#9db4c4",
+        riverWidth: (rank) => (rank <= 5 ? 1.3 : rank <= 8 ? 1 : 0.7),   // px, by Natural Earth's rank
+      },
+      // Highways, drawn only when the map is zoomed in: a quiet tan, so they read as neither rivers nor
+      // state lines. Interstates are wider, and their shields filled.
+      road: {
+        interstate: { line: "#b8a27c", width: 1.5, shield: "#8d7a58", edge: "#ffffff", ink: "#ffffff" },
+        us: { line: "#c4b496", width: 0.9, shield: "#fbfaf6", edge: "#b8a27c", ink: "#6b5d43" },
+        size: 9,               // px, the numbers, at a map about 1,100 px wide
+        weight: 600,
+        padX: 3.5,
+        height: 12.5,
+        apart: 260,            // px between two shields of one road
+        clear: 26,             // px kept clear around a shield of other roads' shields
+        pad: 5,                // px kept clear around it of markers and names
+      },
       // Marker colour by rock group (symbols.js). Checked with the dataviz palette validator against
       // the land colour, all pairs: every pair stays apart under protan and deutan simulation
       // (worst ΔE 8.3, target 8) and under normal vision (worst 17.6, floor 15). Grey is "Other".
