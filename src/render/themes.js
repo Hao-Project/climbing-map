@@ -52,17 +52,17 @@
         pad: 2,                // px kept clear around the name
         apart: 45,             // px between two cities shown: closer than that, only the larger shows
       },
-      // Map labels: the name, then the style line, smaller. Sizes are px at a map
-      // about 1,100 px wide; they scale with the map less than markers do (85–115%).
+      // Map labels: the areas' names. Sizes are px at a map about 1,100 px wide; they scale with
+      // the map less than markers do (85–115%).
       // The name's type follows the tier (DESIGN.md, Behaviour): tier 1 large and bold, tier 3
       // small and grey, so the top destinations stand out and the local favorites recede. Every ink keeps
       // a contrast of at least 4.5:1 on the land colour (tier 3's grey: 5.0:1).
       label: {
         font: '-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif',
         tiers: {
-          1: { nameSize: 14, nameWeight: 700, nameInk: "#1d1d1a", subSize: 10 },
-          2: { nameSize: 12, nameWeight: 500, nameInk: "#3b3b37", subSize: 9.5 },
-          3: { nameSize: 11, nameWeight: 400, nameInk: "#5f5f59", subSize: 9.5 },
+          1: { nameSize: 14, nameWeight: 700, nameInk: "#1d1d1a" },
+          2: { nameSize: 12, nameWeight: 500, nameInk: "#3b3b37" },
+          3: { nameSize: 11, nameWeight: 400, nameInk: "#5f5f59" },
         },
         subInk: "#5f5f5a",
         accessInk: "#9a3412",  // the "Access issue" line of the hover label

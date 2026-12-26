@@ -8,7 +8,7 @@
 // without one until the map is zoomed in far enough. A name never covers a marker, since it would read
 // as that marker's.
 //
-// `items` come highest tier first, each { x, y, box, tier, limit, sizes, more }:
+// `items` come highest tier first, each { x, y, box, tier, limit, sizes }:
 //   x, y     where the area's marker is drawn
 //   box      the marker's extents left, right, up and down from there
 //   tier     a number, 1 the highest
@@ -16,7 +16,6 @@
 //            written wherever there is a way
 //   sizes    the forms its name can take, each { w, h, lineH, cost }: the block's width and height, the
 //            height of a line, and what that form costs (the name on one line, or on two)
-//   more     for each of `sizes`, the same name with the details under it, { w, h, lineH }; or null
 //
 // Names are placed by tier, so a higher tier always comes first; within a tier, which has no order,
 // the name that fits best comes first. Each takes the cheapest spot that is free. If none is, the names
@@ -30,10 +29,9 @@
 // are written: once all are placed, a name on top of one moves off it, if that makes its spot no worse
 // than `cost`.
 //
-// Returns one entry per item: null without a name, else { spot, label, size, detail }: where the name
-// goes ({ x, y, align }: the block's top-left corner, and how its lines align, "start", "middle" or
-// "end"), and the block's box; which of `sizes` it takes; and whether the details fit under it too. The
-// same items always get the same places: nothing depends on what was drawn before (Been, Daiches and
+// Returns one entry per item: null without a name, else { spot, label, size }: where the name goes
+// ({ x, y, align }: the block's top-left corner, and how its lines align, "start", "middle" or "end"),
+// the block's box, and which of `sizes` it takes. The same items always get the same places: nothing depends on what was drawn before (Been, Daiches and
 // Yap, "Dynamic map labeling", 2006, desideratum D4). Pure geometry: no d3, no DOM.
 (function () {
   const overlaps = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
@@ -119,7 +117,6 @@
   // (spotsBeside): 1 is about the difference between right of the marker and below it.
   const NEAR_MARKER = 2.5;    // another marker right beside the name, less the further away it is
   const NAMED = 0.7;          // that, times this, if that marker is sure to have its own name
-  const FOR_DETAILS = 1;      // how much more a name's spot may cost if its details fit there
   const MAX_MOVED = 4;        // how many names may move to let one in
   const HIGHER = 2;           // what a move costs a name of a higher tier than the one it is for counts this many times
 
@@ -132,8 +129,9 @@
     // For each item, the names that can get in its name's way, and the markers near enough to matter to
     // it, wherever the two names go.
     const reach = items.map((m, i) => {
-      const blocks = m.more || m.sizes;
-      return grow(marks[i], gap + pad + Math.max(...blocks.map((z) => z.w)), gap + pad + Math.max(...blocks.map((z) => z.h + DROP_MOST * z.lineH)));
+      const across = Math.max(...m.sizes.map((z) => z.w));
+      const down = Math.max(...m.sizes.map((z) => z.h + DROP_MOST * z.lineH));
+      return grow(marks[i], gap + pad + across, gap + pad + down);
     });
     const near = reach.map((a, i) => reach.flatMap((b, j) => (j !== i && overlaps(a, b) ? [j] : [])));
     const others = reach.map((a, i) => marks.filter((b, j) => j !== i && overlaps(grow(a, assoc, assoc), b)));
@@ -238,34 +236,9 @@
       while (improve());
     }
 
-    // Last, the details under each name that has room for them, by tier. A name may move for its own
-    // details, to a spot that costs a little more, but no other name does.
-    for (const i of [...on.keys()].sort((a, b) => a - b)) {
-      if (!items[i].more) continue;
-      const names = near[i].filter((j) => on.has(j)).map((j) => on.get(j));
-      const most = on.get(i).cost + FOR_DETAILS;
-      for (const o of spots[i]) {
-        if (o.cost > most) break;
-        const name = items[i].sizes[o.size];
-        const z = items[i].more[o.size];
-        const slack = name.w - z.w;
-        const spot = {
-          ...o.spot,
-          x: o.spot.x + (o.spot.align === "start" ? 0 : o.spot.align === "end" ? slack : slack / 2),
-          y: o.spot.y + (o.label.y1 <= marks[i].y0 ? name.h - z.h : 0),   // above the marker, the block grows up
-        };
-        const label = rect(spot, z);
-        const room = roomFor(label, z);
-        if (!inMap(label) || overlaps(label, marks[i]) || onMarker(label, i)) continue;
-        if (avoid.some((box) => overlaps(label, box)) || names.some((n) => inWay({ label, room }, n))) continue;
-        on.set(i, { ...o, spot, label, room, detail: true });
-        break;
-      }
-    }
-
     return items.map((_, i) => {
       const o = on.get(i);
-      return o ? { spot: o.spot, label: o.label, size: o.size, detail: !!o.detail } : null;
+      return o ? { spot: o.spot, label: o.label, size: o.size } : null;
     });
   }
 
