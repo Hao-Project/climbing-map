@@ -120,6 +120,12 @@
   const MAX_MOVED = 4;        // how many names may move to let one in
   const HIGHER = 2;           // what a move costs a name of a higher tier than the one it is for counts this many times
 
+  // How many steps the search for one name may take. The names it can't get in are the slow ones: on a map
+  // the width of a phone, showing that a crowded one has no way in took 15,000 steps, again and again.
+  // Counted in steps, not time, so the same view always looks the same. The most that a name that gets in
+  // was seen to need is 7,500: on the whole map on a phone, for an area kept there by its open card.
+  const SEARCH_STEPS = 8000;
+
   function placeNames(items, { width = Infinity, height = Infinity, gap = 3, pad = 2, assoc = 0, avoid = [] } = {}) {
     const marks = items.map(({ x, y, box, limit }) => ({
       x0: x - box.left, y0: y - box.up, x1: x + box.right, y1: y + box.down, named: limit === Infinity,
@@ -169,22 +175,37 @@
 
     const on = new Map();   // the names written so far: index → one of its `spots`
 
+    // The least it can cost name n to move for item i's, clear of the spots `taken` so far; Infinity if
+    // it can't. Looking ahead like this keeps the search from trying every way to seat the others first.
+    function leastMove(n, taken, i) {
+      const o = spots[n].find((s) => taken.every((at) => !inWay(s, at)));
+      return o ? Math.max(0, o.cost - on.get(n).cost) * (items[n].tier < items[i].tier ? HIGHER : 1) : Infinity;
+    }
+
     // The cheapest way to write item i's name for less than `limit`: { cost, names }, where `names` has
     // its spot and the new spot of each name that has to move for it; or null. A name moves to its next
     // best spot, and the names in the way there move in turn, up to MAX_MOVED in all.
     function wayIn(i, limit) {
       let best = null;
       let bound = limit;
+      let steps = SEARCH_STEPS;
       const seat = (queue, names, spent) => {
+        if (steps <= 0) return;
+        steps--;
         if (!queue.length) { best = { cost: spent, names }; bound = spent; return; }
         const [j, ...rest] = queue;
         const was = on.has(j) ? on.get(j).cost : 0;
+        const taken = [...names.values()];
+        const others = near[j].filter((n) => on.has(n) && !names.has(n) && !rest.includes(n));
         for (const o of spots[j]) {
           const cost = spent + Math.max(0, o.cost - was) * (items[j].tier < items[i].tier ? HIGHER : 1);
           if (cost >= bound) break;
-          const hit = near[j].filter((n) => (on.has(n) || names.has(n)) && !rest.includes(n) && inWay(o, names.get(n) || on.get(n)));
-          if (hit.some((n) => names.has(n)) || names.size + queue.length + hit.length > MAX_MOVED + 1) continue;
-          seat([...rest, ...hit], new Map(names).set(j, o), cost);
+          if (taken.some((at) => inWay(o, at))) continue;
+          const next = [...rest, ...others.filter((n) => inWay(o, on.get(n)))];
+          if (names.size + 1 + next.length > MAX_MOVED + 1) continue;
+          const now = [...taken, o];
+          if (cost + next.reduce((sum, n) => sum + leastMove(n, now, i), 0) >= bound) continue;
+          seat(next, new Map(names).set(j, o), cost);
         }
       };
       seat([i], new Map(), 0);
