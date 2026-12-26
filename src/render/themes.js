@@ -87,6 +87,9 @@
           2: { nameSize: 12, nameWeight: 500, nameInk: "#3b3b37" },
           3: { nameSize: 11, nameWeight: 400, nameInk: "#5f5f59" },
         },
+        // On a map less than `below` px wide, as on a phone or a small tablet, tier 1's names are all this size instead, so that
+        // there is room for more of them: 10.7 px there, where 14 would be 11.9.
+        phone: { below: 768, nameSize: 12.6 },
         subInk: "#5f5f5a",
         accessInk: "#9a3412",  // the "Access issue" line of the hover label
         halo: "#f6f6f4",       // a soft outline in the background colour keeps text readable over state lines
@@ -96,9 +99,6 @@
         pad: 2,                // px kept clear around each label
         wrapFrom: 118,         // px: a name longer than this goes on two lines where it can
         limits: { 1: Infinity, 2: 2.7, 3: 1.8 },   // what writing a name may cost, by tier (labels.js); past it, it is left out
-        // A name that comes first (first.js) may be set this much smaller, at this cost: where its other spots are
-        // poorer than that, or where it leaves room for one more name. 10 px on a phone, about as large as the cities'.
-        small: { scale: 0.82, cost: 1.5 },
         assoc: 16,             // px beside a name kept free of other markers where it can be, so it reads as its own marker's
         // The hover label: an area's facts on a plate. It is read, not scanned, so its type is one
         // size for every tier, and a little larger than the map's labels, and its plate is solid.

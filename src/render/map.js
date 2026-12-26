@@ -255,7 +255,7 @@
           const g = d3.select(this);
           const { spot, size: form, label } = d.on;
           const lines = d.forms[form].lines.map((text) => ({ text, kind: "name" }));
-          const heights = writeLabel(g, lines, kt * (d.forms[form].scale || 1), tierType(d.a), d.forms[form].lineH);
+          const heights = writeLabel(g, lines, kt, tierType(d.a), d.forms[form].lineH);
           moveLabel(g, heights, spot, label.x1 - label.x0);
         });
     }
@@ -360,12 +360,17 @@
       ruler.font = `${weight} ${fontSize}px ${theme.label.font}`;
       return ruler.measureText(text).width;
     };
-    const tierType = (a) => theme.label.tiers[a.tier] || theme.label.tiers[1];
+    // The type an area's name is set in: its tier's, and on a narrow map a little smaller for tier 1. It depends on
+    // nothing else, so two names of one tier are never of different sizes.
+    function tierType(a) {
+      const { tiers, phone } = theme.label;
+      const ts = tiers[a.tier] || tiers[1];
+      return ts === tiers[1] && size[0] < phone.below ? { ...ts, nameSize: phone.nameSize } : ts;
+    }
 
     // The forms an area's name can take on the map (labels.js, `sizes`): on one line, and for a longer
     // name on two. Past `wrapFrom` px two lines are the usual form, since a long line crosses half a
-    // state and shuts out the names around it. A name that comes first (first.js) can also be set smaller,
-    // by `scale`, where it has no other way in.
+    // state and shuts out the names around it.
     function nameForms(a, kt) {
       const t = theme.label;
       const ts = tierType(a);
@@ -379,12 +384,6 @@
       if (two) {
         const w = Math.max(...two.map(width));
         if (w < 0.8 * one) forms.push({ lines: two, w, h: 2 * lineH, lineH, cost: long ? 0 : 0.35 });
-      }
-      if (isFirst(a)) {
-        const { scale, cost } = t.small;
-        forms.push(...forms.map((f) => ({
-          ...f, scale, w: (f.w - t.haloWidth) * scale + t.haloWidth, h: f.h * scale, lineH: f.lineH * scale, cost: f.cost + cost,
-        })));
       }
       return forms;
     }
