@@ -312,9 +312,9 @@
   // How many areas show, by zoom, until the reader sets it (DESIGN.md, How many show): the map opens with
   // the top tier alone, and the other two join it, one at a time, as zooming in makes room.
   // "+" and a double-click double the zoom, so each press as far as 4× brings up one tier.
-  // On a small phone the second tier also waits until the map is `width` px wide (the pane's width times the
+  // On a phone held upright the second tier also waits until the map is `width` px wide (the pane's width times the
   // zoom): before that its markers take the room of names that have to be there (methodology/display.md).
-  const SHOW_BY_ZOOM = [{ zoom: 2.5, tier: 3 }, { zoom: 1.5, width: 576, tier: 2 }, { zoom: 0, tier: 1 }];
+  const SHOW_BY_ZOOM = [{ zoom: 2.5, tier: 3 }, { zoom: 1.5, width: 640, tier: 2 }, { zoom: 0, tier: 1 }];
 
   // The slider's stops. Each shows every area down to one tier.
   const STOPS = [
