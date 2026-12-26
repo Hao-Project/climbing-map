@@ -35,7 +35,7 @@ Areas left off for scope are listed with the other areas left off, with their re
 | Alpine rock | The goal is a rock route | The eight areas with `alpine` in `styles`: Cannon Cliff, Elephant's Perch, Grand Teton, High Sierra, Rocky Mountain National Park, Tuolumne Meadows, Washington Pass, Wind River Range |
 | Big walls and aid | Long routes on rock; they count as `multi` in `pitches` | Yosemite Valley, Zion |
 | Top-roping | Climbing on rock, however it is protected | Grand Ledge (top-rope only), Great Falls |
-| Deep-water soloing | Climbing on rock, with water below instead of a rope or pads (see the decision below) | Summersville Lake, part of the New River Gorge entry, though access for it is a grey zone |
+| Deep-water soloing | Climbing on rock, with water below instead of a rope or pads (see the decision below) | Fremont Canyon, on the map for its trad and sport, has some |
 | Areas with standing limits | Climbers are allowed there, only not at all times (see the decision below) | Willow River, not on the map yet |
 | Rock areas that also have ice | In for their rock (see the call below) | Cannon Cliff, the Adirondacks, Rocky Mountain National Park |
 
@@ -54,9 +54,13 @@ The owner asked why the map has no ice climbing. Nothing in how areas are chosen
 
 ### Deep-water soloing is in (owner, 2026-12-26)
 
-A first draft of this file had deep-water soloing out as a kind of its own. The owner put it in scope: it is climbing on rock. Only the rule changes for now. No area is on the map for its deep-water soloing, `styles` has no word for it, and it is neither one of the kinds in `tiers.yaml` nor a filter on the map page. Adding any of those is a change to the area list or the data layout, so it is proposed and discussed first ([issue 31](https://github.com/Hao-Project/climbing-map/issues/31)).
+A first draft of this file had deep-water soloing out as a kind of its own. The owner put it in scope: it is climbing on rock. Only the rule changed. No area is on the map for its deep-water soloing, `styles` has no word for it, and it is neither one of the kinds in `tiers.yaml` nor a filter on the map page.
 
-Summersville Lake stays as the example, though it is in a grey zone (owner, 2026-12-26). Climbing above the water isn't banned, but the Army Corps of Engineers, which runs the lake, is reported to treat a fall as cliff jumping, which can bring a fine ([Blue Ridge Outdoors](https://blueridgeoutdoors.com/?p=66421), [Unofficial Networks](https://unofficialnetworks.com/2025/01/06/falling-summersville-lake-fine); both read through search results only, on 2026-12-26). The New River Gorge entry doesn't depend on it: it is on the map for its sport and trad.
+### No tag for deep-water soloing (owner, 2026-12-26)
+
+[Issue 31](https://github.com/Hao-Project/climbing-map/issues/31) asked whether to tag the areas that have it. The owner chose no tag: too few areas on the map have a good case for one, and most of the best-known US places for it, such as Lake Powell and Lake Travis, aren't on the map, so a tag on a few areas could look like the full list. `styles` doesn't promise to name every kind of climbing an area has.
+
+Fremont Canyon's `description` says that some of its routes can be deep-water soloed. That rests on Mountain Project's page for [Alcovanath](https://www.mountainproject.com/area/122721827/alcovanath?print=1), the part of the canyon by Alcova, and a comment on its page for [The Bridge](https://mountainproject.com/area/105827664/the-bridge?print=1). Both were read through search results only, on 2026-12-26, and no rule on falling or jumping into the water there was looked up. *Open: read both pages, and check for such a rule.*
 
 ### Standing limits don't rule an area out (owner, 2026-12-26)
 
