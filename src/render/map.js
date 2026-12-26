@@ -48,11 +48,14 @@
 (function () {
   const BASE_WIDTH = 1100;   // map width (px) at which markers are drawn at the theme's size
   const REACH = 6;           // px: how near a marker's edge the pointer has to be to be on it
-  // Room kept in the west, so that Yosemite Valley's name fits beside its marker, over the ocean, on a map
-  // the width of a phone. The other side of the marker is full of the Sierra's other markers. It moves the
-  // map only where it is less than about 730 px wide: on wider ones the coast is far enough in already.
-  const WEST_ROOM = 60;      // px, from the map's edge to that marker's true point
-  const WEST_SHARE = 0.06;   // how far in from the land's west edge that is, of the land's width
+  // Room is kept in the west, so that Yosemite Valley's name fits beside its marker, over the ocean, on a narrow
+  // map (westRoom). The other side of the marker is full of the Sierra's other markers. On wider maps the coast
+  // is far enough in already.
+  const WEST_NAME = "Yosemite Valley";
+  const WEST_SHARE = 0.067;   // how far in from the land's west edge its marker is, of the land's width
+  // The least that markers and type scale down to, on a map much narrower than BASE_WIDTH.
+  const LEAST_MARKER = 0.6;
+  const LEAST_TYPE = 0.85;
   // The cities, by zoom: the smallest metro area whose city may show, and how much an area's name gives up
   // to keep off one (labels.js, `avoid`). A few on the whole map, where the areas have little room to
   // give; more closer in, where they have, and a reader wants to know what an area is near.
@@ -157,8 +160,8 @@
       const zk = view.k;
       const t = theme.label;
       const [[x0], [x1]] = path.bounds(land);
-      const k = Math.max(0.6, Math.min(1.3, (x1 - x0) / BASE_WIDTH));
-      const kt = Math.max(0.85, Math.min(1.15, k));
+      const k = Math.max(LEAST_MARKER, Math.min(1.3, (x1 - x0) / BASE_WIDTH));
+      const kt = Math.max(LEAST_TYPE, Math.min(1.15, k));
       const bounds = { width: size[0] * zk, height: size[1] * zk };
       const at = ({ lon, lat }) => { const p = projection([lon, lat]); return p && [p[0] * zk, p[1] * zk]; };
 
@@ -199,7 +202,7 @@
         limit: isFirst(a) ? Infinity : t.limits[a.tier],
         sizes: forms,
       })), {
-        ...bounds, gap: t.gap, pad: t.pad, assoc: t.assoc * kt,
+        ...bounds, gap: t.gap, pad: t.pad, assoc: t.assoc * kt, narrow: isNarrow(),
         avoid: ClimbMap.openCities(cities, marks, cityOpts).map((box) => ({ ...box, cost: step.cost })),
       });
       shown.forEach((d, i) => { d.on = names[i]; });   // null for a name with no room
@@ -255,7 +258,7 @@
           const g = d3.select(this);
           const { spot, size: form, label } = d.on;
           const lines = d.forms[form].lines.map((text) => ({ text, kind: "name" }));
-          const heights = writeLabel(g, lines, kt * (d.forms[form].scale || 1), tierType(d.a), d.forms[form].lineH);
+          const heights = writeLabel(g, lines, kt, tierType(d.a), d.forms[form].lineH);
           moveLabel(g, heights, spot, label.x1 - label.x0);
         });
     }
@@ -360,12 +363,31 @@
       ruler.font = `${weight} ${fontSize}px ${theme.label.font}`;
       return ruler.measureText(text).width;
     };
-    const tierType = (a) => theme.label.tiers[a.tier] || theme.label.tiers[1];
+    const isNarrow = () => size[0] < theme.label.phone.below;   // as on a phone or a small tablet
+
+    // The type an area's name is set in: its tier's, and on a narrow map a little smaller for tier 1. It depends on
+    // nothing else, so two names of one tier are never of different sizes.
+    function tierType(a) {
+      const { tiers, phone } = theme.label;
+      const ts = tiers[a.tier] || tiers[1];
+      return ts === tiers[1] && isNarrow() ? { ...ts, nameSize: phone.nameSize } : ts;
+    }
+
+    // How far in from the map's west edge WEST_NAME's marker has to be for its name to fit, on two lines, left of
+    // it; 0 on a wide map. The name is measured, in the font the device has: with a fixed room, a font a little
+    // wider than the one it was tried with left the name no spot but one by another area's marker.
+    function westRoom() {
+      if (!isNarrow()) return 0;
+      const t = theme.label;
+      const ts = tierType({ tier: 1 });
+      const text = Math.max(...ClimbMap.wrapName(WEST_NAME).map((line) => textWidth(line, ts.nameSize * LEAST_TYPE, ts.nameWeight)));
+      const marker = ClimbMap.symbolBox("route", theme, Math.max(LEAST_MARKER, size[0] / BASE_WIDTH)).left;
+      return Math.ceil(t.pad + t.haloWidth + text + t.gap + marker) + 1;
+    }
 
     // The forms an area's name can take on the map (labels.js, `sizes`): on one line, and for a longer
     // name on two. Past `wrapFrom` px two lines are the usual form, since a long line crosses half a
-    // state and shuts out the names around it. A name that comes first (first.js) can also be set smaller,
-    // by `scale`, where it has no other way in.
+    // state and shuts out the names around it.
     function nameForms(a, kt) {
       const t = theme.label;
       const ts = tierType(a);
@@ -379,12 +401,6 @@
       if (two) {
         const w = Math.max(...two.map(width));
         if (w < 0.8 * one) forms.push({ lines: two, w, h: 2 * lineH, lineH, cost: long ? 0 : 0.35 });
-      }
-      if (isFirst(a)) {
-        const { scale, cost } = t.small;
-        forms.push(...forms.map((f) => ({
-          ...f, scale, w: (f.w - t.haloWidth) * scale + t.haloWidth, h: f.h * scale, lineH: f.lineH * scale, cost: f.cost + cost,
-        })));
       }
       return forms;
     }
@@ -542,7 +558,7 @@
       if (!(width > 0 && height > 0)) return;
       size = [width, height];
       const pad = Math.max(12, 0.04 * Math.min(width, height));
-      const west = Math.max(pad, (WEST_ROOM - WEST_SHARE * (width - pad)) / (1 - WEST_SHARE));
+      const west = Math.max(pad, (westRoom() - WEST_SHARE * (width - pad)) / (1 - WEST_SHARE));
       projection.fitExtent([[west, pad], [width - pad, height - pad]], land);
       svg.attr("viewBox", `0 0 ${width} ${height}`).attr("width", width).attr("height", height);
       bg.attr("width", width).attr("height", height);
