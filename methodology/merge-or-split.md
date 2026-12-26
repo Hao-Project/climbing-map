@@ -8,7 +8,7 @@ The first draft had no rule for what counts as one area: Bishop and the Adironda
 
 - **Merge** when climbers name the trip by the region, or when one crag is only on the list because of its neighbour.
 - **Keep separate** when each name stands on its own, or the two are different kinds of trip.
-- **Name** a merged entry after the famous crag when one dominates; otherwise use the region or town. The other crags go in `includes`, and the map shows them under the area's name.
+- **Name** a merged entry after the famous crag when one dominates; otherwise use the region or town. The other crags go in `includes`, which the area's card on the map page shows as "Includes".
 
 For scale: the Red River Gorge is about 15 miles end to end, and Summersville Lake is 18 miles from the New River Gorge proper. Both are treated as one area by everyone, so pairs up to that distance are fair to merge. New River Gorge has no `includes` for Summersville Lake or Meadow River Gorge, because climbers already take the name to cover them; the entry's point and climb count are for the gorge proper.
 

@@ -21,9 +21,8 @@
 // (spread.js): the one in the higher tier keeps its true point, and the other goes to the nearest free one.
 // An area's name is beside its marker wherever there is room for it (labels.js): on the whole map a few
 // markers in crowded spots have none, and zoomed in all of them do. A long name goes on two lines.
-// While few areas show, or once the map is zoomed in, a name with room under it has its `includes`
-// callout and style line too. Hovering a marker or a name rings the marker and shows the area's facts
-// on a plate, inside the part of the map on screen.
+// While few areas show, or once the map is zoomed in, a name with room under it has its styles there
+// too. Hovering a marker or a name rings the marker and shows the area's facts on a plate, inside the part of the map on screen.
 //
 // Major cities (cities.js) are drawn under the areas, for orientation, in the room the areas leave.
 // They never move a marker or cost an area its name. With the whole map in view only the largest cities
@@ -38,7 +37,7 @@
 // doesn't depend on where the map is panned to.
 (function () {
   const BASE_WIDTH = 1100;   // map width (px) at which markers are drawn at the theme's size
-  const DETAIL_MAX = 30;     // names carry their `includes` callout and style line with this many areas or fewer
+  const DETAIL_MAX = 30;     // names carry their style line with this many areas or fewer
   const DETAIL_ZOOM = 3;     // ... or at this zoom or more
   const REACH = 6;           // px: how near a marker's edge the pointer has to be to be on it
   // The cities, by zoom: the smallest metro area whose city may show, and how much an area's name gives up
@@ -266,8 +265,8 @@
       place();
     }
 
-    const textWidth = (text, fontSize, weight, italic) => {
-      ruler.font = `${italic ? "italic " : ""}${weight} ${fontSize}px ${theme.label.font}`;
+    const textWidth = (text, fontSize, weight) => {
+      ruler.font = `${weight} ${fontSize}px ${theme.label.font}`;
       return ruler.measureText(text).width;
     };
     const tierType = (a) => theme.label.tiers[a.tier] || theme.label.tiers[1];
@@ -292,26 +291,22 @@
       return forms;
     }
 
-    // The details under a name: the crags the area includes (if any), then its styles, primary first.
-    const detailLines = (a) => [
-      ...(a.includes.length ? [{ text: a.includes.join(" · "), kind: "includes" }] : []),
-      { text: a.styles.join(" · "), kind: "styles" },
-    ];
+    // The details under a name: its styles, primary first.
+    const detailLines = (a) => [{ text: a.styles.join(" · "), kind: "styles" }];
 
     // The block a name takes up with the details under it.
     function withDetails(a, form, kt) {
       const fontSize = tierType(a).subSize * kt;
       const lines = detailLines(a);
-      const widths = lines.map((l) => textWidth(l.text, fontSize, 400, l.kind === "includes") + theme.label.haloWidth);
+      const widths = lines.map((l) => textWidth(l.text, fontSize, 400) + theme.label.haloWidth);
       return { w: Math.max(form.w, ...widths), h: form.h + lines.length * fontSize * 1.25, lineH: form.lineH };
     }
 
-    // The hover label's lines: every short fact about the area (facts.js). The description and the
-    // link are left to the web page's details card (DESIGN.md, Behaviour).
+    // The hover label's lines: every short fact about the area (facts.js). The crags it includes, the
+    // description and the link are left to the web page's details card (DESIGN.md, Behaviour).
     function hoverLines(a) {
       const lines = [{ text: `${a.name}, ${a.state}`, kind: "name" }];
       if (a.access_issue) lines.push({ text: ClimbMap.ACCESS_TAG, kind: "access" });
-      if (a.includes.length) lines.push({ text: a.includes.join(" · "), kind: "includes" });
       lines.push({ text: ClimbMap.climbingText(a), kind: "climbing" });
       if (a.features.length) lines.push({ text: ClimbMap.featuresText(a), kind: "features" });
       if (a.known_for) lines.push({ text: `Known for ${a.known_for}`, kind: "known" });
@@ -332,7 +327,6 @@
           .attr("font-family", t.font)
           .attr("font-size", fontSize.toFixed(2))
           .attr("font-weight", name ? ts.nameWeight : line.kind === "access" ? 600 : 400)
-          .attr("font-style", line.kind === "includes" ? "italic" : null)
           .attr("fill", name ? ts.nameInk : line.kind === "access" ? t.accessInk : t.subInk)
           .attr("stroke", t.halo).attr("stroke-width", t.haloWidth).attr("stroke-opacity", t.haloOpacity)
           .attr("stroke-linejoin", "round").attr("paint-order", "stroke");
