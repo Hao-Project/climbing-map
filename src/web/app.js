@@ -258,8 +258,9 @@
   }
 
   // How many areas show, by zoom, until the reader sets it (DESIGN.md, How many show): the map opens with
-  // the areas worth a flight or a road trip, and the regional ones join them as zooming in makes room.
-  const SHOW_BY_ZOOM = [{ zoom: 2, tier: 3 }, { zoom: 0, tier: 2 }];
+  // the top tier alone, and the other two join it, one at a time, as zooming in makes room.
+  // "+" and a double-click double the zoom, so each press as far as 4× brings up one tier.
+  const SHOW_BY_ZOOM = [{ zoom: 2.5, tier: 3 }, { zoom: 1.5, tier: 2 }, { zoom: 0, tier: 1 }];
 
   // The slider's stops. Each shows every area down to one tier.
   const STOPS = [
@@ -304,7 +305,7 @@
       range.setAttribute("aria-valuetext", says);
       range.style.setProperty("--p", i / last);
       ticks.querySelectorAll("span").forEach((t, j) => t.classList.toggle("on", j === i));
-      zoomHint.hidden = byHand || i === last;   // "Zoom in and regional areas appear": not then
+      zoomHint.hidden = byHand || i === last;   // "Zoom in and more areas appear": not then
     }
 
     function follow(zoom) {
