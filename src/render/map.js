@@ -11,10 +11,11 @@
 //   map.select(name);            // ring an area's marker, heavier, until another is selected; null to clear
 //
 // `geo` is build/geo/lower48.json (TopoJSON with one object, `states`). `basemap` is what is drawn on the
-// land, from data/basemap/ (scripts/basemap.py): { relief: { href, x0, y0, x1, y1 }, water }, the shaded
+// land, from data/basemap/ (scripts/basemap.py): { relief: { href, x0, y0, x1, y1 }, water, roads }, the shaded
 // relief, its corners in units of the projection's scale from its translate point, and the lakes and
-// rivers (TopoJSON, each with a `rank`, 0 for the largest). Needs d3, topojson-client,
-// symbols.js, facts.js, spread.js, labels.js and cities.js. `onHover(name)`, if given, is called with
+// rivers (TopoJSON, each with a `rank`, 0 for the largest), and the highways (TopoJSON, each with its `kind`,
+// "interstate" or "us", and its `number`). Needs d3, topojson-client, symbols.js, facts.js, spread.js,
+// labels.js, cities.js and roads.js. `onHover(name)`, if given, is called with
 // an area's name when the pointer comes to its marker or its name (or a finger taps it), and with null
 // when it leaves;
 // `onSelect(name)` when either is clicked. The map doesn't select the area by itself: the caller does,
@@ -31,6 +32,9 @@
 // Major cities (cities.js) are drawn under the areas, for orientation, in the room the areas leave.
 // They never move a marker or cost an area its name. With the whole map in view only the largest cities
 // show; zoomed in, smaller ones do too.
+//
+// Highways show only zoomed in (ROAD_STEPS), the interstates first, with their numbers on small shields in
+// the room that the areas and the cities leave (roads.js).
 //
 // Pan and zoom (used by the web page; the poster stays at t = identity): the base map is scaled by
 // t.k and moved by (t.x, t.y). Markers and names move with it but keep their size on screen.
@@ -53,6 +57,9 @@
   const WATER_STEPS = [
     { zoom: 3, lakes: 8, rivers: 11 }, { zoom: 1.5, lakes: 7, rivers: 8 }, { zoom: 0, lakes: 5, rivers: 6 },
   ];
+
+  // The highways, by zoom: the kinds that show (methodology/highways.md).
+  const ROAD_STEPS = [{ zoom: 3, kinds: ["interstate", "us"] }, { zoom: 1.5, kinds: ["interstate"] }, { zoom: 0, kinds: [] }];
 
   let maps = 0;   // maps made on this page, for an id of each one's own
 
@@ -86,15 +93,23 @@
     const waterPaths = ground.append("g").attr("class", "water").selectAll("path")
       .data([...waterRanks("rivers"), ...waterRanks("lakes")])
       .join("path").attr("class", (d) => `${d.kind} new`).attr("stroke-linecap", "round");
+    // The highways: one path for each kind, US highways first so the interstates cross over them.
+    const routes = topojson.feature(basemap.roads, basemap.roads.objects.roads).features
+      .map((f) => ({ ...f.properties, geometry: f.geometry }))
+      .sort((a, b) => (a.kind === "us") - (b.kind === "us") || parseInt(a.number, 10) - parseInt(b.number, 10));
+    const roadPaths = ground.append("g").attr("class", "roads").selectAll("path").data(["us", "interstate"])
+      .join("path").attr("class", (kind) => `${kind} new`).attr("fill", "none").attr("stroke-linecap", "round");
     const borderPath = base.append("path").attr("class", "borders").attr("fill", "none");
     const coastPath = base.append("path").attr("class", "coast").attr("fill", "none");
     // Line widths stay the same at any scale, including when the web page zooms.
     base.selectAll("path").attr("vector-effect", "non-scaling-stroke").attr("stroke-linejoin", "round");
+    const shieldLayer = svg.append("g").attr("class", "shields").attr("pointer-events", "none");
     const cityLayer = svg.append("g").attr("class", "cities").attr("pointer-events", "none");
     const markerLayer = svg.append("g").attr("class", "markers");
     const selectLayer = svg.append("g").attr("class", "selected").attr("pointer-events", "none");
     const labelLayer = svg.append("g").attr("class", "labels").attr("pointer-events", "none");
     const hoverLayer = svg.append("g").attr("class", "hover-label").attr("pointer-events", "none");
+    let shieldScale = null;      // the scale the shields were last put at (place)
     let hovered = null;          // the area highlighted: its entry in layout.shown
     let hoverPlate = null;       // the plate drawn for it, with its measured size (placeHover)
     let selected = null;         // the name of the area selected
@@ -108,6 +123,7 @@
       const w = t.water;
       waterPaths.attr("fill", (d) => (d.kind === "lakes" ? w.lake : "none")).attr("stroke", (d) => (d.kind === "lakes" ? w.shore : w.river))
         .attr("stroke-width", (d) => (d.kind === "lakes" ? w.shoreWidth : w.riverWidth(d.rank)));
+      roadPaths.attr("stroke", (kind) => t.road[kind].line).attr("stroke-width", (kind) => t.road[kind].width);
       borderPath.attr("stroke", t.border).attr("stroke-width", t.borderWidth);
       coastPath.attr("stroke", t.coast).attr("stroke-width", t.coastWidth);
       draw();
@@ -149,6 +165,8 @@
 
       const wet = WATER_STEPS.find((c) => zk >= c.zoom - 1e-6);
       waterPaths.attr("display", (d) => (d.rank <= wet[d.kind] ? null : "none"));
+      const { kinds } = ROAD_STEPS.find((c) => zk >= c.zoom - 1e-6);
+      roadPaths.attr("display", (kind) => (kinds.includes(kind) ? null : "none"));
 
       const step = CITY_STEPS.find((c) => zk >= c.zoom - 1e-6);
       const citySize = theme.city.nameSize * kt;
@@ -177,7 +195,13 @@
       drawMarkers(shown);
       drawNames(shown.filter((d) => d.on), kt);
       const labels = shown.flatMap((d) => (d.on ? [d.on.label] : []));
-      drawCities(cities, ClimbMap.placeCities(cities, [...marks, ...labels], { ...bounds, ...cityOpts }), k, citySize);
+      const citySpots = ClimbMap.placeCities(cities, [...marks, ...labels], { ...bounds, ...cityOpts });
+      drawCities(cities, citySpots, k, citySize);
+      const cityBoxes = cities.flatMap(({ x, y, w, h }, i) => (citySpots[i] ? [
+        { x0: x - cityOpts.half, y0: y - cityOpts.half, x1: x + cityOpts.half, y1: y + cityOpts.half },
+        { x0: citySpots[i].x, y0: citySpots[i].y, x1: citySpots[i].x + w, y1: citySpots[i].y + h },
+      ] : []));
+      drawShields(kinds, [...marks, ...labels, ...cityBoxes], bounds, zk, kt);
       drawSelected();
       place();
       highlight(over);
@@ -228,6 +252,12 @@
       markerLayer.selectAll("g.marker").attr("transform", (d) => `translate(${xy(d.sq)})`);
       selectLayer.selectAll("g.ringed").attr("transform", (d) => `translate(${xy(d.sq)})`);
       cityLayer.selectAll("g.city").attr("transform", (d) => `translate(${xy(at([d.x, d.y]))})`);
+      // There can be hundreds of shields: a pan moves them as one, and only a zoom each by itself.
+      shieldLayer.attr("transform", `translate(${xy([view.x, view.y])})`);
+      if (shieldScale !== s) {
+        shieldLayer.selectAll("g.shield").attr("transform", (d) => `translate(${xy([d.x * s, d.y * s])})`);
+        shieldScale = s;
+      }
       labelLayer.selectAll("g.label").attr("transform", shift).attr("display", (d) => (onScreen(d) ? null : "none"));
       placeHover();
     }
@@ -393,6 +423,34 @@
         });
     }
 
+    // The highways' numbers, each on its shield where roads.js finds room for it.
+    function drawShields(kinds, taken, bounds, zk, kt) {
+      const t = theme.road;
+      const fontSize = t.size * kt;
+      const h = t.height * kt;
+      const shown = routes.filter((r) => kinds.includes(r.kind)).map((r) => ({
+        r, h, w: Math.max(h, textWidth(r.number, fontSize, t.weight) + 2 * t.padX * kt),
+        lines: r.lines.map((line) => line.map(([x, y]) => [x * zk, y * zk])),
+      }));
+      const spots = ClimbMap.placeShields(shown, taken, { ...bounds, pad: t.pad, apart: t.apart, clear: t.clear });
+      shieldScale = null;
+      shieldLayer.selectAll("g.shield").data(spots.map((s) => ({ ...s, ...shown[s.route] })), (d) => `${d.r.kind} ${d.r.number} ${d.x.toFixed()},${d.y.toFixed()}`)
+        .join((enter) => {
+          const g = enter.append("g").attr("class", "shield new");
+          g.append("rect");
+          g.append("text").attr("text-anchor", "middle");
+          return g;
+        })
+        .each(function ({ r, w }) {
+          const c = t[r.kind];
+          const g = d3.select(this);
+          g.select("rect").attr("x", (-w / 2).toFixed(1)).attr("y", (-h / 2).toFixed(1)).attr("width", w.toFixed(1)).attr("height", h.toFixed(1))
+            .attr("rx", 3 * kt).attr("fill", c.shield).attr("stroke", c.edge).attr("stroke-width", 0.8);
+          g.select("text").text(r.number).attr("y", (fontSize * 0.36).toFixed(1)).attr("font-family", theme.label.font)
+            .attr("font-size", fontSize.toFixed(2)).attr("font-weight", t.weight).attr("fill", c.ink);
+        });
+    }
+
     // Show which marker an area is: a ring around it, and its facts on a plate beside it, in place
     // of its name on the map. For hovering the map, and on the web page a row of the area list.
     // Null clears it.
@@ -463,6 +521,8 @@
       reliefImage.attr("x", tx + s * relief.x0).attr("y", ty + s * relief.y0)
         .attr("width", s * (relief.x1 - relief.x0)).attr("height", s * (relief.y1 - relief.y0));
       waterPaths.attr("d", (d) => path(d.shape));
+      roadPaths.attr("d", (kind) => path({ type: "GeometryCollection", geometries: routes.filter((r) => r.kind === kind).map((r) => r.geometry) }));
+      for (const r of routes) r.lines = r.geometry.coordinates.map((line) => line.map(projection));
       borderPath.attr("d", path(borders));
       coastPath.attr("d", shape);
       draw();

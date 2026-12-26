@@ -14,7 +14,7 @@ build/geo/cache/. Then writes, all of it for the lower 48 only:
   data/basemap/relief.json   where that image goes: its corners, in units of the projection's scale from
                              its translate point, so it fits the map at any size (map.js, render)
   data/basemap/water.json    lakes and rivers, TopoJSON, each with Natural Earth's rank (0 is the largest)
-  data/basemap/roads.json    interstates and US highways, TopoJSON, one line per number
+  data/basemap/roads.json    interstates, and US highways in the West, TopoJSON, one line per number
 
 methodology/water.md and methodology/highways.md say what is in and at which zoom it shows. Natural Earth
 is in the public domain. The relief was drawn by hand by Tom Patterson, in 2015.
@@ -23,6 +23,7 @@ import hashlib
 import io
 import json
 import math
+import re
 import struct
 import sys
 import urllib.request
@@ -59,6 +60,10 @@ LAST_LAKE = 8         # Natural Earth's rank of the smallest lakes and rivers ke
 LAST_RIVER = 11
 GREAT_LAKES = {"Lake Superior", "Lake Michigan", "Lake Huron", "Lake Erie", "Lake Ontario", "Lake Saint Clair",
                "Georgian Bay", "Whitefish Bay", "Saginaw Bay", "North Channel", "St. Marys River"}   # the outline leaves them out already
+
+# Two turnpikes whose number is wrong in Natural Earth, by `uident`: without them the interstate has a gap.
+RENUMBERED = {"146405": "35",    # Emporia to Wichita, there as 235
+              "163705": "44"}    # Tulsa to Miami, Oklahoma, there as 244
 
 
 # --- The map's projection: d3.geoAlbers, on a sphere, at scale 1 around its translate point ---
@@ -223,11 +228,15 @@ class Land:
         return found
 
     def cut(self, points):
-        """The stretches of a line on the land or at its edge, each with the point before and after."""
-        on = self.has(points)
-        on = on | np.r_[on[1:], False] | np.r_[False, on[:-1]]
-        edges = np.flatnonzero(np.diff(np.r_[False, on, False].astype(int)))
-        return [points[a:b] for a, b in edges.reshape(-1, 2) if b - a > 1]
+        """The stretches of a line on the land or at its edge."""
+        return stretches(points, self.has(points))
+
+
+def stretches(points, on):
+    """The stretches of a line whose points are `on`, each with the point before and after."""
+    on = on | np.r_[on[1:], False] | np.r_[False, on[:-1]]
+    edges = np.flatnonzero(np.diff(np.r_[False, on, False].astype(int)))
+    return [points[a:b] for a, b in edges.reshape(-1, 2) if b - a > 1]
 
 
 # --- The three layers ---
@@ -292,21 +301,45 @@ def water(land, unit):
     topo.write(OUT / "water.json")
 
 
+def west_of(lines):
+    """A test for points west of some lines that run from south to north: of the westernmost, where there are
+    several. South and north of all of them nothing is."""
+    step = 0.05   # degrees of latitude
+    edge = {}
+    for line in lines:
+        for (x0, y0), (x1, y1) in zip(line[:-1], line[1:]):
+            n = int(abs(y1 - y0) / step) + 2
+            for x, y in zip(np.linspace(x0, x1, n), np.linspace(y0, y1, n)):
+                row = math.floor(y / step)
+                edge[row] = min(x, edge.get(row, 180))
+    return lambda points: np.array([x <= edge.get(math.floor(y / step), -180) for x, y in points])
+
+
 def roads(land, unit):
     topo = Topology(land.lonlat, unit)
     routes = {}
-    for r, parts in shapes("ne_10m_roads"):
-        if r["sov_a3"] != "USA" or r["featurecla"] != "Road" or r["level"] not in ("Interstate", "Federal"):
+    everything = list(shapes("ne_10m_roads"))
+    in_west = west_of([p for r, parts in everything for p in parts
+                       if r["level"] == "Interstate" and RENUMBERED.get(r["uident"], r["name"]) in ("35", "35E", "35W", "29")])
+    for r, parts in everything:
+        kind = {"Interstate": "interstate", "Federal": "us"}.get(r["level"])
+        name = RENUMBERED.get(r["uident"], r["name"])
+        number = re.fullmatch(r"(\d+)[A-Z]?", name)   # 35E and 35W, but not "BUS95" or "ALT50"
+        if r["sov_a3"] != "USA" or r["featurecla"] != "Road" or not kind or not number:
             continue
+        if kind == "interstate" and len(number[1]) > 2:
+            continue   # the loops and spurs of cities
         for p in parts:
-            for piece in land.cut(p):
+            pieces = land.cut(p)
+            if kind == "us":   # in the East an interstate is never far (methodology/highways.md)
+                pieces = [q for piece in pieces for q in stretches(piece, in_west(piece))]
+            for piece in pieces:
                 i = topo.add(piece)
                 if i is not None:
-                    routes.setdefault((r["level"], r["name"], int(r["scalerank"])), []).append([i])
+                    routes.setdefault((kind, name), []).append([i])
     topo.objects = {"roads": [
-        {"type": "MultiLineString", "arcs": arcs,
-         "properties": {"kind": "interstate" if level == "Interstate" else "us", "number": number, "rank": rank}}
-        for (level, number, rank), arcs in sorted(routes.items())]}
+        {"type": "MultiLineString", "arcs": arcs, "properties": {"kind": kind, "number": number}}
+        for (kind, number), arcs in sorted(routes.items())]}
     topo.write(OUT / "roads.json")
 
 
