@@ -8,10 +8,11 @@
 // without one until the map is zoomed in far enough. A name never covers a marker, since it would read
 // as that marker's.
 //
-// `items` come highest tier first, each { x, y, box, tier, named, limit, sizes }:
+// `items` come highest tier first, each { x, y, box, tier, first, named, limit, sizes }:
 //   x, y     where the area's marker is drawn
 //   box      the marker's extents left, right, up and down from there
 //   tier     a number, 1 the highest
+//   first    whether its name must be written, even in a spot of last resort (LAST_RESORT)
 //   named    whether its marker can be counted on to have its name, or nearly
 //   limit    what writing its name may cost (below) before it is left out; Infinity for one that is
 //            written wherever there is a way
@@ -40,8 +41,8 @@
   const rect = (spot, z) => ({ x0: spot.x, y0: spot.y, x1: spot.x + z.w, y1: spot.y + z.h });
 
   // Lines: how much further below or above its marker a name may go, to clear another marker. Past
-  // DROP it could be taken for a different marker's, so that costs LAST_RESORT more, which only a name
-  // that has to be written (limit Infinity) can pay.
+  // DROP it could be taken for a different marker's, so that costs LAST_RESORT more, and only a name
+  // that must be written (`first`) goes there, never to make way for one that needn't be.
   const DROP = 0.5;
   const DROP_MOST = 1;
   const LAST_RESORT = 10;
@@ -178,9 +179,10 @@
     const byCost = (a, b) => a.cost - b.cost;
     const spots = items.map((m, i) => m.sizes.flatMap((z, size) => spotsBeside(m, z, gap, others[i], pad).flatMap((spot) => {
       const label = rect(spot, z);
-      if (!inMap(label) || onMarker(label, i)) return [];
+      const last = spot.cost >= LAST_RESORT;
+      if (!inMap(label) || onMarker(label, i) || (last && !m.first)) return [];
       const cost = spot.cost + z.cost + others[i].reduce((sum, mark) => sum + crowding(label, mark), 0);
-      return [{ spot, size, label, room: roomFor(label, z), cost }];
+      return [{ spot, size, label, room: roomFor(label, z), cost, last }];
     })).sort(byCost));
 
     const on = new Map();   // the names written so far: index → one of its `spots`
@@ -205,11 +207,13 @@
         if (!queue.length) { best = { cost: spent, names }; bound = spent; return; }
         const [j, ...rest] = queue;
         const was = on.has(j) ? on.get(j).cost : 0;
+        const canLast = items[i].first || (on.has(j) && on.get(j).last);
         const taken = [...names.values()];
         const others = near[j].filter((n) => on.has(n) && !names.has(n) && !rest.includes(n));
         for (const o of spots[j]) {
           const cost = spent + Math.max(0, o.cost - was) * (items[j].tier < items[i].tier ? HIGHER : 1);
           if (cost >= bound) break;
+          if (o.last && !canLast) continue;
           if (taken.some((at) => inWay(o, at))) continue;
           const next = [...rest, ...others.filter((n) => inWay(o, on.get(n)))];
           if (names.size + 1 + next.length > MAX_MOVED + 1) continue;

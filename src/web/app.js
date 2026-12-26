@@ -388,7 +388,8 @@
     }
 
     function follow(zoom) {
-      const { tier } = SHOW_BY_ZOOM.find((s) => zoom >= Math.max(s.zoom, (s.width || 0) / pane.clientWidth) - 1e-6);
+      // The pane has no width while the page is hidden, as in a frame that isn't shown yet.
+      const { tier } = SHOW_BY_ZOOM.find((s) => zoom >= s.zoom - 1e-6 && zoom * pane.clientWidth >= (s.width || 0) - 1e-6);
       byZoom = STOPS.findIndex((s) => s.tier === tier);
       if (byHand || byZoom === at) return false;
       show(byZoom);

@@ -48,7 +48,6 @@
 (function () {
   const BASE_WIDTH = 1100;   // map width (px) at which markers are drawn at the theme's size
   const REACH = 6;           // px: how near a marker's edge the pointer has to be to be on it
-  const NARROW = 600;        // px: a map less wide than this, a phone's, gives markers room in the order of first.js
   // Room kept in the west, so that Yosemite Valley's name fits beside its marker, over the ocean, on a map
   // the width of a phone. The other side of the marker is full of the Sierra's other markers. It moves the
   // map only where it is less than about 730 px wide: on wider ones the coast is far enough in already.
@@ -163,9 +162,8 @@
       const bounds = { width: size[0] * zk, height: size[1] * zk };
       const at = ({ lon, lat }) => { const p = projection([lon, lat]); return p && [p[0] * zk, p[1] * zk]; };
 
-      // On a narrow map the areas whose names come first (first.js) get room for their markers first too.
-      const inOrder = size[0] < NARROW ? [...areas.filter(isFirst), ...areas.filter((a) => !isFirst(a))] : areas;
-      const shown = inOrder.map((a) => {
+      // The areas whose names come first (first.js) get room before the rest, for their markers and their names.
+      const shown = [...areas.filter(isFirst), ...areas.filter((a) => !isFirst(a))].map((a) => {
         const kind = ClimbMap.kindOf(a.types);
         return { a, kind, scale: k * (theme.marker.tierScale[a.tier] || 1), p: at(a) };
       }).filter((d) => d.p);
@@ -196,16 +194,15 @@
 
       for (const d of shown) d.forms = nameForms(d.a, kt);
       // The names that come first are placed as a tier of their own, above the others.
-      const byRoom = [...shown.filter((d) => isFirst(d.a)), ...shown.filter((d) => !isFirst(d.a))];
-      const names = ClimbMap.placeNames(byRoom.map(({ a, q, box, forms }) => ({
-        x: q[0], y: q[1], box, tier: isFirst(a) ? 0 : a.tier, named: a.tier === 1,
+      const names = ClimbMap.placeNames(shown.map(({ a, q, box, forms }) => ({
+        x: q[0], y: q[1], box, tier: isFirst(a) ? 0 : a.tier, first: isFirst(a), named: a.tier === 1,
         limit: isFirst(a) ? Infinity : t.limits[a.tier],
         sizes: forms,
       })), {
         ...bounds, gap: t.gap, pad: t.pad, assoc: t.assoc * kt,
         avoid: ClimbMap.openCities(cities, marks, cityOpts).map((box) => ({ ...box, cost: step.cost })),
       });
-      byRoom.forEach((d, i) => { d.on = names[i]; });   // null for a name with no room
+      shown.forEach((d, i) => { d.on = names[i]; });   // null for a name with no room
 
       // The dots are at their true points, under the cities, markers and names, and take no room from them. Only
       // the highways' numbers keep clear of them.
