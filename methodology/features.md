@@ -90,10 +90,10 @@ Tags that are in, but are the least certain, so check these first:
 
 ## Sources and checking
 
-**Where the current values come from.** They were drafted on 2026-12-22, with `runout`, `sea-cliffs` and Sand Rock's `moderates` added on 2026-12-23, from the areas' descriptions in `areas.yaml` and from web searches asking what an area is known for (summaries of Mountain Project, guide and park pages, not the pages themselves). The 38 areas added on 2026-12-25 were drafted that day, from the pages listed for them in `tiers-sources.md`. Until an area is checked, treat its tags as a draft.
+**Where the current values come from.** They were drafted on 2026-12-22, with `runout`, `sea-cliffs` and Sand Rock's `moderates` added on 2026-12-23, from the areas' descriptions in `areas.yaml` and from web searches asking what an area is known for (summaries of Mountain Project, guide and park pages, not the pages themselves). The 41 areas added on 2026-12-25 were drafted that day, from the pages listed for them in `tiers-sources.md`. Until an area is checked, treat its tags as a draft.
 
 **How to check one.** Open the area on Mountain Project and read its description, and those of its most-starred routes and problems. Give a tag when the description says the area is known for that feature, or when most of its best-known climbs have it. A feature that is only listed among others doesn't count. Do this by hand: the site's terms don't allow scraping, and OpenBeta has almost no descriptions. When an entry has `includes`, check those crags too.
 
 **Recording it.** Once an area is checked, keep its tags or change them, and add it to the count below.
 
-Checked against a source: 0 of 138.
+Checked against a source: 0 of 141.

@@ -1,8 +1,8 @@
 # Important rock climbing areas of the lower 48: what each area is. See DESIGN.md.
 # Tiers are not here; they are in tiers.yaml. Entries are sorted by state, then name.
 #
-# Coordinates from OpenBeta (openbeta.io, which carries Mountain Project's area data); each `source`
-# links the area page used.
+# Coordinates from OpenBeta (openbeta.io, which carries Mountain Project's area data), except Tishomingo's;
+# each `source` links the area page used.
 # `includes` names the neighbouring crags folded into an entry; the map shows them under the area's name.
 # methodology/merge-or-split.md says which crags are merged.
 # `known_for` (optional) is the one formation, wall or route most climbers would name first;
@@ -11,6 +11,8 @@
 # bouldering-only areas must not. methodology/pitches.md has the rules.
 # `features` is tags for what the climbing in an area is known for, the most defining first;
 # [] if it isn't known for any. methodology/features.md has the tags and the rules.
+# `access_issue` (optional) says what is closed for now, and gives the area its "access issue" tag;
+# methodology/access.md has the rules, the sources and the date each was checked.
 
 - name: Horse Pens 40
   state: AL
@@ -686,6 +688,33 @@
   description: Tall gneiss walls in Leominster State Forest, climbed for over a century. Mostly trad, with many moderate routes that are easy to top-rope.
   source: https://openbeta.io/area/f71c6b01-c065-5ccd-8938-c9a0c732751d
 
+- name: Farley Ledges
+  state: MA
+  lat: 42.5968
+  lon: -72.4423
+  types: [route, boulder]
+  rock: [metamorphic]
+  styles: [sport, trad, bouldering]
+  pitches: [single]
+  features: []
+  season: Apr–Jun, Sep–Nov
+  description: Gneiss ledges in the woods of western Massachusetts, with tall sport and trad routes and about as many boulder problems.
+  access_issue: A landowner closed part of it in April 2026. The rest is open, after a walk of 2.6 miles or more.
+  source: https://openbeta.io/area/335bf724-59f7-5d82-b38a-ee8b9581b08f
+
+- name: Harpers Ferry
+  state: MD
+  lat: 39.3252
+  lon: -77.7228
+  types: [route, boulder]
+  rock: [quartzite]
+  styles: [trad, toprope, bouldering]
+  pitches: [multi]
+  features: []
+  season: Mar–May, Sep–Nov
+  description: Maryland Heights, a 200-foot cliff across the Potomac from the old town, has trad of up to four pitches. Boulders and short crags nearby.
+  source: https://openbeta.io/area/791db6ec-8f8b-59ba-9b95-e9a5ba8344ef
+
 - name: Acadia
   state: ME
   lat: 44.3347
@@ -841,6 +870,19 @@
   description: Bolted dolomite on private land run for climbers, about an hour south of St. Louis. There is a day fee and a waiver, and no dogs.
   source: https://openbeta.io/area/6574dbbb-bc18-5558-a2c4-c056d644c354
 
+- name: Tishomingo
+  state: MS
+  lat: 34.6033   # from the Mountain Project page in source; OpenBeta has no page for it
+  lon: -88.1756
+  types: [route, boulder]
+  rock: [sandstone]
+  styles: [toprope, trad, bouldering]
+  pitches: [single]
+  features: []
+  season: Oct–Apr
+  description: Sandstone walls and boulders in a wooded state park, most of them 15 to 35 feet high. Mostly top-roping and bouldering, with a park permit.
+  source: https://www.mountainproject.com/area/108324934/tishomingo
+
 - name: Blodgett Canyon
   state: MT
   lat: 46.2751
@@ -917,6 +959,7 @@
   season: Mar–May, Sep–Nov
   description: Steep quartzite in a rugged wilderness gorge. Table Rock and Shortoff Mountain have the classic multipitch lines.
   known_for: Table Rock
+  access_issue: The road to Table Rock is closed until about fall 2027. The way in on foot is from Spence Ridge.
   source: https://openbeta.io/area/5e089737-a3a5-572e-a65e-8a0f2a9633d6
 
 - name: Looking Glass Rock
@@ -1086,6 +1129,7 @@
   features: [steep]
   season: May–Oct
   description: Steep limestone sport climbing in the mountains above Las Vegas, where people go when Red Rock is too hot.
+  access_issue: Storm damage from 2023 still closes the Mary Jane Falls trail and the crags along it.
   source: https://openbeta.io/area/a5798d6f-08b4-5132-a18b-d39733a1c3e7
 
 - name: Red Rock
@@ -1645,6 +1689,7 @@
   features: [columns, loose]
   season: Mar–May, Sep–Nov
   description: Columnar basalt above the Columbia River in Frenchman Coulee. Cracks and bolted columns, often dry when Seattle is wet.
+  access_issue: The road in has been closed to cars and walkers since a rockslide in May 2026. One wall can still be reached.
   source: https://openbeta.io/area/c69b046c-cf9b-54e7-9eb6-ac9f013afbfa
 
 - name: Washington Pass

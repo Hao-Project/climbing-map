@@ -115,7 +115,9 @@
       const state = document.createElement("span");
       state.className = "state";
       state.textContent = a.state;
-      li.append(name, state);
+      li.append(name);
+      if (a.access_issue) li.append(accessTag());
+      li.append(state);
       const enter = () => { highlight(a.name); mark(a.name, false); };
       const leave = () => { highlight(null); mark(null); };
       li.addEventListener("pointerenter", enter);
@@ -167,6 +169,14 @@
     return { update, mark, select, hold, focus };
   }
 
+  // The small tag on an area with an `access_issue`, in the list and in the card.
+  function accessTag() {
+    const tag = document.createElement("span");
+    tag.className = "access-tag";
+    tag.textContent = ClimbMap.ACCESS_TAG;
+    return tag;
+  }
+
   // The details card (DESIGN.md, Behaviour): everything about the area selected, at the top of the
   // panel in place of the hint. Clicking a marker or a row of the list opens it; it stays until
   // another area is selected, it is closed (×, or Esc), or the slider takes the area off the map.
@@ -183,6 +193,9 @@
       state.textContent = a.state;
       document.getElementById("card-name").replaceChildren(`${a.name} `, state);
       document.getElementById("card-tier").textContent = ClimbMap.tierText(a);
+      const access = document.getElementById("card-access");
+      access.hidden = !a.access_issue;
+      access.replaceChildren(...(a.access_issue ? [accessTag(), ` ${a.access_issue}`] : []));
       const facts = [
         ["Includes", a.includes.join(", ")],
         ["Rock", a.rock.join(", ")],

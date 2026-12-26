@@ -256,15 +256,15 @@ Two more were looked for. The [2015 study of the Red River Gorge](https://d1w9vy
 
 ## Climb counts
 
-From [OpenBeta](https://openbeta.io), December 2026, for the page in each area's `source` field. Volunteers enter the climbs, so a count says as much about them as about the rock: the Grand Teton has 33 and Mount Lemmon 2,586. Hidden Valley has a band of cliff up to 70 feet high and none listed. Bishop's page includes the Owens River Gorge (935 of its 2,969), which is left out of its count here.
+From [OpenBeta](https://openbeta.io), December 2026, for the page in each area's `source` field. Volunteers enter the climbs, so a count says as much about them as about the rock: the Grand Teton has 33 and Mount Lemmon 2,586. Hidden Valley has a band of cliff up to 70 feet high and none listed. Farley Ledges has none either, at the landowners' request, and Tishomingo has no page. Bishop's page includes the Owens River Gorge (935 of its 2,969), which is left out of its count here.
 
 Counts were used to find candidates in the East and to settle close calls on kind. No area is a flight or a road trip because of its count.
 
-## The 38 new areas
+## The 41 new areas
 
 ### Access
 
-What was found on 2026-12-25. Access changes, so check again before relying on it.
+What was found on 2026-12-25. Access changes, so check again before relying on it. `access.md` has the closures looked for at every area on the map.
 
 | Area | Access | Source |
 |---|---|---|
@@ -283,8 +283,10 @@ What was found on 2026-12-25. Access changes, so check again before relying on i
 | Delaware Water Gap | National recreation area. Mount Minsi, on the Pennsylvania side, is closed from February to July. | [park service](https://www.nps.gov/dewa/planyourvisit/rock-ice-climbing.htm), [Mountain Project](https://mountainproject.com/area/106359937/mttammany) |
 | Duluth | No general closure found. OpenBeta marks one small area, Tiger Blood, as closed. | [Mountain Project](https://www.mountainproject.com/area/111642705/duluth-area) |
 | Elephant Rocks | State park. Bouldering needs no permit, and ropes aren't allowed. | [state parks](https://mostateparks.com/park/elephant-rocks/bouldering), [Terrain](https://terrain-mag.com/climbing-elephant-rocks-state-park-belleview-mo/) |
+| Farley Ledges | Private land, climbed by agreement. Part closed in April 2026, so it has the access tag. The owners ask that no routes be published. | [the coalition](https://climbgneiss.org/farley-ledges/), [its updates](https://climbgneiss.org/farley-ledge-updates/), [Mountain Project](https://www.mountainproject.com/area/105987560/farley-ledges) |
 | Governor Dodge | State park, climbing allowed. A state plan out for comment in late 2026 proposes a climbing management plan, not a ban. | [forum thread](https://www.mountainproject.com/forum/message/204316116) |
 | Guest River Gorge | National forest, with one legal place to park. Access is called tenuous. | [Mountain Project](https://www.mountainproject.com/v/108649375) |
+| Harpers Ferry | National historical park. Open in Maryland, apart from the falcon closure on part of Maryland Heights from February 15 to July 31, and in most of West Virginia. Closed in Virginia since 2021. | [park service](https://www.nps.gov/hafe/planyourvisit/climbing.htm), [Mountain Project](https://www.mountainproject.com/area/105948160/maryland-heights-md) |
 | Haycock Mountain | State game land. The Game Commission has ended climbing on two other game lands, in Fayette County, but nothing found says so of this one. | [Game Commission](https://www.pa.gov/agencies/pgc/newsroom/rock-climbing-activities-to-end-on-two-state-game-lands) |
 | Hidden Valley | Climbers bought part of it in 2014–15. Needs a state access permit, and dogs aren't allowed. | [Carolina Climbers Coalition](https://www.carolinaclimbers.org/climbing-areas/hidden-valley.html) |
 | Holy Boulders | Owned by the Illinois Climbers Association. | [Access Fund](https://www.accessfund.org/capabilities/land-holdings/holy-boulders-conservation-easement) |
@@ -306,12 +308,13 @@ What was found on 2026-12-25. Access changes, so check again before relying on i
 | Stone Mountain | State park, with a permit. Mountain Project carries an access note from after Hurricane Helene. | [Mountain Project](https://mountainproject.com/area/105873297/stone-mountain), [state parks](https://www.ncparks.gov/media/913/open) |
 | Table Rock (SC) | State park. The part east of Walker Buttress closes from February 1 to August 15. | [Carolina Climbers Coalition](https://carolinaclimbers.org/node/844) |
 | Tallulah Gorge | State park. Twenty permits a day, for the Main Wall only, none on days when the dam releases water, and a closure for falcons. | [Mountain Project](https://www.mountainproject.com/area/105897996/tallulah-gorge) |
+| Tishomingo | State park, reopened in February 2026 after an ice storm. Climbers need a permit from the park office. | [Darkhorse Press](https://darkhorsepressnow.com/news/2026-02-12/tishomingo-hugh-white-state-parks-to-reopen-several-facilities-remain-closed/), [Mountain Project](https://www.mountainproject.com/area/108324934/tishomingo) |
 
 ### Where their other fields come from
 
 Everything below is a draft for the owner to check.
 
-- **Points** are OpenBeta's own for the page in `source`. For The Breaks, Duluth and High Sierra, a few outliers pull OpenBeta's averaged point more than 4 km off, so theirs is the median of the climbs on the page, with a note beside `lat`.
+- **Points** are OpenBeta's own for the page in `source`, except Tishomingo's, which is from Mountain Project because OpenBeta has no page for it. For The Breaks, Duluth and High Sierra, a few outliers pull OpenBeta's averaged point more than 4 km off, so theirs is the median of the climbs on the page, with a note beside `lat`.
 - **Seasons** start from ten years of daily weather at each point ([Daymet](https://daymet.ornl.gov), 2014 to 2023). A good day has a high between 45 and 80°F, less than 1 mm of rain, less than 10 mm the day before, and no snow in the way. A month is in season with at least 12 good days and at least 0.7 times as many as the best month. Tried on the 100 areas already listed, that agrees with their seasons in 80% of months. The result was then adjusted to what climbers say and to the nearest area on the map.
 - **Rock** comes from the pages above where they name it. The uncertain ones are under "Open calls" in `rock.md`.
 - **Pitches, features and styles** were drafted from the same pages and from search results. None has been checked the way `pitches.md` and `features.md` ask.

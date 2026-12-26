@@ -65,6 +65,7 @@
           3: { nameSize: 11, nameWeight: 400, nameInk: "#5f5f59", subSize: 9.5 },
         },
         subInk: "#5f5f5a",
+        accessInk: "#9a3412",  // the "Access issue" line of the hover label
         halo: "#f6f6f4",       // a soft outline in the background colour keeps text readable over state lines
         haloWidth: 3,
         haloOpacity: 0.9,

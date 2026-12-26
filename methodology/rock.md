@@ -57,5 +57,6 @@ Most `rock` values were drafted from general knowledge and haven't been checked 
 - **Duluth: `volcanic`.** Ely's Peak is basalt. The rest is probably gabbro, which cooled underground as diabase does.
 - **Delaware Water Gap: `quartzite`.** The same call as the Gunks, on the same ridge; decide them together.
 - **Mickey's Beach: `other`.** No source found names the rock.
+- **Harpers Ferry: `quartzite`.** The climbing pages don't name the rock. The Geological Survey maps the cliffs of Maryland Heights as the [Weverton Formation](https://ngmdb.usgs.gov/Geolex/Units/MarylandHeights_2664.html), quartzite with darker siltstone between.
 - **Table Rock (SC): `metamorphic`.** Some sources call it granite and others a gneiss that formed from granite, so `granite` would also be fair.
 - **Marquette: `metamorphic` first, then `granite`.** Mountain Project gives gneiss and granite without saying which has more of the climbing.

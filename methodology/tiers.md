@@ -12,7 +12,7 @@ A tier says how far climbers travel for an area.
 |---|---|---|
 | Worth a flight | 29 | Reason enough to fly across the country. |
 | Worth a road trip | 39 | Worth a long drive or a stop on a longer trip, but rarely the one reason for a flight. |
-| Regional | 70 | Among the best climbing around for the people who live near it. |
+| Regional | 73 | Among the best climbing around for the people who live near it. |
 
 - **Nothing is ranked inside a tier.** No source settles whether Rifle comes before Smith Rock, so areas are listed by name.
 - **No tier has a set size** (owner, 2026-12-25). An area gets in on its own evidence, and none has to leave to make room.
@@ -45,6 +45,9 @@ Some areas could be counted under another kind. None of these would change tier:
 | Chatfield Hollow | single-pitch sport | trad | More trad (33) than sport (14) is listed, but one of the two threads that name it was about sport. |
 | Guest River Gorge | bouldering | sport | 699 problems, 209 sport climbs. |
 | Cowell | bouldering | sport | 101 problems, 81 sport climbs. |
+| Farley Ledges | single-pitch sport | bouldering | The [Access Fund](https://www.accessfund.org/latest-news/western-massachusetts-climbers-coalition-and-access-fund-secure-new-england-crag) counts about 400 pitches and as many problems. One bouldering list names it, and all four state-by-state threads do, two about bouldering and two about crags. |
+| Harpers Ferry | multi-pitch trad | bouldering | More problems are listed (188) than trad climbs (85), but it is known for the cliff. |
+| Tishomingo | single-pitch trad | bouldering | Mountain Project lists 57 problems and about 30 roped climbs, most of them top-ropes. |
 
 ## How the tiers were worked out
 
@@ -67,7 +70,7 @@ Three is a choice. The counts fall away gradually, with no gap to mark the place
 
 **6. Compare with who lives nearby.** For each area, the drive from the nearest city of 500,000 people or more, and how many people live in cities within five hours. Where climbers across the country name a place and almost nobody lives near it, they must be travelling: the Wind River Range, Ten Sleep Canyon, Devils Tower. This is a check and not part of the rule. The cities within five hours of the Gunks hold forty million people, and it is still a flight, because climbers from everywhere else name it too.
 
-**7. Sort the rest into road trips and regional by judgement.** Below the line for a flight there is too little to count: eleven of the 39 road trips are named by no list and none of the 38 climbers. So each area was asked two things. Do climbers from elsewhere name it for its kind? Did most of the people climbing there have to travel? The evidence was the lists it is on, two threads that name bouldering areas state by state, and a forum list of 101 areas to climb at, from 2014. That last list names all 29 flights, 32 of the 39 road trips and 15 of the 70 regional areas, so it helps but doesn't settle anything. This is the least certain step.
+**7. Sort the rest into road trips and regional by judgement.** Below the line for a flight there is too little to count: eleven of the 39 road trips are named by no list and none of the 38 climbers. So each area was asked two things. Do climbers from elsewhere name it for its kind? Did most of the people climbing there have to travel? The evidence was the lists it is on, two threads that name bouldering areas state by state, and a forum list of 101 areas to climb at, from 2014. That last list names all 29 flights, 32 of the 39 road trips and 15 of the 73 regional areas, so it helps but doesn't settle anything. This is the least certain step.
 
 **8. Where that left a doubt, count who asks about going.** The owner's idea (2026-12-25): if people ask whether a place is worth visiting, that says something about how far they come. See "Do people ask about going there?".
 
@@ -223,24 +226,25 @@ All of these are on the 2014 list of 101 areas. For Washington Pass, the two cli
 | Roy | 0 | 0 | Albuquerque, 3.7 h | 3.8M | Sandstone canyons on the high plains, a name that has spread in recent years. Named in a state-by-state bouldering thread. |
 | Rumbling Bald | 1 | 1 | Charlotte, 1.8 h | 8.5M | A big winter boulder field, with granite cliffs above it. |
 
-## Regional (70)
+## Regional (73)
 
 "Climbs" is OpenBeta's count for the area's `source`, December 2026. It depends on how much volunteers have entered, so it is a rough guide. The last column works as above.
 
-### Multi-pitch trad (8)
+### Multi-pitch trad (9)
 
 | Area | State | Climbs | Nearest big city | Why |
 |---|---|---|---|---|
 | Blodgett Canyon | MT | 35 | Salt Lake City, 7.5 h | Western Montana's granite walls, in the Bitterroot. |
 | Delaware Water Gap | NJ | 120 | New York, 2.0 h | The most trad in New Jersey, two hours from New York City. |
 | Granite Mountain | AZ | 118 | Phoenix, 2.0 h | Prescott's big trad face. Closed part of each year for falcons. |
+| Harpers Ferry | MD | 318 | Baltimore, 1.1 h | Routes of up to four pitches on a 200-foot cliff over the Potomac, a little over an hour from Baltimore and Washington. Named for Maryland in the 2023 bouldering thread. |
 | Moore's Wall | NC | 317 | Charlotte, 1.9 h | Often called the best cragging in North Carolina. |
 | South Platte | CO | 3,019 | Denver, 2.6 h | A very large granite area near Denver. Both sport threads name Devil's Head, which is part of it, so this is a closer call too. |
 | Stone Mountain | NC | 69 | Charlotte, 1.7 h | Friction climbing on a 600-foot dome. On the 2014 list. |
 | Table Rock (SC) | SC | 79 | Charlotte, 2.4 h | The most trad in South Carolina, with routes of up to seven pitches. |
 | Tallulah Gorge | GA | 35 | Atlanta, 1.5 h | Long routes an hour and a half from Atlanta. A contender in the 2014 thread. |
 
-### Single-pitch trad (17)
+### Single-pitch trad (18)
 
 | Area | State | Climbs | Nearest big city | Why |
 |---|---|---|---|---|
@@ -259,10 +263,11 @@ All of these are on the 2014 list of 101 areas. For Washington Pass, the two cli
 | Old Rag | VA | 173 | Richmond, 2.0 h | Granite cracks about two hours from Washington and Richmond. On the 2014 list, and second in Virginia for trad after Great Falls. |
 | Ragged Mountain | CT | 89 | Hartford, 0.4 h | Connecticut traprock, half an hour from Hartford. |
 | Sand Rock | AL | 206 | Birmingham, 1.6 h | Alabama's main place to learn and top-rope. |
+| Tishomingo | MS | none listed | Birmingham, 2.3 h | The only climbing found in Mississippi, more than 100 miles from the next area on the map. Mountain Project lists 87 climbs. A climber in one thread calls it nothing worth noting, so it is here for the people near it. |
 | Unaweep Canyon | CO | 2,721 | Denver, 4.9 h | Western Colorado granite; a very large count, and not many people. |
 | Wichita Mountains | OK | 829 | Oklahoma City, 1.4 h | Oklahoma granite, an hour and a half from Oklahoma City. |
 
-### Single-pitch sport (28)
+### Single-pitch sport (29)
 
 | Area | State | Climbs | Nearest big city | Why |
 |---|---|---|---|---|
@@ -274,6 +279,7 @@ All of these are on the 2014 list of 101 areas. For Washington Pass, the two cli
 | Clear Creek Canyon | CO | 1,287 | Denver, 0.5 h | A lot of sport climbing half an hour from Denver; a local crag more than a destination. |
 | Clifton | ME | 170 | Boston, 4.0 h | The most sport in Maine, on cliffs climbers own. |
 | Diablo Canyon | NM | 343 | Albuquerque, 1.4 h | Basalt for Santa Fe and Albuquerque. |
+| Farley Ledges | MA | none listed | Hartford, 1.3 h | The main sport crag in Massachusetts, with trad and bouldering too. Named in all four state-by-state threads. Climbs aren't listed because the landowners ask that routes not be published. |
 | Hidden Valley | VA | none listed | Knoxville, 2.2 h | Named in the 2023 thread on must-do crags. Climbers own part of it. |
 | Independence Pass | CO | 737 | Denver, 2.9 h | Summer granite above Aspen. |
 | Jacks Canyon | AZ | 225 | Phoenix, 2.6 h | Northern Arizona limestone sport. |
@@ -358,30 +364,25 @@ An area has one tier, for the kind it is counted under. These would earn one for
 
 ## How the regional areas were chosen
 
-Thirty-three of the 70 were on the map already, and none was dropped. The other 37 are new. All but one of them are in the East, where the owner asked for more; Laurel Knob, a road trip, was found the same way.
+Thirty-three of the 73 were on the map already, and none was dropped. The other 40 are new. All but one of them are in the East, where the owner asked for more; Laurel Knob, a road trip, was found the same way.
 
 1. OpenBeta's climbs in 31 eastern states were grouped, kind by kind, into crags within ten miles of each other.
 2. For each state, the biggest groups were looked at, along with any group more than 15 miles from a dot.
 3. An area was kept if climbers name it in a thread or a list, if it has the most climbs of its kind in its state or close to it, or if it is the crag a big city uses. The table gives the reason for each.
-4. Access was checked for each one, and `tiers-sources.md` has what was found and where. Places that are closed, or where access is in doubt, were held back.
+4. Access was checked for each one, and `tiers-sources.md` has what was found and where. Places that were closed, or where access was in doubt, were held back; three of them came in later (below).
 
 No count draws this line, so it is the easiest part of the list for the owner to change. The West wasn't searched this way.
 
 ### Held back over access
 
-| Area | Why |
-|---|---|
-| Muscatatuck, IN | [Mountain Project](https://www.mountainproject.com/area/112389571/indiana) says climbing has not been permitted since 2024. |
-| Tishomingo, MS | The [state park](https://www.americasstateparks.org/state-park/tishomingo/) closed after an ice storm in January 2026. No word found of it reopening. |
-| Farley Ledge, MA | Closed in April 2026 when a landowner withdrew permission. [Partly open again](https://climbgneiss.org/farley-ledge-updates/) by October, with new parking expected by summer 2027. The best case for adding later. |
-| Great Barrington, MA | Much of it is on private land, and [access is a problem](https://www.climbing.com/news/berkshire-boulders-gym/). |
-| Harpers Ferry, WV and MD | The [park](https://www.nps.gov/hafe/planyourvisit/climbing.htm) has closed the West Virginia side to climbing until it finishes a plan. |
-| Willow River, WI | [No climbing on Saturdays](https://www.mountainproject.com/area/105795588/willow-river-state-park), and limits on Fridays and Sundays, in the warm months. |
+Six areas were held back at first. The owner then asked for an "access issue" tag, and for areas whose closure is temporary to come in with it (2026-12-25). Checked again:
 
-Two areas that were on the map already have closures too. They stay for now, and the owner hasn't decided:
+- **Farley Ledges, MA** came in with the tag. A landowner closed part of it in April 2026.
+- **Tishomingo, MS** came in without it. The state park closed after an ice storm in January 2026, and this file said no word had been found of it reopening. It [reopened on February 11](https://darkhorsepressnow.com/news/2026-02-12/tishomingo-hugh-white-state-parks-to-reopen-several-facilities-remain-closed/).
+- **Harpers Ferry, MD** came in without it. This file had the closed side as West Virginia's. It is [Virginia's](https://www.nps.gov/hafe/planyourvisit/climbing.htm), and the main cliff is in Maryland and open.
+- **Muscatatuck, IN, Great Barrington, MA, and Willow River, WI** stay off. Their limits aren't temporary.
 
-- **Vantage:** the road in has been [closed indefinitely](https://www.grantcountywa.gov/1335/Road-Closures-Advisories) since a rockslide on May 15, 2026, to walkers as well as cars. That is the county's notice of September 30, 2026. [Mountain Project](https://www.mountainproject.com/area/105792231/frenchman-coulee-vantage) says most of the area is effectively closed, with one wall still reached over public land.
-- **Mount Charleston:** a storm in 2023 closed several trails. In a [forum thread](https://www.mountainproject.com/forum/topic/125942771/psa-updated-mt-charleston-climbing-access-summer-2025-previously-majority-of-mt-) last updated in July 2025, some of the crags were open again and the Mary Jane ones were not.
+Vantage, Mount Charleston and Linville Gorge, which were on the map already, have the tag too. Vantage stays (owner, 2026-12-25). `access.md` has the rules, every tag with its source, and what was found at the other areas.
 
 ### Big enough, but not added
 
@@ -391,7 +392,7 @@ The biggest groups in the East that still have no dot, for the next time the lis
 - **Sport:** north-west Arkansas around Fern (178), Monegaw Springs, MO (131), Ohiopyle, PA (129), southern Missouri around Providence and Wilton (112), Crane Lake, MN (103).
 - **Bouldering:** Hammond Pond and Middlesex Fells, MA (557), Beach Pond and Arcadia, RI (381), Bald Rock, CT (322), the Merrimack Valley and Townsend, MA (290), Ohiopyle and Coll's Cove, PA (262), Charlottesville, VA (255).
 
-Nine states still have no dot: Delaware, Florida, Indiana, Kansas, Louisiana, Maryland, Mississippi, Nebraska and North Dakota.
+Seven states still have no dot: Delaware, Florida, Indiana, Kansas, Louisiana, Nebraska and North Dakota.
 
 ## Considered and left off
 
@@ -416,7 +417,7 @@ Until 2026-12-25 the areas were ranked: 1 to 20 one by one, the rest in ranges u
 - Of the 30 areas from 21 to 50, eight are flights (Grand Teton, Horse Pens 40, Lake Tahoe, Leavenworth, Maple Canyon, Stone Fort, Wild Iris and the Wind River Range), nineteen are road trips and three are regional.
 - Of the 50 areas from 51 to 100, two are flights: The Needles (CA), and the High Sierra, which had been The Incredible Hulk alone. Eighteen are road trips and 30 are regional.
 
-Two entries were widened at the same time (`merge-or-split.md`): The Incredible Hulk became High Sierra, and Washington Pass took in Mazama. Then the 38 new areas came in: Laurel Knob as a road trip and 37 regional ones.
+Two entries were widened at the same time (`merge-or-split.md`): The Incredible Hulk became High Sierra, and Washington Pass took in Mazama. Then 41 new areas came in: Laurel Knob as a road trip and 40 regional ones, three of which had first been held back over access.
 
 ## Limits
 

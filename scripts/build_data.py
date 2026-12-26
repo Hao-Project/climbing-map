@@ -26,7 +26,7 @@ OUT_HTML = ROOT / "dist" / "areas.html"
 
 REQUIRED = ["name", "state", "lat", "lon", "types", "rock", "styles", "season", "description", "source"]
 # `pitches` is required for areas with routes, and `features` for all but may be empty; see check_areas.
-OPTIONAL = ["includes", "known_for", "pitches", "features"]
+OPTIONAL = ["includes", "known_for", "pitches", "features", "access_issue"]
 TYPES = {"boulder", "route"}
 ROCKS = {"granite", "sandstone", "limestone", "quartzite", "volcanic", "metamorphic", "conglomerate", "other"}
 LOWER_48 = set(
@@ -39,6 +39,7 @@ PITCHES = ["single", "multi"]              # a set; written out in this order wh
 FEATURES = ["cracks", "slab", "steep", "edges", "pockets", "slopers", "roofs", "columns", "knobs",
             "towers", "sea-cliffs", "moderates", "stiff", "runout", "slick", "sharp", "loose"]   # kept in the order of areas.yaml
 MAX_KNOWN_FOR = 40                         # one name, short enough for a line of its own
+MAX_ACCESS_ISSUE = 120                     # a sentence or two in the side panel's card
 # The kinds of climbing an area can be counted under, in the order the groups of a tier come in.
 KINDS = ["multi-pitch trad", "single-pitch trad", "multi-pitch sport", "single-pitch sport", "bouldering"]
 
@@ -109,6 +110,12 @@ def check_areas(areas, errors):
                 err(f"`known_for` is {len(k)} characters; the limit is {MAX_KNOWN_FOR}")
             elif k == name or k in (a.get("includes") or []):
                 err(f"`known_for` {k!r} repeats the area's name or one of its `includes`")
+        if "access_issue" in a:
+            x = a["access_issue"]
+            if not (isinstance(x, str) and x.strip()):
+                err("`access_issue` must say what is closed; leave the field out if nothing is")
+            elif len(x) > MAX_ACCESS_ISSUE:
+                err(f"`access_issue` is {len(x)} characters; the limit is {MAX_ACCESS_ISSUE}")
         d = a.get("description")
         if isinstance(d, str) and len(d) > MAX_DESCRIPTION:
             err(f"description is {len(d)} characters; the limit is {MAX_DESCRIPTION}")
@@ -177,6 +184,7 @@ def join(by_name, tiers):
             areas.append({"name": n, "includes": a.get("includes", []), "known_for": a.get("known_for"), "state": a["state"],
                           "tier": tier, "kind": kind,
                           "pitches": [p for p in PITCHES if p in a.get("pitches", [])], "features": a["features"],
+                          "access_issue": a.get("access_issue"),
                           **{k: a[k] for k in ("lat", "lon", "types", "rock", "styles", "season", "description", "source")}})
     return {"groups": groups, "areas": areas}
 
@@ -198,7 +206,8 @@ def main():
     OUT_HTML.parent.mkdir(exist_ok=True)
     OUT_HTML.write_text(TEMPLATE.read_text().replace("/*__DATA__*/null", embedded))
     count = [sum(a["tier"] == tier for a in data["areas"]) for tier in (1, 2, 3)]
-    print(f"{len(data['areas'])} areas: {count[0]} worth a flight, {count[1]} worth a road trip, {count[2]} regional")
+    print(f"{len(data['areas'])} areas: {count[0]} worth a flight, {count[1]} worth a road trip, {count[2]} regional; "
+          f"{sum(1 for a in data['areas'] if a['access_issue'])} with an access issue")
     for p in (OUT_JSON, OUT_HTML):
         print("  wrote", p.relative_to(ROOT))
 

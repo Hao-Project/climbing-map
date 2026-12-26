@@ -9,11 +9,13 @@
   :root {
     --bg: #fbfaf7; --fg: #1f2328; --muted: #6b7280; --line: #e3e0d8; --head: #f1eee6;
     --band: #f4f1ea; --accent: #9a4a1c; --chip: #ebe7dc;
+    --access: #fbe6d8; --access-ink: #8f3410;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #17181a; --fg: #e6e4df; --muted: #9a9ca3; --line: #2e3035; --head: #202226;
       --band: #1d1f22; --accent: #e0a070; --chip: #2a2c31;
+      --access: #4a2a1a; --access-ink: #f3b995;
     }
   }
   * { box-sizing: border-box; }
@@ -46,6 +48,9 @@
   td.season { white-space: nowrap; }
   .chip { display: inline-block; margin: 0 4px 3px 0; padding: 0 7px; border-radius: 10px;
           background: var(--chip); font-size: 12px; white-space: nowrap; }
+  .chip.access { background: var(--access); color: var(--access-ink); font-weight: 600; }
+  td.name .chip { display: block; width: max-content; margin-top: 3px; }
+  td.desc .access { display: block; margin-top: 3px; color: var(--access-ink); }
   a { color: var(--accent); }
   .empty { padding: 24px 10px; color: var(--muted); }
 </style>
@@ -56,7 +61,7 @@
   <p class="sub" id="sub"></p>
 </header>
 <div class="controls">
-  <input type="search" id="q" placeholder="Filter by name, state, kind, rock, style, features…" aria-label="Filter areas">
+  <input type="search" id="q" placeholder="Filter by name, state, kind, rock, style, features, access issue…" aria-label="Filter areas">
   <span id="tiers" role="group" aria-label="Tiers"></span>
   <span id="count" aria-live="polite"></span>
 </div>
@@ -100,7 +105,7 @@ function searchWords(a) {
   // The words of an area. A filter word must start one of them, so "ut" finds Utah's areas
   // but not "Buttermilks" or "routes".
   return [TIER_NAMES[a.tier], a.kind, a.name, a.includes.join(" "), a.known_for || "", a.state, a.types.join(" "), a.rock.join(" "), a.styles.join(" "),
-          a.pitches.join(" "), a.features.join(" "), a.season, a.description].join(" ").toLowerCase().split(/[^a-z0-9']+/).filter(Boolean);
+          a.pitches.join(" "), a.features.join(" "), a.season, a.description, a.access_issue ? "access issue " + a.access_issue : ""].join(" ").toLowerCase().split(/[^a-z0-9']+/).filter(Boolean);
 }
 
 function visibleAreas() {
@@ -135,6 +140,7 @@ function renderRows() {
     tr.appendChild(el("td", "kind", a.kind));
     const name = el("td", "name", a.name);
     if (a.includes.length) name.appendChild(el("span", "inc", a.includes.join(" · ")));
+    if (a.access_issue) name.appendChild(el("span", "chip access", "access issue"));
     tr.appendChild(name);
     tr.appendChild(el("td", "known", a.known_for || ""));
     tr.appendChild(el("td", "state", a.state));
@@ -144,7 +150,8 @@ function renderRows() {
     chips(tr.appendChild(el("td")), a.pitches);
     chips(tr.appendChild(el("td")), a.features);
     tr.appendChild(el("td", "season", a.season));
-    tr.appendChild(el("td", "desc", a.description));
+    const desc = tr.appendChild(el("td", "desc", a.description));
+    if (a.access_issue) desc.appendChild(el("span", "access", a.access_issue));
     const src = tr.appendChild(el("td"));
     if (/^https?:\/\//.test(a.source)) {
       const link = el("a", null, new URL(a.source).hostname.replace(/^www\./, ""));

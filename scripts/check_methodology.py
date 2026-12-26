@@ -90,6 +90,23 @@ def check_features(areas, errors):
         errors.append(f"{path}: says {checked} checked, more than the {total} areas")
 
 
+def check_access(areas, errors):
+    """The table under "Tagged now" in access.md lists exactly the areas with an `access_issue`."""
+    path = "methodology/access.md"
+    body = next((body for _, h, body in sections((METHODOLOGY / "access.md").read_text()) if h == "Tagged now"), None)
+    if body is None:
+        errors.append(f"{path}: no \"Tagged now\" section")
+        return
+    listed = [r.get("Area", "") for r in first_table(body)]
+    have = [a["name"] for a in areas if a.get("access_issue")]
+    for n in sorted(set(have) - set(listed)):
+        errors.append(f"{path}: {n} has an `access_issue` in areas.yaml but no row under \"Tagged now\"")
+    for n in sorted(set(listed) - set(have)):
+        errors.append(f"{path}: \"Tagged now\" lists {n!r}, which has no `access_issue` in areas.yaml")
+    for n in sorted({n for n in listed if listed.count(n) > 1}):
+        errors.append(f"{path}: \"Tagged now\" lists {n} twice")
+
+
 def check_merge_or_split(areas, errors):
     path = "methodology/merge-or-split.md"
     by_name = {a["name"]: a for a in areas}
@@ -165,6 +182,7 @@ def main():
     check_known_for(areas, errors)
     check_pitches(areas, errors)
     check_features(areas, errors)
+    check_access(areas, errors)
     check_merge_or_split(areas, errors)
     check_tiers(groups, errors)
     if errors:

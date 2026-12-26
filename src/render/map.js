@@ -310,6 +310,7 @@
     // link are left to the web page's details card (DESIGN.md, Behaviour).
     function hoverLines(a) {
       const lines = [{ text: `${a.name}, ${a.state}`, kind: "name" }];
+      if (a.access_issue) lines.push({ text: ClimbMap.ACCESS_TAG, kind: "access" });
       if (a.includes.length) lines.push({ text: a.includes.join(" · "), kind: "includes" });
       lines.push({ text: ClimbMap.climbingText(a), kind: "climbing" });
       if (a.features.length) lines.push({ text: ClimbMap.featuresText(a), kind: "features" });
@@ -330,9 +331,9 @@
           .text(line.text)
           .attr("font-family", t.font)
           .attr("font-size", fontSize.toFixed(2))
-          .attr("font-weight", name ? ts.nameWeight : 400)
+          .attr("font-weight", name ? ts.nameWeight : line.kind === "access" ? 600 : 400)
           .attr("font-style", line.kind === "includes" ? "italic" : null)
-          .attr("fill", name ? ts.nameInk : t.subInk)
+          .attr("fill", name ? ts.nameInk : line.kind === "access" ? t.accessInk : t.subInk)
           .attr("stroke", t.halo).attr("stroke-width", t.haloWidth).attr("stroke-opacity", t.haloOpacity)
           .attr("stroke-linejoin", "round").attr("paint-order", "stroke");
         return name ? lineH : fontSize * 1.25;

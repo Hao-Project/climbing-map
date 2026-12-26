@@ -18,6 +18,9 @@
   // "Features: steep, pockets"; empty for an area not known for any of them.
   const featuresText = (a) => (a.features.length ? `Features: ${a.features.join(", ")}` : "");
 
+  // The tag on an area with an `access_issue`: part of it, or the way in, is closed for now.
+  const ACCESS_TAG = "Access issue";
+
   // "Best Oct–Apr", "Good year-round".
   const seasonText = (a) => (a.season === "Year-round" ? "Good year-round" : `Best ${a.season}`);
 
@@ -39,5 +42,5 @@
     return best && best.lines;
   }
 
-  window.ClimbMap = Object.assign(window.ClimbMap || {}, { wrapName, pitchText, tierText, climbingText, featuresText, seasonText });
+  window.ClimbMap = Object.assign(window.ClimbMap || {}, { wrapName, pitchText, tierText, climbingText, featuresText, seasonText, ACCESS_TAG });
 })();

@@ -61,7 +61,7 @@ Claude proposed both with the new tiers, and the owner agreed.
 
 American Fork Canyon and Little Cottonwood Canyon (10 miles apart) and Virgin River Gorge and Moe's Valley (16 miles) were also considered for merging, as "Wasatch" and "St. George". The owner kept both pairs separate: each is two different kinds of climbing.
 
-The pairs with an area added on 2026-12-25 were drafted by Claude, and the owner hasn't gone through them one by one. Whiteside Mountain, 73 climbs and about 7 miles from Laurel Knob, isn't on the map. It could join Laurel Knob's `includes`.
+The pairs with an area added on 2026-12-25 were drafted by Claude, and the owner hasn't gone through them one by one. Whiteside Mountain, 73 climbs and about 7 miles from Laurel Knob, isn't on the map. It could join Laurel Knob's `includes`. Rose Ledge, 66 climbs and under two miles from Farley Ledges, could join that entry the same way; its parking lot is the way in while the main one is closed.
 
 ## Names
 

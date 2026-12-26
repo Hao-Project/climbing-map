@@ -114,6 +114,13 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 }
 .card-head button:hover { background: #f0eee8; color: var(--ink); }
 .card .card-tier { margin-left: 26px; color: var(--muted); }
+.card .card-access { margin-top: 8px; }
+.card .card-access[hidden] { display: none; }
+/* The tag on an area with an access issue, in the card and in the list. */
+.access-tag {
+  display: inline-block; flex: none; padding: 0 6px; border-radius: 8px; background: #fbe6d8; color: #8f3410;
+  font-size: 11px; font-weight: 600; line-height: 16px; white-space: nowrap;
+}
 .card dl { display: grid; grid-template-columns: max-content 1fr; gap: 1px 12px; margin: 8px 0; }
 .card dt { color: var(--muted); }
 .card dd { margin: 0; }

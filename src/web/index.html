@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rock climbing areas of the lower 48</title>
-<meta name="claude:search" content="A map of 138 rock climbing areas in the lower 48 US states, in three tiers by how far climbers travel for them: worth a flight, worth a road trip, and regional. It opens on the whole country with the top two tiers, 68 areas, and zooming in brings up the regional ones. Each area is a marker shaped by climbing type (routes, bouldering or both), coloured by rock type and sized by tier, on light grey state outlines, with major cities as small squares for orientation. Names sit beside their markers in three sizes by tier, so the areas worth a flight stand out; a few in crowded spots get theirs on zooming in, and with only the flights showing, or zoomed in close, each name also has its climbing styles under it. A side panel lists the areas by tier and kind of climbing (multi-pitch trad, single-pitch trad, single-pitch sport, bouldering), linked to the markers on hover, above a legend. A slider in the top bar with three stops sets by hand which tiers show. The map zooms and pans, with buttons in its corner to zoom and to go back to how it opened. Hover over a marker or a name, on the map or in the list, to see where the area is and its facts: rock, climbing styles, single or multi-pitch, features such as cracks or pockets, what it is known for, season and tier. Click it to keep the area selected and read its description, with a link to its OpenBeta page, in a card at the top of the panel; like an atlas or guidebook overview map.">
+<meta name="claude:search" content="A map of 141 rock climbing areas in the lower 48 US states, in three tiers by how far climbers travel for them: worth a flight, worth a road trip, and regional. It opens on the whole country with the top two tiers, 68 areas, and zooming in brings up the regional ones. Each area is a marker shaped by climbing type (routes, bouldering or both), coloured by rock type and sized by tier, on light grey state outlines, with major cities as small squares for orientation. Names sit beside their markers in three sizes by tier, so the areas worth a flight stand out; a few in crowded spots get theirs on zooming in, and with only the flights showing, or zoomed in close, each name also has its climbing styles under it. A side panel lists the areas by tier and kind of climbing (multi-pitch trad, single-pitch trad, single-pitch sport, bouldering), linked to the markers on hover, above a legend. A slider in the top bar with three stops sets by hand which tiers show. The map zooms and pans, with buttons in its corner to zoom and to go back to how it opened. Hover over a marker or a name, on the map or in the list, to see where the area is and its facts: rock, climbing styles, single or multi-pitch, features such as cracks or pockets, what it is known for, season and tier. An area where part of the climbing or the way in is closed for now carries an access issue tag. Click it to keep the area selected and read its description, with a link to its OpenBeta page, in a card at the top of the panel; like an atlas or guidebook overview map.">
 <!-- Shell of the web page. scripts/build_web.py copies it to dist/web/; edit this file, not the output. -->
 <link rel="stylesheet" href="style.css">
 </head>
@@ -38,6 +38,7 @@
         <button type="button" id="card-close" title="Close (Esc)" aria-label="Close">&times;</button>
       </div>
       <p class="card-tier" id="card-tier"></p>
+      <p class="card-access" id="card-access" hidden></p>
       <dl id="card-facts"></dl>
       <p class="card-text" id="card-text"></p>
       <p class="card-link"><a id="card-link" target="_blank" rel="noopener"></a></p>
@@ -56,7 +57,7 @@
         <ul id="legend-city" class="legend-base"></ul>
       </div>
     </section>
-    <p class="credit">State outlines: US Census Bureau, 2017, via us-atlas. Area locations: OpenBeta. Cities: Natural Earth.</p>
+    <p class="credit">State outlines: US Census Bureau, 2017, via us-atlas. Area locations: OpenBeta (Tishomingo: Mountain Project). Cities: Natural Earth.</p>
   </aside>
 </main>
 <script src="lib/d3.min.js"></script>
