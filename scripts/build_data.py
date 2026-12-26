@@ -116,6 +116,8 @@ def check_areas(areas, errors):
                 err("`access_issue` must say what is closed; leave the field out if nothing is")
             elif len(x) > MAX_ACCESS_ISSUE:
                 err(f"`access_issue` is {len(x)} characters; the limit is {MAX_ACCESS_ISSUE}")
+        if isinstance(a.get("season"), str) and months(a["season"]) is None:
+            err(f"`season` {a['season']!r} can't be read; write it like 'Oct–Apr', 'Apr–Jun, Sep–Nov' or 'Year-round'")
         d = a.get("description")
         if isinstance(d, str) and len(d) > MAX_DESCRIPTION:
             err(f"description is {len(d)} characters; the limit is {MAX_DESCRIPTION}")
@@ -129,6 +131,23 @@ def check_areas(areas, errors):
             errors.append(f"areas.yaml: not sorted by state then name: {cur['name']} ({cur.get('state')}) "
                           f"should come before {prev['name']} ({prev.get('state')})")
     return by_name
+
+
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def months(season):
+    """The months of a season as numbers, 1 to 12: "Oct–Apr", "Apr–Jun, Sep–Nov", "Year-round". None if it can't be read."""
+    if season == "Year-round":
+        return list(range(1, 13))
+    out = set()
+    for part in season.split(", "):
+        ends = part.split("–")
+        if len(ends) > 2 or not set(ends) <= set(MONTHS):
+            return None
+        first, last = MONTHS.index(ends[0]), MONTHS.index(ends[-1])
+        out |= {(first + i) % 12 + 1 for i in range((last - first) % 12 + 1)}
+    return sorted(out)
 
 
 def contradiction(area, kind):
@@ -184,7 +203,7 @@ def join(by_name, tiers):
             areas.append({"name": n, "includes": a.get("includes", []), "known_for": a.get("known_for"), "state": a["state"],
                           "tier": tier, "kind": kind,
                           "pitches": [p for p in PITCHES if p in a.get("pitches", [])], "features": a["features"],
-                          "access_issue": a.get("access_issue"),
+                          "access_issue": a.get("access_issue"), "months": months(a["season"]),
                           **{k: a[k] for k in ("lat", "lon", "types", "rock", "styles", "season", "description", "source")}})
     return {"groups": groups, "areas": areas}
 
