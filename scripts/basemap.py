@@ -276,8 +276,10 @@ def water(land, unit):
     for name in ("ne_10m_rivers_lake_centerlines", "ne_10m_rivers_north_america"):
         for r, parts in shapes(name):
             rank = int(r["scalerank"])
-            if rank > LAST_RIVER or not r["featurecla"].startswith("River"):
-                continue   # the rest are the lines of rivers through lakes, and canals
+            # A "Lake Centerline" is a river's way through a lake: under the lake where that shows, and
+            # without it the river would break off at every reservoir too small for the zoom.
+            if rank > LAST_RIVER or not r["featurecla"].startswith(("River", "Lake Centerline")):
+                continue   # canals
             for p in parts:
                 for piece in land.cut(p):
                     i = topo.add(piece)

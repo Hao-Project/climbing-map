@@ -39,7 +39,8 @@ def main():
     (OUT / "data").mkdir()
     (OUT / "data" / "geo.js").write_text("window.GEO = " + GEO.read_text().strip() + ";\n")
     shutil.copy(BASEMAP / "relief.webp", OUT / "data")
-    basemap = {"relief": {"href": "data/relief.webp", **json.loads((BASEMAP / "relief.json").read_text())}}
+    basemap = {"relief": {"href": "data/relief.webp", **json.loads((BASEMAP / "relief.json").read_text())},
+               "water": json.loads((BASEMAP / "water.json").read_text())}
     (OUT / "data" / "basemap.js").write_text("window.BASEMAP = " + json.dumps(basemap, separators=(",", ":")) + ";\n")
     (OUT / "data" / "areas.js").write_text("window.AREAS = " + AREAS.read_text().strip() + ";\n")
     files = sorted(p.relative_to(OUT) for p in OUT.rglob("*") if p.is_file())

@@ -11,8 +11,9 @@
 //   map.select(name);            // ring an area's marker, heavier, until another is selected; null to clear
 //
 // `geo` is build/geo/lower48.json (TopoJSON with one object, `states`). `basemap` is what is drawn on the
-// land, from data/basemap/ (scripts/basemap.py): { relief: { href, x0, y0, x1, y1 } }, the shaded relief,
-// its corners in units of the projection's scale from its translate point. Needs d3, topojson-client,
+// land, from data/basemap/ (scripts/basemap.py): { relief: { href, x0, y0, x1, y1 }, water }, the shaded
+// relief, its corners in units of the projection's scale from its translate point, and the lakes and
+// rivers (TopoJSON, each with a `rank`, 0 for the largest). Needs d3, topojson-client,
 // symbols.js, facts.js, spread.js, labels.js and cities.js. `onHover(name)`, if given, is called with
 // an area's name when the pointer comes to its marker or its name (or a finger taps it), and with null
 // when it leaves;
@@ -48,6 +49,11 @@
     { zoom: 3, metro: 1e6, cost: 2 }, { zoom: 1.5, metro: 2e6, cost: 2 }, { zoom: 0, metro: 4e6, cost: 0.6 },
   ];
 
+  // The water, by zoom: the lowest of Natural Earth's ranks that shows (methodology/water.md).
+  const WATER_STEPS = [
+    { zoom: 3, lakes: 8, rivers: 11 }, { zoom: 1.5, lakes: 7, rivers: 8 }, { zoom: 0, lakes: 5, rivers: 6 },
+  ];
+
   let maps = 0;   // maps made on this page, for an id of each one's own
 
   function createMap(svgNode, { geo, basemap, theme, onHover = () => {}, onSelect = () => {} }) {
@@ -74,6 +80,12 @@
     const ground = base.append("g").attr("class", "ground").attr("clip-path", `url(#${clipId})`);
     const reliefImage = ground.append("image").attr("class", "relief").attr("href", basemap.relief.href)
       .attr("preserveAspectRatio", "none");
+    // One path for each rank of river and of lake, so a rank can come in with the zoom.
+    const waterRanks = (kind) => d3.groups(topojson.feature(basemap.water, basemap.water.objects[kind]).features, (f) => f.properties.rank)
+      .map(([rank, features]) => ({ kind, rank, shape: { type: "FeatureCollection", features } }));
+    const waterPaths = ground.append("g").attr("class", "water").selectAll("path")
+      .data([...waterRanks("rivers"), ...waterRanks("lakes")])
+      .join("path").attr("class", (d) => `${d.kind} new`).attr("stroke-linecap", "round");
     const borderPath = base.append("path").attr("class", "borders").attr("fill", "none");
     const coastPath = base.append("path").attr("class", "coast").attr("fill", "none");
     // Line widths stay the same at any scale, including when the web page zooms.
@@ -93,6 +105,9 @@
       bg.attr("fill", t.background);
       landPath.attr("fill", t.land);
       reliefImage.attr("opacity", t.relief).attr("display", t.relief ? null : "none");
+      const w = t.water;
+      waterPaths.attr("fill", (d) => (d.kind === "lakes" ? w.lake : "none")).attr("stroke", (d) => (d.kind === "lakes" ? w.shore : w.river))
+        .attr("stroke-width", (d) => (d.kind === "lakes" ? w.shoreWidth : w.riverWidth(d.rank)));
       borderPath.attr("stroke", t.border).attr("stroke-width", t.borderWidth);
       coastPath.attr("stroke", t.coast).attr("stroke-width", t.coastWidth);
       draw();
@@ -131,6 +146,9 @@
         d.mark = { x0: x - d.box.left, y0: y - d.box.up, x1: x + d.box.right, y1: y + d.box.down };
       });
       const marks = shown.map((d) => d.mark);
+
+      const wet = WATER_STEPS.find((c) => zk >= c.zoom - 1e-6);
+      waterPaths.attr("display", (d) => (d.rank <= wet[d.kind] ? null : "none"));
 
       const step = CITY_STEPS.find((c) => zk >= c.zoom - 1e-6);
       const citySize = theme.city.nameSize * kt;
@@ -444,6 +462,7 @@
       const [tx, ty] = projection.translate();
       reliefImage.attr("x", tx + s * relief.x0).attr("y", ty + s * relief.y0)
         .attr("width", s * (relief.x1 - relief.x0)).attr("height", s * (relief.y1 - relief.y0));
+      waterPaths.attr("d", (d) => path(d.shape));
       borderPath.attr("d", path(borders));
       coastPath.attr("d", shape);
       draw();

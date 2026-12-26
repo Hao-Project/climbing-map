@@ -12,6 +12,14 @@
       coast: "#c4c2bb",        // the lower-48 outline
       coastWidth: 0.8,
       relief: 0.6,             // how strongly the shaded relief shows, 0 to 1; 0 leaves it out
+      // Lakes and rivers: pale, and greyer than limestone's blue, so they stay behind the markers.
+      water: {
+        lake: "#c3d3de",
+        shore: "#9db4c4",
+        shoreWidth: 0.5,
+        river: "#9db4c4",
+        riverWidth: (rank) => (rank <= 5 ? 1.3 : rank <= 8 ? 1 : 0.7),   // px, by Natural Earth's rank
+      },
       // Marker colour by rock group (symbols.js). Checked with the dataviz palette validator against
       // the land colour, all pairs: every pair stays apart under protan and deutan simulation
       // (worst ΔE 8.3, target 8) and under normal vision (worst 17.6, floor 15). Grey is "Other".
