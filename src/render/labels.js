@@ -122,9 +122,9 @@
 
   // How many steps the search for one name may take. The names it can't get in are the slow ones: on a map
   // the width of a phone, showing that a crowded one has no way in took 15,000 steps, again and again.
-  // Counted in steps, not time, so the same view always looks the same. In desktop windows a name that
-  // gets in needs 3,300 at most, so none is lost there.
-  const SEARCH_STEPS = 4000;
+  // Counted in steps, not time, so the same view always looks the same. The most that a name that gets in
+  // was seen to need is 7,500: on the whole map on a phone, for an area kept there by its open card.
+  const SEARCH_STEPS = 8000;
 
   function placeNames(items, { width = Infinity, height = Infinity, gap = 3, pad = 2, assoc = 0, avoid = [] } = {}) {
     const marks = items.map(({ x, y, box, limit }) => ({
