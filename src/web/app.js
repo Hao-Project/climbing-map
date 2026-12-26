@@ -312,7 +312,9 @@
   // How many areas show, by zoom, until the reader sets it (DESIGN.md, How many show): the map opens with
   // the top tier alone, and the other two join it, one at a time, as zooming in makes room.
   // "+" and a double-click double the zoom, so each press as far as 4× brings up one tier.
-  const SHOW_BY_ZOOM = [{ zoom: 2.5, tier: 3 }, { zoom: 1.5, tier: 2 }, { zoom: 0, tier: 1 }];
+  // On a small phone the second tier also waits until the map is `width` px wide (the pane's width times the
+  // zoom): before that its markers take the room of names that have to be there (methodology/display.md).
+  const SHOW_BY_ZOOM = [{ zoom: 2.5, tier: 3 }, { zoom: 1.5, width: 576, tier: 2 }, { zoom: 0, tier: 1 }];
 
   // The slider's stops. Each shows every area down to one tier.
   const STOPS = [
@@ -386,7 +388,8 @@
     }
 
     function follow(zoom) {
-      const { tier } = SHOW_BY_ZOOM.find((s) => zoom >= s.zoom - 1e-6);
+      // The pane has no width while the page is hidden, as in a frame that isn't shown yet.
+      const { tier } = SHOW_BY_ZOOM.find((s) => zoom >= s.zoom - 1e-6 && zoom * pane.clientWidth >= (s.width || 0) - 1e-6);
       byZoom = STOPS.findIndex((s) => s.tier === tier);
       if (byHand || byZoom === at) return false;
       show(byZoom);
@@ -522,6 +525,7 @@
       const centre = last && t.k > 1 ? map.projection.invert(t.invert([last[0] / 2, last[1] / 2])) : null;
       zoom.translateExtent([[0, 0], [w, h]]).scaleExtent([1, Math.max(MAX_ZOOM, MAX_WIDTH / w)]);
       map.render(w, h);
+      slider.follow(t.k);   // which tiers show can depend on the width
       last = [w, h];
       if (centre) svg.call(zoom.translateTo, ...map.projection(centre));
     }

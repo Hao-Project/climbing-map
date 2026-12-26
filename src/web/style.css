@@ -113,6 +113,13 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .zoom-controls button:disabled { color: var(--muted); opacity: 0.55; cursor: default; }
 .zoom-controls button:focus { outline: none; }
 .zoom-controls button:focus-visible { box-shadow: 0 0 0 3px #9ec5fe; }
+/* On a phone the buttons are in a row along the bottom, over the sea and the tip of Florida. Stacked, they
+   covered the names of areas in the Southeast, and a map that isn't zoomed in can't be moved from under them. */
+@media (max-width: 900px), (max-height: 500px) {
+  .zoom-controls { flex-direction: row; right: 8px; bottom: 6px; }
+  .zoom-controls #zoom-in { border-radius: 6px 0 0 6px; margin: 0 -7px 0 0; }
+  .zoom-controls #zoom-out { border-radius: 0 6px 6px 0; }
+}
 /* Side panel: a short hint (or the selected area's card), the list of areas (which scrolls and takes the room left), the legend
    in two columns, and the credit. */
 .panel {
