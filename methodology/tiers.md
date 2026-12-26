@@ -1,6 +1,6 @@
 # Which tier an area is in
 
-How `data/tiers.yaml` is filled in: what the three tiers mean, how each area got its tier, and the reason for each one. The sources, with links and what was counted from each, are in `tiers-sources.md`.
+How `data/tiers.yaml` is filled in: what the three tiers mean, how each area got its tier, and the reason for each one. The sources, with links and what was counted from each, are in `tiers-sources.md`. Which places can be on the map at all is in `scope.md`.
 
 Agreed with the owner on 2026-12-25. The tiers replace the ranks from 1 to 100 that came before (see "What this replaced").
 
@@ -407,7 +407,7 @@ Areas that were weighed for the list and left off. Each has a fair case, so the 
 | Exit 32 / Little Si | 157 | One of Seattle's local sport crags along I-90, about half an hour from the city. | A crag for climbing after work more than a place people travel to. Seattle already has Index, a bigger name 24 miles away. Exit 38, the bigger of the two I-90 crags, would be the one to add first. |
 | Exit 38 | 501 | The bigger of the two I-90 crags near North Bend, with sport routes and bouldering, and more climbs listed than most areas on the list. Merged with Exit 32, ten miles west, as one North Bend entry, the two have about 660. | Mostly a draw for Seattle climbers, and few come from other states for it. Index, 27 miles away, is the best climbing near the city. Washington already has four areas on the list. |
 | Governor Stable | 136 | One of Pennsylvania's best-known bouldering areas, 15 miles from Mount Gretna. | Private land. Members of Friends of Governor Stable can climb there only from January to August, because the landowners hunt the rest of the year, and access was lost once before, in 2007. |
-| Hyalite | 79 | Bozeman's canyon, and one of the best-known ice climbing areas in the country. It has rock routes too. | Its name comes from ice, and this is a map of rock climbing. Gallatin Canyon, 13 miles away, is Bozeman's main rock. |
+| Hyalite | 79 | Bozeman's canyon, and one of the best-known ice climbing areas in the country. It has rock routes too. | Its name comes from ice, and this is a map of rock climbing (`scope.md`). Gallatin Canyon, 13 miles away, is Bozeman's main rock. |
 
 ## What this replaced
 
