@@ -8,17 +8,17 @@
 // without one until the map is zoomed in far enough. A name never covers a marker, since it would read
 // as that marker's.
 //
-// `items` come highest rank first, each { x, y, box, rank, limit, sizes, more }:
+// `items` come highest tier first, each { x, y, box, tier, limit, sizes, more }:
 //   x, y     where the area's marker is drawn
 //   box      the marker's extents left, right, up and down from there
-//   rank     a number, 1 the highest; areas in one range of ranks share it
+//   tier     a number, 1 the highest
 //   limit    what writing its name may cost (below) before it is left out; Infinity for one that is
 //            written wherever there is a way
 //   sizes    the forms its name can take, each { w, h, lineH, cost }: the block's width and height, the
 //            height of a line, and what that form costs (the name on one line, or on two)
 //   more     for each of `sizes`, the same name with the details under it, { w, h, lineH }; or null
 //
-// Names are placed by rank, so a higher rank always comes first; within a range, which has no order,
+// Names are placed by tier, so a higher tier always comes first; within a tier, which has no order,
 // the name that fits best comes first. Each takes the cheapest spot that is free. If none is, the names
 // in the way may move, as long as each still gets a clear spot of its own. "Cheapest" means nearest to
 // how a reader expects to find it (Imhof, "Positioning Names on Maps", 1975): right of the marker, then
@@ -121,7 +121,7 @@
   const NAMED = 0.7;          // that, times this, if that marker is sure to have its own name
   const FOR_DETAILS = 1;      // how much more a name's spot may cost if its details fit there
   const MAX_MOVED = 4;        // how many names may move to let one in
-  const HIGHER = 2;           // what a move costs a name of a higher rank than the one it is for counts this many times
+  const HIGHER = 2;           // what a move costs a name of a higher tier than the one it is for counts this many times
 
   function placeNames(items, { width = Infinity, height = Infinity, gap = 3, pad = 2, assoc = 0, avoid = [] } = {}) {
     const marks = items.map(({ x, y, box, limit }) => ({
@@ -182,7 +182,7 @@
         const [j, ...rest] = queue;
         const was = on.has(j) ? on.get(j).cost : 0;
         for (const o of spots[j]) {
-          const cost = spent + Math.max(0, o.cost - was) * (items[j].rank < items[i].rank ? HIGHER : 1);
+          const cost = spent + Math.max(0, o.cost - was) * (items[j].tier < items[i].tier ? HIGHER : 1);
           if (cost >= bound) break;
           const hit = near[j].filter((n) => (on.has(n) || names.has(n)) && !rest.includes(n) && inWay(o, names.get(n) || on.get(n)));
           if (hit.some((n) => names.has(n)) || names.size + queue.length + hit.length > MAX_MOVED + 1) continue;
@@ -207,11 +207,11 @@
       return moved;
     }
 
-    // By rank; within a range, the name that fits best first. When no more fit, the names are put in
+    // By tier; within a tier, the name that fits best first. When no more fit, the names are put in
     // better spots, and that may make room for another.
     for (let from = 0; from < items.length;) {
       let to = from;
-      while (to < items.length && items[to].rank === items[from].rank) to++;
+      while (to < items.length && items[to].tier === items[from].tier) to++;
       const waiting = new Set();
       for (let i = from; i < to; i++) waiting.add(i);
       do {
@@ -238,7 +238,7 @@
       while (improve());
     }
 
-    // Last, the details under each name that has room for them, by rank. A name may move for its own
+    // Last, the details under each name that has room for them, by tier. A name may move for its own
     // details, to a spot that costs a little more, but no other name does.
     for (const i of [...on.keys()].sort((a, b) => a - b)) {
       if (!items[i].more) continue;

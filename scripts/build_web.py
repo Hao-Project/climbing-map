@@ -8,7 +8,7 @@ dist/web/ is rebuilt from scratch each time:
   render/                         the shared renderer, from src/render/
   lib/                            D3 and topojson-client with their licences, from build/lib/
   data/geo.js                     build/geo/lower48.json, wrapped as a script
-  data/areas.js                   build/ranked-areas.json (from `make data`), wrapped as a script
+  data/areas.js                   build/areas.json (from `make data`), wrapped as a script
 
 Data is shipped as scripts (window.GEO = ...) rather than fetched as JSON, so the page also
 works when index.html is opened straight from disk. Standard library only.
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "dist" / "web"
 GEO = ROOT / "build" / "geo" / "lower48.json"
 LIB = ROOT / "build" / "lib"
-AREAS = ROOT / "build" / "ranked-areas.json"
+AREAS = ROOT / "build" / "areas.json"
 
 
 def main():

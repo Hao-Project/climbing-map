@@ -2,12 +2,12 @@
 //
 //   const at = ClimbMap.spread(items, { width, height, gap });   // [[x, y], ...], one per item
 //
-// `items` come highest rank first, each { x, y, r }: the marker's true point and the radius of the
+// `items` come most important first, each { x, y, r }: the marker's true point and the radius of the
 // circle to keep clear around it. Markers are placed one at a time, in that order. Each stays
 // on its true point if nothing placed before it is in the way; otherwise it moves to the nearest
 // point where it is clear of all of them, by `gap` px. So:
-//   - of two overlapping markers, the higher-ranked one stays put;
-//   - a marker's place depends only on the markers ranked above it, so showing more areas never
+//   - of two overlapping markers, the one that comes first stays put;
+//   - a marker's place depends only on the markers before it, so showing more areas after them never
 //     moves the ones already shown;
 //   - the result is the same every time (no randomness, no iterations to converge).
 // Markers also stay inside the width × height box. Pure geometry: no d3, no DOM.

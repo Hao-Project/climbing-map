@@ -1,8 +1,8 @@
 # Important rock climbing areas of the lower 48: what each area is. See DESIGN.md.
-# Tiers and ranks are not here; they are in ranking.yaml. Entries are sorted by state, then name.
+# Tiers are not here; they are in tiers.yaml. Entries are sorted by state, then name.
 #
-# Coordinates from OpenBeta (openbeta.io, which carries Mountain Project's area data); each `source`
-# links the area page used.
+# Coordinates from OpenBeta (openbeta.io, which carries Mountain Project's area data), except Tishomingo's;
+# each `source` links the area page used.
 # `includes` names the neighbouring crags folded into an entry; the map shows them under the area's name.
 # methodology/merge-or-split.md says which crags are merged.
 # `known_for` (optional) is the one formation, wall or route most climbers would name first;
@@ -11,6 +11,8 @@
 # bouldering-only areas must not. methodology/pitches.md has the rules.
 # `features` is tags for what the climbing in an area is known for, the most defining first;
 # [] if it isn't known for any. methodology/features.md has the tags and the rules.
+# `access_issue` (optional) says what is closed for now, and gives the area its "access issue" tag;
+# methodology/access.md has the rules, the sources and the date each was checked.
 
 - name: Horse Pens 40
   state: AL
@@ -24,6 +26,19 @@
   description: Rounded sandstone boulders full of slopers and pebbles, on a private mountaintop park with a day fee and camping.
   source: https://openbeta.io/area/e6e80675-3a69-5f52-a27f-7e9bd231c261
 
+- name: Little River Canyon
+  state: AL
+  lat: 34.3595
+  lon: -85.6603
+  types: [route]
+  rock: [sandstone]
+  styles: [sport]
+  pitches: [single]
+  features: [steep]
+  season: Oct–Apr
+  description: Sandstone along the rim of a national preserve near Fort Payne. Some walls are steep with big holds, others vertical and technical, in sun or shade.
+  source: https://openbeta.io/area/c5e40ab3-a03c-50e4-be4d-8b986cd925d7
+
 - name: Sand Rock
   state: AL
   lat: 34.1801
@@ -36,6 +51,19 @@
   season: Oct–Apr
   description: A sandstone outcrop where most routes are easy to top-rope. A popular place to learn in northeast Alabama.
   source: https://openbeta.io/area/b81f8942-4e04-56eb-a681-84568676c681
+
+- name: Cowell
+  state: AR
+  lat: 35.8670
+  lon: -93.1248
+  types: [boulder, route]
+  rock: [sandstone]
+  styles: [bouldering, sport]
+  pitches: [single]
+  features: []
+  season: Oct–Apr
+  description: Sandstone boulders and short sport cliffs in the Ozark woods, near Sam's Throne. Remote, with free camping at Fountain Red.
+  source: https://openbeta.io/area/50bf9489-bc59-59a4-8934-2e6c3fda1ab6
 
 - name: Horseshoe Canyon Ranch
   includes: ["Sam's Throne"]
@@ -185,6 +213,20 @@
   known_for: The Buttermilks
   source: https://openbeta.io/area/58a4c1de-fc5b-5e0c-89ad-ab28ac59e4fe
 
+- name: High Sierra
+  state: CA
+  lat: 37.1240   # median of the source's climbs; its averaged point is pulled off by outliers
+  lon: -118.5680
+  types: [route]
+  rock: [granite]
+  styles: [alpine, trad]
+  pitches: [multi]
+  features: []
+  season: Jul–Sep
+  description: Alpine granite along the crest of the Sierra, hours of walking from the road. The Incredible Hulk, Mount Whitney and the Palisades are the best known.
+  known_for: The Incredible Hulk
+  source: https://openbeta.io/area/7a68eb3f-1d6f-5bdf-863a-b1eeea8dad89
+
 - name: Joshua Tree
   state: CA
   lat: 34.0167
@@ -212,6 +254,19 @@
   season: May–Oct
   description: Granite on every side of the lake. Lover's Leap has moderate multipitch on dike-crossed walls; Donner Summit has roadside crags and boulders.
   source: https://openbeta.io/area/6d6152bc-0bbc-501a-9891-f11b5d49c911
+
+- name: "Mickey's Beach"
+  state: CA
+  lat: 37.8835
+  lon: -122.6245
+  types: [route, boulder]
+  rock: [other]
+  styles: [sport, bouldering]
+  pitches: [single]
+  features: [sea-cliffs]
+  season: Year-round
+  description: Rock right on the sand just south of Stinson Beach, near San Francisco. Hard sport routes and bouldering, some of it only at low tide.
+  source: https://openbeta.io/area/777f6a2d-c59a-5421-98f0-c90df094a906
 
 - name: Owens River Gorge
   state: CA
@@ -264,20 +319,6 @@
   description: Two granite crags above Idyllwild. The Yosemite Decimal System was first worked out on Tahquitz in the 1950s.
   known_for: Open Book
   source: https://openbeta.io/area/08e49e2f-9145-54f6-823f-36ad193735af
-
-- name: The Incredible Hulk
-  state: CA
-  lat: 38.1219
-  lon: -119.4152
-  types: [route]
-  rock: [granite]
-  styles: [alpine, trad]
-  pitches: [multi]
-  features: [cracks]
-  season: Jul–Sep
-  description: A tall white granite wall in the Sawtooth Ridge above Bridgeport, a few hours' hike from the road. Long, clean crack routes such as the Red Dihedral.
-  known_for: Red Dihedral
-  source: https://openbeta.io/area/5d19e8ed-0a01-54c9-9978-deca90032446
 
 - name: The Needles (CA)
   state: CA
@@ -466,6 +507,19 @@
   description: Granite and gneiss crags in a long canyon south of Grand Junction. Many cliffs and not many people.
   source: https://openbeta.io/area/4246501c-a558-5494-8fdc-ef635bbb8bbb
 
+- name: Chatfield Hollow
+  state: CT
+  lat: 41.3648
+  lon: -72.5936
+  types: [route]
+  rock: [metamorphic]
+  styles: [sport, trad]
+  pitches: [single]
+  features: []
+  season: Apr–Jun, Sep–Nov
+  description: A gneiss cliff in a state park in Killingworth, climbed since the 1970s. About fifty short routes, from 5.3 to 5.13.
+  source: https://openbeta.io/area/57882aad-e929-5ae3-89ac-c1f3fa4c53fd
+
 - name: Ragged Mountain
   state: CT
   lat: 41.6175
@@ -479,6 +533,18 @@
   description: "Connecticut traprock: dark basalt cliffs with short, steep trad routes."
   source: https://openbeta.io/area/14b196d6-1874-58cb-85df-9712c6fc2043
 
+- name: Boat Rock
+  state: GA
+  lat: 33.7198
+  lon: -84.5623
+  types: [boulder]
+  rock: [granite]
+  styles: [bouldering]
+  features: [slab]
+  season: Oct–Apr
+  description: Granite boulders in southwest Atlanta, known for slabs and balance. Climbers have owned the land since 2002; get the gate code before you go.
+  source: https://openbeta.io/area/801637ad-2e34-5d3f-81ff-1bad438bb48c
+
 - name: Rocktown
   state: GA
   lat: 34.6573
@@ -490,6 +556,32 @@
   season: Oct–Mar
   description: Sandstone boulders covered in pebbles and huecos, in the woods on Pigeon Mountain in northwest Georgia.
   source: https://openbeta.io/area/66138efa-6a37-54b6-9c98-66b386647087
+
+- name: Tallulah Gorge
+  state: GA
+  lat: 34.7400
+  lon: -83.3931
+  types: [route]
+  rock: [quartzite]
+  styles: [trad]
+  pitches: [multi]
+  features: []
+  season: Oct–Apr
+  description: Exposed trad on one quartzite wall of a deep state-park gorge. Twenty permits a day, and none on the days the dam releases water.
+  source: https://openbeta.io/area/3d348600-0b24-5964-b813-ed1fd6783100
+
+- name: Pictured Rocks (IA)
+  state: IA
+  lat: 42.2106
+  lon: -91.1025
+  types: [route]
+  rock: [limestone]
+  styles: [sport, trad]
+  pitches: [single]
+  features: []
+  season: Apr–May, Sep–Oct
+  description: Limestone bluffs in a county park near Monticello, mostly bolted. The most popular climbing in eastern Iowa.
+  source: https://openbeta.io/area/af26f41c-4621-5706-9465-159c17a5e72e
 
 - name: City of Rocks
   includes: [Castle Rocks]
@@ -519,6 +611,18 @@
   known_for: Mountaineers Route
   source: https://openbeta.io/area/91061b53-5d90-5135-a683-2f3faa39a052
 
+- name: Holy Boulders
+  state: IL
+  lat: 37.6167
+  lon: -89.4116
+  types: [boulder]
+  rock: [sandstone]
+  styles: [bouldering]
+  features: []
+  season: Mar–Apr, Oct–Dec
+  description: Sandstone boulders in the hills of southern Illinois, with problems from V0 to V13. The state's climbers own the land.
+  source: https://openbeta.io/area/921bfe99-1f48-51bd-856e-f2cbeaeebcd6
+
 - name: Jackson Falls
   state: IL
   lat: 37.5043
@@ -531,6 +635,19 @@
   season: Mar–May, Sep–Nov
   description: Sandstone in the Shawnee National Forest of southern Illinois. Featured sport routes along a canyon with a seasonal waterfall.
   source: https://openbeta.io/area/8bafd7e2-dec9-5ef5-b460-02b47362ceba
+
+- name: Mississippi Palisades
+  state: IL
+  lat: 42.1220
+  lon: -90.1573
+  types: [route]
+  rock: [limestone]
+  styles: [trad, toprope]
+  pitches: [single]
+  features: []
+  season: Apr–May, Sep–Nov
+  description: Limestone bluffs above the Mississippi near Savanna. Climbing is allowed on three of them, with no bolts or other fixed anchors.
+  source: https://openbeta.io/area/5d1c2c87-7cd5-51a6-862c-bb3507b063da
 
 - name: Red River Gorge
   state: KY
@@ -546,6 +663,58 @@
   known_for: The Motherlode
   source: https://openbeta.io/area/78da26bc-cd94-5ac8-8e1c-815f7f30a28b
 
+- name: Cape Ann
+  state: MA
+  lat: 42.6141
+  lon: -70.7061
+  types: [boulder]
+  rock: [granite]
+  styles: [bouldering]
+  features: []
+  season: Apr–Jun, Sep–Nov
+  description: Granite boulders in the woods around Gloucester and Rockport, north of Boston. Dogtown and Red Rocks are the best-known parts.
+  source: https://openbeta.io/area/0651db45-b05c-551c-b844-9ff04cb3b94f
+
+- name: Crow Hill
+  state: MA
+  lat: 42.5193
+  lon: -71.8593
+  types: [route]
+  rock: [metamorphic]
+  styles: [trad, toprope]
+  pitches: [single]
+  features: [moderates]
+  season: Apr–Jun, Sep–Nov
+  description: Tall gneiss walls in Leominster State Forest, climbed for over a century. Mostly trad, with many moderate routes that are easy to top-rope.
+  source: https://openbeta.io/area/f71c6b01-c065-5ccd-8938-c9a0c732751d
+
+- name: Farley Ledges
+  state: MA
+  lat: 42.5968
+  lon: -72.4423
+  types: [route, boulder]
+  rock: [metamorphic]
+  styles: [sport, trad, bouldering]
+  pitches: [single]
+  features: []
+  season: Apr–Jun, Sep–Nov
+  description: Gneiss ledges in the woods of western Massachusetts, with tall sport and trad routes and about as many boulder problems.
+  access_issue: A landowner closed part of it in April 2026. The rest is open, after a walk of 2.6 miles or more.
+  source: https://openbeta.io/area/335bf724-59f7-5d82-b38a-ee8b9581b08f
+
+- name: Harpers Ferry
+  state: MD
+  lat: 39.3252
+  lon: -77.7228
+  types: [route, boulder]
+  rock: [quartzite]
+  styles: [trad, toprope, bouldering]
+  pitches: [multi]
+  features: []
+  season: Mar–May, Sep–Nov
+  description: Maryland Heights, a 200-foot cliff across the Potomac from the old town, has trad of up to four pitches. Boulders and short crags nearby.
+  source: https://openbeta.io/area/791db6ec-8f8b-59ba-9b95-e9a5ba8344ef
+
 - name: Acadia
   state: ME
   lat: 44.3347
@@ -560,6 +729,32 @@
   known_for: Otter Cliffs
   source: https://openbeta.io/area/cfb71930-2d0b-512a-9f83-8e12f9fee617
 
+- name: Clifton
+  state: ME
+  lat: 44.8228
+  lon: -68.4768
+  types: [route]
+  rock: [granite]
+  styles: [sport, trad]
+  pitches: [single]
+  features: []
+  season: May–Oct
+  description: Granite cliffs in the woods east of Bangor. Climbers own Eagle Bluff, the main one, which has more than 130 sport and trad routes.
+  source: https://openbeta.io/area/aff33c86-75bc-52bd-8f87-b541cffd2904
+
+- name: Shagg Crag
+  state: ME
+  lat: 44.4328
+  lon: -70.5274
+  types: [route]
+  rock: [granite]
+  styles: [sport, trad]
+  pitches: [single]
+  features: [steep]
+  season: May–Oct
+  description: Steep granite with big holds in western Maine, banded with gneiss and schist. Part of it closes until about mid-July for nesting falcons.
+  source: https://openbeta.io/area/a68c41e8-e395-5c35-8c34-d4690f9b299b
+
 - name: Grand Ledge
   state: MI
   lat: 42.7578
@@ -572,6 +767,43 @@
   season: May–Oct
   description: "Sandstone cliffs along the Grand River near Lansing. Short top-rope routes, and the main crag in Michigan's Lower Peninsula."
   source: https://openbeta.io/area/55975ea6-e391-53e5-890e-ac484eae85cb
+
+- name: Marquette
+  state: MI
+  lat: 46.6072
+  lon: -87.5053
+  types: [boulder]
+  rock: [metamorphic, granite]
+  styles: [bouldering]
+  features: []
+  season: May–Oct
+  description: Gneiss and granite boulders in the woods north of town along County Road 550, some of them on the shore of Lake Superior.
+  source: https://openbeta.io/area/c70503bc-949d-5366-b886-f253987ddc38
+
+- name: Blue Mounds
+  state: MN
+  lat: 43.7007
+  lon: -96.1910
+  types: [route]
+  rock: [quartzite]
+  styles: [toprope, trad]
+  pitches: [single]
+  features: []
+  season: Apr–May, Sep–Oct
+  description: A line of red Sioux quartzite cliffs on the prairie, in a state park near Luverne. Mostly top-roping; the yearly permit is free.
+  source: https://openbeta.io/area/50692134-d3ae-5e3b-a314-0bdba4e826c9
+
+- name: Duluth
+  state: MN
+  lat: 46.7615   # median of the source's climbs; its averaged point is pulled off by outliers
+  lon: -92.1626
+  types: [boulder]
+  rock: [volcanic]
+  styles: [bouldering]
+  features: []
+  season: May–Oct
+  description: Boulders spread through the city's woods and hills above Lake Superior, many of them just off the road.
+  source: https://openbeta.io/area/e7659e06-f7af-5876-b3c2-1d0655546b83
 
 - name: Interstate Park (Taylors Falls)
   state: MN
@@ -600,6 +832,57 @@
   description: Rhyolite cliffs that drop straight into Lake Superior in Tettegouche State Park. Most routes are reached by rappel or top-roped from above.
   source: https://openbeta.io/area/d3d9ce52-7c0b-555e-8146-3e834e3921a4
 
+- name: Red Wing
+  state: MN
+  lat: 44.5694
+  lon: -92.5223
+  types: [route]
+  rock: [limestone]
+  styles: [sport, trad]
+  pitches: [single]
+  features: []
+  season: Apr–Oct
+  description: Bolted dolomite on Barn Bluff, or He Mni Can, a place sacred to the Dakota above the Mississippi. The most sport climbing in Minnesota.
+  source: https://openbeta.io/area/629d36b1-5d4b-50f0-a42c-686dd2ba564e
+
+- name: Elephant Rocks
+  state: MO
+  lat: 37.6546
+  lon: -90.6882
+  types: [boulder]
+  rock: [granite]
+  styles: [bouldering]
+  features: [sharp]
+  season: Mar–May, Sep–Nov
+  description: Giant rounded boulders of coarse, sharp granite in a state park. John Gill put up problems here in the 1960s. No ropes allowed.
+  source: https://openbeta.io/area/18f43708-77a6-51a6-9827-e9cd485c62d4
+
+- name: Robinson Bluff
+  state: MO
+  lat: 38.0116
+  lon: -90.6269
+  types: [route]
+  rock: [limestone]
+  styles: [sport]
+  pitches: [single]
+  features: []
+  season: Mar–May, Sep–Nov
+  description: Bolted dolomite on private land run for climbers, about an hour south of St. Louis. There is a day fee and a waiver, and no dogs.
+  source: https://openbeta.io/area/6574dbbb-bc18-5558-a2c4-c056d644c354
+
+- name: Tishomingo
+  state: MS
+  lat: 34.6033   # from the Mountain Project page in source; OpenBeta has no page for it
+  lon: -88.1756
+  types: [route, boulder]
+  rock: [sandstone]
+  styles: [toprope, trad, bouldering]
+  pitches: [single]
+  features: []
+  season: Oct–Apr
+  description: Sandstone walls and boulders in a wooded state park, most of them 15 to 35 feet high. Mostly top-roping and bouldering, with a park permit.
+  source: https://www.mountainproject.com/area/108324934/tishomingo
+
 - name: Blodgett Canyon
   state: MT
   lat: 46.2751
@@ -626,6 +909,44 @@
   description: Gneiss crags along a river canyon south of Bozeman. Short approaches, solid rock, and lots of moderate trad.
   source: https://openbeta.io/area/23156b26-b567-50e6-8d95-a771171fd408
 
+- name: Boone
+  state: NC
+  lat: 36.1410
+  lon: -81.7027
+  types: [boulder]
+  rock: [metamorphic]
+  styles: [bouldering]
+  features: []
+  season: Apr–Jun, Sep–Nov
+  description: Boulder fields scattered through the mountains around Boone and Blowing Rock. A few are private or have delicate access, so ask before you go.
+  source: https://openbeta.io/area/ac13c8ed-3715-5754-9f81-6a7b6c628d90
+
+- name: Crowders Mountain
+  state: NC
+  lat: 35.2139
+  lon: -81.3036
+  types: [route]
+  rock: [quartzite]
+  styles: [trad, toprope, sport]
+  pitches: [single]
+  features: [moderates]
+  season: Oct–Apr
+  description: Quartzite cliffs 100 to 150 feet high in a state park west of Charlotte. Easy to top-rope and good for beginners; the permit is free.
+  source: https://openbeta.io/area/c2e40be6-28f7-5345-aedf-122956b61451
+
+- name: Laurel Knob
+  state: NC
+  lat: 35.1503
+  lon: -83.0564
+  types: [route]
+  rock: [granite]
+  styles: [trad]
+  pitches: [multi]
+  features: [slab, runout]
+  season: Mar–May, Sep–Nov
+  description: A granite dome over 1,000 feet high, the tallest cliff in the East. Runout slabs and water grooves, an hour and a half's walk from the car.
+  source: https://openbeta.io/area/db996cce-ecb7-5f13-a0d8-45112c1759d7
+
 - name: Linville Gorge
   state: NC
   lat: 35.8915
@@ -638,6 +959,7 @@
   season: Mar–May, Sep–Nov
   description: Steep quartzite in a rugged wilderness gorge. Table Rock and Shortoff Mountain have the classic multipitch lines.
   known_for: Table Rock
+  access_issue: The road to Table Rock is closed until about fall 2027. The way in on foot is from Spence Ridge.
   source: https://openbeta.io/area/5e089737-a3a5-572e-a65e-8a0f2a9633d6
 
 - name: Looking Glass Rock
@@ -667,6 +989,19 @@
   description: A quartzite cliff in Hanging Rock State Park, north of Winston-Salem. Steep, featured trad routes of one and two pitches, with boulders below.
   source: https://openbeta.io/area/dee90fb3-d596-571a-8446-75dbf92b297e
 
+- name: Pilot Mountain
+  state: NC
+  lat: 36.3413
+  lon: -80.4830
+  types: [route]
+  rock: [quartzite]
+  styles: [sport, toprope, trad]
+  pitches: [single]
+  features: []
+  season: Oct–Apr
+  description: Quartzite cliffs in a state park north of Winston-Salem, mostly sport and top-rope. The Big Pinnacle, the knob seen for miles, is closed to climbers.
+  source: https://openbeta.io/area/a067a1e3-68ef-5747-8e8c-ab86fc03a03a
+
 - name: Rumbling Bald
   state: NC
   lat: 35.4494
@@ -679,6 +1014,19 @@
   season: Oct–Apr
   description: Granite cliffs and a big boulder field above Lake Lure in western North Carolina.
   source: https://openbeta.io/area/501a5223-8516-5d16-95c8-d19da85584bd
+
+- name: Stone Mountain
+  state: NC
+  lat: 36.3928
+  lon: -81.0466
+  types: [route]
+  rock: [granite]
+  styles: [trad]
+  pitches: [multi]
+  features: [slab, runout]
+  season: Mar–May, Sep–Nov
+  description: A 600-foot granite dome in a state park. Friction slabs with as much as 50 feet between bolts, and one well-protected classic, the Great Arch.
+  source: https://openbeta.io/area/e50105ec-4ff8-5720-8607-fe5c289cf963
 
 - name: Cannon Cliff
   state: NH
@@ -732,6 +1080,19 @@
   description: "New England's main sport crag. Schist cliffs on a wooded hillside, from beginner routes to some of the hardest in the East."
   source: https://openbeta.io/area/fdf16fa4-e20a-5cda-8c1b-dad225df6dce
 
+- name: Delaware Water Gap
+  state: NJ
+  lat: 40.9686
+  lon: -75.1129
+  types: [route]
+  rock: [quartzite]
+  styles: [trad]
+  pitches: [single, multi]
+  features: [loose]
+  season: Apr–Jun, Sep–Nov
+  description: Quartzite on Mount Tammany, above the river. Trad with some loose rock, so bring a helmet. Mount Minsi, across the water, closes February to July.
+  source: https://openbeta.io/area/cecb8ac0-95c3-541e-8c44-6ccb9e293aa0
+
 - name: Diablo Canyon
   state: NM
   lat: 35.8069
@@ -768,6 +1129,7 @@
   features: [steep]
   season: May–Oct
   description: Steep limestone sport climbing in the mountains above Las Vegas, where people go when Red Rock is too hot.
+  access_issue: Storm damage from 2023 still closes the Mary Jane Falls trail and the crags along it.
   source: https://openbeta.io/area/a5798d6f-08b4-5132-a18b-d39733a1c3e7
 
 - name: Red Rock
@@ -811,6 +1173,19 @@
   known_for: High Exposure
   source: https://openbeta.io/area/14cd0edf-22b5-5cfe-881d-c4a21245b333
 
+- name: Mad River Gorge
+  state: OH
+  lat: 39.9152
+  lon: -83.8602
+  types: [route, boulder]
+  rock: [limestone]
+  styles: [sport, bouldering, trad]
+  pitches: [single]
+  features: []
+  season: Apr–May, Sep–Nov
+  description: Dolomite cliffs up to 50 feet high and boulders, in a county nature preserve near Springfield. Open to climbers since 2017.
+  source: https://openbeta.io/area/1de27120-986f-5637-953e-cf3ffbf39689
+
 - name: Wichita Mountains
   state: OK
   lat: 34.7048
@@ -851,6 +1226,56 @@
   description: Splitter cracks in columnar basalt in central Oregon. Much of it closes each year for nesting eagles; check before you go.
   source: https://openbeta.io/area/9240e681-e22c-5042-8fed-070c06d4bbff
 
+- name: Birdsboro
+  state: PA
+  lat: 40.2502
+  lon: -75.8240
+  types: [route]
+  rock: [volcanic]
+  styles: [sport]
+  pitches: [single]
+  features: []
+  season: Apr–May, Sep–Nov
+  description: An old diabase quarry near Reading, with about 160 bolted routes from 5.5 to 5.14. An hour or so from Philadelphia.
+  source: https://openbeta.io/area/160e3b6c-acd8-51ff-8c1a-b7be2f177de6
+
+- name: Haycock Mountain
+  state: PA
+  lat: 40.4890
+  lon: -75.2203
+  types: [boulder]
+  rock: [volcanic]
+  styles: [bouldering]
+  features: []
+  season: Apr–May, Sep–Nov
+  description: Diabase boulders on a wooded hill north of Philadelphia. It is state game land, so hunters use it too in season.
+  source: https://openbeta.io/area/d9750f05-6ef3-5d1d-97a6-4b7ca6a1db90
+
+- name: Mount Gretna
+  state: PA
+  lat: 40.2346
+  lon: -76.4555
+  types: [boulder]
+  rock: [volcanic]
+  styles: [bouldering]
+  features: []
+  season: Apr–May, Sep–Nov
+  description: Diabase boulders among the trees of Governor Dick Park, between Lebanon and Lancaster. The park sells the guidebook.
+  source: https://openbeta.io/area/b143faf5-2192-5e09-9610-3020af408b1f
+
+- name: Safe Harbor
+  state: PA
+  lat: 39.9292
+  lon: -76.4015
+  types: [route]
+  rock: [metamorphic]
+  styles: [sport, trad]
+  pitches: [single]
+  features: [slab, slick]
+  season: Mar–May, Sep–Nov
+  description: Over 400 bolted routes on slabby, slippery dark rock beside a rail trail on the Susquehanna. It faces the sun, so it is too hot in summer.
+  source: https://openbeta.io/area/072beaca-507b-58f9-9990-1c6d14fd9b4a
+
 - name: Lincoln Woods
   state: RI
   lat: 41.8984
@@ -862,6 +1287,19 @@
   season: Mar–May, Sep–Nov
   description: Granite boulders scattered through a state park just north of Providence. Hundreds of problems close to the road, busy with climbers from Boston and Providence.
   source: https://openbeta.io/area/da04f374-e87e-512a-af4a-0dff8754db36
+
+- name: Table Rock (SC)
+  state: SC
+  lat: 35.0488
+  lon: -82.7033
+  types: [route]
+  rock: [metamorphic]
+  styles: [trad]
+  pitches: [multi]
+  features: [slab, runout]
+  season: Mar–May, Sep–Nov
+  description: A gneiss dome in a state park, with face routes of up to seven pitches and little protection. Part closes February to mid-August for falcons.
+  source: https://openbeta.io/area/2ff64ff5-2612-5079-9fae-e94472d72999
 
 - name: Spearfish Canyon
   state: SD
@@ -902,6 +1340,19 @@
   season: Oct–Apr
   description: The sandstone cliff bands around the city. Tennessee Wall has steep cracks and roofs above the river; Foster Falls has sport routes around a waterfall.
   source: https://openbeta.io/area/6ca69057-6169-5f75-8a27-31034fecb7e4
+
+- name: "King's Bluff"
+  state: TN
+  lat: 36.5013
+  lon: -87.3221
+  types: [route]
+  rock: [limestone]
+  styles: [sport, trad]
+  pitches: [single]
+  features: []
+  season: Oct–Apr
+  description: Limestone 35 to 70 feet high in Clarksville, bolted from 5.3 to 5.13. Climbers have owned it since 2002; ask them for the gate code.
+  source: https://openbeta.io/area/3dc0a64f-43b9-5b5f-a112-c0e82d4b3958
 
 - name: Obed
   state: TN
@@ -1123,6 +1574,71 @@
   description: Short metamorphic cliffs in the Potomac Gorge just outside Washington, DC. Mostly top-roping, and often crowded.
   source: https://openbeta.io/area/665b9f5d-ceb5-5039-905c-6959d321598a
 
+- name: Guest River Gorge
+  state: VA
+  lat: 36.9023
+  lon: -82.4115
+  types: [boulder, route]
+  rock: [sandstone]
+  styles: [bouldering, sport]
+  pitches: [single]
+  features: []
+  season: Mar–May, Sep–Nov
+  description: Hundreds of sandstone boulder problems, and sport routes, along a rail trail near Coeburn. Park only in the one legal lot.
+  source: https://openbeta.io/area/b73e8dc2-9195-541d-b64f-9d9c1d9a7571
+
+- name: Hidden Valley
+  state: VA
+  lat: 36.8356
+  lon: -82.0867
+  types: [route]
+  rock: [sandstone]
+  styles: [sport, trad]
+  pitches: [single]
+  features: []
+  season: Apr–Nov
+  description: A band of sandstone up to 70 feet high, near the top of a mountain north of Abingdon. You need a state access permit, and dogs aren't allowed.
+  source: https://openbeta.io/area/08f83b22-4df7-5967-8f58-d4cba7f03fdc
+
+- name: Old Rag
+  state: VA
+  lat: 38.5512
+  lon: -78.3118
+  types: [route]
+  rock: [granite]
+  styles: [trad]
+  pitches: [single]
+  features: [cracks]
+  season: Mar–May, Sep–Nov
+  description: Granite cracks high on a mountain in Shenandoah National Park, a long uphill walk from the car. March to November you need a day ticket.
+  source: https://openbeta.io/area/768b4652-ec9c-5624-bbab-a84fb253b23c
+
+- name: The Breaks
+  state: VA
+  lat: 37.2873   # median of the source's climbs; its averaged point is pulled off by outliers
+  lon: -82.3090
+  types: [route]
+  rock: [sandstone]
+  styles: [sport, trad]
+  pitches: [single]
+  features: []
+  season: Mar–May, Sep–Nov
+  description: Hard sandstone in Breaks Interstate Park, on the Kentucky line. Opened to climbers in 2016 and has about 300 routes; sign the free yearly waiver.
+  source: https://openbeta.io/area/9b82a32b-09a6-54f2-a9a9-a10200ada89c
+
+- name: Bolton
+  state: VT
+  lat: 44.3853
+  lon: -72.8733
+  types: [route]
+  rock: [metamorphic]
+  styles: [sport, trad]
+  pitches: [single]
+  features: []
+  season: May–Oct
+  description: Schist crags above the valley between Burlington and Waterbury. Climbers own Bolton Dome, the best known, with routes from 5.3 to 5.13.
+  source: https://openbeta.io/area/f90b510e-efcb-57b2-aad8-114f0cd564c0
+
 - name: "Smugglers' Notch"
   state: VT
   lat: 44.5551
@@ -1173,19 +1689,21 @@
   features: [columns, loose]
   season: Mar–May, Sep–Nov
   description: Columnar basalt above the Columbia River in Frenchman Coulee. Cracks and bolted columns, often dry when Seattle is wet.
+  access_issue: The road in has been closed to cars and walkers since a rockslide in May 2026. One wall can still be reached.
   source: https://openbeta.io/area/c69b046c-cf9b-54e7-9eb6-ac9f013afbfa
 
 - name: Washington Pass
+  includes: [Mazama]
   state: WA
   lat: 48.5272
   lon: -120.6425
   types: [route]
-  rock: [granite]
-  styles: [alpine, trad]
-  pitches: [multi]
+  rock: [granite, volcanic]
+  styles: [alpine, trad, sport]
+  pitches: [single, multi]
   features: []
-  season: Jun–Sep
-  description: Granite spires right off the North Cascades Highway. Liberty Bell and the Early Winters Spires make short-approach alpine days.
+  season: Apr–Oct
+  description: Granite spires off the North Cascades Highway, such as Liberty Bell, for summer. Mazama, down the east side, has long sport routes for spring and fall.
   known_for: Liberty Bell
   source: https://openbeta.io/area/63085d13-a2a7-5cea-bcea-bf0407ea8856
 
@@ -1201,6 +1719,18 @@
   season: Apr–Jun, Sep–Oct
   description: "Purple Baraboo quartzite bluffs above a lake. One of the Midwest's busiest areas: short, stiff trad and lots of top-roping."
   source: https://openbeta.io/area/bf4481e8-d698-5b5f-a46d-81f807c26d7d
+
+- name: Governor Dodge
+  state: WI
+  lat: 43.0286
+  lon: -90.1057
+  types: [boulder]
+  rock: [sandstone]
+  styles: [bouldering]
+  features: []
+  season: Apr–May, Sep–Oct
+  description: Soft sandstone boulders in the wooded valleys of a state park near Dodgeville, with more than 300 problems.
+  source: https://openbeta.io/area/6f4b87ae-8677-5ac1-80a2-f19e627754de
 
 - name: Coopers Rock
   state: WV

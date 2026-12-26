@@ -1,0 +1,199 @@
+# The tier of each area in areas.yaml, and the kind of climbing it is counted under. Edit this file to
+# move an area; methodology/tiers.md gives the rules, the evidence and the sources, so update it too.
+#
+# tier: 1 worth a flight, 2 worth a road trip, 3 regional.
+# kind: what the area is best known for, one of: multi-pitch trad, single-pitch trad, multi-pitch sport,
+#       single-pitch sport, bouldering. No area is counted under multi-pitch sport yet.
+#
+# The areas of a group are in no order; they are listed by name. A tier can hold any number of them.
+# Every area in areas.yaml must appear here exactly once, under the name it has there. `make data`
+# checks all of this.
+
+- tier: 1
+  kind: multi-pitch trad
+  areas:
+    - Black Canyon of the Gunnison
+    - Devils Tower
+    - Eldorado Canyon
+    - Grand Teton
+    - The Gunks
+    - High Sierra
+    - Lake Tahoe
+    - The Needles (CA)
+    - Red Rock
+    - Rocky Mountain National Park
+    - Tuolumne Meadows
+    - Wind River Range
+    - Yosemite Valley
+    - Zion
+
+- tier: 1
+  kind: single-pitch trad
+  areas:
+    - Indian Creek
+    - Joshua Tree
+
+- tier: 1
+  kind: single-pitch sport
+  areas:
+    - Maple Canyon
+    - New River Gorge
+    - Red River Gorge
+    - Rifle
+    - Smith Rock
+    - Ten Sleep Canyon
+    - Wild Iris
+
+- tier: 1
+  kind: bouldering
+  areas:
+    - Bishop
+    - Horse Pens 40
+    - Hueco Tanks
+    - Joe's Valley
+    - Leavenworth
+    - Stone Fort
+
+- tier: 2
+  kind: multi-pitch trad
+  areas:
+    - Adirondacks
+    - Cannon Cliff
+    - Castle Valley
+    - Cathedral and Whitehorse Ledges
+    - Cochise Stronghold
+    - Elephant's Perch
+    - Laurel Knob
+    - Linville Gorge
+    - Looking Glass Rock
+    - Sedona
+    - Seneca Rocks
+    - Tahquitz and Suicide Rocks
+    - Washington Pass
+
+- tier: 2
+  kind: single-pitch trad
+  areas:
+    - Chattanooga
+    - City of Rocks
+    - Devil's Lake
+    - Index
+    - The Needles (SD)
+    - Trout Creek
+    - Vedauwoo
+
+- tier: 2
+  kind: single-pitch sport
+  areas:
+    - Alabama Hills
+    - Horseshoe Canyon Ranch
+    - Jackson Falls
+    - Mount Lemmon
+    - Obed
+    - Owens River Gorge
+    - Rumney
+    - Shelf Road
+    - Spearfish Canyon
+    - Virgin River Gorge
+
+- tier: 2
+  kind: bouldering
+  areas:
+    - Flagstaff
+    - Grayson Highlands
+    - Ibex
+    - Moe's Valley
+    - Mount Blue Sky (Mount Evans)
+    - Pawtuckaway
+    - Rocktown
+    - Roy
+    - Rumbling Bald
+
+- tier: 3
+  kind: multi-pitch trad
+  areas:
+    - Blodgett Canyon
+    - Delaware Water Gap
+    - Granite Mountain
+    - Harpers Ferry
+    - Moore's Wall
+    - South Platte
+    - Stone Mountain
+    - Table Rock (SC)
+    - Tallulah Gorge
+
+- tier: 3
+  kind: single-pitch trad
+  areas:
+    - Acadia
+    - Blue Mounds
+    - Crow Hill
+    - Crowders Mountain
+    - Enchanted Rock
+    - Fremont Canyon
+    - Gallatin Canyon
+    - Grand Ledge
+    - Great Falls
+    - Interstate Park (Taylors Falls)
+    - Mississippi Palisades
+    - North Shore
+    - Old Rag
+    - Ragged Mountain
+    - Sand Rock
+    - Tishomingo
+    - Unaweep Canyon
+    - Wichita Mountains
+
+- tier: 3
+  kind: single-pitch sport
+  areas:
+    - American Fork Canyon
+    - Birdsboro
+    - Bolton
+    - The Breaks
+    - Chatfield Hollow
+    - Clear Creek Canyon
+    - Clifton
+    - Diablo Canyon
+    - Farley Ledges
+    - Hidden Valley
+    - Independence Pass
+    - Jacks Canyon
+    - King's Bluff
+    - Little River Canyon
+    - Logan Canyon
+    - Mad River Gorge
+    - Mickey's Beach
+    - Mount Charleston
+    - Penitente Canyon
+    - Pictured Rocks (IA)
+    - Pilot Mountain
+    - Pinnacles
+    - Queen Creek
+    - Red Wing
+    - Reimers Ranch
+    - Robinson Bluff
+    - Safe Harbor
+    - Shagg Crag
+    - Vantage
+
+- tier: 3
+  kind: bouldering
+  areas:
+    - Boat Rock
+    - Boone
+    - Cape Ann
+    - Coopers Rock
+    - Cowell
+    - Duluth
+    - Elephant Rocks
+    - Governor Dodge
+    - Guest River Gorge
+    - Haycock Mountain
+    - Holy Boulders
+    - Lincoln Woods
+    - Little Cottonwood Canyon
+    - Marquette
+    - Mount Gretna
+    - Smugglers' Notch
+    - Stoney Point

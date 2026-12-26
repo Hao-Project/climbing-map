@@ -55,7 +55,7 @@
       // Map labels: the name, then the `includes` callout and the style line, smaller. Sizes are px
       // at a map about 1,100 px wide; they scale with the map less than markers do (85–115%).
       // The name's type follows the tier (DESIGN.md, Behaviour): tier 1 large and bold, tier 3
-      // small and grey, so the iconic areas stand out and the regional ones recede. Every ink keeps
+      // small and grey, so the areas worth a flight stand out and the regional ones recede. Every ink keeps
       // a contrast of at least 4.5:1 on the land colour (tier 3's grey: 5.0:1).
       label: {
         font: '-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif',
@@ -65,6 +65,7 @@
           3: { nameSize: 11, nameWeight: 400, nameInk: "#5f5f59", subSize: 9.5 },
         },
         subInk: "#5f5f5a",
+        accessInk: "#9a3412",  // the "Access issue" line of the hover label
         halo: "#f6f6f4",       // a soft outline in the background colour keeps text readable over state lines
         haloWidth: 3,
         haloOpacity: 0.9,

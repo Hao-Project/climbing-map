@@ -12,7 +12,7 @@ Agreed with the owner on 2026-12-12 and 2026-12-13. `pitches` is a set of `singl
 
 ## Sources and checking
 
-**Where the current values come from.** They were drafted from general knowledge of each area and reviewed by the owner. None has yet been checked against a source page. Until one is, treat each value as a draft.
+**Where the current values come from.** They were drafted from general knowledge of each area and reviewed by the owner, except those of the 41 areas added on 2026-12-25, which were drafted from the pages read for them and which the owner hasn't reviewed. None has yet been checked against a source page. Until one is, treat each value as a draft.
 
 **How to check one.**
 
@@ -23,6 +23,6 @@ Agreed with the owner on 2026-12-12 and 2026-12-13. `pitches` is a set of `singl
 
 **Recording it.** Once an area is checked, keep its value or change it, and add it to the count below.
 
-Checked against a source: 0 of 85.
+Checked against a source: 0 of 116.
 
-OpenBeta's route data may carry pitch counts, which could let a script help with this. That is untested: this was written in a session that could not reach `api.openbeta.io`.
+A script can't do this from OpenBeta. It has a field for pitch counts, but on 2026-12-25 it was empty nearly everywhere: filled in for none of the 142 climbs at Devils Tower, none of the 1,127 at the Gunks, and 3 of the 1,234 at Smith Rock.

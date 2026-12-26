@@ -1,17 +1,14 @@
 // The words for an area's facts, shared by the hover label (map.js) and the web page's details card
 // (app.js), and later the poster's side list, so they read the same everywhere. Each takes an entry
-// of build/ranked-areas.json's `areas`. Needs symbols.js.
+// of build/areas.json's `areas`. Needs symbols.js.
 (function () {
   const PITCHES = { single: "single pitch", multi: "multi-pitch", "single multi": "single and multi-pitch" };
 
   // "single and multi-pitch"; empty for a bouldering-only area, which has no pitches.
   const pitchText = (a) => PITCHES[a.pitches.join(" ")] || "";
 
-  // "Iconic · rank 7", "Regional · ranks 76–100".
-  const rankText = (a) => {
-    const ranks = a.rank_min === a.rank_max ? `rank ${a.rank_label}` : `ranks ${a.rank_label}`;
-    return `${ClimbMap.TIER_NAMES[a.tier] || `Tier ${a.tier}`} · ${ranks}`;
-  };
+  // "Worth a flight for multi-pitch trad", "Regional bouldering".
+  const tierText = (a) => `${ClimbMap.TIER_NAMES[a.tier]}${a.tier < 3 ? " for" : ""} ${a.kind}`;
 
   // Rock, styles and pitches on one line: "sandstone · sport, trad · single pitch".
   const climbingText = (a) => [
@@ -20,6 +17,9 @@
 
   // "Features: steep, pockets"; empty for an area not known for any of them.
   const featuresText = (a) => (a.features.length ? `Features: ${a.features.join(", ")}` : "");
+
+  // The tag on an area with an `access_issue`: part of it, or the way in, is closed for now.
+  const ACCESS_TAG = "Access issue";
 
   // "Best Oct–Apr", "Good year-round".
   const seasonText = (a) => (a.season === "Year-round" ? "Good year-round" : `Best ${a.season}`);
@@ -42,5 +42,5 @@
     return best && best.lines;
   }
 
-  window.ClimbMap = Object.assign(window.ClimbMap || {}, { wrapName, pitchText, rankText, climbingText, featuresText, seasonText });
+  window.ClimbMap = Object.assign(window.ClimbMap || {}, { wrapName, pitchText, tierText, climbingText, featuresText, seasonText, ACCESS_TAG });
 })();

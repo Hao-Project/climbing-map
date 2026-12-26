@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Check data/areas.yaml and data/ranking.yaml, then join them.
+"""Check data/areas.yaml and data/tiers.yaml, then join them.
 
     make data          # or: .venv/bin/python scripts/build_data.py
 
 Writes two generated files (never edit them by hand):
-  build/ranked-areas.json   every area with its tier and rank, in ranking order, plus the
-                            slider stops; this is what the map code reads
-  dist/ranked-areas.html    the same list as a table to read in a browser: sort it, filter it
+  build/areas.json   every area with its tier and the kind of climbing it is counted under, in the
+                     order of tiers.yaml; this is what the map code reads
+  dist/areas.html    the same list as a table to read in a browser: sort it, filter it
 
 If either source file breaks a rule in DESIGN.md, every problem is printed and nothing is written.
 """
@@ -19,14 +19,14 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 AREAS = ROOT / "data" / "areas.yaml"
-RANKING = ROOT / "data" / "ranking.yaml"
-TEMPLATE = ROOT / "src" / "table" / "ranked-areas.html"
-OUT_JSON = ROOT / "build" / "ranked-areas.json"
-OUT_HTML = ROOT / "dist" / "ranked-areas.html"
+TIERS = ROOT / "data" / "tiers.yaml"
+TEMPLATE = ROOT / "src" / "table" / "areas.html"
+OUT_JSON = ROOT / "build" / "areas.json"
+OUT_HTML = ROOT / "dist" / "areas.html"
 
 REQUIRED = ["name", "state", "lat", "lon", "types", "rock", "styles", "season", "description", "source"]
 # `pitches` is required for areas with routes, and `features` for all but may be empty; see check_areas.
-OPTIONAL = ["includes", "known_for", "pitches", "features"]
+OPTIONAL = ["includes", "known_for", "pitches", "features", "access_issue"]
 TYPES = {"boulder", "route"}
 ROCKS = {"granite", "sandstone", "limestone", "quartzite", "volcanic", "metamorphic", "conglomerate", "other"}
 LOWER_48 = set(
@@ -39,7 +39,9 @@ PITCHES = ["single", "multi"]              # a set; written out in this order wh
 FEATURES = ["cracks", "slab", "steep", "edges", "pockets", "slopers", "roofs", "columns", "knobs",
             "towers", "sea-cliffs", "moderates", "stiff", "runout", "slick", "sharp", "loose"]   # kept in the order of areas.yaml
 MAX_KNOWN_FOR = 40                         # one name, short enough for a line of its own
-STEP = 10                                  # slider stops inside a group that is ranked one by one
+MAX_ACCESS_ISSUE = 120                     # a sentence or two in the side panel's card
+# The kinds of climbing an area can be counted under, in the order the groups of a tier come in.
+KINDS = ["multi-pitch trad", "single-pitch trad", "multi-pitch sport", "single-pitch sport", "bouldering"]
 
 
 def is_list_of_strings(v):
@@ -108,6 +110,12 @@ def check_areas(areas, errors):
                 err(f"`known_for` is {len(k)} characters; the limit is {MAX_KNOWN_FOR}")
             elif k == name or k in (a.get("includes") or []):
                 err(f"`known_for` {k!r} repeats the area's name or one of its `includes`")
+        if "access_issue" in a:
+            x = a["access_issue"]
+            if not (isinstance(x, str) and x.strip()):
+                err("`access_issue` must say what is closed; leave the field out if nothing is")
+            elif len(x) > MAX_ACCESS_ISSUE:
+                err(f"`access_issue` is {len(x)} characters; the limit is {MAX_ACCESS_ISSUE}")
         d = a.get("description")
         if isinstance(d, str) and len(d) > MAX_DESCRIPTION:
             err(f"description is {len(d)} characters; the limit is {MAX_DESCRIPTION}")
@@ -123,86 +131,83 @@ def check_areas(areas, errors):
     return by_name
 
 
-def check_ranking(groups, by_name, errors):
-    """Return [(group, [names])] with the ranks parsed, or [] if the file's shape is wrong."""
+def contradiction(area, kind):
+    """Why an area can't be counted under `kind`, going by its own entry; None if it can."""
+    types, pitches, styles = (area[k] if isinstance(area.get(k), list) else [] for k in ("types", "pitches", "styles"))
+    if kind == "bouldering":
+        return None if "boulder" in types else "its `types` have no boulder"
+    pitch, style = kind.split("-pitch ")
+    if pitch not in pitches:
+        return f"its `pitches` don't include {pitch}"
+    fits = {"trad": ("trad", "toprope"), "sport": ("sport",)}[style]   # a crag for top-roping counts as trad
+    return None if any(s in styles for s in fits) else f"its `styles` don't include {' or '.join(fits)}"
+
+
+def check_tiers(groups, by_name, errors):
+    """Return the groups as [(tier, kind, [names])], or [] if the file's shape is wrong."""
     if not isinstance(groups, list) or not groups:
-        errors.append("ranking.yaml: expected a list of groups")
+        errors.append("tiers.yaml: expected a list of groups")
         return []
-    out, seen, next_rank, last_tier = [], {}, 1, 1
-    for g in groups:
-        ranks = str(g.get("ranks", "")) if isinstance(g, dict) else ""
-        label = f"ranking.yaml: group {ranks or '?'}"
-        m = re.fullmatch(r"(\d+)-(\d+)", ranks)
-        if not m:
-            errors.append(f"{label}: `ranks` must be a range such as 21-30")
+    out, seen, last = [], {}, None
+    for i, g in enumerate(groups, 1):
+        tier, kind, names = (g.get(k) if isinstance(g, dict) else None for k in ("tier", "kind", "areas"))
+        if tier not in (1, 2, 3) or kind not in KINDS or not is_list_of_strings(names):
+            errors.append(f"tiers.yaml: group {i}: needs a `tier` (1, 2 or 3), a `kind` (one of {KINDS}) "
+                          "and `areas`, a non-empty list of names")
             return []
-        lo, hi = int(m.group(1)), int(m.group(2))
-        names = g.get("areas")
-        if not is_list_of_strings(names):
-            errors.append(f"{label}: `areas` must be a non-empty list of names")
-            return []
-        if g.get("tier") not in (1, 2, 3):
-            errors.append(f"{label}: `tier` must be 1, 2 or 3")
-        elif g["tier"] < last_tier:
-            errors.append(f"{label}: tier {g['tier']} comes after tier {last_tier}")
-        else:
-            last_tier = g["tier"]
-        if lo != next_rank:
-            errors.append(f"{label}: should start at rank {next_rank}, straight after the group before it")
-        if hi - lo + 1 != len(names):
-            errors.append(f"{label}: spans {hi - lo + 1} ranks but lists {len(names)} areas")
-        next_rank = hi + 1
+        label = f"tiers.yaml: tier {tier}, {kind}"
+        place = (tier, KINDS.index(kind))
+        if last is not None and place <= last:
+            errors.append(f"{label}: out of order; groups go by tier, then by kind in the order {KINDS}, each once")
+        last = place
         for n in names:
+            if n in seen:
+                errors.append(f"{label}: {n!r} is already under {seen[n]}")
+            seen[n] = f"tier {tier}, {kind}"
             if n not in by_name:
                 errors.append(f"{label}: {n!r} is not in areas.yaml")
-            if n in seen:
-                errors.append(f"{label}: {n!r} is already in group {seen[n]}")
-            seen[n] = ranks
-        out.append(({"tier": g.get("tier"), "lo": lo, "hi": hi, "ranked": g.get("ranked") is True}, names))
+            elif (why := contradiction(by_name[n], kind)):
+                errors.append(f"{label}: {n} can't be counted here: {why} in areas.yaml")
+        out.append((tier, kind, names))
     for n in by_name:
         if n not in seen:
-            errors.append(f"ranking.yaml: {n!r} is in areas.yaml but has no rank")
+            errors.append(f"tiers.yaml: {n!r} is in areas.yaml but has no tier")
     return out
 
 
-def join(by_name, ranked_groups):
-    areas, groups, stops = [], [], []
-    for g, names in ranked_groups:
-        label = f"{g['lo']}–{g['hi']}"
-        groups.append({"tier": g["tier"], "rank_min": g["lo"], "rank_max": g["hi"], "label": label, "ranked": g["ranked"]})
-        if g["ranked"]:
-            stops += [r for r in range(g["lo"], g["hi"]) if r % STEP == 0]
-        else:
-            names = sorted(names, key=lambda n: re.sub(r"^The ", "", n).lower())
-        stops.append(g["hi"])
-        for i, n in enumerate(names):
+def join(by_name, tiers):
+    areas, groups = [], []
+    for tier, kind, names in tiers:
+        groups.append({"tier": tier, "kind": kind})
+        for n in sorted(names, key=lambda n: re.sub(r"^The ", "", n).lower()):
             a = by_name[n]
-            rank = {"rank_min": g["lo"] + i, "rank_max": g["lo"] + i, "rank_label": str(g["lo"] + i)} if g["ranked"] \
-                else {"rank_min": g["lo"], "rank_max": g["hi"], "rank_label": label}
             areas.append({"name": n, "includes": a.get("includes", []), "known_for": a.get("known_for"), "state": a["state"],
-                          "tier": g["tier"], **rank,
+                          "tier": tier, "kind": kind,
                           "pitches": [p for p in PITCHES if p in a.get("pitches", [])], "features": a["features"],
+                          "access_issue": a.get("access_issue"),
                           **{k: a[k] for k in ("lat", "lon", "types", "rock", "styles", "season", "description", "source")}})
-    return {"stops": stops, "groups": groups, "areas": areas}
+    return {"groups": groups, "areas": areas}
 
 
 def main():
     errors = []
     by_name = check_areas(yaml.safe_load(AREAS.read_text()), errors)
-    ranked_groups = check_ranking(yaml.safe_load(RANKING.read_text()), by_name, errors)
+    tiers = check_tiers(yaml.safe_load(TIERS.read_text()), by_name, errors)
     if errors:
         print(f"{len(errors)} problem(s); nothing written:", file=sys.stderr)
         for e in errors:
             print("  " + e, file=sys.stderr)
         sys.exit(1)
-    data = join(by_name, ranked_groups)
+    data = join(by_name, tiers)
     OUT_JSON.parent.mkdir(exist_ok=True)
     OUT_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
     # "</" is escaped so that no text in the data can end the page's <script> block early.
     embedded = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     OUT_HTML.parent.mkdir(exist_ok=True)
     OUT_HTML.write_text(TEMPLATE.read_text().replace("/*__DATA__*/null", embedded))
-    print(f"{len(data['areas'])} areas in {len(data['groups'])} groups; slider stops {data['stops']}")
+    count = [sum(a["tier"] == tier for a in data["areas"]) for tier in (1, 2, 3)]
+    print(f"{len(data['areas'])} areas: {count[0]} worth a flight, {count[1]} worth a road trip, {count[2]} regional; "
+          f"{sum(1 for a in data['areas'] if a['access_issue'])} with an access issue")
     for p in (OUT_JSON, OUT_HTML):
         print("  wrote", p.relative_to(ROOT))
 
