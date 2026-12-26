@@ -95,7 +95,13 @@
         gap: 3,                // px between a marker and its label
         pad: 2,                // px kept clear around each label
         wrapFrom: 118,         // px: a name longer than this goes on two lines where it can
-        limits: { 1: Infinity, 2: 2.7, 3: 1.8 },   // what writing a name may cost, by tier (labels.js); past it, it is left out
+        // What writing a name may cost, by tier (labels.js); past it, it is left out. A name that comes first
+        // (first.js) has no limit. Tier 1's is under labels.js's LAST_RESORT, so no name of it stands by
+        // another area's marker, or pushes one of the first there.
+        limits: { 1: 8, 2: 2.7, 3: 1.8 },
+        // A name that comes first (first.js) may be set this much smaller where it has no other way in: 10 px
+        // on a phone, still larger than the cities'.
+        small: { scale: 0.82, cost: 1.5 },
         assoc: 16,             // px beside a name kept free of other markers where it can be, so it reads as its own marker's
         // The hover label: an area's facts on a plate. It is read, not scanned, so its type is one
         // size for every tier, and a little larger than the map's labels, and its plate is solid.

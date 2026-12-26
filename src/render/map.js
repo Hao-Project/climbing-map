@@ -16,7 +16,7 @@
 // relief, its corners in units of the projection's scale from its translate point, and the lakes and
 // rivers (TopoJSON, each with a `rank`, 0 for the largest), and the highways (TopoJSON, each with its `kind`,
 // "interstate" or "us", and its `number`). Needs d3, topojson-client, symbols.js, facts.js, spread.js,
-// labels.js, cities.js and roads.js. `onHover(name)`, if given, is called with
+// labels.js, first.js, cities.js and roads.js. `onHover(name)`, if given, is called with
 // an area's name when the pointer comes to its marker or its name (or a finger taps it), and with null
 // when it leaves;
 // `onSelect(name)` when either is clicked. The map doesn't select the area by itself: the caller does,
@@ -26,7 +26,8 @@
 // marker.tierScale), and so is the names' type. Two markers that would overlap are moved apart
 // (spread.js): the one in the higher tier keeps its true point, and the other goes to the nearest free one.
 // An area's name is beside its marker wherever there is room for it (labels.js): on the whole map a few
-// markers in crowded spots have none, and zoomed in all of them do. A long name goes on two lines.
+// markers in crowded spots have none, and zoomed in all of them do. A long name goes on two lines. Ten areas
+// (first.js) get their names before the rest, so that those are there on a phone too.
 // Hovering a marker or a name rings the marker and shows the area's facts on a plate, inside the part
 // of the map on screen. A finger can't hover, so a tap does the same, until the next tap on the map.
 //
@@ -47,6 +48,12 @@
 (function () {
   const BASE_WIDTH = 1100;   // map width (px) at which markers are drawn at the theme's size
   const REACH = 6;           // px: how near a marker's edge the pointer has to be to be on it
+  const NARROW = 600;        // px: a map less wide than this, a phone's, gives markers room in the order of first.js
+  // Room kept in the west, so that Yosemite Valley's name fits beside its marker, over the ocean, on a map
+  // the width of a phone. The other side of the marker is full of the Sierra's other markers. It moves the
+  // map only where it is less than about 730 px wide: on wider ones the coast is far enough in already.
+  const WEST_ROOM = 60;      // px, from the map's edge to that marker's true point
+  const WEST_SHARE = 0.06;   // how far in from the land's west edge that is, of the land's width
   // The cities, by zoom: the smallest metro area whose city may show, and how much an area's name gives up
   // to keep off one (labels.js, `avoid`). A few on the whole map, where the areas have little room to
   // give; more closer in, where they have, and a reader wants to know what an area is near.
@@ -61,6 +68,8 @@
 
   // The highways, by zoom: the kinds that show (methodology/highways.md).
   const ROAD_STEPS = [{ zoom: 3, kinds: ["interstate", "us"] }, { zoom: 1.5, kinds: ["interstate"] }, { zoom: 0, kinds: [] }];
+
+  const isFirst = (a) => ClimbMap.FIRST_NAMES.includes(a.name);
 
   let maps = 0;   // maps made on this page, for an id of each one's own
 
@@ -154,7 +163,9 @@
       const bounds = { width: size[0] * zk, height: size[1] * zk };
       const at = ({ lon, lat }) => { const p = projection([lon, lat]); return p && [p[0] * zk, p[1] * zk]; };
 
-      const shown = areas.map((a) => {
+      // On a narrow map the areas whose names come first (first.js) get room for their markers first too.
+      const inOrder = size[0] < NARROW ? [...areas.filter(isFirst), ...areas.filter((a) => !isFirst(a))] : areas;
+      const shown = inOrder.map((a) => {
         const kind = ClimbMap.kindOf(a.types);
         return { a, kind, scale: k * (theme.marker.tierScale[a.tier] || 1), p: at(a) };
       }).filter((d) => d.p);
@@ -184,14 +195,17 @@
       };
 
       for (const d of shown) d.forms = nameForms(d.a, kt);
-      const names = ClimbMap.placeNames(shown.map(({ a, q, box, forms }) => ({
-        x: q[0], y: q[1], box, tier: a.tier, limit: t.limits[a.tier],
+      // The names that come first are placed as a tier of their own, above the others.
+      const byRoom = [...shown.filter((d) => isFirst(d.a)), ...shown.filter((d) => !isFirst(d.a))];
+      const names = ClimbMap.placeNames(byRoom.map(({ a, q, box, forms }) => ({
+        x: q[0], y: q[1], box, tier: isFirst(a) ? 0 : a.tier, named: a.tier === 1,
+        limit: isFirst(a) ? Infinity : t.limits[a.tier],
         sizes: forms,
       })), {
         ...bounds, gap: t.gap, pad: t.pad, assoc: t.assoc * kt,
         avoid: ClimbMap.openCities(cities, marks, cityOpts).map((box) => ({ ...box, cost: step.cost })),
       });
-      shown.forEach((d, i) => { d.on = names[i]; });   // null for a name with no room
+      byRoom.forEach((d, i) => { d.on = names[i]; });   // null for a name with no room
 
       // The dots are at their true points, under the cities, markers and names, and take no room from them. Only
       // the highways' numbers keep clear of them.
@@ -244,7 +258,7 @@
           const g = d3.select(this);
           const { spot, size: form, label } = d.on;
           const lines = d.forms[form].lines.map((text) => ({ text, kind: "name" }));
-          const heights = writeLabel(g, lines, kt, tierType(d.a), d.forms[form].lineH);
+          const heights = writeLabel(g, lines, kt * (d.forms[form].scale || 1), tierType(d.a), d.forms[form].lineH);
           moveLabel(g, heights, spot, label.x1 - label.x0);
         });
     }
@@ -353,7 +367,8 @@
 
     // The forms an area's name can take on the map (labels.js, `sizes`): on one line, and for a longer
     // name on two. Past `wrapFrom` px two lines are the usual form, since a long line crosses half a
-    // state and shuts out the names around it.
+    // state and shuts out the names around it. A name that comes first (first.js) can also be set smaller,
+    // by `scale`, where it has no other way in.
     function nameForms(a, kt) {
       const t = theme.label;
       const ts = tierType(a);
@@ -367,6 +382,12 @@
       if (two) {
         const w = Math.max(...two.map(width));
         if (w < 0.8 * one) forms.push({ lines: two, w, h: 2 * lineH, lineH, cost: long ? 0 : 0.35 });
+      }
+      if (isFirst(a)) {
+        const { scale, cost } = t.small;
+        forms.push(...forms.map((f) => ({
+          ...f, scale, w: (f.w - t.haloWidth) * scale + t.haloWidth, h: f.h * scale, lineH: f.lineH * scale, cost: f.cost + cost,
+        })));
       }
       return forms;
     }
@@ -524,7 +545,8 @@
       if (!(width > 0 && height > 0)) return;
       size = [width, height];
       const pad = Math.max(12, 0.04 * Math.min(width, height));
-      projection.fitExtent([[pad, pad], [width - pad, height - pad]], land);
+      const west = Math.max(pad, (WEST_ROOM - WEST_SHARE * (width - pad)) / (1 - WEST_SHARE));
+      projection.fitExtent([[west, pad], [width - pad, height - pad]], land);
       svg.attr("viewBox", `0 0 ${width} ${height}`).attr("width", width).attr("height", height);
       bg.attr("width", width).attr("height", height);
       const shape = path(land);

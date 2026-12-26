@@ -8,10 +8,11 @@
 // without one until the map is zoomed in far enough. A name never covers a marker, since it would read
 // as that marker's.
 //
-// `items` come highest tier first, each { x, y, box, tier, limit, sizes }:
+// `items` come highest tier first, each { x, y, box, tier, named, limit, sizes }:
 //   x, y     where the area's marker is drawn
 //   box      the marker's extents left, right, up and down from there
 //   tier     a number, 1 the highest
+//   named    whether its marker can be counted on to have its name, or nearly
 //   limit    what writing its name may cost (below) before it is left out; Infinity for one that is
 //            written wherever there is a way
 //   sizes    the forms its name can take, each { w, h, lineH, cost }: the block's width and height, the
@@ -44,10 +45,11 @@
   const DROP = 0.5;
   const DROP_MOST = 1;
   const LAST_RESORT = 10;
+  const NUDGE = 4;   // px: how much further to the side of its marker a name may go, to clear another marker
 
   // The spots beside a marker for a block of text, cheapest first, each { x, y, align, cost }. `gap` is
   // the space between the two. Right and left of the marker the block goes level with it, or higher or
-  // lower as long as it still touches the marker's side; below and above, centred on it, or slid
+  // lower as long as it still touches the marker's side, or a little further off (NUDGE); below and above, centred on it, or slid
   // sideways as long as some of it is still in line with the marker. In between, a few regular steps
   // are tried, and every place where the block just clears one of `others`, the boxes of the markers
   // around: that is how a name gets into a narrow gap. `pad` is the space kept beside those.
@@ -55,12 +57,20 @@
     const spots = [];
     const level = y - h / 2;
     const steps = [0, 0.25, 0.5, 0.75, 1];
-    for (const [left, align, cost] of [[x + box.right + gap, "start", 0], [x - box.left - gap - w, "end", 0.3]]) {
-      const tops = steps.flatMap((s) => [level - s * lineH, level + s * lineH]);
-      for (const c of others) if (c.x0 < left + w + pad && c.x1 > left - pad) tops.push(c.y1, c.y0 - h);
-      for (const top of tops) {
-        if (top + h < y - box.up || top > y + box.down) continue;
-        spots.push({ x: left, y: top, align, cost: cost + 0.9 * Math.abs(top - level) / lineH });
+    for (const [side, align, cost, away] of [[x + box.right + gap, "start", 0, 1], [x - box.left - gap - w, "end", 0.3, -1]]) {
+      const lefts = [side];
+      for (const c of others) {
+        const left = away > 0 ? c.x1 + pad : c.x0 - pad - w;
+        const nudge = (left - side) * away;
+        if (nudge > 0 && nudge <= NUDGE && c.y0 < y + box.down + h && c.y1 > y - box.up - h) lefts.push(left);
+      }
+      for (const left of lefts) {
+        const tops = steps.flatMap((s) => [level - s * lineH, level + s * lineH]);
+        for (const c of others) if (c.x0 < left + w + pad && c.x1 > left - pad) tops.push(c.y1, c.y0 - h);
+        for (const top of tops) {
+          if (top + h < y - box.up || top > y + box.down) continue;
+          spots.push({ x: left, y: top, align, cost: cost + 0.9 * Math.abs(top - level) / lineH + 0.15 * Math.abs(left - side) });
+        }
       }
     }
     const middle = x - w / 2;
@@ -116,7 +126,7 @@
   // What a name's spot costs beyond its place beside the marker. The units are the spots' own
   // (spotsBeside): 1 is about the difference between right of the marker and below it.
   const NEAR_MARKER = 2.5;    // another marker right beside the name, less the further away it is
-  const NAMED = 0.7;          // that, times this, if that marker is sure to have its own name
+  const NAMED = 0.7;          // that, times this, if that marker can be counted on to have its own name (`named`)
   const MAX_MOVED = 4;        // how many names may move to let one in
   const HIGHER = 2;           // what a move costs a name of a higher tier than the one it is for counts this many times
 
@@ -127,8 +137,8 @@
   const SEARCH_STEPS = 8000;
 
   function placeNames(items, { width = Infinity, height = Infinity, gap = 3, pad = 2, assoc = 0, avoid = [] } = {}) {
-    const marks = items.map(({ x, y, box, limit }) => ({
-      x0: x - box.left, y0: y - box.up, x1: x + box.right, y1: y + box.down, named: limit === Infinity,
+    const marks = items.map(({ x, y, box, named }) => ({
+      x0: x - box.left, y0: y - box.up, x1: x + box.right, y1: y + box.down, named,
     }));
     const inMap = (r) => r.x0 >= pad && r.y0 >= pad && r.x1 <= width - pad && r.y1 <= height - pad;
 

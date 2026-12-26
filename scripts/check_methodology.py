@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 AREAS = ROOT / "data" / "areas.yaml"
 TIERS = ROOT / "data" / "tiers.yaml"
 METHODOLOGY = ROOT / "methodology"
+FIRST = ROOT / "src" / "render" / "first.js"
 TIER_NAMES = {1: "Top destinations", 2: "Worth a trip", 3: "Local favorites"}   # the headings in tiers.md
 
 
@@ -107,6 +108,23 @@ def check_access(areas, errors):
         errors.append(f"{path}: \"Tagged now\" lists {n} twice")
 
 
+def check_display(groups, errors):
+    """The table under "The top 10" in display.md lists the names in first.js, all of them top destinations."""
+    path = "methodology/display.md"
+    body = next((body for _, h, body in sections((METHODOLOGY / "display.md").read_text()) if h == "The top 10"), "")
+    listed = [r.get("Area", "") for r in first_table(body)]
+    m = re.search(r"FIRST_NAMES = \[(.*?)\]", FIRST.read_text(), re.S)
+    drawn = re.findall(r'"([^"]+)"', m.group(1)) if m else []
+    if not drawn:
+        errors.append("src/render/first.js: can't find the names in FIRST_NAMES")
+    if listed != drawn:
+        errors.append(f"{path}: the table under \"The top 10\" lists {listed}; FIRST_NAMES in src/render/first.js has {drawn}")
+    top = {n for g in groups if g["tier"] == 1 for n in g["areas"]}
+    for n in drawn:
+        if n not in top:
+            errors.append(f"src/render/first.js: {n!r} is not a top destination in tiers.yaml, so the map may open without it")
+
+
 def check_merge_or_split(areas, errors):
     path = "methodology/merge-or-split.md"
     by_name = {a["name"]: a for a in areas}
@@ -183,6 +201,7 @@ def main():
     check_pitches(areas, errors)
     check_features(areas, errors)
     check_access(areas, errors)
+    check_display(groups, errors)
     check_merge_or_split(areas, errors)
     check_tiers(groups, errors)
     if errors:
