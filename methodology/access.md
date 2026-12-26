@@ -18,7 +18,7 @@ Agreed with the owner on 2026-12-25: tag the areas with an access issue, and let
 
 **The note** says what is closed and, where it is known, since when, until when and what is still open. The limit is 120 characters. It goes in this field and stays out of `description`, so that taking the tag off is one line to delete.
 
-**A temporary closure doesn't keep an area off the map.** A lasting one does: climbing banned for good, or land where climbers have no permission and none is expected.
+**A temporary closure doesn't keep an area off the map.** A lasting one does: climbing banned for good, or land where climbers have no permission and none is expected. Standing limits, such as set days or hours, don't (owner, 2026-12-26; `scope.md`).
 
 **Every tag needs a source and the date it was checked**, in the table below. Take the tag off, and its row out, when a source says the closure is over.
 
@@ -61,7 +61,8 @@ Closures found that are over: Leavenworth, Washington Pass, Mount Blue Sky, Indi
 |---|---|
 | Muscatatuck, IN | The county [ended climbing](https://www.indianaclimbing.org/muscatatuck/) over insurance, and nothing suggests it is coming back. |
 | Great Barrington, MA | Much of it is on private land, and [access is a problem](https://www.climbing.com/news/berkshire-boulders-gym/). |
-| Willow River, WI | [No climbing on Saturdays](https://www.mountainproject.com/area/105795588/willow-river-state-park), and limits on Fridays and Sundays, in the warm months. These are standing rules. |
+
+Willow River, WI was in this table until 2026-12-26, for having [no climbing on Saturdays](https://www.mountainproject.com/area/105795588/willow-river-state-park), and limits on Fridays and Sundays, in the warm months. These are standing rules, so they no longer keep it off, and they don't call for a tag. It isn't on the map yet ([issue 30](https://github.com/Hao-Project/climbing-map/issues/30)).
 
 ## How the areas were searched
 

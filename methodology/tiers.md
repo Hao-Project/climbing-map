@@ -380,7 +380,8 @@ Six areas were held back at first. The owner then asked for an "access issue" ta
 - **Farley Ledges, MA** came in with the tag. A landowner closed part of it in April 2026.
 - **Tishomingo, MS** came in without it. The state park closed after an ice storm in January 2026, and this file said no word had been found of it reopening. It [reopened on February 11](https://darkhorsepressnow.com/news/2026-02-12/tishomingo-hugh-white-state-parks-to-reopen-several-facilities-remain-closed/).
 - **Harpers Ferry, MD** came in without it. This file had the closed side as West Virginia's. It is [Virginia's](https://www.nps.gov/hafe/planyourvisit/climbing.htm), and the main cliff is in Maryland and open.
-- **Muscatatuck, IN, Great Barrington, MA, and Willow River, WI** stay off. Their limits aren't temporary.
+- **Muscatatuck, IN, and Great Barrington, MA,** stay off. Their limits aren't temporary.
+- **Willow River, WI** stayed off at first, for its limits on climbing days. The owner has since decided that it goes on the map (2026-12-26; `scope.md`). It isn't added yet ([issue 30](https://github.com/Hao-Project/climbing-map/issues/30)).
 
 Vantage, Mount Charleston and Linville Gorge, which were on the map already, have the tag too. Vantage stays (owner, 2026-12-25). `access.md` has the rules, every tag with its source, and what was found at the other areas.
 
