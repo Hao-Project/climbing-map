@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 AREAS = ROOT / "data" / "areas.yaml"
 TIERS = ROOT / "data" / "tiers.yaml"
 METHODOLOGY = ROOT / "methodology"
-TIER_NAMES = {1: "Worth a flight", 2: "Worth a road trip", 3: "Regional"}   # the headings in tiers.md
+TIER_NAMES = {1: "Top destinations", 2: "Worth a trip", 3: "Local favorites"}   # the headings in tiers.md
 
 
 def sections(text):

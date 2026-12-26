@@ -165,7 +165,7 @@ Climbing House's [easy multi-pitch sport routes](https://climbinghouse.com/easy-
 
 ## Lists and threads by state
 
-Used to sort road trips from regional areas, and to choose the regional areas. They don't count towards a flight, because they name something in nearly every state.
+Used to sort areas worth a trip from local favorites, and to choose the local favorites. They don't count towards a top destination, because they name something in nearly every state.
 
 | Source | Year | Notes |
 |---|---|---|
@@ -178,47 +178,47 @@ Used to sort road trips from regional areas, and to choose the regional areas. T
 
 ## Threads asking about a trip
 
-Used in step 8 of `tiers.md`. Searched on 2026-12-25. "Planning a trip" is the count that was used and "Worth a trip" the second wording, tried on twelve areas. The exact searches and every thread are in `trip-threads.yaml`.
+Used in step 8 of `tiers.md`. Searched on 2026-12-25. "Planning a trip" is the count that was used and "Is it worth it" the second wording, tried on twelve areas. The exact searches and every thread are in `trip-threads.yaml`.
 
-| Area | Was | Planning a trip | Worth a trip |
+| Area | Was | Planning a trip | Is it worth it |
 |---|---|---|---|
-| City of Rocks | road trip | 10 | |
+| City of Rocks | worth a trip | 10 | |
 | Mount Lemmon | undecided | 10 | 5 |
-| Vedauwoo | road trip | 10 | 1 |
-| Linville Gorge | road trip | 8 | |
+| Vedauwoo | worth a trip | 10 | 1 |
+| Linville Gorge | worth a trip | 8 | |
 | Owens River Gorge | undecided | 8 | 6 |
 | Sedona | undecided | 8 | 3 |
-| Seneca Rocks | road trip | 8 | |
-| Horseshoe Canyon Ranch | road trip | 7 | |
-| Moore's Wall | regional | 7 | |
-| Shelf Road | road trip | 7 | 3 |
-| Clear Creek Canyon | regional | 5 | 1 |
-| Enchanted Rock | regional | 5 | |
+| Seneca Rocks | worth a trip | 8 | |
+| Horseshoe Canyon Ranch | worth a trip | 7 | |
+| Moore's Wall | local favorite | 7 | |
+| Shelf Road | worth a trip | 7 | 3 |
+| Clear Creek Canyon | local favorite | 5 | 1 |
+| Enchanted Rock | local favorite | 5 | |
 | Queen Creek | undecided | 5 | 0 |
-| Trout Creek | road trip | 5 | |
-| Vantage | regional | 5 | |
-| Wichita Mountains | regional | 5 | |
-| Acadia | regional | 4 | |
-| Looking Glass Rock | road trip | 4 | |
+| Trout Creek | worth a trip | 5 | |
+| Vantage | local favorite | 5 | |
+| Wichita Mountains | local favorite | 5 | |
+| Acadia | local favorite | 4 | |
+| Looking Glass Rock | worth a trip | 4 | |
 | Alabama Hills | undecided | 3 | 5 |
-| Jacks Canyon | regional | 3 | |
+| Jacks Canyon | local favorite | 3 | |
 | Little Cottonwood Canyon | undecided | 3 | 1 |
-| Pinnacles | regional | 3 | |
+| Pinnacles | local favorite | 3 | |
 | American Fork Canyon | undecided | 2 | 1 |
 | South Platte | undecided | 2 | 2 |
-| Gallatin Canyon | regional | 1 | |
-| Independence Pass | regional | 1 | |
-| Penitente Canyon | regional | 1 | 1 |
-| Mount Charleston | regional | 0 | |
-| Flagstaff | road trip, bouldering | 7 | |
-| Rocktown | road trip, bouldering | 5 | |
-| Ibex | road trip, bouldering | 4 | |
-| Joe's Valley | flight, bouldering | 1 | |
-| Grayson Highlands | road trip, bouldering | 0 | |
-| Moe's Valley | road trip, bouldering | 0 | |
-| Roy | road trip, bouldering | 0 | |
+| Gallatin Canyon | local favorite | 1 | |
+| Independence Pass | local favorite | 1 | |
+| Penitente Canyon | local favorite | 1 | 1 |
+| Mount Charleston | local favorite | 0 | |
+| Flagstaff | worth a trip, bouldering | 7 | |
+| Rocktown | worth a trip, bouldering | 5 | |
+| Ibex | worth a trip, bouldering | 4 | |
+| Joe's Valley | top destination, bouldering | 1 | |
+| Grayson Highlands | worth a trip, bouldering | 0 | |
+| Moe's Valley | worth a trip, bouldering | 0 | |
+| Roy | worth a trip, bouldering | 0 | |
 
-"Flight", "road trip" and "regional" are the tiers when this was run. The areas marked bouldering show that the count doesn't work for them.
+"Was" is the tier when this was run. The areas marked bouldering show that the count doesn't work for them.
 
 Thirteen threads were opened, to see where people came from and whether the area was the point of the trip:
 
@@ -243,7 +243,7 @@ Thirteen threads were opened, to see where people came from and whether the area
 | Devils Tower | [Climbing plan, 1995](https://www.nps.gov/deto/planyourvisit/upload/DETO-FCMP-1995-accessible.pdf) | 5,742 climbers a year on average from 1989 to 1994. Nothing on where they came from. |
 | Black Canyon | [Visitor study, 2010](https://www.nps.gov/blca/learn/management/upload/231_BLCA-20_rept.pdf) | Nothing on where climbers came from. |
 
-Except in the first three, "local" means from the same county or a few around it, so a climber from two counties away can count as a visitor. That is why only those three are used to tell a flight from a road trip.
+Except in the first three, "local" means from the same county or a few around it, so a climber from two counties away can count as a visitor. That is why only those three are used to tell a top destination from an area worth a trip.
 
 Two more were looked for. The [2015 study of the Red River Gorge](https://d1w9vyym276tvm.cloudfront.net/assets/RRG-EIS-final.pdf) gives no home states. A 2026 study of Devil's Lake exists, but the link to the report was broken, and the [state's page about it](https://www.outdoorrecreation.wi.gov/resources/resource-library/the-economic-impact-of-rock-climbing-at-devil-s-lake-state-park) says nothing on where its climbers came from.
 
@@ -258,7 +258,7 @@ Two more were looked for. The [2015 study of the Red River Gorge](https://d1w9vy
 
 From [OpenBeta](https://openbeta.io), December 2026, for the page in each area's `source` field. Volunteers enter the climbs, so a count says as much about them as about the rock: the Grand Teton has 33 and Mount Lemmon 2,586. Hidden Valley has a band of cliff up to 70 feet high and none listed. Farley Ledges has none either, at the landowners' request, and Tishomingo has no page. Bishop's page includes the Owens River Gorge (935 of its 2,969), which is left out of its count here.
 
-Counts were used to find candidates in the East and to settle close calls on kind. No area is a flight or a road trip because of its count.
+Counts were used to find candidates in the East and to settle close calls on kind. No area is a top destination or worth a trip because of its count.
 
 ## The 41 new areas
 

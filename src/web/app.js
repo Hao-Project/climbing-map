@@ -45,7 +45,7 @@
   }
 
   // The list of areas (DESIGN.md, Behaviour): the areas on the map, one section per group in
-  // tiers.yaml (Worth a flight, multi-pitch trad; ...; Regional, bouldering), each under a heading that
+  // tiers.yaml (Top destinations, multi-pitch trad; ...; Local favorites, bouldering), each under a heading that
   // stays at the top of the list while its rows scroll past. The areas of a group, which have no order,
   // are listed from west to east, as its heading says. Hovering a row (or focusing it) rings its marker
   // and shows its facts; hovering a marker marks its row and, once the pointer has rested there
@@ -153,8 +153,8 @@
         const section = document.createElement("section");
         const h = document.createElement("h2");
         const kind = document.createElement("span");
-        kind.textContent = `${g.kind}, west to east`;
-        h.append(`${ClimbMap.TIER_NAMES[g.tier]} `, kind);
+        kind.textContent = `for ${g.kind}, west to east`;
+        h.append(`${ClimbMap.TIER_HEADINGS[g.tier]} `, kind);
         members.sort((a, b) => a.lon - b.lon);
         const list = document.createElement("ul");
         for (const a of members) list.append(row(a));
@@ -264,9 +264,9 @@
 
   // The slider's stops. Each shows every area down to one tier.
   const STOPS = [
-    { tier: 1, tick: "Flights", says: "areas worth a flight" },
-    { tier: 2, tick: "+ road trips", says: "areas worth a flight or a road trip" },
-    { tier: 3, tick: "+ regional", says: "areas worth a flight or a road trip, and regional ones" },
+    { tier: 1, tick: "Top destinations", says: "top destinations" },
+    { tier: 2, tick: "+ worth a trip", says: "top destinations and areas worth a trip" },
+    { tier: 3, tick: "+ local favorites", says: "top destinations, areas worth a trip and local favorites" },
   ];
 
   // The slider that sets which tiers show. It follows the zoom (SHOW_BY_ZOOM) until the reader moves it;

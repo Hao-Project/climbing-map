@@ -16,8 +16,10 @@
   ];
   const GROUP_OF = Object.fromEntries(ROCK_GROUPS.flatMap((g) => g.rocks.map((r) => [r, g.key])));
 
-  // Tier names (DESIGN.md, Selecting the areas), for the legend, the list of areas and the hover label.
-  const TIER_NAMES = { 1: "Worth a flight", 2: "Worth a road trip", 3: "Regional" };
+  // Tier names (DESIGN.md, Selecting the areas): for one area, in the legend, the hover label and the card,
+  // and for all the areas of a tier, in the headings of the list.
+  const TIER_NAMES = { 1: "Top destination", 2: "Worth a trip", 3: "Local favorite" };
+  const TIER_HEADINGS = { 1: "Top destinations", 2: "Worth a trip", 3: "Local favorites" };
 
   const TYPES = [
     { kind: "route", label: "Routes" },
@@ -99,7 +101,7 @@
   }
 
   window.ClimbMap = Object.assign(window.ClimbMap || {}, {
-    ROCK_GROUPS, TIER_NAMES, TYPES, kindOf, rockGroup, rockColour, drawSymbol, drawRing, drawCity,
+    ROCK_GROUPS, TIER_NAMES, TIER_HEADINGS, TYPES, kindOf, rockGroup, rockColour, drawSymbol, drawRing, drawCity,
     symbolRadius, symbolSpace, symbolBox,
   });
 })();

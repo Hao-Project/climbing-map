@@ -6,18 +6,18 @@ Agreed with the owner on 2026-12-25. The tiers replace the ranks from 1 to 100 t
 
 ## The three tiers
 
-A tier says how far climbers travel for an area.
+A tier says how far climbers travel for an area. The names were chosen by the owner on 2026-12-26; before, the tiers were called worth a flight, worth a road trip and regional.
 
 | Tier | Areas | Means |
 |---|---|---|
-| Worth a flight | 29 | Reason enough to fly across the country. |
-| Worth a road trip | 39 | Worth a long drive or a stop on a longer trip, but rarely the one reason for a flight. |
-| Regional | 73 | Among the best climbing around for the people who live near it. |
+| Top destinations | 29 | Reason enough to fly across the country. |
+| Worth a trip | 39 | Worth a long drive or a stop on a longer trip, but rarely the one reason for a flight. |
+| Local favorites | 73 | Among the best climbing around for the people who live near it. |
 
 - **Nothing is ranked inside a tier.** No source settles whether Rifle comes before Smith Rock, so areas are listed by name.
 - **No tier has a set size** (owner, 2026-12-25). An area gets in on its own evidence, and none has to leave to make room.
-- **Regional areas aren't compared with the whole country.** Each is compared with what else there is near it. That is why the East has so many, and why a western crag with more climbing than some of them can have no dot.
-- **A tier is about travel, and quality is only part of that.** A superb area beside a city can be regional because most of the people climbing there live nearby. Little Cottonwood Canyon is the clearest case.
+- **Local favorites aren't compared with the whole country.** Each is compared with what else there is near it. That is why the East has so many, and why a western crag with more climbing than some of them can have no dot.
+- **A tier is about travel, and quality is only part of that.** A superb area beside a city can be a local favorite because most of the people climbing there live nearby. Little Cottonwood Canyon is the clearest case.
 - **The kinds aren't balanced.** Of the 68 areas in the first two tiers, 36 are counted under trad, 17 under sport and 15 under bouldering. The owner has seen this and left it.
 
 Travel is the measure because it can be checked, at least in part. Climbers say in print where they would go, and visitor surveys count who came. It was also the first of the four questions behind the old ranks. Grading a place by the trip it deserves is the Michelin guides' idea: [their stars](https://guide.michelin.com/us/en/faq-frequently-asked-questions-us) mean worth a stop, worth a detour and worth a special journey.
@@ -57,58 +57,58 @@ Some areas could be counted under another kind. None of these would change tier:
 
 **3. Ask about long routes separately.** Three forum threads ask where to go for long trad routes, and 38 climbers in them name an area in the lower 48. Each climber counts once per area, however often they post.
 
-**4. Draw the line for a flight.** An area is worth a flight when either is true:
+**4. Draw the line for a top destination.** An area is a top destination when either is true:
 
 - three or more of the lists of its kind name it;
 - for long trad, three or more of the 38 climbers name it, and so does at least one of the 17 national lists.
 
 Twenty of the 29 pass on the lists and eight more on the climbers. Devils Tower passes on neither and is there on the owner's call. Nothing in the other two tiers passes.
 
-Three is a choice. The counts fall away gradually, with no gap to mark the place. With two lists as the line, seven road trips would become flights: Chattanooga, Rumney, Obed, Shelf Road, Moe's Valley, Pawtuckaway and Rocktown. Without the condition about national lists, four more would: Cannon Cliff, the Adirondacks, Cathedral and Whitehorse Ledges, and Cochise Stronghold.
+Three is a choice. The counts fall away gradually, with no gap to mark the place. With two lists as the line, seven areas worth a trip would become top destinations: Chattanooga, Rumney, Obed, Shelf Road, Moe's Valley, Pawtuckaway and Rocktown. Without the condition about national lists, four more would: Cannon Cliff, the Adirondacks, Cathedral and Whitehorse Ledges, and Cochise Stronghold.
 
-**5. Compare with visitor surveys.** Only three found so far say which states climbers came from. At Indian Creek 45% came from outside Utah and Colorado, and at Grand Teton 42% came from the East, the Midwest and the Pacific states. Both are flights. At City of Rocks 72% of US visitors came from Idaho and Utah, and it is a road trip. The other surveys only separate locals from everyone else, which says that people travel but not how far.
+**5. Compare with visitor surveys.** Only three found so far say which states climbers came from. At Indian Creek 45% came from outside Utah and Colorado, and at Grand Teton 42% came from the East, the Midwest and the Pacific states. Both are top destinations. At City of Rocks 72% of US visitors came from Idaho and Utah, and it is worth a trip. The other surveys only separate locals from everyone else, which says that people travel but not how far.
 
-**6. Compare with who lives nearby.** For each area, the drive from the nearest city of 500,000 people or more, and how many people live in cities within five hours. Where climbers across the country name a place and almost nobody lives near it, they must be travelling: the Wind River Range, Ten Sleep Canyon, Devils Tower. This is a check and not part of the rule. The cities within five hours of the Gunks hold forty million people, and it is still a flight, because climbers from everywhere else name it too.
+**6. Compare with who lives nearby.** For each area, the drive from the nearest city of 500,000 people or more, and how many people live in cities within five hours. Where climbers across the country name a place and almost nobody lives near it, they must be travelling: the Wind River Range, Ten Sleep Canyon, Devils Tower. This is a check and not part of the rule. The cities within five hours of the Gunks hold forty million people, and it is still a top destination, because climbers from everywhere else name it too.
 
-**7. Sort the rest into road trips and regional by judgement.** Below the line for a flight there is too little to count: eleven of the 39 road trips are named by no list and none of the 38 climbers. So each area was asked two things. Do climbers from elsewhere name it for its kind? Did most of the people climbing there have to travel? The evidence was the lists it is on, two threads that name bouldering areas state by state, and a forum list of 101 areas to climb at, from 2014. That last list names all 29 flights, 32 of the 39 road trips and 15 of the 73 regional areas, so it helps but doesn't settle anything. This is the least certain step.
+**7. Sort the rest into worth a trip and local favorite by judgement.** Below the line for a top destination there is too little to count: eleven of the 39 areas worth a trip are named by no list and none of the 38 climbers. So each area was asked two things. Do climbers from elsewhere name it for its kind? Did most of the people climbing there have to travel? The evidence was the lists it is on, two threads that name bouldering areas state by state, and a forum list of 101 areas to climb at, from 2014. That last list names all 29 top destinations, 32 of the 39 areas worth a trip and 15 of the 73 local favorites, so it helps but doesn't settle anything. This is the least certain step.
 
 **8. Where that left a doubt, count who asks about going.** The owner's idea (2026-12-25): if people ask whether a place is worth visiting, that says something about how far they come. See "Do people ask about going there?".
 
-**9. Choose the regional areas region by region.** See "How the regional areas were chosen".
+**9. Choose the local favorites region by region.** See "How the local favorites were chosen".
 
 ## Do people ask about going there?
 
-Eight areas were hard to place between a road trip and regional. For each, the same question was put to a web search limited to the Mountain Project forum: "planning a trip to ..., visiting from out of town, advice". Of the first ten results, the threads about climbing at that area were counted. So the most an area can get is ten.
+Eight areas were hard to place between worth a trip and local favorite. For each, the same question was put to a web search limited to the Mountain Project forum: "planning a trip to ..., visiting from out of town, advice". Of the first ten results, the threads about climbing at that area were counted. So the most an area can get is ten.
 
 The same was done for 20 roped areas whose tier was not in doubt, to see whether the count means anything:
 
-- **Eight or more:** City of Rocks, Vedauwoo, Linville Gorge and Seneca Rocks. All are road trips.
-- **Three or fewer:** Jacks Canyon, Pinnacles, Gallatin Canyon, Independence Pass, Penitente Canyon and Mount Charleston. All are regional.
-- **Four to seven:** four road trips and six regional areas, so a count there settles nothing.
+- **Eight or more:** City of Rocks, Vedauwoo, Linville Gorge and Seneca Rocks. All are worth a trip.
+- **Three or fewer:** Jacks Canyon, Pinnacles, Gallatin Canyon, Independence Pass, Penitente Canyon and Mount Charleston. All are local favorites.
+- **Four to seven:** four areas worth a trip and six local favorites, so a count there settles nothing.
 
 What it says about the eight:
 
 | Area | Trip threads | What was done |
 |---|---|---|
-| Mount Lemmon | 10 | Stays a road trip. |
-| Owens River Gorge | 8 | Stays a road trip. |
-| Sedona | 8 | Moved up from regional to a road trip. |
-| Queen Creek | 5 | Not settled. Stays regional. |
-| Alabama Hills | 3 | Not settled, because a second wording gave a different answer (below). Moved up to a road trip on the owner's call. |
-| Little Cottonwood Canyon | 3 | Stays regional. |
-| American Fork Canyon | 2 | Stays regional. |
-| South Platte | 2 | Stays regional. |
+| Mount Lemmon | 10 | Stays worth a trip. |
+| Owens River Gorge | 8 | Stays worth a trip. |
+| Sedona | 8 | Moved up from local favorite to worth a trip. |
+| Queen Creek | 5 | Not settled. Stays a local favorite. |
+| Alabama Hills | 3 | Not settled, because a second wording gave a different answer (below). Moved up to worth a trip on the owner's call. |
+| Little Cottonwood Canyon | 3 | Stays a local favorite. |
+| American Fork Canyon | 2 | Stays a local favorite. |
+| South Platte | 2 | Stays a local favorite. |
 
 A second wording, "is ... worth a climbing trip from out of state", was tried on these eight and on four settled areas. Owens River Gorge got six and Mount Lemmon five. Alabama Hills got five as well, more than any of the four settled areas, which had three at most.
 
 - **The bands were drawn after seeing the counts,** and from 20 areas, so they are a guide.
-- **It doesn't work for bouldering.** Joe's Valley, a flight, has one thread and Moe's Valley, a road trip, has none. The forum is mostly about roped climbing.
-- **It can't tell a flight from a road trip,** because road trips already reach the limit of ten.
+- **It doesn't work for bouldering.** Joe's Valley, a top destination, has one thread and Moe's Valley, which is worth a trip, has none. The forum is mostly about roped climbing.
+- **It can't tell a top destination from an area worth a trip,** because areas worth a trip already reach the limit of ten.
 - **The search's own answers were no use.** Asked whether an area is worth a trip, it said yes for nearly all of them, Denver's Clear Creek Canyon included. Only the threads were counted.
 
 The threads are listed in `trip-threads.yaml`, and `scripts/trip_questions.py` counts them.
 
-## Worth a flight (29)
+## Top destinations (29)
 
 "Trad lists, of 8" is how many of the eight trad lists name the area; the sport and bouldering columns work the same way. "National lists, of 17" counts every list by climbers, whatever its kind. People within five hours are those of the 98 cities used here, so the real number is higher. In the last column, anything with a number or a named source was checked; the rest is general reputation. Which list names which area is in `tiers-sources.md`.
 
@@ -125,7 +125,7 @@ The threads are listed in `trip-threads.yaml`, and `scripts/trip_questions.py` c
 | Lake Tahoe | 1 | 4 | 3 | Sacramento, 2.4 h | 6.1M | Lover's Leap for moderate multi-pitch, Donner Summit beside the road. A close call. |
 | The Needles (CA) | 0 | 3 | 1 | Fresno, 4.1 h | 13.1M | Granite cracks and faces a long way from any city. A close call. |
 | Red Rock | 7 | 6 | 11 | Las Vegas, 1.0 h | 14.5M | Long moderate routes an hour from a big airport. On more trad lists than any other area but Yosemite, which ties it. |
-| Rocky Mountain National Park | 1 | 6 | 6 | Denver, 1.7 h | 3.2M | The Diamond is one of the best-known alpine walls in the country. Its bouldering would earn a flight as well. |
+| Rocky Mountain National Park | 1 | 6 | 6 | Denver, 1.7 h | 3.2M | The Diamond is one of the best-known alpine walls in the country. Its bouldering would make it a top destination as well. |
 | Tuolumne Meadows | 3 | 4 | 4 | Fresno, 3.0 h | 6.1M | Yosemite's summer counterpart, with a strong identity of its own: domes, knobs and slabs. |
 | Wind River Range | 1 | 3 | 2 | Salt Lake City, 5.7 h | under 0.1M | The Cirque of the Towers, a long walk from the road. Almost nobody lives within five hours, so nearly everyone there has travelled. |
 | Yosemite Valley | 7 | 6 | 11 | Fresno, 2.0 h | 6.1M | The most important place in American climbing history, and still a worldwide draw. |
@@ -136,7 +136,7 @@ The threads are listed in `trip-threads.yaml`, and `scripts/trip_questions.py` c
 | Area | Trad lists, of 8 | National lists, of 17 | Nearest big city | People within 5 h | Why |
 |---|---|---|---|---|---|
 | Indian Creek | 4 | 4 | Salt Lake City, 5.0 h | 1.5M | The world's reference for splitter cracks. In a 2021 survey 45% of visitors came from outside Utah and Colorado. |
-| Joshua Tree | 3 | 10 | Los Angeles, 2.4 h | 20.8M | Thousands of routes and boulders, and the main winter trad area. Its bouldering would earn a flight as well. |
+| Joshua Tree | 3 | 10 | Los Angeles, 2.4 h | 20.8M | Thousands of routes and boulders, and the main winter trad area. Its bouldering would make it a top destination as well. |
 
 ### Single-pitch sport (7)
 
@@ -161,7 +161,7 @@ The threads are listed in `trip-threads.yaml`, and `scripts/trip_questions.py` c
 | Leavenworth | 3 | 3 | Seattle, 2.1 h | 5.5M | The Northwest's bouldering trip, with trad beside it. Exactly three lists. |
 | Stone Fort | 4 | 2 | Knoxville, 1.8 h | 9.3M | Chattanooga's main bouldering, on the Tennessee side of the state line. |
 
-## Worth a road trip (39)
+## Worth a trip (39)
 
 The columns are the same.
 
@@ -189,8 +189,8 @@ All of these are on the 2014 list of 101 areas. For Washington Pass, the two cli
 
 | Area | Trad lists, of 8 | National lists, of 17 | Nearest big city | People within 5 h | Why |
 |---|---|---|---|---|---|
-| Chattanooga | 2 | 2 | Knoxville, 2.2 h | 9.3M | Tennessee Wall for trad, Foster Falls for sport. In a 2018 study 70% of climbers had come 30 miles or more. One list short of a flight. |
-| City of Rocks | 1 | 2 | Salt Lake City, 2.9 h | 2.2M | Granite with cracks and bolted faces at every grade. In 2008, 72% of its US visitors came from Idaho and Utah, which is what a road trip looks like. |
+| Chattanooga | 2 | 2 | Knoxville, 2.2 h | 9.3M | Tennessee Wall for trad, Foster Falls for sport. In a 2018 study 70% of climbers had come 30 miles or more. One list short of a top destination. |
+| City of Rocks | 1 | 2 | Salt Lake City, 2.9 h | 2.2M | Granite with cracks and bolted faces at every grade. In 2008, 72% of its US visitors came from Idaho and Utah, which is what an area worth a trip looks like. |
 | Devil's Lake | 0 | 2 | Milwaukee, 2.0 h | 13.1M | The Midwest's main area. The national lists name it for its bouldering. |
 | Index | 0 | 1 | Seattle, 1.2 h | 5.5M | Among the best granite in the Northwest, held back by rain. |
 | The Needles (SD) | 0 | 2 | Denver, 5.6 h | 0.3M | Thin granite spires and runout climbing, a long way from any big city. |
@@ -205,10 +205,10 @@ All of these are on the 2014 list of 101 areas. For Washington Pass, the two cli
 | Horseshoe Canyon Ranch | 0 | 1 | Tulsa, 3.0 h | 6.6M | The Ozarks' main sport area. In a 2023 study 98% of the county's climbers came from outside it, and about 87% stayed the night. |
 | Jackson Falls | 0 | 1 | St. Louis, 2.6 h | 8.9M | Often called the best sport climbing in the Midwest. |
 | Mount Lemmon | 0 | 0 | Tucson, 0.9 h | 4.5M | More than 2,500 climbs up one road, some of them in season all year. The 2014 list is the only one that names it, but many climbers ask about trips there. |
-| Obed | 2 | 1 | Knoxville, 1.2 h | 12.2M | Steep sandstone. In a 2023 study 62% of its visitors stayed overnight, for about three nights. One list short of a flight. |
+| Obed | 2 | 1 | Knoxville, 1.2 h | 12.2M | Steep sandstone. In a 2023 study 62% of its visitors stayed overnight, for about three nights. One list short of a top destination. |
 | Owens River Gorge | 0 | 1 | Fresno, 4.7 h | 15.1M | Hundreds of bolted routes next to Bishop, usually climbed on the same trip. |
-| Rumney | 2 | 3 | Boston, 2.0 h | 7.8M | New England's main sport crag. One list short of a flight. |
-| Shelf Road | 2 | 1 | Denver, 2.4 h | 3.4M | Colorado's main winter sport area. One list short of a flight. |
+| Rumney | 2 | 3 | Boston, 2.0 h | 7.8M | New England's main sport crag. One list short of a top destination. |
+| Shelf Road | 2 | 1 | Denver, 2.4 h | 3.4M | Colorado's main winter sport area. One list short of a top destination. |
 | Spearfish Canyon | 1 | 0 | Denver, 6.0 h | 0.1M | Limestone in the northern Black Hills, six hours from a big city. |
 | Virgin River Gorge | 1 | 0 | Las Vegas, 1.5 h | 3.7M | Hard sport beside an interstate. The one list that names it is about runout routes. |
 
@@ -219,14 +219,14 @@ All of these are on the 2014 list of 101 areas. For Washington Pass, the two cli
 | Flagstaff | 0 | 0 | Phoenix, 2.1 h | 7.3M | Limestone roofs at Priest Draw, basalt cracks at Paradise Forks. On the 2014 list, and named in both state-by-state bouldering threads. |
 | Grayson Highlands | 0 | 0 | Charlotte, 2.4 h | 5.1M | More than a thousand problems on high open meadows. Named in a state-by-state bouldering thread. |
 | Ibex | 0 | 0 | Salt Lake City, 3.1 h | 2.0M | Quartzite in Utah's West Desert, with no services nearby. On the 2014 list, and named in a state-by-state bouldering thread. |
-| Moe's Valley | 2 | 2 | Las Vegas, 1.9 h | 3.7M | St. George's winter sandstone. One list short of a flight. |
+| Moe's Valley | 2 | 2 | Las Vegas, 1.9 h | 3.7M | St. George's winter sandstone. One list short of a top destination. |
 | Mount Blue Sky (Mount Evans) | 1 | 1 | Denver, 1.2 h | 3.3M | Boulders at 11,000 to 12,000 feet, for the height of summer. |
-| Pawtuckaway | 2 | 1 | Boston, 1.4 h | 26.8M | The best-known bouldering in New Hampshire. One list short of a flight. |
-| Rocktown | 2 | 1 | Atlanta, 2.2 h | 8.1M | Sandstone corridors in north Georgia, within reach of Chattanooga and Atlanta. One list short of a flight. |
+| Pawtuckaway | 2 | 1 | Boston, 1.4 h | 26.8M | The best-known bouldering in New Hampshire. One list short of a top destination. |
+| Rocktown | 2 | 1 | Atlanta, 2.2 h | 8.1M | Sandstone corridors in north Georgia, within reach of Chattanooga and Atlanta. One list short of a top destination. |
 | Roy | 0 | 0 | Albuquerque, 3.7 h | 3.8M | Sandstone canyons on the high plains, a name that has spread in recent years. Named in a state-by-state bouldering thread. |
 | Rumbling Bald | 1 | 1 | Charlotte, 1.8 h | 8.5M | A big winter boulder field, with granite cliffs above it. |
 
-## Regional (73)
+## Local favorites (73)
 
 "Climbs" is OpenBeta's count for the area's `source`, December 2026. It depends on how much volunteers have entered, so it is a rough guide. The last column works as above.
 
@@ -325,26 +325,26 @@ All of these are on the 2014 list of 101 areas. For Washington Pass, the two cli
 
 ## Closest calls
 
-**Flights that could be road trips**
+**Top destinations that could be worth a trip instead**
 
-- **Devils Tower** is the one area that misses the rule: one trad list (*Fifty Classic Climbs*), one of the 38 climbers, three national lists. The owner calls it worth a flight. The cities within five hours of it that were counted hold only about 300,000 people, so most of its climbers must come a long way. From 1989 to 1994 it had [5,742 climbers a year](https://www.nps.gov/deto/planyourvisit/upload/DETO-FCMP-1995-accessible.pdf) on average.
+- **Devils Tower** is the one area that misses the rule: one trad list (*Fifty Classic Climbs*), one of the 38 climbers, three national lists. The owner calls it a top destination. The cities within five hours of it that were counted hold only about 300,000 people, so most of its climbers must come a long way. From 1989 to 1994 it had [5,742 climbers a year](https://www.nps.gov/deto/planyourvisit/upload/DETO-FCMP-1995-accessible.pdf) on average.
 - **The Needles (CA)** and **Lake Tahoe** get in through the long-route climbers, and the owner confirmed both. The Needles has the least that passes: three climbers and one national list.
 - **The Needles (CA), Zion and the Wind River Range** each have exactly three climbers, and one of the three is the same person, who posts in all three threads and names twenty areas. Without that person none of them would pass.
-- **Joshua Tree, Ten Sleep Canyon, Wild Iris and Leavenworth** are on exactly three lists of their kind. Joshua Tree is also on ten national lists, so it is safer than the count suggests. Leavenworth is a flight for its bouldering alone; no trad list names it.
+- **Joshua Tree, Ten Sleep Canyon, Wild Iris and Leavenworth** are on exactly three lists of their kind. Joshua Tree is also on ten national lists, so it is safer than the count suggests. Leavenworth is a top destination for its bouldering alone; no trad list names it.
 
-**Road trips that could be flights**
+**Worth a trip, but could be top destinations**
 
 - The seven that are one list short: Chattanooga, Rumney, Obed, Shelf Road, Moe's Valley, Pawtuckaway and Rocktown.
 - The four that enough long-route climbers name but no national list does: Cannon Cliff, the Adirondacks, Cathedral and Whitehorse Ledges, and Cochise Stronghold.
 
-**Between a road trip and regional**
+**Between worth a trip and local favorite**
 
-- **Alabama Hills** is a road trip on the owner's call: when the evidence can't settle it, it goes up (2026-12-25). No list names it, none of the 38 climbers does, and it is in neither the 2014 list nor the state-by-state threads. The Bureau of Land Management's [2023 report](https://www.blm.gov/sites/default/files/docs/2024-12/Alabama%20Hills%20NSA_Manager%20Report_FY23_Final.pdf) calls it a day or overnight destination and a stopover, and a [climbing gym's guide](https://touchstoneclimbing.com/?p=6186) says climbers speed through on the way to Bishop. For a road trip: Los Angeles, the nearest big city, is 3.4 hours away, so most of its climbers have travelled. In the threads that were read, one climber was planning a couple of days there from Bakersfield, with a family, and another a weekend from Ventura, both just for the Alabama Hills. Someone from the Bay Area was weighing it against the Owens River Gorge on a trip to Death Valley, and a New Yorker was told to camp there on the way to somewhere else.
-- **Owens River Gorge** is a road trip, though no sport list names it. It is on one national list and the 2014 list, and one climber names it in each of two state-by-state threads. Eight trip threads back that up.
-- **Mount Lemmon** looked like the weakest of the sport road trips, since it is on the 2014 list and nothing else. All ten threads the search found are about climbing there, most of them about when to come, so it stays.
-- **American Fork Canyon, Little Cottonwood Canyon and Queen Creek** were in the old top 50 and are regional now. Each is beside a big city, and none of the lists of its kind names it. The trip threads agree for the two in Utah (two and three). Queen Creek has five, which settles nothing.
-- **Sedona** moved up from regional on its eight trip threads, and the owner confirmed it (2026-12-26). Of the five that were read, one is from a climber coming from Salt Lake City for two days of climbing, and in another three people plan a week or more there. Nobody advised against going, except in the summer heat.
-- **South Platte** now has the best case of the regional areas for moving up. Two sport lists name Devil's Head, which is part of it. It has two trip threads, but its climbing is spread over many separate crags, and people may ask about those by name.
+- **Alabama Hills** is worth a trip on the owner's call: when the evidence can't settle it, it goes up (2026-12-25). No list names it, none of the 38 climbers does, and it is in neither the 2014 list nor the state-by-state threads. The Bureau of Land Management's [2023 report](https://www.blm.gov/sites/default/files/docs/2024-12/Alabama%20Hills%20NSA_Manager%20Report_FY23_Final.pdf) calls it a day or overnight destination and a stopover, and a [climbing gym's guide](https://touchstoneclimbing.com/?p=6186) says climbers speed through on the way to Bishop. For counting it as worth a trip: Los Angeles, the nearest big city, is 3.4 hours away, so most of its climbers have travelled. In the threads that were read, one climber was planning a couple of days there from Bakersfield, with a family, and another a weekend from Ventura, both just for the Alabama Hills. Someone from the Bay Area was weighing it against the Owens River Gorge on a trip to Death Valley, and a New Yorker was told to camp there on the way to somewhere else.
+- **Owens River Gorge** is worth a trip, though no sport list names it. It is on one national list and the 2014 list, and one climber names it in each of two state-by-state threads. Eight trip threads back that up.
+- **Mount Lemmon** looked like the weakest of the sport areas worth a trip, since it is on the 2014 list and nothing else. All ten threads the search found are about climbing there, most of them about when to come, so it stays.
+- **American Fork Canyon, Little Cottonwood Canyon and Queen Creek** were in the old top 50 and are local favorites now. Each is beside a big city, and none of the lists of its kind names it. The trip threads agree for the two in Utah (two and three). Queen Creek has five, which settles nothing.
+- **Sedona** moved up from local favorite on its eight trip threads, and the owner confirmed it (2026-12-26). Of the five that were read, one is from a climber coming from Salt Lake City for two days of climbing, and in another three people plan a week or more there. Nobody advised against going, except in the summer heat.
+- **South Platte** now has the best case of the local favorites for moving up. Two sport lists name Devil's Head, which is part of it. It has two trip threads, but its climbing is spread over many separate crags, and people may ask about those by name.
 - **Pilot Mountain and Mickey's Beach** were added because the owner asked about them (2026-12-25). Pilot Mountain is [one of the busiest crags](https://www.carolinaclimbers.org/node/839) in North Carolina, in a state short of sport climbing. Mickey's Beach is beside Stinson Beach and has the only climbing by the Pacific on the map. Castle Rock State Park, with more climbs (473), was the other choice for a second dot near San Francisco. In a [2012 thread](https://www.mountainproject.com/forum/message/107470548) asking where to climb near the city, two climbers recommended each, and one advised against Castle Rock.
 
 ## What else would earn a tier
@@ -353,18 +353,18 @@ An area has one tier, for the kind it is counted under. These would earn one for
 
 | Area | Counted under | Would also be | Evidence |
 |---|---|---|---|
-| Rocky Mountain National Park | multi-pitch trad | a flight for bouldering | 5 of the 7 bouldering lists |
-| Joshua Tree | single-pitch trad | a flight for bouldering | 4 of 7 |
-| Red Rock | multi-pitch trad | a flight for bouldering; a road trip for sport, short and long | 4 of 7; 2 of the 8 sport lists; 7 of 42 climbers asked about long sport routes |
-| Yosemite Valley | multi-pitch trad | a flight for bouldering | 3 of 7 |
-| Devil's Lake | single-pitch trad | a road trip for bouldering | 2 of 7 |
-| The Gunks | multi-pitch trad | a road trip for bouldering | 2 of 7 |
-| City of Rocks | single-pitch trad | a road trip for sport, short and long | 2 of 8; 7 of 42 |
-| Washington Pass | multi-pitch trad | a road trip for long sport routes | 4 of 42 name Mazama |
+| Rocky Mountain National Park | multi-pitch trad | a top destination for bouldering | 5 of the 7 bouldering lists |
+| Joshua Tree | single-pitch trad | a top destination for bouldering | 4 of 7 |
+| Red Rock | multi-pitch trad | a top destination for bouldering; worth a trip for sport, short and long | 4 of 7; 2 of the 8 sport lists; 7 of 42 climbers asked about long sport routes |
+| Yosemite Valley | multi-pitch trad | a top destination for bouldering | 3 of 7 |
+| Devil's Lake | single-pitch trad | worth a trip for bouldering | 2 of 7 |
+| The Gunks | multi-pitch trad | worth a trip for bouldering | 2 of 7 |
+| City of Rocks | single-pitch trad | worth a trip for sport, short and long | 2 of 8; 7 of 42 |
+| Washington Pass | multi-pitch trad | worth a trip for long sport routes | 4 of 42 name Mazama |
 
-## How the regional areas were chosen
+## How the local favorites were chosen
 
-Thirty-three of the 73 were on the map already, and none was dropped. The other 40 are new. All but one of them are in the East, where the owner asked for more; Laurel Knob, a road trip, was found the same way.
+Thirty-three of the 73 were on the map already, and none was dropped. The other 40 are new. All but one of them are in the East, where the owner asked for more; Laurel Knob, which is worth a trip, was found the same way.
 
 1. OpenBeta's climbs in 31 eastern states were grouped, kind by kind, into crags within ten miles of each other.
 2. For each state, the biggest groups were looked at, along with any group more than 15 miles from a dot.
@@ -413,18 +413,18 @@ Areas that were weighed for the list and left off. Each has a fair case, so the 
 
 Until 2026-12-25 the areas were ranked: 1 to 20 one by one, the rest in ranges up to 100. That order was drafted from general reputation and checked against no source, and the owner decided against ranking areas at all (`git log` has the old file, `ranking.md`). What moved:
 
-- Of the old top 20, nineteen are flights. City of Rocks is a road trip.
-- Of the 30 areas from 21 to 50, eight are flights (Grand Teton, Horse Pens 40, Lake Tahoe, Leavenworth, Maple Canyon, Stone Fort, Wild Iris and the Wind River Range), nineteen are road trips and three are regional.
-- Of the 50 areas from 51 to 100, two are flights: The Needles (CA), and the High Sierra, which had been The Incredible Hulk alone. Eighteen are road trips and 30 are regional.
+- Of the old top 20, nineteen are top destinations. City of Rocks is worth a trip.
+- Of the 30 areas from 21 to 50, eight are top destinations (Grand Teton, Horse Pens 40, Lake Tahoe, Leavenworth, Maple Canyon, Stone Fort, Wild Iris and the Wind River Range), nineteen are worth a trip and three are local favorites.
+- Of the 50 areas from 51 to 100, two are top destinations: The Needles (CA), and the High Sierra, which had been The Incredible Hulk alone. Eighteen are worth a trip and 30 are local favorites.
 
-Two entries were widened at the same time (`merge-or-split.md`): The Incredible Hulk became High Sierra, and Washington Pass took in Mazama. Then 41 new areas came in: Laurel Knob as a road trip and 40 regional ones, three of which had first been held back over access.
+Two entries were widened at the same time (`merge-or-split.md`): The Incredible Hulk became High Sierra, and Washington Pass took in Mazama. Then 41 new areas came in: Laurel Knob as worth a trip and 40 local favorites, three of which had first been held back over access.
 
 ## Limits
 
 - **Lists repeat each other.** Someone writing a list has read the others, so three lists aren't three separate opinions.
 - **Four of the 17 national lists are single climbers in one forum thread.** Each gave a full list of their own, which is why they count.
 - **Two of the eight trad lists don't say whether their writers climbed at the places they name** (Summitborn and Active Pro Climbing). Without them Indian Creek would have two trad lists and miss the rule. Eldorado Canyon would have none and still pass, on the long-route climbers.
-- **The sport list about runout routes is about danger as much as quality.** It is the only one that names the Virgin River Gorge. Without it no flight would drop out.
+- **The sport list about runout routes is about danger as much as quality.** It is the only one that names the Virgin River Gorge. Without it no top destination would drop out.
 - **Forum threads show what the people who post there think,** and nobody chose them to stand for climbers in general.
 - **The trip threads are the ten a search engine chose,** and it doesn't say how. The forum's own search wasn't used, and Reddit blocks the tools used here, so its climbing forums are missing.
 - **The surveys were taken by different people, in different ways, from 2008 to 2023.**

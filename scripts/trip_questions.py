@@ -42,8 +42,8 @@ def main():
                 for n, t in threads.items():
                     print(f"{area['area']:25} {search:9} {'counted' if why[n] is None else why[n]:25} {n} {t}")
         rows.append((area, counts))
-    tier = {"open": "undecided", 1: "flight", 2: "road trip", 3: "regional"}
-    print("| Area | Was | Planning a trip | Worth a trip |\n|---|---|---|---|")
+    tier = {"open": "undecided", 1: "top destination", 2: "worth a trip", 3: "local favorite"}
+    print("| Area | Was | Planning a trip | Is it worth it |\n|---|---|---|---|")
     for area, c in sorted(rows, key=lambda r: (r[0].get("bouldering", False), -r[1]["planning"], r[0]["area"])):
         kind = ", bouldering" if area.get("bouldering") else ""
         print(f"| {area['area']} | {tier[area['was']]}{kind} | {c['planning']} | {c.get('worth', '')} |")

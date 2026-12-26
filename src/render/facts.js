@@ -7,8 +7,8 @@
   // "single and multi-pitch"; empty for a bouldering-only area, which has no pitches.
   const pitchText = (a) => PITCHES[a.pitches.join(" ")] || "";
 
-  // "Worth a flight for multi-pitch trad", "Regional bouldering".
-  const tierText = (a) => `${ClimbMap.TIER_NAMES[a.tier]}${a.tier < 3 ? " for" : ""} ${a.kind}`;
+  // "Top destination for multi-pitch trad", "Local favorite for bouldering".
+  const tierText = (a) => `${ClimbMap.TIER_NAMES[a.tier]} for ${a.kind}`;
 
   // Rock, styles and pitches on one line: "sandstone · sport, trad · single pitch".
   const climbingText = (a) => [
