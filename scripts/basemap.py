@@ -61,9 +61,24 @@ LAST_RIVER = 11
 GREAT_LAKES = {"Lake Superior", "Lake Michigan", "Lake Huron", "Lake Erie", "Lake Ontario", "Lake Saint Clair",
                "Georgian Bay", "Whitefish Bay", "Saginaw Bay", "North Channel", "St. Marys River"}   # the outline leaves them out already
 
-# Two turnpikes whose number is wrong in Natural Earth, by `uident`: without them the interstate has a gap.
-RENUMBERED = {"146405": "35",    # El Dorado to Wichita, there as 235
-              "163705": "44"}    # Tulsa to Big Cabin, Oklahoma, there as 244
+# Stretches whose number is wrong in Natural Earth, by `uident` and the name there (some share a `uident`):
+# the right number, or None to leave the stretch out (methodology/highways.md, Corrections).
+RENUMBERED = {
+    ("146405", "235"): "35",    # El Dorado to Wichita
+    ("163705", "244"): "44",    # Tulsa to Big Cabin, Oklahoma
+    ("163905", "75"): "44",     # through Tulsa, two pieces
+    ("164405", "75"): "44",
+    ("170405", "44"): "40",     # by Fort Smith, Arkansas, two pieces
+    ("170605", "44"): "40",
+    ("110805", "70"): "80",     # York towards Lincoln, Nebraska
+    ("231205", "70"): "75",     # west of Fort Lauderdale
+    ("23805", "5"): "84",       # east of Portland, Oregon
+    ("90305", "55"): "90",      # the Chicago Skyway
+    ("120005", ""): "75",       # south of Cincinnati, shared with I-71
+    ("36081", "3"): "412",      # Guymon to Elmwood, Oklahoma, with the state's highway 3
+    ("32364", "437"): None,     # by Rapid City, South Dakota: there is no US 437
+}
+MEXICO_2 = 40    # degrees: a "US 2" south of this is Mexico's highway 2, on the border; the real one is near Canada
 
 
 # --- The map's projection: d3.geoAlbers, on a sphere, at scale 1 around its translate point ---
@@ -301,6 +316,11 @@ def water(land, unit):
     topo.write(OUT / "water.json")
 
 
+def number_of(record):
+    """A road's number, put right where Natural Earth has it wrong; None for one to leave out."""
+    return RENUMBERED.get((record["uident"], record["name"]), record["name"])
+
+
 def west_of(lines):
     """A test for points west of some lines that run from south to north: of the westernmost, where there are
     several. South and north of all of them nothing is."""
@@ -312,6 +332,10 @@ def west_of(lines):
             for x, y in zip(np.linspace(x0, x1, n), np.linspace(y0, y1, n)):
                 row = math.floor(y / step)
                 edge[row] = min(x, edge.get(row, 180))
+    # Between two lines there can be a row that neither reaches (I-35 and I-29 at Kansas City): it takes the
+    # edge of the row below it, or every road in it would be cut, all the way to the Pacific.
+    for row in range(min(edge), max(edge)):
+        edge.setdefault(row, edge.get(row - 1))
     return lambda points: np.array([x <= edge.get(math.floor(y / step), -180) for x, y in points])
 
 
@@ -320,16 +344,19 @@ def roads(land, unit):
     routes = {}
     everything = list(shapes("ne_10m_roads"))
     in_west = west_of([p for r, parts in everything for p in parts
-                       if r["level"] == "Interstate" and RENUMBERED.get(r["uident"], r["name"]) in ("35", "35E", "35W", "29")])
+                       if r["level"] == "Interstate" and number_of(r) in ("35", "35E", "35W", "29")])
     for r, parts in everything:
         kind = {"Interstate": "interstate", "Federal": "us"}.get(r["level"])
-        name = RENUMBERED.get(r["uident"], r["name"])
-        number = re.fullmatch(r"(\d+)[A-Z]?", name)   # 35E and 35W, but not "BUS95" or "ALT50"
+        name = number_of(r) or ""
+        # 35E and 35W, but no business, alternate or other special routes ("BUS95", "89A"), nor Mexico's 1D and 2D.
+        number = re.fullmatch(r"(\d+)[EW]?" if kind == "interstate" else r"(\d+)", name)
         if r["sov_a3"] != "USA" or r["featurecla"] != "Road" or not kind or not number:
             continue
         if kind == "interstate" and len(number[1]) > 2:
             continue   # the loops and spurs of cities
         for p in parts:
+            if kind == "us" and name == "2" and p[:, 1].max() < MEXICO_2:
+                continue
             pieces = land.cut(p)
             if kind == "us":   # in the East an interstate is never far (methodology/highways.md)
                 pieces = [q for piece in pieces for q in stretches(piece, in_west(piece))]
