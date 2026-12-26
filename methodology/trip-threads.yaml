@@ -6,7 +6,7 @@
 #   worth:    "is <area> worth a climbing trip from out of state" (also supertopo.com, rockclimbing.com)
 # Only forum threads are listed; area and route pages came up too and are left out. A thread is
 # written as "number title", where the number opens it: https://www.mountainproject.com/forum/topic/<number>.
-# was: the tier the area had when this was run (2 road trip, 3 regional, 1 flight), or "open" for the
+# was: the tier the area had when this was run (1 top destination, 2 worth a trip, 3 local favorite), or "open" for the
 # ones the threads were meant to help decide. names: what counts as naming the area in a title.
 
 - area: Alabama Hills

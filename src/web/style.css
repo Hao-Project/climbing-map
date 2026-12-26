@@ -30,7 +30,7 @@ h1 { margin: 0; font-size: 17px; font-weight: 600; white-space: nowrap; overflow
 .show { flex: none; margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: 14px; }
 .show[hidden] { display: none; }
 .show label { color: var(--muted); white-space: nowrap; }
-.show-slider { --thumb: 16px; position: relative; width: 220px; margin: 0 20px 0 14px; padding-bottom: 13px; }
+.show-slider { --thumb: 16px; position: relative; width: 220px; margin: 0 38px; padding-bottom: 13px; }   /* the end stops' names stick out about 36px */
 .show output { min-width: 8.5em; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .show-ticks span {
   position: absolute; top: 15px; left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p));
@@ -187,4 +187,10 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
   .show { margin-left: 0; width: 100%; }
   .show-slider { flex: 1; width: auto; }
   .show output { min-width: 0; }
+}
+/* On a phone the names of the stops need the whole width, so the slider goes on a line of its own. */
+@media (max-width: 560px) {
+  .show { flex-wrap: wrap; row-gap: 4px; }
+  .show output { margin-left: auto; }
+  .show-slider { order: 1; flex: 0 0 calc(100% - 76px); }
 }

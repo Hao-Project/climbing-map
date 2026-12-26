@@ -206,7 +206,7 @@ def main():
     OUT_HTML.parent.mkdir(exist_ok=True)
     OUT_HTML.write_text(TEMPLATE.read_text().replace("/*__DATA__*/null", embedded))
     count = [sum(a["tier"] == tier for a in data["areas"]) for tier in (1, 2, 3)]
-    print(f"{len(data['areas'])} areas: {count[0]} worth a flight, {count[1]} worth a road trip, {count[2]} regional; "
+    print(f"{len(data['areas'])} areas: {count[0]} top destinations, {count[1]} worth a trip, {count[2]} local favorites; "
           f"{sum(1 for a in data['areas'] if a['access_issue'])} with an access issue")
     for p in (OUT_JSON, OUT_HTML):
         print("  wrote", p.relative_to(ROOT))

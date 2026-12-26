@@ -8,7 +8,7 @@ The first draft had no rule for what counts as one area: Bishop and the Adironda
 
 - **Merge** when climbers name the trip by the region, or when one crag is only on the list because of its neighbour.
 - **Keep separate** when each name stands on its own, or the two are different kinds of trip.
-- **Name** a merged entry after the famous crag when one dominates; otherwise use the region or town. The other crags go in `includes`, and the map shows them under the area's name.
+- **Name** a merged entry after the famous crag when one dominates; otherwise use the region or town. The other crags go in `includes`, which the area's card on the map page shows as "Includes".
 
 For scale: the Red River Gorge is about 15 miles end to end, and Summersville Lake is 18 miles from the New River Gorge proper. Both are treated as one area by everyone, so pairs up to that distance are fair to merge. New River Gorge has no `includes` for Summersville Lake or Meadow River Gorge, because climbers already take the name to cover them; the entry's point and climb count are for the gorge proper.
 
@@ -24,7 +24,7 @@ For scale: the Red River Gorge is about 15 miles end to end, and Summersville La
 | Flagstaff | Paradise Forks, Priest Draw, The Pit | 24 | None is a national name alone, and together they are what a Flagstaff trip means. Paradise Forks is the outlier, west of town. |
 | North Shore | Palisade Head, Shovel Point | 2 | Two cliffs in one state park. "Palisade Head" would also be a fair name, since it has most of the climbing. |
 | Wild Iris | Sinks Canyon | 12 | Both are "Lander" to most climbers, and Sinks Canyon wasn't on the list on its own. |
-| Washington Pass | Mazama | 11 | Long routes on both sides of the same highway: alpine granite at the pass, bolted routes down the valley at Mazama. Neither had a case for more than a road trip alone. |
+| Washington Pass | Mazama | 11 | Long routes on both sides of the same highway: alpine granite at the pass, bolted routes down the valley at Mazama. Alone, neither had a case for a higher tier than worth a trip. |
 
 Sinks Canyon was on the list of areas left off (now in `tiers.md`) until Claude proposed this merge and the owner agreed (2026-12-22). It has twice the climbs listed (717 against 340), and the two are 12 miles apart with Lander between them. The case for keeping them apart is their seasons: Wild Iris, at 9,000 feet, is a summer crag, while Sinks Canyon is lower and climbed all year. Opposite seasons are why Red Rock and Mount Charleston stay separate, but Mount Charleston is strong enough to have a dot of its own and Sinks Canyon wasn't. The merged entry's season is now year-round, with the description saying which crag is for which time of year.
 
@@ -34,7 +34,7 @@ The entry keeps the name Wild Iris, because that is the name climbers outside Wy
 
 Claude proposed both with the new tiers, and the owner agreed.
 
-**The Incredible Hulk became High Sierra.** The old entry was one wall, and no list counted in `tiers.md` names it by itself. The lists name the High Sierra as a whole, or Mount Whitney, the Clyde Minaret or Charlotte Dome, and five climbers who were asked about long routes name the High Sierra. Together that passes the rule for a flight. The entry follows OpenBeta's own High Sierra page, which holds the Hulk, the Minarets, the Palisades and Whitney, and `known_for` keeps the Hulk's name. The page covers a long stretch of the range, so the marker stands at the middle of its climbs, well south of the Hulk. Tuolumne Meadows, Yosemite Valley and The Needles (CA) are in the Sierra Nevada too, but each is a trip of its own and keeps its own dot.
+**The Incredible Hulk became High Sierra.** The old entry was one wall, and no list counted in `tiers.md` names it by itself. The lists name the High Sierra as a whole, or Mount Whitney, the Clyde Minaret or Charlotte Dome, and five climbers who were asked about long routes name the High Sierra. Together that passes the rule for a top destination. The entry follows OpenBeta's own High Sierra page, which holds the Hulk, the Minarets, the Palisades and Whitney, and `known_for` keeps the Hulk's name. The page covers a long stretch of the range, so the marker stands at the middle of its climbs, well south of the Hulk. Tuolumne Meadows, Yosemite Valley and The Needles (CA) are in the Sierra Nevada too, but each is a trip of its own and keeps its own dot.
 
 **Washington Pass took in Mazama.** Climbers name Mazama for its long bolted routes and the pass for alpine granite, and the two are 11 miles apart on one highway. The pass keeps the name because it is the better known, and because Mazama is a village.
 

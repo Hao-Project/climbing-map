@@ -1,7 +1,7 @@
 # The tier of each area in areas.yaml, and the kind of climbing it is counted under. Edit this file to
 # move an area; methodology/tiers.md gives the rules, the evidence and the sources, so update it too.
 #
-# tier: 1 worth a flight, 2 worth a road trip, 3 regional.
+# tier: 1 top destination, 2 worth a trip, 3 local favorite.
 # kind: what the area is best known for, one of: multi-pitch trad, single-pitch trad, multi-pitch sport,
 #       single-pitch sport, bouldering. No area is counted under multi-pitch sport yet.
 #
