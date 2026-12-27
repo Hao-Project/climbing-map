@@ -23,7 +23,7 @@ The owner asked on 2026-12-26 for terrain, so that the map shows why the climbin
 - **The shading is a relief drawn by hand for maps of this size.** It leaves out small hills and keeps the ranges clear, and it was fitted to Natural Earth's rivers, which the map draws too.
 - **The heights are smoothed a little,** so the steps between colours run clean. A narrow canyon or a single peak can be lost in that: the colour is for a region, not for a crag's own height.
 - **The same everywhere and at every zoom.** Nothing is made stronger where there is climbing. So a low crag away from the mountains stands on ground that looks flat here.
-- **Canada, Mexico and the rest have the same colours and shading, only paler.** The owner asked for their terrain on 2026-12-26: the Rockies and the Sierra Madre don't stop at the border. They are paler because the map is of the lower 48, and have no borders, rivers or names. Of their lakes, only the largest show, and those that cross the border (`water.md`).
+- **Canada, Mexico and the rest have the same colours and shading, only paler.** The owner asked for their terrain on 2026-12-26: the Rockies and the Sierra Madre don't stop at the border. They are paler because the map is of the lower 48, and have no borders or names. Their rivers and lakes are in `water.md`.
 
 What it costs: zoomed in on Utah and Colorado most of the land is above 5,000 feet, so most of it is brown, and there the shading does the work.
 
