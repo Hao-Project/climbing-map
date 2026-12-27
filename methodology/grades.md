@@ -16,10 +16,12 @@ Under "Agreed" is what the owner agreed on 2026-12-27. Under "Proposed" is what 
 | Owens River Gorge | 935 routes, no boulder problems | Routes |
 | Bishop, without the gorge | 643 routes, 1,391 boulder problems | Boulder problems only, since it is listed for bouldering |
 
+- **The counts follow `merge-or-split.md`.** An entry's grades are those of every crag it stands for, its `includes` among them, and crags kept as entries of their own are never counted in each other. A crag that isn't on the map (Whiteside Mountain, Rose Ledge) isn't counted for its neighbour. The pages to add for this are under "Proposed".
+
 ## Proposed
 
 1. **An area with both routes and bouldering** (22 areas) shows both, never added together, since 5.10 and V3 are on different scales. The kind the area is counted under in `tiers.yaml` comes first. On hover they share the one line; in the card each has a chart of its own. If only one of them has 30 climbs, only that one shows.
-2. **Only the kinds an area is listed for,** going by `types`. The Gunks has 227 boulder problems on OpenBeta but is listed for routes, so it shows routes.
+2. **Only the kinds an area is listed for,** going by `types`. The Gunks has 227 boulder problems on OpenBeta but is listed for routes, so it shows routes. Whether to list its bouldering is [#39](https://github.com/Hao-Project/climbing-map/issues/39).
 3. **Trad and sport apart,** where an area lists both in `styles` and has 30 of each. Together they hide what a reader needs: a trad climber and a sport climber at Red Rock find different grades. On hover: "Trad 5.8–5.10 · sport 5.10–5.12 · bouldering V1–V5".
 
    | Area | Trad, middle half | Sport, middle half |
@@ -29,22 +31,36 @@ Under "Agreed" is what the owner agreed on 2026-12-27. Under "Proposed" is what 
    | Smith Rock | 5.8–5.10 | 5.10–5.12 |
    | New River Gorge | 5.9–5.11 | 5.10–5.12 |
 
-4. **The range is the middle half:** a quarter of the climbs are easier and a quarter are harder. The easiest and hardest climb would give nearly every area the same wide range.
-5. **More than one page for an entry that needs it.** `source` is one page, chosen for the coordinates, and for at least nine entries it leaves out crags that belong to the entry. The grades would come from a list of pages, kept apart from `source`, so no coordinates move.
+4. **The range is the middle half, and the line says "mostly":** "Mostly 5.6–5.10" for the Gunks. A quarter of the climbs are easier and a quarter are harder, rounded out to whole grades. In the 155 cases with enough climbs, 52% to 88% of them fall inside it, and 66% in the typical one, so "mostly" is true everywhere. A bare "5.6–5.10" would read as the easiest and hardest climb there, and someone who climbs 5.12 would think the Gunks has nothing for them. Weighed against it:
 
-   | Entry | Its page leaves out |
-   |---|---|
-   | Joshua Tree | Most of the park: the page has 1,068 climbs and the park 6,447, with 1,259 on the park's bouldering page |
-   | Flagstaff | Paradise Forks (151), Priest Draw (137), and The Pit, whose page isn't found yet |
-   | Eldorado Canyon | Boulder Canyon (1,786, more than Eldorado's own 1,219) |
-   | Wild Iris | Sinks Canyon (717, more than Wild Iris's own 340) |
-   | Horseshoe Canyon Ranch | Sam's Throne (410 with the crags around it) |
-   | City of Rocks | Castle Rocks (307) |
-   | Washington Pass | Mazama (175, nearly all sport; Washington Pass has 99) |
-   | Chattanooga | Foster Falls (159) |
-   | North Shore | Shovel Point (22) |
+   | Instead | The Gunks | Rifle | Why not |
+   |---|---|---|---|
+   | Easiest to hardest | 5.0–5.13 | 5.0–5.14 | What people expect of a range, but most areas have something at 5.5 or easier and something at 5.13 or harder, whatever they are like in between |
+   | All but the easiest and hardest tenth | 5.4–5.11 | 5.10–5.13 | The runner-up. Closer to what people expect of a range, but wider, so it says less about where most of the climbing is |
+   | The middle grade alone | 5.8 | 5.12 | Short, but it is 5.10 at 55 of the 113 areas with enough routes |
+   | Shares by level | 66% up to 5.9, 27% 5.10–5.11, 7% 5.12 and up | 5%, 32%, 63% | The clearest answer to "is there enough for me?", but too long for one line. The chart shows it |
 
-6. **The chart's bars** are ≤5.7, 5.8–5.9, 5.10, 5.11, 5.12 and 5.13+ for routes, and V0–V1, V2–V3, V4–V5, V6–V7, V8–V9 and V10+ for bouldering. They show shares, not counts, so a large area and a small one can be compared, with the number of climbs written beside the chart.
+5. **More than one page for an entry that needs it.** `source` is one page, chosen for the coordinates, and for these 13 entries it leaves out crags that the entry stands for. The grades would come from a list of pages, kept apart from `source`, so no coordinates move. The script should stop if a page holds, or is inside, another entry's page, unless it is told to leave that part out as for Bishop.
+
+   | Entry | Climbs on its page | Left out |
+   |---|---|---|
+   | Joshua Tree | 1,068 | Most of the park, which has 6,447, with 1,259 on its bouldering page |
+   | Adirondacks | 144, the High Peaks only | Most of the park, which has 1,878 |
+   | Eldorado Canyon | 1,219 | Boulder Canyon (1,786) |
+   | Wild Iris | 340 | Sinks Canyon (717) |
+   | New River Gorge | 1,145 | Meadow River Gorge (411) and Summersville (272), which the name covers |
+   | Flagstaff | 690, with The Pit | Flagstaff's bouldering (675, Priest Draw among it) and Paradise Forks (151) |
+   | Horseshoe Canyon Ranch | 651 | Sam's Throne (410 with the crags around it) |
+   | City of Rocks | 565 | Castle Rocks (307) |
+   | Washington Pass | 99 | Mazama (175, nearly all sport) |
+   | Chattanooga | 234, Tennessee Wall only | Foster Falls (159) |
+   | Cathedral and Whitehorse Ledges | 218, Cathedral only | Whitehorse (145) |
+   | Delaware Water Gap | 120, Mount Tammany only | Mount Minsi (22) |
+   | North Shore | 80, Palisade Head only | Shovel Point (22) |
+
+   *Open:* these were found from `includes` and from pages named after one part of an entry; the other entries haven't been gone through one by one. Two to look at are Boone, whose page is the Blowing Rock boulders alone (36), and The Needles (SD), whose page is Custer State Park (615) while the Needles of Rushmore have a page of their own (1,270).
+6. **The chart's bars** are ≤5.7, 5.8–5.9, 5.10, 5.11, 5.12 and 5.13+ for routes, and V0–V1, V2–V3, V4–V5, V6–V7, V8–V9 and V10+ for bouldering. They show shares, not counts: how tall a bar is says what part of the area's climbs have that grade. 5.12 is 19% of Smith Rock's routes (229 of 1,175) and 32% of Rifle's (144 of 446). Drawn by count, Smith Rock's bar would be the taller one, though Rifle is the harder place.
+7. **The number of climbs goes in the card, beside each chart, and not on hover.** With trad, sport and bouldering on one line it would mean three more numbers there. It is also the number entered on OpenBeta, which can look like the number that exist, or like a measure of how good an area is.
 
 ## Source
 
