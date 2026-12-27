@@ -15,8 +15,9 @@
 // land, from data/basemap/ (scripts/basemap.py): { ground, heights, neighbours, water, roads }. `ground` is
 // { images, x0, y0, x1, y1 }: the images of the land, by name (the theme says which), and their corners, in units
 // of the projection's scale from its translate point. `heights` is the colours of the one coloured by height, for
-// a legend. `neighbours` is the countries around the lower 48, { path, step, grounds }: an SVG path in steps of that many
-// of the same units, and the images of their land, each { image, x0, y0, x1, y1 }, the coarsest first. Then the lakes and rivers (TopoJSON, each with a `rank`, 0 for the largest), and the highways
+// a legend. `neighbours` is the countries around the lower 48, { path, border, borderWidth, step, grounds }: an SVG path in
+// steps of that many of the same units, their border with the lower 48 as another, and how wide to draw it, and the images
+// of their land, each { image, x0, y0, x1, y1 }, the coarsest first. Then the lakes and rivers (TopoJSON, each with a `rank`, 0 for the largest), and the highways
 // (TopoJSON, each with its `kind`, "interstate" or "us", and its `number`). Needs d3, topojson-client, symbols.js, facts.js, spread.js,
 // labels.js, first.js, cities.js and roads.js. `onHover(name)`, if given, is called with
 // an area's name when the pointer comes to its marker or its name (or a finger taps it), and with null
@@ -65,6 +66,10 @@
     { zoom: 3, metro: 1e6, cost: 2 }, { zoom: 1.5, metro: 2e6, cost: 2 }, { zoom: 0, metro: 4e6, cost: 0.6 },
   ];
 
+  // How far the rim along the coast may stray from it, in px on the whole map. Its strokes are wide, and slow to
+  // draw along every point of the coast.
+  const RIM_STRAY = 0.6;
+
   // The water, by zoom: the lowest of Natural Earth's ranks that shows (methodology/water.md).
   const WATER_STEPS = [
     { zoom: 3, lakes: 8, rivers: 11 }, { zoom: 1.5, lakes: 7, rivers: 8 }, { zoom: 0, lakes: 5, rivers: 6 },
@@ -72,6 +77,29 @@
 
   // The highways, by zoom: the kinds that show (methodology/highways.md).
   const ROAD_STEPS = [{ zoom: 3, kinds: ["interstate", "us"] }, { zoom: 1.5, kinds: ["interstate"] }, { zoom: 0, kinds: [] }];
+
+  // The points of a line that it needs to stay within `stray` of its course (Douglas and Peucker).
+  function thinned(points, stray) {
+    const keep = new Set([0, points.length - 1]);
+    const todo = [[0, points.length - 1]];
+    while (todo.length) {
+      const [a, b] = todo.pop();
+      const [x, y] = points[a];
+      const dx = points[b][0] - x;
+      const dy = points[b][1] - y;
+      const length = Math.hypot(dx, dy);
+      let far = 0;
+      let at = -1;
+      for (let i = a + 1; i < b; i += 1) {
+        const px = points[i][0] - x;
+        const py = points[i][1] - y;
+        const away = length > 1e-9 ? Math.abs(dx * py - dy * px) / length : Math.hypot(px, py);
+        if (away > far) { far = away; at = i; }
+      }
+      if (far > stray) { keep.add(at); todo.push([a, at], [at, b]); }
+    }
+    return points.filter((_, i) => keep.has(i));
+  }
 
   const isFirst = (a) => ClimbMap.FIRST_NAMES.includes(a.name);
 
@@ -101,9 +129,12 @@
     // Their land is cut off at their coast, and paler than the lower 48's: the plain colour under it shows through.
     const clipId = `climbmap-land-${++maps}`;
     const around = base.append("g").attr("class", "neighbours");
-    const neighbourPath = around.append("path");
-    around.append("clipPath").attr("id", `${clipId}-around`).append("path");
-    const neighbourPaths = around.selectAll("path").attr("d", basemap.neighbours.path);
+    // Under their land and the lower 48's: it closes the gap that is left where two sources draw one border.
+    const seamPath = around.append("path").attr("class", "seam").attr("fill", "none").attr("d", basemap.neighbours.border)
+      .attr("stroke-width", basemap.neighbours.borderWidth);
+    const neighbourPath = around.append("path").attr("d", basemap.neighbours.path);
+    around.append("clipPath").attr("id", `${clipId}-around`).append("path").attr("d", basemap.neighbours.path);
+    const neighbourPaths = around.selectAll("path");
     const neighbourGround = around.append("g").attr("clip-path", `url(#${clipId}-around)`);
     const neighbourImages = neighbourGround.selectAll("image").data(basemap.neighbours.grounds).join("image")
       .attr("preserveAspectRatio", "none").attr("href", (d) => d.image);
@@ -115,9 +146,13 @@
     // One path for each rank of river and of lake, so a rank can come in with the zoom.
     const waterRanks = (kind) => d3.groups(topojson.feature(basemap.water, basemap.water.objects[kind]).features, (f) => f.properties.rank)
       .map(([rank, features]) => ({ kind, rank, shape: { type: "FeatureCollection", features } }));
-    const waterPaths = ground.append("g").attr("class", "water").selectAll("path")
-      .data([...waterRanks("rivers"), ...waterRanks("lakes")])
-      .join("path").attr("class", (d) => `${d.kind} new`).attr("stroke-linecap", "round");
+    const addWater = (g, ranks) => g.append("g").attr("class", "water").selectAll("path").data(ranks)
+      .join("path").attr("class", (d) => `${d.kind} new`).attr("stroke-linecap", "round").nodes();
+    // The lakes a second time, on the neighbours' land: one that crosses the border goes on over it.
+    const waterPaths = d3.selectAll([
+      ...addWater(around.append("g").attr("clip-path", `url(#${clipId}-around)`), waterRanks("lakes")),
+      ...addWater(ground, [...waterRanks("rivers"), ...waterRanks("lakes")]),
+    ]);
     // The highways: one path for each kind, US highways first so the interstates cross over them.
     const routes = topojson.feature(basemap.roads, basemap.roads.objects.roads).features
       .map((f) => ({ ...f.properties, geometry: f.geometry }))
@@ -126,8 +161,9 @@
       .join("path").attr("class", (kind) => `${kind} new`).attr("fill", "none").attr("stroke-linecap", "round");
     const borderPath = base.append("path").attr("class", "borders").attr("fill", "none");
     const coastPath = base.append("path").attr("class", "coast").attr("fill", "none");
-    // Line widths stay the same at any scale, including when the web page zooms.
+    // Line widths stay the same at any scale, including when the web page zooms. Not the seam's: the gap grows with the map.
     base.selectAll("path").attr("vector-effect", "non-scaling-stroke").attr("stroke-linejoin", "round");
+    seamPath.attr("vector-effect", null);
     const shieldLayer = svg.append("g").attr("class", "shields").attr("pointer-events", "none");
     const dotLayer = svg.append("g").attr("class", "dots").attr("pointer-events", "none");
     const cityLayer = svg.append("g").attr("class", "cities").attr("pointer-events", "none");
@@ -147,10 +183,10 @@
       landPath.attr("fill", t.land);
       groundImage.attr("href", basemap.ground.images[t.ground.image]).attr("opacity", t.ground.opacity);
       rimPaths.attr("display", t.rim ? null : "none").attr("stroke", t.rim).attr("stroke-width", (width) => width).attr("stroke-opacity", 0.38);
-      // The stroke closes the gap that is left where two sources draw one border.
       around.attr("display", t.neighbours ? null : "none");
       if (t.neighbours) {
-        neighbourPath.attr("fill", t.neighbours.land).attr("stroke", t.neighbours.land).attr("stroke-width", 1.6);
+        neighbourPath.attr("fill", t.neighbours.land);
+        seamPath.attr("stroke", t.neighbours.land);
         neighbourGround.attr("opacity", t.neighbours.ground);
       }
       const w = t.water;
@@ -592,7 +628,8 @@
       fit(groundImage, at);
       neighbourImages.each(function (d) { fit(d3.select(this), d); });
       neighbourPaths.attr("transform", `translate(${tx},${ty}) scale(${s * neighbours.step})`);
-      rimPaths.attr("d", shape);
+      const rings = (land.type === "Polygon" ? [land.coordinates] : land.coordinates).flat();
+      rimPaths.attr("d", rings.map((ring) => `M${thinned(ring.map(projection), RIM_STRAY).map((p) => p.map((v) => v.toFixed(1))).join("L")}Z`).join(""));
       waterPaths.attr("d", (d) => path(d.shape));
       roadPaths.attr("d", (kind) => path({ type: "GeometryCollection", geometries: routes.filter((r) => r.kind === kind).map((r) => r.geometry) }));
       for (const r of routes) r.lines = r.geometry.coordinates.map((line) => line.map(projection));

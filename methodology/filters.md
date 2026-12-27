@@ -25,5 +25,5 @@ The owner asked on 2026-12-26 for filters, and for some thought about which. The
 
 The filters add no data of their own, so they are as good as the fields they read. The counts above are from `areas.yaml` on 2026-12-26.
 
-- **Seasons.** Those of the 41 areas added on 2026-12-25 come from ten years of daily weather, adjusted to what climbers say (`tiers-sources.md`). Those of the first 100 have no source written down. The weather agreed with them in 80% of months, so some months at either end of a season may be wrong, and the filter makes that matter more than it did. *Open: check the first 100 against the weather, area by area.*
+- **Seasons.** Those of the 41 areas added on 2026-12-25, and of Willow River, added the day after, come from ten years of daily weather, adjusted to what climbers say (`tiers-sources.md`). Those of the first 100 have no source written down. The weather agreed with them in 80% of months, so some months at either end of a season may be wrong, and the filter makes that matter more than it did. *Open: check the first 100 against the weather, area by area.*
 - **Pitches:** drafted, and most of them not checked (`pitches.md`). **Styles** have no notes of their own.

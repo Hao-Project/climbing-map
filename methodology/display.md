@@ -52,7 +52,7 @@ All of these are *default*, made on 2026-12-26 to keep the rules on a phone.
 
 - **Bishop on some phones.** On a map up to about 430 px wide, which includes most iPhones, its name stands under The Needles' marker, below its own: the markers around it leave no room any nearer. Red Rock's name is a little far from its marker too, on maps less than 350 px wide. A tap on the name shows which marker is meant, and zooming in puts it right.
 - **Yosemite Valley while zooming.** In 3 of 428 phone views tried, all at 1.5× zoom, its name is still nearer another marker. None is on a phone of 344 to 430 px held upright.
-- **More tiers set by hand on the whole map.** With 68 or 141 areas on a phone at 1×, the markers fill the West, and three or four of the ten have no name (Indian Creek, Red Rock, Joe's Valley and, up to about 415 px, Bishop). At 320 px Yosemite Valley and Red River Gorge are left out as well. Only covering other markers would make room.
+- **More tiers set by hand on the whole map.** With 68 or 142 areas on a phone at 1×, the markers fill the West, and three or four of the ten have no name (Indian Creek, Red Rock, Joe's Valley and, up to about 415 px, Bishop). At 320 px Yosemite Valley and Red River Gorge are left out as well. Only covering other markers would make room.
 
 ## Checked
 
