@@ -16,7 +16,7 @@ The owner asked on 2026-12-26 for lakes and a few rivers. Much of the climbing i
 - **No exceptions for climbing**, as with the cities. So a river can come in later than its canyon: the New from 1.5×, the Virgin, the Gunnison and the Merced from 3×. The river of the Red River Gorge isn't in the data at all.
 - **No names.** Each would take room from an area's name.
 - **A river goes on through its lakes.** The line under a lake is hidden by it. Where the lake is too small for the zoom, the line keeps the river whole; without it the Missouri broke off in the Dakotas.
-- **Left out:** canals. The Great Lakes are left the colour of the sea, as before, since both lie outside the outline of the states.
+- **Left out:** canals. The Great Lakes are the colour of the sea, since both lie outside the outline of the states.
 
 ## Sources
 

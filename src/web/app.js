@@ -42,6 +42,16 @@
         .attr("height", 12).attr("rx", 2.5).attr("fill", theme.rock[g.key]));
     }
     legendRow(cities, "Major city", (svg) => ClimbMap.drawCity(svg, theme, 1.5));
+    // The land's colours, where they stand for its height.
+    const byHeight = theme.ground.image === "heights";
+    document.getElementById("legend-heights").hidden = !byHeight;
+    document.getElementById("legend-height").replaceChildren(...(byHeight ? window.BASEMAP.heights : []).map(({ feet, colour }) => {
+      const li = document.createElement("li");
+      const swatch = document.createElement("i");
+      swatch.style.background = colour;
+      li.append(swatch, feet.toLocaleString("en-US"));
+      return li;
+    }));
   }
 
   // The list of areas (DESIGN.md, Behaviour): the areas on the map, one section per group in
