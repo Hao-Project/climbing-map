@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check data/areas.yaml and data/tiers.yaml, then join them.
+"""Check data/areas.yaml and data/tiers.yaml, then join them with the grades in data/grades.json.
 
     make data          # or: .venv/bin/python scripts/build_data.py
 
@@ -11,15 +11,19 @@ Writes two generated files (never edit them by hand):
 If either source file breaks a rule in DESIGN.md, every problem is printed and nothing is written.
 """
 import json
+import math
 import re
 import sys
 from pathlib import Path
 
 import yaml
 
+import grades
+
 ROOT = Path(__file__).resolve().parent.parent
 AREAS = ROOT / "data" / "areas.yaml"
 TIERS = ROOT / "data" / "tiers.yaml"
+GRADES = ROOT / "data" / "grades.json"      # made by `make grades`
 TEMPLATE = ROOT / "src" / "table" / "areas.html"
 OUT_JSON = ROOT / "build" / "areas.json"
 OUT_HTML = ROOT / "dist" / "areas.html"
@@ -42,6 +46,12 @@ MAX_KNOWN_FOR = 40                         # one name, short enough for a line o
 MAX_ACCESS_ISSUE = 120                     # a sentence or two in the side panel's card
 # The kinds of climbing an area can be counted under, in the order the groups of a tier come in.
 KINDS = ["multi-pitch trad", "single-pitch trad", "multi-pitch sport", "single-pitch sport", "bouldering"]
+
+# The grades (methodology/grades.md). Fewer climbs of a kind than this say more about who entered them than about the area.
+MIN_CLIMBS = 30
+# The bars of the two charts: each bar's label, and the grade it starts at.
+GRADE_BARS = {"routes": [("≤5.7", 0), ("5.8–5.9", 8), ("5.10", 10), ("5.11", 11), ("5.12", 12), ("5.13+", 13)],
+              "bouldering": [("V0–V1", 0), ("V2–V3", 2), ("V4–V5", 4), ("V6–V7", 6), ("V8–V9", 8), ("V10+", 10)]}
 
 
 def is_list_of_strings(v):
@@ -194,30 +204,95 @@ def check_tiers(groups, by_name, errors):
     return out
 
 
-def join(by_name, tiers):
+def check_grades(by_name, pages, counted, errors):
+    """The counts in grades.json are for the areas and the pages there are now."""
+    grades.check_pages(pages, by_name, errors)
+    if errors:
+        return
+    for name, a in by_name.items():
+        extra = pages.get(name, {})
+        have = counted["areas"].get(name, {})
+        if have.get("pages") != grades.pages_for(a, extra) or have.get("without", []) != extra.get("without", []):
+            errors.append(f"grades.json: {name}: not counted from the pages it has now; run `make grades`")
+    for name in counted["areas"].keys() - by_name.keys():
+        errors.append(f"grades.json: {name} is not in areas.yaml; run `make grades`")
+
+
+def grade_charts(a, kind, counted):
+    """What an area shows of its grades: one entry for each kind of climbing it is listed for that has enough climbs.
+
+    Trad and sport are apart where it is listed for both and has enough of each; otherwise all its routes
+    are one. The kind it is counted under in tiers.yaml comes first."""
+    add = lambda *kinds: {g: sum(counted.get(k, {}).get(g, 0) for k in kinds) for k in kinds for g in counted.get(k, {})}
+    found = {}
+    if "route" in a["types"]:
+        apart = {k: add(k) for k in a["styles"] if k in ("trad", "sport")}
+        if len(apart) == 2 and all(sum(c.values()) >= MIN_CLIMBS for c in apart.values()):
+            found.update(apart)
+        else:
+            found["routes"] = add("trad", "sport", "other")
+    if "boulder" in a["types"]:
+        found["bouldering"] = add("bouldering")
+    charts = []
+    for k in sorted(found, key=lambda k: k != kind.split()[-1]):     # "multi-pitch trad" -> "trad"
+        climbs = sorted((int(g), n) for g, n in found[k].items())
+        total = sum(n for _, n in climbs)
+        if total < MIN_CLIMBS:
+            continue
+        each = [g for g, n in climbs for _ in range(n)]
+        out = total // 20             # the easiest and the hardest twentieth are left out, rounded down: at least 90% stay
+        name = (lambda g: f"V{g}") if k == "bouldering" else (lambda g: f"5.{g}")
+        bars = GRADE_BARS["bouldering" if k == "bouldering" else "routes"]
+        starts = [start for _, start in bars] + [math.inf]
+        charts.append({"kind": k, "climbs": total, "from": name(each[out]), "to": name(each[-1 - out]),
+                       "shares": [round(100 * sum(n for g, n in climbs if lo <= g < hi) / total, 1)
+                                  for lo, hi in zip(starts, starts[1:])]})
+    return charts
+
+
+def grade_line(charts):
+    """The grades in one line: "Mostly trad 5.5–5.11 · sport 5.7–5.13 · bouldering V0–V9"; "" for none."""
+    span = lambda c: c["from"] if c["from"] == c["to"] else f"{c['from']}–{c['to']}"
+    routes = [c for c in charts if c["kind"] != "bouldering"]
+    if len(routes) == 2 and span(routes[0]) == span(routes[1]):      # the same for trad and sport: said once
+        charts = [{**c, "kind": "routes"} if c is routes[0] else c for c in charts if c is not routes[1]]
+    if not charts:
+        return ""
+    # A range on its own needs no word for its kind, and neither do routes in front of bouldering.
+    bare = lambda i, c: len(charts) == 1 or (c["kind"] == "routes" and i == 0)
+    return "Mostly " + " · ".join(span(c) if bare(i, c) else f"{c['kind']} {span(c)}" for i, c in enumerate(charts))
+
+
+def join(by_name, tiers, counted):
     areas, groups = [], []
     for tier, kind, names in tiers:
         groups.append({"tier": tier, "kind": kind})
         for n in sorted(names, key=lambda n: re.sub(r"^The ", "", n).lower()):
             a = by_name[n]
+            charts = grade_charts(a, kind, counted["areas"][n])
             areas.append({"name": n, "includes": a.get("includes", []), "known_for": a.get("known_for"), "state": a["state"],
                           "tier": tier, "kind": kind,
                           "pitches": [p for p in PITCHES if p in a.get("pitches", [])], "features": a["features"],
                           "access_issue": a.get("access_issue"), "months": months(a["season"]),
+                          "grades": charts, "grade_line": grade_line(charts),
                           **{k: a[k] for k in ("lat", "lon", "types", "rock", "styles", "season", "description", "source")}})
-    return {"groups": groups, "areas": areas}
+    return {"groups": groups, "areas": areas, "grades_read": counted["read"],
+            "grade_bars": {k: [label for label, _ in bars] for k, bars in GRADE_BARS.items()}}
 
 
 def main():
     errors = []
     by_name = check_areas(yaml.safe_load(AREAS.read_text()), errors)
     tiers = check_tiers(yaml.safe_load(TIERS.read_text()), by_name, errors)
+    counted = json.loads(GRADES.read_text())
+    if not errors:
+        check_grades(by_name, yaml.safe_load(grades.PAGES.read_text()), counted, errors)
     if errors:
         print(f"{len(errors)} problem(s); nothing written:", file=sys.stderr)
         for e in errors:
             print("  " + e, file=sys.stderr)
         sys.exit(1)
-    data = join(by_name, tiers)
+    data = join(by_name, tiers, counted)
     OUT_JSON.parent.mkdir(exist_ok=True)
     OUT_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
     # "</" is escaped so that no text in the data can end the page's <script> block early.
@@ -226,7 +301,8 @@ def main():
     OUT_HTML.write_text(TEMPLATE.read_text().replace("/*__DATA__*/null", embedded))
     count = [sum(a["tier"] == tier for a in data["areas"]) for tier in (1, 2, 3)]
     print(f"{len(data['areas'])} areas: {count[0]} top destinations, {count[1]} worth a trip, {count[2]} local favorites; "
-          f"{sum(1 for a in data['areas'] if a['access_issue'])} with an access issue")
+          f"{sum(1 for a in data['areas'] if a['access_issue'])} with an access issue, "
+          f"{sum(1 for a in data['areas'] if a['grades'])} with grades")
     for p in (OUT_JSON, OUT_HTML):
         print("  wrote", p.relative_to(ROOT))
 
