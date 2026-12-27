@@ -112,6 +112,9 @@
     const clipPath = base.append("clipPath").attr("id", clipId).append("path");
     const ground = base.append("g").attr("class", "ground").attr("clip-path", `url(#${clipId})`);
     const groundImage = ground.append("image").attr("class", "ground-image").attr("preserveAspectRatio", "none");
+    // The state lines go under the water: over it, a river that is one (the Ohio, much of the Mississippi) lost its
+    // blue there and looked broken off.
+    const borderPath = ground.append("path").attr("class", "borders").attr("fill", "none");
     // One path for each rank of river and of lake, so a rank can come in with the zoom.
     const waterRanks = (kind) => d3.groups(topojson.feature(basemap.water, basemap.water.objects[kind]).features, (f) => f.properties.rank)
       .map(([rank, features]) => ({ kind, rank, shape: { type: "FeatureCollection", features } }));
@@ -124,7 +127,6 @@
       .sort((a, b) => (a.kind === "us") - (b.kind === "us") || parseInt(a.number, 10) - parseInt(b.number, 10));
     const roadPaths = ground.append("g").attr("class", "roads").selectAll("path").data(["us", "interstate"])
       .join("path").attr("class", (kind) => `${kind} new`).attr("fill", "none").attr("stroke-linecap", "round");
-    const borderPath = base.append("path").attr("class", "borders").attr("fill", "none");
     const coastPath = base.append("path").attr("class", "coast").attr("fill", "none");
     // Line widths stay the same at any scale, including when the web page zooms.
     base.selectAll("path").attr("vector-effect", "non-scaling-stroke").attr("stroke-linejoin", "round");
