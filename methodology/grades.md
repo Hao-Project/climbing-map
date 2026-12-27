@@ -18,49 +18,31 @@ Under "Agreed" is what the owner agreed on 2026-12-27. Under "Proposed" is what 
 
 - **The counts follow `merge-or-split.md`.** An entry's grades are those of every crag it stands for, its `includes` among them, and crags kept as entries of their own are never counted in each other. A crag that isn't on the map (Whiteside Mountain, Rose Ledge) isn't counted for its neighbour. The pages to add for this are under "Proposed".
 - **The chart shows shares, not counts:** how tall a bar is says what part of the area's climbs have that grade. 5.12 is 19% of Smith Rock's routes (229 of 1,175) and 32% of Rifle's (144 of 446). Drawn by count, Smith Rock's bar would be the taller one, though Rifle is the harder place.
+- **The range holds at least 90% of the climbs, and the line says "mostly":** "Mostly 5.3–5.12" for the Gunks. The easiest 5% and the hardest 5% are left out, and the ends are whole grades. The hover line has no number to say so, and the card explains it under the chart: "At least 9 in 10 of the 900 routes on OpenBeta are 5.3–5.12." That holds everywhere: the lowest share is 90.6%, and the typical one 96%. Three narrower or wider ranges were weighed:
+
+  | Range | The Gunks | Rifle | Why not |
+  |---|---|---|---|
+  | The middle half | 5.6–5.10 | 5.11–5.13 | Turns away people who have plenty to climb: 15% of the Gunks' trad is 5.11 or harder |
+  | The middle 80% | 5.4–5.11 | 5.10–5.13 | Claude's choice, as it is narrower and gives fewer areas V0–V10. The owner chose 90% |
+  | Easiest to hardest | 5.0–5.13 | 5.0–5.14 | Most areas have something at 5.5 or easier and something at 5.13 or harder, whatever they are like in between |
 
 ## Proposed
 
-1. **An area with both routes and bouldering** (22 areas) shows both, never added together, since 5.10 and V3 are on different scales. The kind the area is counted under in `tiers.yaml` comes first. On hover they share the one line; in the card each has a chart of its own. If only one of them has 30 climbs, only that one shows.
+1. **An area with both routes and bouldering** (22 areas) shows both, never added together, since 5.10 and V3 are on different scales. The word "bouldering" goes before its range only when routes are on the line too. The kind the area is counted under in `tiers.yaml` comes first. On hover they share the one line; in the card each has a chart of its own. If only one of them has 30 climbs, only that one shows.
 2. **Only the kinds an area is listed for,** going by `types`. The Gunks has 227 boulder problems on OpenBeta but is listed for routes, so it shows routes. Whether to list its bouldering is [#39](https://github.com/Hao-Project/climbing-map/issues/39).
-3. **Trad and sport apart,** where an area lists both in `styles` and has 30 of each. Together they hide what a reader needs: a trad climber and a sport climber at Red Rock find different grades. On hover, going by the middle half: "Mostly trad 5.8–5.10 · sport 5.10–5.12 · bouldering V1–V5".
+3. **Trad and sport apart,** where an area lists both in `styles` and has 30 of each: 31 areas. Added together, they hide that the two differ. On hover: "Mostly trad 5.5–5.11 · sport 5.7–5.13 · bouldering V0–V9", for Red Rock. The longest such line is shorter than the longest line on the plate today.
+   - Where both come out the same, the line gives the range once, without the styles: Independence Pass, South Platte, Vantage and Washington Pass.
+   - A route that can be climbed either way counts as trad. In a split area, routes that are only top-roped are in neither.
+   - An area that isn't split shows all its routes as one, even those of a style it isn't listed for (238 of Leavenworth's 809 are sport).
 
-   | Area | Trad, middle half | Sport, middle half |
+   | Area | Trad | Sport |
    |---|---|---|
-   | Red Rock | 5.8–5.10 | 5.10–5.12 |
-   | Red River Gorge | 5.7–5.10 | 5.10–5.12 |
-   | Smith Rock | 5.8–5.10 | 5.10–5.12 |
-   | New River Gorge | 5.9–5.11 | 5.10–5.12 |
+   | Red Rock | 5.5–5.11 | 5.7–5.13 |
+   | Red River Gorge | 5.4–5.11 | 5.8–5.13 |
+   | Smith Rock | 5.5–5.12 | 5.8–5.13 |
+   | New River Gorge | 5.6–5.12 | 5.8–5.13 |
 
-4. **The range leaves out the easiest and the hardest tenth, and the line says "mostly":** "Mostly 5.4–5.11" for the Gunks. *Open:* the owner is choosing between this and the middle half, which leaves out a quarter at each end. Claude first proposed the middle half and changed its mind on seeing the two side by side (2026-12-27). Both are rounded out to whole grades.
-
-   | Area | Routes | Middle half | Without the tenths |
-   |---|---|---|---|
-   | Rifle | 452 | 5.11–5.13 | 5.10–5.13 |
-   | The Gunks | 900 | 5.6–5.10 | 5.4–5.11 |
-   | Seneca Rocks | 352 | 5.7–5.10 | 5.4–5.11 |
-   | Great Falls | 248 | 5.5–5.10 | 5.3–5.11 |
-   | Red River Gorge, trad | 717 | 5.7–5.10 | 5.6–5.11 |
-   | Red River Gorge, sport | 1,849 | 5.10–5.12 | 5.9–5.12 |
-   | New River Gorge, trad | 607 | 5.9–5.11 | 5.7–5.12 |
-   | New River Gorge, sport | 966 | 5.10–5.12 | 5.9–5.13 |
-   | Indian Creek | 1,495 | 5.10–5.11 | 5.10–5.12 |
-
-   New River Gorge has the Meadow and Summersville in it, as in 5 below.
-
-   - **For leaving out the tenths:** the line is there to say whether a place is too hard or too easy for you, and the middle half can turn away people who have plenty to climb. It gives sport at the Red as 5.10–5.12, though 261 sport routes there are 5.9 or easier. It is also nearer to what people take a range to mean: 80% to 97% of the climbs are inside it, against 52% to 88%.
-   - **For the middle half:** it is narrower, so it says more about where most of the climbing is.
-   - **"Mostly" either way.** Neither range is the easiest and hardest climb there, and a range on its own reads as if it were.
-
-   Weighed and dropped:
-
-   | Instead | The Gunks | Rifle | Why not |
-   |---|---|---|---|
-   | Easiest to hardest | 5.0–5.13 | 5.0–5.14 | Most areas have something at 5.5 or easier and something at 5.13 or harder, whatever they are like in between |
-   | The middle grade alone | 5.8 | 5.12 | Short, but it is 5.10 at 55 of the 113 areas with enough routes |
-   | Shares by level | 66% up to 5.9, 27% 5.10–5.11, 7% 5.12 and up | 5%, 32%, 63% | The clearest answer to "is there enough for me?", but too long for one line. The chart shows it |
-
-5. **More than one page for an entry that needs it.** `source` is one page, chosen for the coordinates, and for these 13 entries it leaves out crags that the entry stands for. The grades would come from a list of pages, kept apart from `source`, so no coordinates move. The script should stop if a page holds, or is inside, another entry's page, unless it is told to leave that part out as for Bishop.
+4. **More than one page for an entry that needs it.** `source` is one page, chosen for the coordinates, and for these 13 entries it leaves out crags that the entry stands for. The grades would come from a list of pages, kept apart from `source`, so no coordinates move. The script should stop if a page holds, or is inside, another entry's page, unless it is told to leave that part out as for Bishop.
 
    | Entry | Climbs on its page | Left out |
    |---|---|---|
@@ -79,8 +61,18 @@ Under "Agreed" is what the owner agreed on 2026-12-27. Under "Proposed" is what 
    | North Shore | 80, Palisade Head only | Shovel Point (22) |
 
    *Open:* these were found from `includes` and from pages named after one part of an entry; the other entries haven't been gone through one by one. Two to look at are Boone, whose page is the Blowing Rock boulders alone (36), and The Needles (SD), whose page is Custer State Park (615) while the Needles of Rushmore have a page of their own (1,270).
-6. **The chart's bars** are ≤5.7, 5.8–5.9, 5.10, 5.11, 5.12 and 5.13+ for routes, and V0–V1, V2–V3, V4–V5, V6–V7, V8–V9 and V10+ for bouldering.
-7. **The number of climbs goes in the card, beside each chart, and not on hover.** With trad, sport and bouldering on one line it would mean three more numbers there. It is also the number entered on OpenBeta, which can look like the number that exist, or like a measure of how good an area is.
+5. **The chart's bars** are ≤5.5, 5.6–5.7, 5.8–5.9, 5.10, 5.11, 5.12 and 5.13+ for routes, and V0–V1, V2–V3, V4–V5, V6–V7, V8–V9 and V10+ for bouldering. The first plan had one bar for everything up to 5.7. It would have held about half the routes at Great Falls, Devil's Lake and High Sierra, and 76 of the 144 ranges start at 5.6 or lower, inside that bar.
+6. **The number of climbs goes in the card, beside each chart, and not on hover.** With trad, sport and bouldering on one line it would mean three more numbers there. It is also the number entered on OpenBeta, which can look like the number that exist, or like a measure of how good an area is.
+7. **The counts are a dated copy in the repository,** made by a script that is run by hand, like `data/basemap/`. The map then builds without asking OpenBeta, and a change in the grades shows up as a change to review. The card gives the source and the date.
+8. **Shown on the table page too,** as the same line as on hover. Not on the poster, whose side list has little room.
+
+## Known limits
+
+The design was tried on every area on 2026-12-27, with the pages in 4 added and the gorge taken out of Bishop. No climb was counted for two areas. 138 of the 142 areas get at least one range. The other four get none: Farley Ledges, Hidden Valley, Tishomingo and Elephant's Perch, which has 18 climbs.
+
+- **Bouldering ranges say little.** 13 of the 44 are V0–V10. The chart has to tell those areas apart.
+- **Areas with 30 to 59 climbs are less certain.** There are 15, and there one to three climbs set each end of the range. In a test that redrew the climbs at random, an end moved by two grades or more 12% of the time, against 1% for areas with 120 or more.
+- **A grade isn't the same everywhere.** 5.9 at an area tagged `stiff` is harder than 5.9 elsewhere, and the range can't show it.
 
 ## Source
 
