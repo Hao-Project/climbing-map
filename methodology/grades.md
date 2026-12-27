@@ -25,6 +25,7 @@ Under "Agreed" is what the owner agreed on 2026-12-27. Under "Proposed" is what 
   | The middle half | 5.6–5.10 | 5.11–5.13 | Turns away people who have plenty to climb: 15% of the Gunks' trad is 5.11 or harder |
   | The middle 80% | 5.4–5.11 | 5.10–5.13 | Claude's choice, as it is narrower and gives fewer areas V0–V10. The owner chose 90% |
   | Easiest to hardest | 5.0–5.13 | 5.0–5.14 | Most areas have something at 5.5 or easier and something at 5.13 or harder, whatever they are like in between |
+- **The route chart has six bars:** ≤5.7, 5.8–5.9, 5.10, 5.11, 5.12 and 5.13+, with one bar for everything up to 5.7. Claude proposed splitting that bar at 5.5, since it holds 40% or more of the routes at five areas (High Sierra, Devil's Lake, Great Falls, Delaware Water Gap and Mississippi Palisades); the owner preferred one. The range line still says how far down the grades go. 5.10 and up are a bar each, without the letters a to d, because many routes are entered without one (267 of Indian Creek's are plain 5.10).
 
 ## Proposed
 
@@ -61,7 +62,8 @@ Under "Agreed" is what the owner agreed on 2026-12-27. Under "Proposed" is what 
    | North Shore | 80, Palisade Head only | Shovel Point (22) |
 
    *Open:* these were found from `includes` and from pages named after one part of an entry; the other entries haven't been gone through one by one. Two to look at are Boone, whose page is the Blowing Rock boulders alone (36), and The Needles (SD), whose page is Custer State Park (615) while the Needles of Rushmore have a page of their own (1,270).
-5. **The chart's bars** are ≤5.5, 5.6–5.7, 5.8–5.9, 5.10, 5.11, 5.12 and 5.13+ for routes, and V0–V1, V2–V3, V4–V5, V6–V7, V8–V9 and V10+ for bouldering. The first plan had one bar for everything up to 5.7. It would have held about half the routes at Great Falls, Devil's Lake and High Sierra, and 76 of the 144 ranges start at 5.6 or lower, inside that bar.
+5. **The bouldering chart's bars** are V0–V1, V2–V3, V4–V5, V6–V7, V8–V9 and V10+: six, like the routes.
+   **All charts share one scale of height,** so a bar in one card can be compared with a bar in another. The tallest bar anywhere is 63% (V0–V1 at Queen Creek), and the typical chart's tallest is about 32%. If each chart filled its own height, the tallest bars at Clear Creek Canyon (21%) and at High Sierra (55%) would look the same. Each bar has its share written above it.
 6. **The number of climbs goes in the card, beside each chart, and not on hover.** With trad, sport and bouldering on one line it would mean three more numbers there. It is also the number entered on OpenBeta, which can look like the number that exist, or like a measure of how good an area is.
 7. **The counts are a dated copy in the repository,** made by a script that is run by hand, like `data/basemap/`. The map then builds without asking OpenBeta, and a change in the grades shows up as a change to review. The card gives the source and the date.
 8. **Shown on the table page too,** as the same line as on hover. Not on the poster, whose side list has little room.
