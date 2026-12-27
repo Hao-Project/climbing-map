@@ -8,8 +8,7 @@ dist/web/ is rebuilt from scratch each time:
   render/                         the shared renderer, from src/render/
   lib/                            D3 and topojson-client with their licences, from build/lib/
   data/geo.js                     build/geo/lower48.json, wrapped as a script
-  data/basemap.js, relief.webp, heights.webp
-                                  data/basemap/ (from `make basemap`, committed): the land, what is drawn on it,
+  data/basemap.js, data/*.webp    data/basemap/ (from `make basemap`, committed): the land, what is drawn on it,
                                   and its neighbours
   data/areas.js                   build/areas.json (from `make data`), wrapped as a script
 
@@ -41,11 +40,13 @@ def main():
     (OUT / "data").mkdir()
     (OUT / "data" / "geo.js").write_text("window.GEO = " + GEO.read_text().strip() + ";\n")
     images = ("relief", "heights")
-    for name in images:
-        shutil.copy(BASEMAP / f"{name}.webp", OUT / "data")
+    for image in BASEMAP.glob("*.webp"):
+        shutil.copy(image, OUT / "data")
     read = lambda name: json.loads((BASEMAP / f"{name}.json").read_text())
     basemap = {"ground": {"images": {name: f"data/{name}.webp" for name in images}, **read("relief")},
                **{name: read(name) for name in ("heights", "neighbours", "water", "roads")}}
+    for ground in basemap["neighbours"]["grounds"]:
+        ground["image"] = f"data/{ground['image']}.webp"
     (OUT / "data" / "basemap.js").write_text("window.BASEMAP = " + json.dumps(basemap, separators=(",", ":")) + ";\n")
     (OUT / "data" / "areas.js").write_text("window.AREAS = " + AREAS.read_text().strip() + ";\n")
     files = sorted(p.relative_to(OUT) for p in OUT.rglob("*") if p.is_file())

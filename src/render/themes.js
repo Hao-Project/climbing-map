@@ -86,7 +86,8 @@
     atlas: {
       background: "#b4d8e0",   // the sea and the Great Lakes
       rim: "#cbe5ea",          // the paler water along the coast
-      neighbours: "#efecdf",   // Canada, Mexico and the rest
+      // Canada, Mexico and the rest: a plain colour, and how strongly their own heights and relief show over it.
+      neighbours: { land: "#efecdf", ground: 0.55 },
       land: "#e6e9be",         // under the image, until it has loaded
       ground: { image: "heights", opacity: 1 },
       border: "#8a7a5a",       // lines between states
