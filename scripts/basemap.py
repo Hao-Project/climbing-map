@@ -2,21 +2,23 @@
 """Prepare the base map's terrain, water, highways and neighbours, into data/basemap/.
 
     make basemap      # runs `make geo` first, for the outline of the lower 48
-    .venv/bin/python scripts/basemap.py heights neighbours   # only these of the layers in LAYERS
+    .venv/bin/python scripts/basemap.py water roads   # only these of the layers in LAYERS
 
 Run it by hand, and only to change what the base map shows: its files are committed, unlike everything
 else that is generated, so `make web` (and the host, which runs it on every deploy) needs neither these
-downloads nor numpy and Pillow (requirements-basemap.txt). The sources are fixed editions.
+downloads nor numpy and Pillow (requirements-basemap.txt). The sources are fixed editions. The relief, the heights and
+the neighbours share their place on the map and their colours, so naming one of them runs all three.
 
 Downloads each file in SOURCES once, checks it against its pinned checksum and caches it in
-build/geo/cache/. Then writes, all but the neighbours and the water for the lower 48 only:
+build/geo/cache/, before it writes anything. Then writes, all but the neighbours and the water for the lower 48 only:
   data/basemap/relief.webp   shaded relief in the map's own projection (d3.geoAlbers), grey, with flat
                              ground at FLAT
   data/basemap/relief.json   where that image goes: its corners, in units of the projection's scale from
                              its translate point, so it fits the map at any size (map.js, render)
   data/basemap/heights.webp  the same relief in the same place, on land coloured by height
   data/basemap/heights.json  those colours, and the height in feet that each starts at, for the legend
-  data/basemap/neighbours.json   Canada, Mexico and what else is around, as one SVG path, and where these go:
+  data/basemap/neighbours.json   Canada, Mexico and what else is around, as one SVG path, their border with the lower 48
+                             as another, and where these go:
   data/basemap/neighbours-near.webp, neighbours-far.webp   their land, coloured and shaded like heights.webp: sharp
                              around the lower 48, coarse beyond
   data/basemap/water.json    lakes and rivers, TopoJSON, each with Natural Earth's rank (0 is the largest);
@@ -81,10 +83,11 @@ SMOOTH = 3            # px: the heights are blurred this much, so the steps betw
 
 # How far around the lower 48 its neighbours are drawn, in units of the projection's scale from its translate
 # point (x0, y0, x1, y1). The lower 48 are about 0.72 by 0.46. NEAR is what a window on a computer shows of the rest, and
-# where a reader zooms in. Beyond it, which a phone held upright and very tall or wide windows show, all is rougher.
+# where a reader zooms in. Beyond it, which very tall or wide windows show, and a tablet held upright, all is rougher.
 AROUND = (-1.2, -1.2, 1.2, 1.2)
 NEAR = (-0.45, -0.35, 0.45, 0.35)
 ROUGH, ROUGHER = 1, 5   # px their outlines may stray, on a map FULL px wide: no line is drawn along them
+BORDER_GAP = 5        # px, on the same map: how far apart Natural Earth and the lower 48's outline draw their border, but for a few points
 SMALLEST = 12         # px, on the same map: islands and lakes smaller than this both ways are left out
 GROUNDS = {           # the images of their land: the box, its width in px, the tiles' zoom, and the lon and lat they cover
     "neighbours-far": (AROUND, 2048, 5, (-179.9, -40, -25, 84)),
@@ -169,7 +172,7 @@ def source(name):
         with urllib.request.urlopen(req, timeout=300) as r:
             data = r.read()
         if hashlib.sha256(data).hexdigest() != want:
-            sys.exit(f"{name}: download does not match its pinned checksum; nothing written")
+            sys.exit(f"{name}: download does not match its pinned checksum; nothing in {OUT.relative_to(ROOT)} was changed")
         CACHE.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
     return zipfile.ZipFile(path)
@@ -349,14 +352,20 @@ def relief(land, unit):
     print(f"  wrote {path.relative_to(ROOT)}  ({land.size[0]} x {land.size[1]} px, {path.stat().st_size / 1024:.0f} KB)")
 
 
-def elevation(grid, zoom, lonlat):
-    """The height of the ground in metres, in the map's projection, from the tiles that cover `lonlat`."""
+def tile_column(lon, n):
+    return (lon + 180) / 360 * n
+
+
+def tile_row(lat, n):
+    return (1 - np.arcsinh(np.tan(np.radians(np.clip(lat, -85, 85)))) / np.pi) / 2 * n
+
+
+def tiles(zoom, lonlat):
+    """The terrain tiles that cover `lonlat`, checked: the column and row of each, and its file's bytes."""
     n = 2 ** zoom
-    column = lambda lon: (lon + 180) / 360 * n
-    row = lambda lat: (1 - np.arcsinh(np.tan(np.radians(np.clip(lat, -85, 85)))) / np.pi) / 2 * n
     west, south, east, north = lonlat
-    x0, x1 = int(column(west - 0.1)), int(column(east + 0.1))
-    y0, y1 = int(row(north + 0.1)), int(row(south - 0.1))
+    x0, x1 = int(tile_column(west - 0.1, n)), int(tile_column(east + 0.1, n))
+    y0, y1 = int(tile_row(north + 0.1, n)), int(tile_row(south - 0.1, n))
     folder = CACHE / f"terrain-tiles-{zoom}"
     spots = [(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)]
 
@@ -365,7 +374,10 @@ def elevation(grid, zoom, lonlat):
         if not path.exists():
             req = urllib.request.Request(f"{TILES}/{zoom}/{spot[0]}/{spot[1]}.png", headers={"User-Agent": "climbing-map-build"})
             with urllib.request.urlopen(req, timeout=60) as r:
-                path.write_bytes(r.read())
+                data = r.read()
+            part = path.with_suffix(".part")     # renamed once whole, so a tile in the cache is never cut short
+            part.write_bytes(data)
+            part.replace(path)
         return path.read_bytes()
 
     if not folder.exists():
@@ -374,8 +386,16 @@ def elevation(grid, zoom, lonlat):
     with ThreadPoolExecutor(16) as pool:
         files = list(pool.map(tile, spots))
     if (found := hashlib.sha256(b"".join(files)).hexdigest()) != TILES_SHA256[zoom]:
-        sys.exit(f"terrain tiles at zoom {zoom}: they do not match their pinned checksum ({found}); nothing written. "
-                 f"If a download broke off, delete {folder.relative_to(ROOT)} and run this again")
+        sys.exit(f"terrain tiles at zoom {zoom}: they do not match their pinned checksum ({found}); nothing in "
+                 f"{OUT.relative_to(ROOT)} was changed. Delete {folder.relative_to(ROOT)} and run this again to download them anew")
+    return spots, files
+
+
+def elevation(grid, zoom, lonlat):
+    """The height of the ground in metres, in the map's projection, from the tiles that cover `lonlat`."""
+    n = 2 ** zoom
+    spots, files = tiles(zoom, lonlat)
+    (x0, y0), (x1, y1) = spots[0], spots[-1]
     metres = np.empty(((y1 - y0 + 1) * 256, (x1 - x0 + 1) * 256), np.float32)
     for (x, y), data in zip(spots, files):
         red, green, blue = np.moveaxis(np.asarray(Image.open(io.BytesIO(data)).convert("RGB"), np.float32), 2, 0)
@@ -383,8 +403,8 @@ def elevation(grid, zoom, lonlat):
 
     w, h = grid.size
     lon, lat = unproject(*np.meshgrid(grid.x0 + (np.arange(w) + 0.5) * grid.px, grid.y0 + (np.arange(h) + 0.5) * grid.px))
-    c = np.clip((column(lon) - x0) * 256 - 0.5, 0, metres.shape[1] - 1.001)
-    r = np.clip((row(lat) - y0) * 256 - 0.5, 0, metres.shape[0] - 1.001)
+    c = np.clip((tile_column(lon, n) - x0) * 256 - 0.5, 0, metres.shape[1] - 1.001)
+    r = np.clip((tile_row(lat, n) - y0) * 256 - 0.5, 0, metres.shape[0] - 1.001)
     ci, ri = c.astype(int), r.astype(int)
     fc, fr = c - ci, r - ri
     return ((metres[ri, ci] * (1 - fc) + metres[ri, ci + 1] * fc) * (1 - fr) +
@@ -407,7 +427,7 @@ def blurred(a, sigma):
 _LMS = np.array([[0.4122214708, 0.5363325363, 0.0514459929], [0.2119034982, 0.6806995451, 0.1073969566],
                  [0.0883024619, 0.2817188376, 0.6299787005]])
 _LAB = np.array([[0.2104542553, 0.7936177850, -0.0040720468], [1.9779984951, -2.4285922050, 0.4505937099],
-                 [0.0259040371, 0.4072456426, -0.4328697690]])
+                 [0.0259040371, 0.7827717662, -0.8086757660]])
 
 
 def oklab(colour):
@@ -488,36 +508,55 @@ def ground_around(land, name, rings):
     return {"image": name, "x0": box[0], "y0": box[1], "x1": box[2], "y1": round(box[1] + grid.size[1] * px, 7)}
 
 
+def svg_path(q):
+    """Points in whole steps as part of an SVG path: the first, then the way from each to the next."""
+    return "M{},{}l".format(*q[0]) + " ".join("{},{}".format(*d) for d in np.diff(q, axis=0))
+
+
 def neighbours(land, unit):
-    """What is around the lower 48, so that the sea can have a colour of its own. One path, since it is drawn in one."""
+    """What is around the lower 48, so that the sea can have a colour of its own. One path, since it is drawn in one.
+
+    Natural Earth's border and the one in the lower 48's outline are up to BORDER_GAP apart, so the map also draws the
+    border itself, that far to each side, under both, so that the sea doesn't show between them. It is the stretches of the
+    neighbours' outlines whose points are in the lower 48's as well, so no coast or lake shore is in it.
+    """
     west, south, east, north = land.lonlat
-    step = unit / 2                                    # the path's numbers are whole steps of this
-    parts, points, drawn = [], 0, []
-    for r, rings in shapes("ne_10m_admin_0_countries_lakes"):
-        for ring in rings:
-            lon, lat = ring[:, 0], ring[:, 1]
-            if lon.min() > -25 or lat.max() < -56:
-                continue                               # the other side of the world, which this projection folds in, and Antarctica
-            if r["ADM0_A3"] == "USA" and lat.min() > south - 1 and lat.max() < north + 1 and lon.min() > west - 1:
-                continue                               # the lower 48 themselves
-            xy = cropped(np.column_stack(project(lon, lat)), AROUND)
-            if len(xy) < 3:
-                continue
-            near = ((xy > NEAR[:2]) & (xy < NEAR[2:])).all(axis=1)
-            if np.ptp(xy, axis=0).max() < SMALLEST * unit * (1 if near.any() else ROUGHER):
-                continue
-            xy, near = np.vstack([xy, xy[:1]]), np.r_[near, near[:1]]
-            keep = simplify(xy, ROUGH * unit)
-            keep = keep[near[keep] | np.isin(keep, simplify(xy, ROUGHER * unit))]
-            q = np.round(xy[keep] / step).astype(int)
-            q = q[np.r_[True, np.any(np.diff(q, axis=0) != 0, axis=1)]][:-1]
-            if len(q) > 2:
-                parts.append("M{},{}l".format(*q[0]) + " ".join("{},{}".format(*d) for d in np.diff(q, axis=0)) + "z")
-                points += len(q)
-                drawn.append(q * step)
+    step = unit / 2                                    # the paths' numbers are whole steps of this
+    parts, points, drawn, border = [], 0, [], []
+    countries = [(r["ADM0_A3"], ring) for r, rings in shapes("ne_10m_admin_0_countries_lakes") for ring in rings]
+    ours = lambda country, ring: (country == "USA" and ring[:, 1].min() > south - 1 and ring[:, 1].max() < north + 1
+                                  and ring[:, 0].min() > west - 1)
+    shared = {tuple(p) for country, ring in countries if ours(country, ring) for p in ring}
+    for country, ring in countries:
+        lon, lat = ring[:, 0], ring[:, 1]
+        if lon.min() > -25 or lat.max() < -56:
+            continue                               # the other side of the world, which this projection folds in, and Antarctica
+        if ours(country, ring):
+            continue                               # the lower 48 themselves
+        on = np.array([tuple(p) in shared for p in ring])
+        for a, b in np.flatnonzero(np.diff(np.r_[False, on, False].astype(int))).reshape(-1, 2):
+            line = np.column_stack(project(lon[a:b], lat[a:b]))
+            if np.ptp(line, axis=0).max() > SMALLEST * unit:   # Point Roberts' is shorter, and would only be a speck in the water
+                border.append(svg_path(np.round(line[simplify(line, ROUGH * unit)] / step).astype(int)))
+        xy = cropped(np.column_stack(project(lon, lat)), AROUND)
+        if len(xy) < 3:
+            continue
+        near = ((xy > NEAR[:2]) & (xy < NEAR[2:])).all(axis=1)
+        if np.ptp(xy, axis=0).max() < SMALLEST * unit * (1 if near.any() else ROUGHER):
+            continue
+        xy, near = np.vstack([xy, xy[:1]]), np.r_[near, near[:1]]
+        keep = simplify(xy, ROUGH * unit)
+        keep = keep[near[keep] | np.isin(keep, simplify(xy, ROUGHER * unit))]
+        q = np.round(xy[keep] / step).astype(int)
+        q = q[np.r_[True, np.any(np.diff(q, axis=0) != 0, axis=1)]][:-1]
+        if len(q) > 2:
+            parts.append(svg_path(q) + "z")
+            points += len(q)
+            drawn.append(q * step)
     path = OUT / "neighbours.json"
     grounds = [ground_around(land, name, drawn) for name in GROUNDS]
-    path.write_text(json.dumps({"step": float(f"{step:.6g}"), "grounds": grounds, "path": "".join(parts)}) + "\n")
+    path.write_text(json.dumps({"step": float(f"{step:.6g}"), "grounds": grounds, "path": "".join(parts),
+                                "border": "".join(border), "borderWidth": round(2 * BORDER_GAP * unit / step)}) + "\n")
     print(f"  wrote {path.relative_to(ROOT)}  ({points} points, {path.stat().st_size / 1024:.0f} KB)")
 
 
@@ -850,6 +889,25 @@ def roads(land, unit):
 
 
 LAYERS = {"relief": relief, "heights": heights, "neighbours": neighbours, "water": water, "roads": roads}
+TOGETHER = ("relief", "heights", "neighbours")   # one place on the map and one set of colours: never only some of them
+NEEDS = {             # the files in SOURCES that each reads
+    "relief": ["US_MSR_10M"],
+    "heights": ["US_MSR_10M"],
+    "neighbours": ["US_MSR_10M", "ne_10m_admin_0_countries_lakes"],
+    "water": ["ne_10m_lakes", "ne_10m_rivers_lake_centerlines", "ne_10m_rivers_north_america", "ne_10m_admin_0_countries_lakes"],
+    "roads": ["ne_10m_roads"],
+}
+
+
+def fetch(names, land):
+    """Download and check all that these layers need, so that a file that doesn't match stops the run before the first is written."""
+    for name in dict.fromkeys(n for layer in names for n in NEEDS[layer]):
+        source(name)
+    if "heights" in names or "water" in names:         # the water goes by the heights too: which way a river flows
+        tiles(7, land.lonlat)
+    if "neighbours" in names or "water" in names:
+        for _, _, zoom, lonlat in GROUNDS.values():
+            tiles(zoom, lonlat)
 
 
 def main():
@@ -858,8 +916,11 @@ def main():
         sys.exit(f"no layer {', '.join(unknown)}; there are {', '.join(LAYERS)}")
     if not OUTLINE.exists():
         sys.exit(f"missing {OUTLINE.relative_to(ROOT)}; run `make geo` first")
+    if any(n in TOGETHER for n in names):
+        names = [n for n in LAYERS if n in names or n in TOGETHER]
     OUT.mkdir(parents=True, exist_ok=True)
     land = Land()
+    fetch(names, land)
     for name in names:
         LAYERS[name](land, land.width / FULL)
 

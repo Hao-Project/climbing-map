@@ -61,7 +61,7 @@
   // and shows its facts; hovering a marker marks its row and, once the pointer has rested there
   // REVEAL_DELAY ms, scrolls the row to the middle of the list if it is out of view. Clicking a row (or
   // pressing Enter or Space on it) calls `onSelect(name)`.
-  // Returns { update(shown), mark(name), select(name), hold(change), focus(name) }.
+  // Returns { update(shown), mark(name), select(name), hold(change), scrolls(), focus(name) }.
   const REVEAL_DELAY = 150;   // so the list doesn't jump for every marker the pointer passes over
 
   function setupList(theme, groups, highlight, onSelect) {
@@ -101,6 +101,9 @@
       change();
       root.scrollTop += root.getBoundingClientRect().top - top;
     }
+
+    // Whether the list has a scroll of its own in this layout (style.css), even while its rows all fit.
+    const scrolls = () => getComputedStyle(root).overflowY !== "visible";
 
     // Scroll the list so the row is in the middle, unless it is in view already, below its
     // section's heading.
@@ -176,7 +179,7 @@
       if (rows.has(selected)) select(selected);
     }
     const focus = (name) => { const li = rows.get(name); if (li) li.focus({ preventScroll: true }); };
-    return { update, mark, select, hold, focus };
+    return { update, mark, select, hold, scrolls, focus };
   }
 
   // The small tag on an area with an `access_issue`, in the list and in the card.
@@ -560,6 +563,11 @@
     });
     list = setupList(theme, groups, map.highlight, (name) => {
       card.open(name);
+      // To the card, as above, in a low window. On a phone on its side the panel is one long page, and it stays where it is.
+      if (list.scrolls()) {
+        list.hold(() => { document.getElementById("panel").scrollTop = 0; });
+        list.select(name);   // the list may have scrolled the row out of view to keep its place
+      }
       zoom.show(areas.find((a) => a.name === name));
     });
     card = setupCard(theme, areas, map, list, () => slider.selected());

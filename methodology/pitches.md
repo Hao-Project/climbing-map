@@ -12,7 +12,7 @@ Agreed with the owner on 2026-12-12 and 2026-12-13. `pitches` is a set of `singl
 
 ## Sources and checking
 
-**Where the current values come from.** They were drafted from general knowledge of each area and reviewed by the owner, except those of the 41 areas added on 2026-12-25, which were drafted from the pages read for them and which the owner hasn't reviewed. None has yet been checked against a source page. Until one is, treat each value as a draft.
+**Where the current values come from.** They were drafted from general knowledge of each area and reviewed by the owner, except those of the 41 areas added on 2026-12-25 and of Willow River, added the day after, which were drafted from the pages read for them and which the owner hasn't reviewed. None has yet been checked against a source page. Until one is, treat each value as a draft.
 
 **How to check one.**
 
