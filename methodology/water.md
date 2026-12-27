@@ -7,9 +7,9 @@ The owner asked on 2026-12-26 for lakes and a few rivers. Much of the climbing i
 - **By Natural Earth's rank.** Every lake and river there has a rank for how large and well known it is, 0 the first. The map goes by that, and by one more rule: a river that shows is drawn whole (below).
 - **When:** the first ranks on the whole map, more on zooming in.
 
-  | Zoom | Lakes up to rank | Rivers up to rank | Lakes | Named rivers |
+  | Zoom | Lakes up to rank | Rivers up to rank | Lakes in the lower 48 | Named rivers there |
   |---|---|---|---|---|
-  | whole map | 5 | 6 | 37 | 40 |
+  | whole map | 5 | 6 | 37 | 41 |
   | from 1.5× | 7 | 8 | 74 | 114 |
   | from 3× | 8 | 11 | 97 | 462 |
 
@@ -20,9 +20,12 @@ The owner asked on 2026-12-26 for lakes and a few rivers. Much of the climbing i
   - *Natural Earth's rivers end where the tide begins*, since its coast goes far up an estuary, and the outline of the states has most of that as land. The Hudson stopped at Peekskill, the Potomac at Washington, the Sacramento and the San Joaquin short of the bay. Now each goes on down the middle of what is water in Natural Earth.
   - *The Santee's rank is wrong there*: 0, above the Mississippi's 1, so the whole map had a stub of it on the coast of South Carolina. It is 8 here, as for the Congaree, which it goes on from.
 
-  What still ends inland does so on the ground too, in the deserts of the West: the Humboldt, Owens, Mojave, Amargosa, Quinn, Sevier, Big Lost and Santa Cruz. A river that leaves the country is cut at the border, as `terrain.md` has it.
+  What still ends inland does so on the ground too, in the deserts of the West: the Humboldt, Owens, Mojave, Amargosa, Quinn, Sevier, Big Lost and Santa Cruz.- **Rivers don't stop at the border.** The owner asked on 2026-12-26 for those of Canada and Mexico too. They go by the same ranks and are drawn whole as well, only paler, like the land they are on. So the Red River of the North is on the whole map: its part in Canada is of rank 6, the part in the United States of rank 7. *Default*:
+  - *Their lakes are drawn too.* Many of Canada's rivers run from lake to lake, and Lake of the Woods was cut in half.
+  - *Far from the lower 48*, where only a tall or wide window reaches (`NEAR` in basemap.py), only what the whole map shows is drawn, at any zoom.
+  - *Ten short stretches lead nowhere from 3×*, none of them at the border. The Santa María and the Casas Grandes in Chihuahua and one in southern Alberta are in basins without a way to the sea; the others break off in Natural Earth's file.
 - **A river goes on through its lakes.** The line under a lake is hidden by it. Where the lake is too small for the zoom, the line keeps the river whole; without it the Missouri broke off in the Dakotas.
-- **Left out:** canals. The Great Lakes are the colour of the sea, since both lie outside the outline of the states.
+- **Left out:** canals. The Great Lakes are the colour of the sea, since both lie outside the outline of the states. So are Lake Winnipeg, Great Slave Lake and Great Bear Lake, which are left out of Canada's outline.
 
 ## Sources
 

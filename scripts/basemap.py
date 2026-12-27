@@ -9,7 +9,7 @@ else that is generated, so `make web` (and the host, which runs it on every depl
 downloads nor numpy and Pillow (requirements-basemap.txt). The sources are fixed editions.
 
 Downloads each file in SOURCES once, checks it against its pinned checksum and caches it in
-build/geo/cache/. Then writes, all but the neighbours for the lower 48 only:
+build/geo/cache/. Then writes, all but the neighbours and the water for the lower 48 only:
   data/basemap/relief.webp   shaded relief in the map's own projection (d3.geoAlbers), grey, with flat
                              ground at FLAT
   data/basemap/relief.json   where that image goes: its corners, in units of the projection's scale from
@@ -20,7 +20,7 @@ build/geo/cache/. Then writes, all but the neighbours for the lower 48 only:
   data/basemap/neighbours-near.webp, neighbours-far.webp   their land, coloured and shaded like heights.webp: sharp
                              around the lower 48, coarse beyond
   data/basemap/water.json    lakes and rivers, TopoJSON, each with Natural Earth's rank (0 is the largest);
-                             a river has the same rank all the way down (whole_rivers)
+                             a river has the same rank all the way down (whole_rivers). Those of the neighbours too
   data/basemap/roads.json    interstates, and US highways in the West, TopoJSON, one line per number
 
 methodology/ (terrain.md, water.md, highways.md) says what is in and at which zoom it shows. Natural Earth
@@ -30,6 +30,7 @@ Terrain Tiles: the U.S. Geological Survey's elevation data, and far from the low
 import hashlib
 import heapq
 import io
+import itertools
 import json
 import math
 import re
@@ -97,6 +98,7 @@ FULL = 4600
 GRID = 30000          # steps across the lower 48 that coordinates are rounded to: about 150 m
 LAST_LAKE = 8         # Natural Earth's rank of the smallest lakes and rivers kept
 LAST_RIVER = 11       # smaller ones are kept only where a river shown needs them (methodology/water.md)
+FAR_LAKE, FAR_RIVER = 5, 6   # and beyond NEAR: those of the whole map
 RERANKED = {("Santee", "974"): 8}   # a wrong rank in Natural Earth, by name and `rivernum`: 0 there, as if larger than the Mississippi
 KM = 1 / 6371         # in units of the projection's scale
 JOIN = 1.5 * KM       # how far the end of a river may be from the one it joins
@@ -105,6 +107,7 @@ MOUTH = 0.1 * KM      # the size of the squares an estuary is searched in for th
 MOUTH_REACHES = (25 * KM, 120 * KM)   # and how far around the river's end: the wider only if the first has no way out
 GREAT_LAKES = {"Lake Superior", "Lake Michigan", "Lake Huron", "Lake Erie", "Lake Ontario", "Lake Saint Clair",
                "Georgian Bay", "Whitefish Bay", "Saginaw Bay", "North Channel", "St. Marys River"}   # the outline leaves them out already
+CUT_OUT = {"Lake Winnipeg", "Great Slave Lake", "McLeod Bay", "Great Bear Lake"}   # and these are left out of Canada's
 
 # Stretches whose number is wrong in Natural Earth, by `uident` and the name there (some share a `uident`):
 # the right number, or None to leave the stretch out (methodology/highways.md, Corrections).
@@ -220,10 +223,10 @@ class Topology:
         self.arcs, self.objects = [], {}
         self.scale = [(box[2] - box[0]) / GRID, (box[3] - box[1]) / GRID]
 
-    def add(self, points, closed=False):
+    def add(self, points, closed=False, tolerance=TOLERANCE):
         """Add one line and return its number, or None if nothing is left of it."""
         xy = np.column_stack(project(points[:, 0], points[:, 1]))
-        kept = points[simplify(xy, TOLERANCE * self.unit)]
+        kept = points[simplify(xy, tolerance * self.unit)]
         q = np.round((kept - self.box[:2]) / self.scale).astype(int)
         q = q[np.r_[True, np.any(np.diff(q, axis=0) != 0, axis=1)]]
         if len(q) < (4 if closed else 2):
@@ -453,11 +456,16 @@ def cropped(ring, box):
     return ring
 
 
+def grid_of(box, width):
+    px = (box[2] - box[0]) / width
+    return Grid(box[0], box[1], px, (width, round((box[3] - box[1]) / px)))
+
+
 def ground_around(land, name, rings):
     """Write an image of the neighbours' land, whose outlines are `rings`, and return where it goes."""
     box, width, zoom, lonlat = GROUNDS[name]
-    px = (box[2] - box[0]) / width
-    grid = Grid(box[0], box[1], px, (width, round((box[3] - box[1]) / px)))
+    grid = grid_of(box, width)
+    px = grid.px
     feet = blurred(elevation(grid, zoom, lonlat), SMOOTH * land.px / px) / 0.3048   # as smooth on the ground as the lower 48
     drawn = shaded(grid) - FLAT
     lon, lat = unproject(*np.meshgrid(grid.x0 + (np.arange(width) + 0.5) * px, grid.y0 + (np.arange(grid.size[1]) + 0.5) * px))
@@ -522,16 +530,24 @@ def nearest(point, line):
     return spots[away.argmin()], away.min()
 
 
-def river_pieces(land):
-    """Natural Earth's rivers in the lower 48, in the pieces they come in: {name, rank, line, xy, fall}. `line` is lon
-    and lat, `xy` the same projected; both run downstream, and `fall` is how far down that is, in metres. The file has
-    them in either direction, so it goes by the valley floor: the slope of the lowest ground beside the line."""
-    floor = elevation(land, 7, land.lonlat)
-    for axis in (0, 1):
-        floor = np.minimum.reduce([np.roll(floor, k, axis) for k in (-1, 0, 1)])
+def within(xy, box):
+    return ((xy > box[:2]) & (xy < box[2:])).all(axis=1)
 
-    def fall(xy):
-        col, row = (((xy - (land.x0, land.y0)) / land.px).astype(int).clip(0, np.array(land.size) - 1)).T
+
+def river_pieces(land):
+    """Natural Earth's rivers in the lower 48 and around, in the pieces they come in: {name, rank, line, xy, fall, near}.
+    `line` is lon and lat, `xy` the same projected; both run downstream, and `fall` is how far down that is, in metres.
+    The file has them in either direction, so it goes by the valley floor: the slope of the lowest ground beside the
+    line. `near` is whether any of it is in NEAR."""
+    grids = [(land, elevation(land, 7, land.lonlat))]
+    for box, width, zoom, lonlat in (GROUNDS["neighbours-near"], GROUNDS["neighbours-far"]):
+        grids.append((grid := grid_of(box, width), elevation(grid, zoom, lonlat)))
+    floors = [(grid, np.minimum.reduce([np.roll(metres, k, (0, 1)) for k in itertools.product((-1, 0, 1), repeat=2)]))
+              for grid, metres in grids]
+
+    def fall(line, xy):
+        grid, floor = floors[0 if land.has(line).all() else 1 if within(xy, NEAR).all() else 2]
+        col, row = (((xy - (grid.x0, grid.y0)) / grid.px).astype(int).clip(0, np.array(grid.size) - 1)).T
         along = np.r_[0, np.cumsum(np.hypot(*np.diff(xy, axis=0).T))]
         return -np.polyfit(along / along[-1], floor[row, col], 1)[0]
 
@@ -544,10 +560,13 @@ def river_pieces(land):
                 continue   # canals
             rank = RERANKED.get((r["name"], r["rivernum"]), int(r["scalerank"]))
             for line in parts:
-                if not land.has(line).any():
-                    continue
+                if line[:, 0].min() > -25:
+                    continue   # the other side of the world
                 xy = np.column_stack(project(line[:, 0], line[:, 1]))
-                piece = {"name": r["name"], "rank": rank, "line": line, "xy": xy, "fall": fall(xy)}
+                if not within(xy, AROUND).any():
+                    continue
+                piece = {"name": r["name"], "rank": rank, "line": line, "xy": xy, "fall": fall(line, xy),
+                         "near": within(xy, NEAR).any()}
                 pieces.append(piece if piece["fall"] >= 0 else turned(piece))
     return pieces
 
@@ -592,7 +611,8 @@ def whole_rivers(land):
             if p["name"] and p["name"] == pieces[j]["name"]:
                 same[i].add(j)
                 same[j].add(i)
-    todo = [(p["rank"], i) for i, p in enumerate(pieces) if p["rank"] <= LAST_RIVER]
+    todo = [(p["rank"], i) for i, p in enumerate(pieces) if p["rank"] <= (LAST_RIVER if p["near"] else FAR_RIVER)]
+    drawn = {i for _, i in todo}
     heapq.heapify(todo)
     while todo:
         rank, i = heapq.heappop(todo)
@@ -601,19 +621,68 @@ def whole_rivers(land):
         # Where a river divides, only its largest arm is needed.
         down = min(into[i], key=lambda j: (pieces[j]["rank"], -len(pieces[j]["xy"])), default=None)
         for j in same[i] | ({down} - {None}):
-            if pieces[j]["rank"] > rank:
-                pieces[j]["rank"] = rank
-                heapq.heappush(todo, (rank, j))
+            if pieces[j]["rank"] > rank or j not in drawn:
+                pieces[j]["rank"] = min(rank, pieces[j]["rank"])
+                drawn.add(j)
+                heapq.heappush(todo, (pieces[j]["rank"], j))
 
-    for i in sorted(range(len(pieces)), key=lambda i: pieces[i]["rank"]):
+    for i in sorted(drawn, key=lambda i: pieces[i]["rank"]):
         p = pieces[i]
-        if p["rank"] > LAST_RIVER:
-            continue
-        joins = [t for t in below[i] if pieces[t[1]]["rank"] <= p["rank"]]
+        joins = [t for t in below[i] if t[1] in drawn and pieces[t[1]]["rank"] <= p["rank"]]
         more = [joins[0][2]] if joins else sea.way(p["xy"][-1])
         if len(more):
             p["line"] = np.vstack([p["line"], np.column_stack(unproject(*np.array(more).T))])
-    return [p for p in pieces if p["rank"] <= LAST_RIVER]
+    return [pieces[i] for i in sorted(drawn)]
+
+
+def ringed(xy):
+    """A ring as (n, 2), with its corners: (x0, y0, x1, y1)."""
+    ring = np.column_stack(xy)
+    return ring, (*ring.min(axis=0), *ring.max(axis=0))
+
+
+def filled(grid, *layers):
+    """The pixels of a grid that rings cover. Each layer is (rings, fill), drawn over the ones before; 0 clears."""
+    w, h = grid.size
+    image = Image.new("L", grid.size, 0)
+    draw = ImageDraw.Draw(image)
+    x1, y1 = grid.x0 + w * grid.px, grid.y0 + h * grid.px
+    for rings, fill in layers:
+        for ring, box in rings:
+            if box[0] < x1 and box[2] > grid.x0 and box[1] < y1 and box[3] > grid.y0:
+                q = cropped((ring - (grid.x0, grid.y0)) / grid.px, (-9, -9, w + 9, h + 9))
+                if len(q) > 2:
+                    draw.polygon([tuple(p) for p in q], fill=fill)
+    return np.asarray(image) > 0
+
+
+class Abroad:
+    """Cuts a line to the land around the lower 48, and a little way into them, where it is under their own land."""
+
+    def __init__(self, land):
+        sea = Sea(land)
+        self.land = land
+        self.deep = np.asarray(Image.fromarray(land.near).convert("L").filter(ImageFilter.MinFilter(4 * MARGIN + 1))) > 0
+        self.masks = [(grid, filled(grid, (sea.home + sea.abroad, 255), (sea.lakes, 0)))
+                      for grid in (grid_of(NEAR, 8192), grid_of(AROUND, 4096))]
+
+    def has(self, xy):
+        found = np.zeros(len(xy), bool)
+        for grid, mask in reversed(self.masks):         # the finer one last
+            col, row = ((xy - (grid.x0, grid.y0)) / grid.px).astype(int).T
+            inside = (xy > (grid.x0, grid.y0)).all(axis=1) & (col < grid.size[0]) & (row < grid.size[1])
+            found[inside] = mask[row[inside], col[inside]]
+        col, row = ((xy - (self.land.x0, self.land.y0)) / self.land.px).astype(int).T
+        inside = (xy > (self.land.x0, self.land.y0)).all(axis=1) & (col < self.land.size[0]) & (row < self.land.size[1])
+        found[inside] &= ~self.deep[row[inside], col[inside]]
+        return found
+
+    def cut(self, line):
+        xy = np.column_stack(project(line[:, 0], line[:, 1]))
+        steps = np.maximum(1, np.ceil(np.hypot(*np.diff(xy, axis=0).T) / KM)).astype(int)     # a point every km
+        at = np.r_[np.concatenate([i + np.arange(n) / n for i, n in enumerate(steps)]), len(line) - 1]
+        fine = np.column_stack([np.interp(at, np.arange(len(line)), line[:, k]) for k in (0, 1)])
+        return stretches(fine, self.has(np.column_stack(project(fine[:, 0], fine[:, 1]))))
 
 
 class Sea:
@@ -624,17 +693,17 @@ class Sea:
     the way goes over what is water in Natural Earth, down the middle, until it is outside the outline."""
 
     def __init__(self, land):
-        self.states = [np.column_stack(project(r[:, 0], r[:, 1])) for r in outline()]
+        # Rings, each with its corners.
+        self.states = [ringed(project(r[:, 0], r[:, 1])) for r in outline()]
         self.home, self.lakes, self.abroad = [], [], []
-        west, south, east, north = land.lonlat
         for r, rings in shapes("ne_10m_admin_0_countries_lakes"):
             for ring in rings:
                 lon, lat = ring[:, 0], ring[:, 1]
-                if lon.max() < west - 1 or lon.min() > east + 1 or lat.max() < south - 1 or lat.min() > north + 1:
-                    continue
+                if lon.min() > -25 or lat.max() < -56:
+                    continue                               # as in `neighbours`
                 turn = (lon * np.roll(lat, -1) - np.roll(lon, -1) * lat).sum()    # above 0: a hole, which is a lake
                 kind = self.lakes if turn > 0 else self.home if r["ADM0_A3"] == "USA" else self.abroad
-                kind.append(np.column_stack(project(lon, lat)))
+                kind.append(ringed(project(lon, lat)))
         self.taken = set()      # the squares that ways found before go over
 
     def way(self, start):
@@ -649,18 +718,9 @@ class Sea:
         n = round(2 * reach / MOUTH)
         corner = np.floor(start / MOUTH).astype(int) - n // 2
 
-        def mask(*layers):
-            image = Image.new("L", (n, n), 0)
-            draw = ImageDraw.Draw(image)
-            for rings, fill in layers:
-                for ring in rings:
-                    q = cropped(ring / MOUTH - corner, (-9, -9, n + 9, n + 9))
-                    if len(q) > 2:
-                        draw.polygon([tuple(p) for p in q], fill=fill)
-            return np.asarray(image) > 0
-
-        states = mask((self.states, 255))
-        dry = mask((self.home, 255), (self.lakes, 0)) & states | mask((self.abroad, 255), (self.lakes, 0))
+        grid = Grid(*(corner * MOUTH), MOUTH, (n, n))
+        states = filled(grid, (self.states, 255))
+        dry = filled(grid, (self.home, 255), (self.lakes, 0)) & states | filled(grid, (self.abroad, 255), (self.lakes, 0))
         rows, cols = np.nonzero(~dry)
         away = np.hypot(cols + 0.5 - n // 2, rows + 0.5 - n // 2) * MOUTH
         if not len(away) or away.min() > JOIN:
@@ -699,27 +759,39 @@ class Sea:
 
 
 def water(land, unit):
+    """The lakes and rivers of the lower 48, and those of the countries around as objects of their own, since the map
+    draws them paler. What crosses the border is in both."""
     topo = Topology(land.lonlat, unit)
-    lakes = []
+    lakes, lakes_abroad = [], []
     for r, parts in shapes("ne_10m_lakes"):
-        rank = int(r["scalerank"])
-        if rank > LAST_LAKE or r["name"] in GREAT_LAKES:
+        rank, xy = int(r["scalerank"]), np.column_stack(project(*parts[0].T))
+        if rank > LAST_LAKE or r["name"] in GREAT_LAKES | CUT_OUT or parts[0][:, 0].min() > -25:
             continue
-        rings = [topo.add(p, closed=True) for p in parts if land.has(p).any()]
-        rings = [[i] for i in rings if i is not None]
-        if rings:
-            lakes.append({"type": "Polygon", "arcs": rings, "properties": {"rank": rank, "name": r["name"]}})
+        home = land.has(parts[0])
+        near = within(xy, NEAR).any()
+        if not home.all() and (near or within(xy, AROUND).any() and rank <= FAR_LAKE):
+            rings = [topo.add(p, closed=True, tolerance=ROUGH if near else ROUGHER) for p in parts]
+            rings = [[i] for i in rings if i is not None]
+            if rings:
+                lakes_abroad.append({"type": "Polygon", "arcs": rings, "properties": {"rank": rank, "name": r["name"]}})
+        if home.any():
+            rings = [topo.add(p, closed=True) for p in parts if land.has(p).any()]
+            rings = [[i] for i in rings if i is not None]
+            if rings:
+                lakes.append({"type": "Polygon", "arcs": rings, "properties": {"rank": rank, "name": r["name"]}})
     # The pieces of one rank are drawn as one.
-    rivers = {}
+    rivers, rivers_abroad = {}, {}
+    abroad = Abroad(land)
     for river in whole_rivers(land):
-        for piece in land.cut(river["line"]):
-            i = topo.add(piece)
-            if i is not None:
-                rivers.setdefault(river["rank"], []).append([i])
-    topo.objects = {
-        "lakes": sorted(lakes, key=lambda g: (g["properties"]["rank"], g["properties"]["name"])),
-        "rivers": [{"type": "MultiLineString", "arcs": rivers[k], "properties": {"rank": k}} for k in sorted(rivers)],
-    }
+        for kind, cut, tolerance in ((rivers, land, TOLERANCE), (rivers_abroad, abroad, ROUGH if river["near"] else ROUGHER)):
+            for piece in cut.cut(river["line"]):
+                i = topo.add(piece, tolerance=tolerance)
+                if i is not None:
+                    kind.setdefault(river["rank"], []).append([i])
+    in_order = lambda g: (g["properties"]["rank"], g["properties"]["name"])
+    as_one = lambda ranks: [{"type": "MultiLineString", "arcs": ranks[k], "properties": {"rank": k}} for k in sorted(ranks)]
+    topo.objects = {"lakes": sorted(lakes, key=in_order), "rivers": as_one(rivers),
+                    "lakesAbroad": sorted(lakes_abroad, key=in_order), "riversAbroad": as_one(rivers_abroad)}
     topo.write(OUT / "water.json")
 
 
