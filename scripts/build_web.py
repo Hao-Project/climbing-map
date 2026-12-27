@@ -8,7 +8,8 @@ dist/web/ is rebuilt from scratch each time:
   render/                         the shared renderer, from src/render/
   lib/                            D3 and topojson-client with their licences, from build/lib/
   data/geo.js                     build/geo/lower48.json, wrapped as a script
-  data/basemap.js, relief.webp    data/basemap/ (from `make basemap`, committed): what is drawn on the land
+  data/basemap.js, data/*.webp    data/basemap/ (from `make basemap`, committed): the land, what is drawn on it,
+                                  and its neighbours
   data/areas.js                   build/areas.json (from `make data`), wrapped as a script
 
 Data is shipped as scripts (window.GEO = ...) rather than fetched as JSON, so the page also
@@ -38,10 +39,14 @@ def main():
     shutil.copytree(LIB, OUT / "lib")
     (OUT / "data").mkdir()
     (OUT / "data" / "geo.js").write_text("window.GEO = " + GEO.read_text().strip() + ";\n")
-    shutil.copy(BASEMAP / "relief.webp", OUT / "data")
-    basemap = {"relief": {"href": "data/relief.webp", **json.loads((BASEMAP / "relief.json").read_text())},
-               "water": json.loads((BASEMAP / "water.json").read_text()),
-               "roads": json.loads((BASEMAP / "roads.json").read_text())}
+    images = ("relief", "heights")
+    for image in BASEMAP.glob("*.webp"):
+        shutil.copy(image, OUT / "data")
+    read = lambda name: json.loads((BASEMAP / f"{name}.json").read_text())
+    basemap = {"ground": {"images": {name: f"data/{name}.webp" for name in images}, **read("relief")},
+               **{name: read(name) for name in ("heights", "neighbours", "water", "roads")}}
+    for ground in basemap["neighbours"]["grounds"]:
+        ground["image"] = f"data/{ground['image']}.webp"
     (OUT / "data" / "basemap.js").write_text("window.BASEMAP = " + json.dumps(basemap, separators=(",", ":")) + ";\n")
     (OUT / "data" / "areas.js").write_text("window.AREAS = " + AREAS.read_text().strip() + ";\n")
     files = sorted(p.relative_to(OUT) for p in OUT.rglob("*") if p.is_file())

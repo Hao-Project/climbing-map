@@ -12,10 +12,12 @@
 //   map.select(name);            // ring an area's marker, heavier, until another is selected; null to clear
 //
 // `geo` is build/geo/lower48.json (TopoJSON with one object, `states`). `basemap` is what is drawn on the
-// land, from data/basemap/ (scripts/basemap.py): { relief: { href, x0, y0, x1, y1 }, water, roads }, the shaded
-// relief, its corners in units of the projection's scale from its translate point, and the lakes and
-// rivers (TopoJSON, each with a `rank`, 0 for the largest), and the highways (TopoJSON, each with its `kind`,
-// "interstate" or "us", and its `number`). Needs d3, topojson-client, symbols.js, facts.js, spread.js,
+// land, from data/basemap/ (scripts/basemap.py): { ground, heights, neighbours, water, roads }. `ground` is
+// { images, x0, y0, x1, y1 }: the images of the land, by name (the theme says which), and their corners, in units
+// of the projection's scale from its translate point. `heights` is the colours of the one coloured by height, for
+// a legend. `neighbours` is the countries around the lower 48, { path, step, grounds }: an SVG path in steps of that many
+// of the same units, and the images of their land, each { image, x0, y0, x1, y1 }, the coarsest first. Then the lakes and rivers (TopoJSON, each with a `rank`, 0 for the largest), and the highways
+// (TopoJSON, each with its `kind`, "interstate" or "us", and its `number`). Needs d3, topojson-client, symbols.js, facts.js, spread.js,
 // labels.js, first.js, cities.js and roads.js. `onHover(name)`, if given, is called with
 // an area's name when the pointer comes to its marker or its name (or a finger taps it), and with null
 // when it leaves;
@@ -93,13 +95,23 @@
     svg.selectAll("*").remove();
     const bg = svg.append("rect").attr("class", "background");
     const base = svg.append("g").attr("class", "base");
+    // Around the lower 48, for a theme whose sea has a colour of its own: a paler rim along the coast, then the
+    // other countries over it, so that the rim is only in the water. The Great Lakes are water here too.
+    const rimPaths = base.append("g").attr("class", "rim").attr("fill", "none").selectAll("path").data([26, 15, 7]).join("path");   // px, widest first
+    // Their land is cut off at their coast, and paler than the lower 48's: the plain colour under it shows through.
+    const clipId = `climbmap-land-${++maps}`;
+    const around = base.append("g").attr("class", "neighbours");
+    const neighbourPath = around.append("path");
+    around.append("clipPath").attr("id", `${clipId}-around`).append("path");
+    const neighbourPaths = around.selectAll("path").attr("d", basemap.neighbours.path);
+    const neighbourGround = around.append("g").attr("clip-path", `url(#${clipId}-around)`);
+    const neighbourImages = neighbourGround.selectAll("image").data(basemap.neighbours.grounds).join("image")
+      .attr("preserveAspectRatio", "none").attr("href", (d) => d.image);
     const landPath = base.append("path").attr("class", "land");
     // What lies on the land, cut off at its coast and borders.
-    const clipId = `climbmap-land-${++maps}`;
     const clipPath = base.append("clipPath").attr("id", clipId).append("path");
     const ground = base.append("g").attr("class", "ground").attr("clip-path", `url(#${clipId})`);
-    const reliefImage = ground.append("image").attr("class", "relief").attr("href", basemap.relief.href)
-      .attr("preserveAspectRatio", "none");
+    const groundImage = ground.append("image").attr("class", "ground-image").attr("preserveAspectRatio", "none");
     // One path for each rank of river and of lake, so a rank can come in with the zoom.
     const waterRanks = (kind) => d3.groups(topojson.feature(basemap.water, basemap.water.objects[kind]).features, (f) => f.properties.rank)
       .map(([rank, features]) => ({ kind, rank, shape: { type: "FeatureCollection", features } }));
@@ -133,7 +145,14 @@
       theme = t;
       bg.attr("fill", t.background);
       landPath.attr("fill", t.land);
-      reliefImage.attr("opacity", t.relief).attr("display", t.relief ? null : "none");
+      groundImage.attr("href", basemap.ground.images[t.ground.image]).attr("opacity", t.ground.opacity);
+      rimPaths.attr("display", t.rim ? null : "none").attr("stroke", t.rim).attr("stroke-width", (width) => width).attr("stroke-opacity", 0.38);
+      // The stroke closes the gap that is left where two sources draw one border.
+      around.attr("display", t.neighbours ? null : "none");
+      if (t.neighbours) {
+        neighbourPath.attr("fill", t.neighbours.land).attr("stroke", t.neighbours.land).attr("stroke-width", 1.6);
+        neighbourGround.attr("opacity", t.neighbours.ground);
+      }
       const w = t.water;
       waterPaths.attr("fill", (d) => (d.kind === "lakes" ? w.lake : "none")).attr("stroke", (d) => (d.kind === "lakes" ? w.shore : w.river))
         .attr("stroke-width", (d) => (d.kind === "lakes" ? w.shoreWidth : w.riverWidth(d.rank)));
@@ -565,11 +584,15 @@
       const shape = path(land);
       landPath.attr("d", shape);
       clipPath.attr("d", shape);
-      const { relief } = basemap;
+      const { ground: at, neighbours } = basemap;
       const s = projection.scale();
       const [tx, ty] = projection.translate();
-      reliefImage.attr("x", tx + s * relief.x0).attr("y", ty + s * relief.y0)
-        .attr("width", s * (relief.x1 - relief.x0)).attr("height", s * (relief.y1 - relief.y0));
+      const fit = (image, box) => image.attr("x", tx + s * box.x0).attr("y", ty + s * box.y0)
+        .attr("width", s * (box.x1 - box.x0)).attr("height", s * (box.y1 - box.y0));
+      fit(groundImage, at);
+      neighbourImages.each(function (d) { fit(d3.select(this), d); });
+      neighbourPaths.attr("transform", `translate(${tx},${ty}) scale(${s * neighbours.step})`);
+      rimPaths.attr("d", shape);
       waterPaths.attr("d", (d) => path(d.shape));
       roadPaths.attr("d", (kind) => path({ type: "GeometryCollection", geometries: routes.filter((r) => r.kind === kind).map((r) => r.geometry) }));
       for (const r of routes) r.lines = r.geometry.coordinates.map((line) => line.map(projection));

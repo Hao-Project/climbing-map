@@ -17,7 +17,7 @@ check: data
 geo:
 	python3 scripts/geo.py
 
-# Prepare the terrain, water and highways again, in data/basemap/. Those files are committed, so this is
+# Prepare the terrain, neighbouring countries, water and highways again, in data/basemap/. Those files are committed, so this is
 # only for changing what the base map shows (scripts/basemap.py).
 basemap: geo $(VENV)/.basemap-installed
 	$(PY) scripts/basemap.py

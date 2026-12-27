@@ -1,23 +1,30 @@
 #!/usr/bin/env python3
-"""Prepare the base map's terrain, water and highways from Natural Earth, into data/basemap/.
+"""Prepare the base map's terrain, water, highways and neighbours, into data/basemap/.
 
     make basemap      # runs `make geo` first, for the outline of the lower 48
+    .venv/bin/python scripts/basemap.py heights neighbours   # only these of the layers in LAYERS
 
 Run it by hand, and only to change what the base map shows: its files are committed, unlike everything
 else that is generated, so `make web` (and the host, which runs it on every deploy) needs neither these
 downloads nor numpy and Pillow (requirements-basemap.txt). The sources are fixed editions.
 
 Downloads each file in SOURCES once, checks it against its pinned checksum and caches it in
-build/geo/cache/. Then writes, all of it for the lower 48 only:
+build/geo/cache/. Then writes, all but the neighbours for the lower 48 only:
   data/basemap/relief.webp   shaded relief in the map's own projection (d3.geoAlbers), grey, with flat
                              ground at FLAT
   data/basemap/relief.json   where that image goes: its corners, in units of the projection's scale from
                              its translate point, so it fits the map at any size (map.js, render)
+  data/basemap/heights.webp  the same relief in the same place, on land coloured by height
+  data/basemap/heights.json  those colours, and the height in feet that each starts at, for the legend
+  data/basemap/neighbours.json   Canada, Mexico and what else is around, as one SVG path, and where these go:
+  data/basemap/neighbours-near.webp, neighbours-far.webp   their land, coloured and shaded like heights.webp: sharp
+                             around the lower 48, coarse beyond
   data/basemap/water.json    lakes and rivers, TopoJSON, each with Natural Earth's rank (0 is the largest)
   data/basemap/roads.json    interstates, and US highways in the West, TopoJSON, one line per number
 
 methodology/ (terrain.md, water.md, highways.md) says what is in and at which zoom it shows. Natural Earth
-is in the public domain. The relief was drawn by hand by Tom Patterson, in 2015.
+is in the public domain. The relief was drawn by hand by Tom Patterson, in 2015. The heights are from Mapzen's
+Terrain Tiles: the U.S. Geological Survey's elevation data, and far from the lower 48 also NOAA's. They ask for a credit.
 """
 import hashlib
 import io
@@ -28,7 +35,9 @@ import struct
 import sys
 import urllib.request
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import NamedTuple
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -45,6 +54,13 @@ SOURCES = {   # file: (folder, sha256)
     "ne_10m_rivers_lake_centerlines": ("physical", "ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38"),
     "ne_10m_rivers_north_america": ("physical", "7fbe85a2acbf1f3ef4361a16bb39677ad1ea86f888be1689f7a4caeafc7529e8"),
     "ne_10m_roads": ("cultural", "880b235383a1e1ccf33f4ea6f82b6755a2ffbce07e3974e412b43e88fe954ae9"),
+    "ne_10m_admin_0_countries_lakes": ("cultural", "3f1596b05b4a19bd97f3a54731497cffbb4dbed4cda494084e73dd6dd3d37264"),
+}
+TILES = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium"   # heights, as Web Mercator tiles of 256 px
+TILES_SHA256 = {      # by zoom: of all the tiles that one image needs, one after the other
+    7: "d9782a5cc6b594df89827beba6e4282218b67b2f9702a8cb0dabae62059fa583",   # the lower 48, about 1 km to a pixel, as in the image
+    6: "1474381394d51b2584b054b19109e6e7ccf24de931bc66f75e122a6e9d9f8a16",   # around it
+    5: "194f63eba2dd3858fe8be8a5f1becb9210c5df1b3049da400c84c9d0d9f16594",   # and farther away
 }
 
 WIDTH = 4096          # px, the relief image: as wide as the map is at about 3.5x on a 14-inch screen
@@ -52,6 +68,27 @@ FLAT = 226            # the grey of flat ground in it, about that of the land in
 SOURCE_FLAT = 203     # and in Patterson's image
 QUALITY = 80          # WebP
 MARGIN = 6            # px of the image kept past the coast, under the clip the map draws it with
+
+# The land by height (methodology/terrain.md): the feet each colour starts at. Below the first one too.
+HEIGHTS = [(0, "#b9d4a4"), (500, "#cfdfb0"), (1000, "#e6e9be"), (2000, "#f5ebc3"),
+           (3500, "#f3dcab"), (5000, "#eac898"), (7000, "#ddb283"), (9000, "#f8efe4")]
+SHADOW, SHADOW_MOST = "#7d5433", 0.42   # what a slope away from the light turns to, and how far at most
+LIGHT, LIGHT_MOST = "#fffdf0", 0.45     # and one towards it
+SMOOTH = 3            # px: the heights are blurred this much, so the steps between colours run clean
+
+# How far around the lower 48 its neighbours are drawn, in units of the projection's scale from its translate
+# point (x0, y0, x1, y1). The lower 48 are about 0.72 by 0.46. NEAR is what a window on a computer shows of the rest, and
+# where a reader zooms in. Beyond it, which a phone held upright and very tall or wide windows show, all is rougher.
+AROUND = (-1.2, -1.2, 1.2, 1.2)
+NEAR = (-0.45, -0.35, 0.45, 0.35)
+ROUGH, ROUGHER = 1, 5   # px their outlines may stray, on a map FULL px wide: no line is drawn along them
+SMALLEST = 12         # px, on the same map: islands and lakes smaller than this both ways are left out
+GROUNDS = {           # the images of their land: the box, its width in px, the tiles' zoom, and the lon and lat they cover
+    "neighbours-far": (AROUND, 2048, 5, (-179.9, -40, -25, 84)),
+    "neighbours-near": (NEAR, 3072, 6, (-139.5, 14.5, -53.5, 59.5)),
+}
+DRAWN = (-134, 6, -52, 56)   # lon and lat of the corners of Patterson's relief, which goes well past the lower 48
+FADE = 3              # degrees inside its edge over which it gives way to shading worked out from the heights
 
 TOLERANCE = 0.4       # px a line may stray when simplified, on a map FULL px wide, the largest it gets
 FULL = 4600
@@ -216,6 +253,14 @@ def simplify(xy, tolerance):
 
 # --- The lower 48 as a mask, to cut everything to ---
 
+class Grid(NamedTuple):
+    """The pixels of an image in the map's projection: its corner and 1 px, in units of the projection's scale."""
+    x0: float
+    y0: float
+    px: float
+    size: tuple
+
+
 class Land:
     def __init__(self):
         rings = list(outline())
@@ -254,34 +299,210 @@ def stretches(points, on):
     return [points[a:b] for a, b in edges.reshape(-1, 2) if b - a > 1]
 
 
-# --- The three layers ---
+# --- The layers ---
 
-def relief(land):
+def shaded(grid):
+    """Patterson's relief in the map's projection, as greys with flat ground at FLAT. `grid` is a Grid, or the Land."""
     z = source("US_MSR_10M")
     kx, _, _, ky, left, top = map(float, z.read("US_MSR_10M/US_MSR.tfw").split())   # Web Mercator metres
     Image.MAX_IMAGE_PIXELS = None
-    grey = np.asarray(Image.open(io.BytesIO(z.read("US_MSR_10M/US_MSR.tif"))), np.float32)
+    grey = Image.open(io.BytesIO(z.read("US_MSR_10M/US_MSR.tif")))
+    if (less := int(grid.px / 2 * 6378137 * 1.3 / kx)) > 1:      # for a coarse image; 1.3 is Web Mercator's stretch at 40 degrees
+        grey = grey.reduce(less)
+        left, top, kx, ky = left + (less - 1) / 2 * kx, top + (less - 1) / 2 * ky, kx * less, ky * less
+    grey = np.asarray(grey, np.float32)
     # Twice the size first, then halved, so a pixel is the mean of the ground it covers.
-    w, h = 2 * land.size[0], 2 * land.size[1]
+    w, h = 2 * grid.size[0], 2 * grid.size[1]
     out = np.empty((h, w), np.float32)
-    xs = land.x0 + (np.arange(w) + 0.5) * land.px / 2
+    xs = grid.x0 + (np.arange(w) + 0.5) * grid.px / 2
     for r in range(h):
-        lon, lat = unproject(xs, np.full(w, land.y0 + (r + 0.5) * land.px / 2))
+        lon, lat = unproject(xs, np.full(w, grid.y0 + (r + 0.5) * grid.px / 2))
         mx = 6378137 * np.radians(lon)
-        my = 6378137 * np.log(np.tan(np.pi / 4 + np.radians(lat) / 2))
+        my = 6378137 * np.log(np.tan(np.pi / 4 + np.radians(np.clip(lat, -85, 85)) / 2))
         # The .tfw gives the middle of the first pixel.
         c, q = np.clip((mx - left) / kx, 0, grey.shape[1] - 1.001), np.clip((my - top) / ky, 0, grey.shape[0] - 1.001)
         ci, qi = c.astype(int), q.astype(int)
         fc, fq = c - ci, q - qi
         out[r] = (grey[qi, ci] * (1 - fc) + grey[qi, ci + 1] * fc) * (1 - fq) + \
                  (grey[qi + 1, ci] * (1 - fc) + grey[qi + 1, ci + 1] * fc) * fq
-    out = out.reshape(h // 2, 2, w // 2, 2).mean(axis=(1, 3)) + FLAT - SOURCE_FLAT
-    out[~land.near] = FLAT
+    return out.reshape(h // 2, 2, w // 2, 2).mean(axis=(1, 3)) + FLAT - SOURCE_FLAT
+
+
+def relief(land, unit):
     path = OUT / "relief.webp"
-    Image.fromarray(np.clip(np.round(out), 0, 255).astype(np.uint8)).convert("RGB").save(path, quality=QUALITY, method=6)
+    grey = shaded(land)
+    grey[~land.near] = FLAT
+    Image.fromarray(np.clip(np.round(grey), 0, 255).astype(np.uint8)).convert("RGB").save(path, quality=QUALITY, method=6)
     box = {"x0": land.x0, "y0": land.y0, "x1": land.x0 + land.size[0] * land.px, "y1": land.y0 + land.size[1] * land.px}
     (OUT / "relief.json").write_text(json.dumps({k: round(v, 7) for k, v in box.items()}) + "\n")
     print(f"  wrote {path.relative_to(ROOT)}  ({land.size[0]} x {land.size[1]} px, {path.stat().st_size / 1024:.0f} KB)")
+
+
+def elevation(grid, zoom, lonlat):
+    """The height of the ground in metres, in the map's projection, from the tiles that cover `lonlat`."""
+    n = 2 ** zoom
+    column = lambda lon: (lon + 180) / 360 * n
+    row = lambda lat: (1 - np.arcsinh(np.tan(np.radians(np.clip(lat, -85, 85)))) / np.pi) / 2 * n
+    west, south, east, north = lonlat
+    x0, x1 = int(column(west - 0.1)), int(column(east + 0.1))
+    y0, y1 = int(row(north + 0.1)), int(row(south - 0.1))
+    folder = CACHE / f"terrain-tiles-{zoom}"
+    spots = [(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)]
+
+    def tile(spot):
+        path = folder / "{}-{}.png".format(*spot)
+        if not path.exists():
+            req = urllib.request.Request(f"{TILES}/{zoom}/{spot[0]}/{spot[1]}.png", headers={"User-Agent": "climbing-map-build"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                path.write_bytes(r.read())
+        return path.read_bytes()
+
+    if not folder.exists():
+        print(f"  downloading {len(spots)} tiles from {TILES}")
+    folder.mkdir(parents=True, exist_ok=True)
+    with ThreadPoolExecutor(16) as pool:
+        files = list(pool.map(tile, spots))
+    if (found := hashlib.sha256(b"".join(files)).hexdigest()) != TILES_SHA256[zoom]:
+        sys.exit(f"terrain tiles at zoom {zoom}: they do not match their pinned checksum ({found}); nothing written. "
+                 f"If a download broke off, delete {folder.relative_to(ROOT)} and run this again")
+    metres = np.empty(((y1 - y0 + 1) * 256, (x1 - x0 + 1) * 256), np.float32)
+    for (x, y), data in zip(spots, files):
+        red, green, blue = np.moveaxis(np.asarray(Image.open(io.BytesIO(data)).convert("RGB"), np.float32), 2, 0)
+        metres[(y - y0) * 256:(y - y0 + 1) * 256, (x - x0) * 256:(x - x0 + 1) * 256] = red * 256 + green + blue / 256 - 32768
+
+    w, h = grid.size
+    lon, lat = unproject(*np.meshgrid(grid.x0 + (np.arange(w) + 0.5) * grid.px, grid.y0 + (np.arange(h) + 0.5) * grid.px))
+    c = np.clip((column(lon) - x0) * 256 - 0.5, 0, metres.shape[1] - 1.001)
+    r = np.clip((row(lat) - y0) * 256 - 0.5, 0, metres.shape[0] - 1.001)
+    ci, ri = c.astype(int), r.astype(int)
+    fc, fr = c - ci, r - ri
+    return ((metres[ri, ci] * (1 - fc) + metres[ri, ci + 1] * fc) * (1 - fr) +
+            (metres[ri + 1, ci] * (1 - fc) + metres[ri + 1, ci + 1] * fc) * fr).astype(np.float32)
+
+
+def blurred(a, sigma):
+    """A Gaussian blur, its edges continued outwards."""
+    reach = math.ceil(3 * sigma)
+    k = np.exp(-0.5 * (np.arange(-reach, reach + 1) / sigma) ** 2)
+    k /= k.sum()
+    for axis in (0, 1):
+        wide = np.pad(a, [(reach, reach) if i == axis else (0, 0) for i in (0, 1)], "edge")
+        a = sum(w * np.take(wide, range(i, i + a.shape[axis]), axis) for i, w in enumerate(k)).astype(np.float32)
+    return a
+
+
+# Colours are mixed in OKLab (Ottosson, 2020), where a step halfway looks halfway: mixed as sRGB numbers, the
+# shadows on green land went grey.
+_LMS = np.array([[0.4122214708, 0.5363325363, 0.0514459929], [0.2119034982, 0.6806995451, 0.1073969566],
+                 [0.0883024619, 0.2817188376, 0.6299787005]])
+_LAB = np.array([[0.2104542553, 0.7936177850, -0.0040720468], [1.9779984951, -2.4285922050, 0.4505937099],
+                 [0.0259040371, 0.4072456426, -0.4328697690]])
+
+
+def oklab(colour):
+    c = np.array([int(colour[i:i + 2], 16) for i in (1, 3, 5)]) / 255
+    c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    return (_LAB @ np.cbrt(_LMS @ c)).astype(np.float32)
+
+
+def srgb(lab):
+    c = np.clip(((lab @ np.linalg.inv(_LAB).T) ** 3) @ np.linalg.inv(_LMS).T, 0, 1)
+    return np.round(np.where(c <= 0.0031308, 12.92 * c, 1.055 * c ** (1 / 2.4) - 0.055) * 255).astype(np.uint8)
+
+
+def coloured(feet, lit):
+    """The land by height, in OKLab, with a relief over it: `lit` is below 0 in the shade, above it in the light."""
+    slope = np.hypot(*np.gradient(feet)) + 1e-3        # feet to a pixel: a step's edge is one pixel soft
+    out = np.broadcast_to(oklab(HEIGHTS[0][1]), (*feet.shape, 3))
+    mix = lambda colour, share: out + (oklab(colour) - out) * share[..., None]
+    for start, colour in HEIGHTS[1:]:
+        out = mix(colour, np.clip((feet - start) / slope + 0.5, 0, 1))
+    out = mix(SHADOW, SHADOW_MOST * np.clip(-lit / 62, 0, 1) ** 0.85)
+    return mix(LIGHT, LIGHT_MOST * np.clip(lit / (255 - FLAT), 0, 1) ** 1.1)
+
+
+def heights(land, unit):
+    feet = blurred(elevation(land, 7, land.lonlat), SMOOTH) / 0.3048
+    out = coloured(feet, shaded(land) - FLAT)
+    out[~land.near] = oklab(HEIGHTS[0][1])
+    path = OUT / "heights.webp"
+    Image.fromarray(srgb(out)).save(path, quality=86, method=6)
+    (OUT / "heights.json").write_text(json.dumps([{"feet": f, "colour": c} for f, c in HEIGHTS]) + "\n")
+    print(f"  wrote {path.relative_to(ROOT)}  ({land.size[0]} x {land.size[1]} px, {path.stat().st_size / 1024:.0f} KB)")
+
+
+def cropped(ring, box):
+    """A ring cut to a box (Sutherland and Hodgman): where it leaves the box it runs along the edge."""
+    for axis, edge, sign in ((0, box[0], 1), (1, box[1], 1), (0, box[2], -1), (1, box[3], -1)):
+        if not len(ring):
+            break
+        far = (ring[:, axis] - edge) * sign             # below 0 outside
+        after, far_after = np.roll(ring, -1, axis=0), np.roll(far, -1)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            crossing = ring + (after - ring) * (far / (far - far_after))[:, None]
+        points = np.stack([ring, crossing], axis=1).reshape(-1, 2)
+        ring = points[np.stack([far >= 0, (far >= 0) != (far_after >= 0)], axis=1).ravel()]
+    return ring
+
+
+def ground_around(land, name, rings):
+    """Write an image of the neighbours' land, whose outlines are `rings`, and return where it goes."""
+    box, width, zoom, lonlat = GROUNDS[name]
+    px = (box[2] - box[0]) / width
+    grid = Grid(box[0], box[1], px, (width, round((box[3] - box[1]) / px)))
+    feet = blurred(elevation(grid, zoom, lonlat), SMOOTH * land.px / px) / 0.3048   # as smooth on the ground as the lower 48
+    drawn = shaded(grid) - FLAT
+    lon, lat = unproject(*np.meshgrid(grid.x0 + (np.arange(width) + 0.5) * px, grid.y0 + (np.arange(grid.size[1]) + 0.5) * px))
+    share = np.clip(np.minimum.reduce([lon - DRAWN[0], lat - DRAWN[1], DRAWN[2] - lon, DRAWN[3] - lat]) / FADE, 0, 1)
+    image = Image.new("L", grid.size, 0)
+    draw = ImageDraw.Draw(image)
+    for ring in rings:
+        draw.polygon([tuple(p) for p in (ring - (grid.x0, grid.y0)) / px], fill=255, outline=255)
+    on = np.asarray(image) > 0
+    # Light from the north-west, as in the drawn relief: ground that rises to the south-east is lit. As strong as
+    # that relief, by the spread of both where there are both.
+    down, right = np.gradient(np.maximum(feet, 0))
+    slope, both = down + right, on & (share == 1)
+    lit = share * drawn + (1 - share) * slope * (drawn[both].std() / slope[both].std())
+    out = coloured(feet, lit)
+    out[np.asarray(image.filter(ImageFilter.MaxFilter(2 * MARGIN + 1))) == 0] = oklab(HEIGHTS[0][1])
+    path = OUT / f"{name}.webp"
+    Image.fromarray(srgb(out)).save(path, quality=QUALITY, method=6)
+    print(f"  wrote {path.relative_to(ROOT)}  ({grid.size[0]} x {grid.size[1]} px, {path.stat().st_size / 1024:.0f} KB)")
+    return {"image": name, "x0": box[0], "y0": box[1], "x1": box[2], "y1": round(box[1] + grid.size[1] * px, 7)}
+
+
+def neighbours(land, unit):
+    """What is around the lower 48, so that the sea can have a colour of its own. One path, since it is drawn in one."""
+    west, south, east, north = land.lonlat
+    step = unit / 2                                    # the path's numbers are whole steps of this
+    parts, points, drawn = [], 0, []
+    for r, rings in shapes("ne_10m_admin_0_countries_lakes"):
+        for ring in rings:
+            lon, lat = ring[:, 0], ring[:, 1]
+            if lon.min() > -25 or lat.max() < -56:
+                continue                               # the other side of the world, which this projection folds in, and Antarctica
+            if r["ADM0_A3"] == "USA" and lat.min() > south - 1 and lat.max() < north + 1 and lon.min() > west - 1:
+                continue                               # the lower 48 themselves
+            xy = cropped(np.column_stack(project(lon, lat)), AROUND)
+            if len(xy) < 3:
+                continue
+            near = ((xy > NEAR[:2]) & (xy < NEAR[2:])).all(axis=1)
+            if np.ptp(xy, axis=0).max() < SMALLEST * unit * (1 if near.any() else ROUGHER):
+                continue
+            xy, near = np.vstack([xy, xy[:1]]), np.r_[near, near[:1]]
+            keep = simplify(xy, ROUGH * unit)
+            keep = keep[near[keep] | np.isin(keep, simplify(xy, ROUGHER * unit))]
+            q = np.round(xy[keep] / step).astype(int)
+            q = q[np.r_[True, np.any(np.diff(q, axis=0) != 0, axis=1)]][:-1]
+            if len(q) > 2:
+                parts.append("M{},{}l".format(*q[0]) + " ".join("{},{}".format(*d) for d in np.diff(q, axis=0)) + "z")
+                points += len(q)
+                drawn.append(q * step)
+    path = OUT / "neighbours.json"
+    grounds = [ground_around(land, name, drawn) for name in GROUNDS]
+    path.write_text(json.dumps({"step": float(f"{step:.6g}"), "grounds": grounds, "path": "".join(parts)}) + "\n")
+    print(f"  wrote {path.relative_to(ROOT)}  ({points} points, {path.stat().st_size / 1024:.0f} KB)")
 
 
 def water(land, unit):
@@ -370,15 +591,19 @@ def roads(land, unit):
     topo.write(OUT / "roads.json")
 
 
+LAYERS = {"relief": relief, "heights": heights, "neighbours": neighbours, "water": water, "roads": roads}
+
+
 def main():
+    names = sys.argv[1:] or list(LAYERS)
+    if unknown := [n for n in names if n not in LAYERS]:
+        sys.exit(f"no layer {', '.join(unknown)}; there are {', '.join(LAYERS)}")
     if not OUTLINE.exists():
         sys.exit(f"missing {OUTLINE.relative_to(ROOT)}; run `make geo` first")
     OUT.mkdir(parents=True, exist_ok=True)
     land = Land()
-    unit = land.width / FULL
-    relief(land)
-    water(land, unit)
-    roads(land, unit)
+    for name in names:
+        LAYERS[name](land, land.width / FULL)
 
 
 if __name__ == "__main__":
