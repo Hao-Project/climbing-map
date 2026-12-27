@@ -16,7 +16,8 @@
 // { images, x0, y0, x1, y1 }: the images of the land, by name (the theme says which), and their corners, in units
 // of the projection's scale from its translate point. `heights` is the colours of the one coloured by height, for
 // a legend. `neighbours` is the countries around the lower 48, { path, step, grounds }: an SVG path in steps of that many
-// of the same units, and the images of their land, each { image, x0, y0, x1, y1 }, the coarsest first. Then the lakes and rivers (TopoJSON, each with a `rank`, 0 for the largest), and the highways
+// of the same units, and the images of their land, each { image, x0, y0, x1, y1 }, the coarsest first. Then the lakes and rivers (TopoJSON, each with a `rank`,
+// 0 for the largest; those around the lower 48 in `lakesAbroad` and `riversAbroad`), and the highways
 // (TopoJSON, each with its `kind`, "interstate" or "us", and its `number`). Needs d3, topojson-client, symbols.js, facts.js, spread.js,
 // labels.js, first.js, cities.js and roads.js. `onHover(name)`, if given, is called with
 // an area's name when the pointer comes to its marker or its name (or a finger taps it), and with null
@@ -107,24 +108,32 @@
     const neighbourGround = around.append("g").attr("clip-path", `url(#${clipId}-around)`);
     const neighbourImages = neighbourGround.selectAll("image").data(basemap.neighbours.grounds).join("image")
       .attr("preserveAspectRatio", "none").attr("href", (d) => d.image);
+    // Their lakes and rivers run on under the lower 48, so that none breaks off at the border.
+    const waterAround = around.append("g").attr("class", "water");
     const landPath = base.append("path").attr("class", "land");
     // What lies on the land, cut off at its coast and borders.
     const clipPath = base.append("clipPath").attr("id", clipId).append("path");
     const ground = base.append("g").attr("class", "ground").attr("clip-path", `url(#${clipId})`);
     const groundImage = ground.append("image").attr("class", "ground-image").attr("preserveAspectRatio", "none");
+    // The state lines go under the water: over it, a river that is one (the Ohio, much of the Mississippi) lost its
+    // blue there and looked broken off.
+    const borderPath = ground.append("path").attr("class", "borders").attr("fill", "none");
     // One path for each rank of river and of lake, so a rank can come in with the zoom.
-    const waterRanks = (kind) => d3.groups(topojson.feature(basemap.water, basemap.water.objects[kind]).features, (f) => f.properties.rank)
+    const waterRanks = (kind, object) => d3.groups(topojson.feature(basemap.water, basemap.water.objects[object]).features, (f) => f.properties.rank)
       .map(([rank, features]) => ({ kind, rank, shape: { type: "FeatureCollection", features } }));
-    const waterPaths = ground.append("g").attr("class", "water").selectAll("path")
-      .data([...waterRanks("rivers"), ...waterRanks("lakes")])
-      .join("path").attr("class", (d) => `${d.kind} new`).attr("stroke-linecap", "round");
+    const drawWater = (g, rivers, lakes) => g.selectAll("path")
+      .data([...waterRanks("rivers", rivers), ...waterRanks("lakes", lakes)])
+      .join("path").attr("class", (d) => `${d.kind} new`).attr("stroke-linecap", "round").nodes();
+    const waterPaths = d3.selectAll([
+      ...drawWater(waterAround, "riversAbroad", "lakesAbroad"),
+      ...drawWater(ground.append("g").attr("class", "water"), "rivers", "lakes"),
+    ]);
     // The highways: one path for each kind, US highways first so the interstates cross over them.
     const routes = topojson.feature(basemap.roads, basemap.roads.objects.roads).features
       .map((f) => ({ ...f.properties, geometry: f.geometry }))
       .sort((a, b) => (a.kind === "us") - (b.kind === "us") || parseInt(a.number, 10) - parseInt(b.number, 10));
     const roadPaths = ground.append("g").attr("class", "roads").selectAll("path").data(["us", "interstate"])
       .join("path").attr("class", (kind) => `${kind} new`).attr("fill", "none").attr("stroke-linecap", "round");
-    const borderPath = base.append("path").attr("class", "borders").attr("fill", "none");
     const coastPath = base.append("path").attr("class", "coast").attr("fill", "none");
     // Line widths stay the same at any scale, including when the web page zooms.
     base.selectAll("path").attr("vector-effect", "non-scaling-stroke").attr("stroke-linejoin", "round");
@@ -152,6 +161,7 @@
       if (t.neighbours) {
         neighbourPath.attr("fill", t.neighbours.land).attr("stroke", t.neighbours.land).attr("stroke-width", 1.6);
         neighbourGround.attr("opacity", t.neighbours.ground);
+        waterAround.attr("opacity", t.neighbours.water);
       }
       const w = t.water;
       waterPaths.attr("fill", (d) => (d.kind === "lakes" ? w.lake : "none")).attr("stroke", (d) => (d.kind === "lakes" ? w.shore : w.river))
