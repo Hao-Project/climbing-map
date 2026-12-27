@@ -3,7 +3,7 @@
 VENV := .venv
 PY := $(VENV)/bin/python
 
-.PHONY: data check geo basemap web
+.PHONY: data check geo basemap web grades
 
 # Check data/areas.yaml and data/tiers.yaml, then write build/areas.json and dist/areas.html.
 data: $(VENV)/.installed
@@ -21,6 +21,11 @@ geo:
 # only for changing what the base map shows (scripts/basemap.py).
 basemap: geo $(VENV)/.basemap-installed
 	$(PY) scripts/basemap.py
+
+# Count the climbs of each grade again, from OpenBeta, into data/grades.json. That file is committed, so this is only
+# for after an area is added or its pages change, or to bring the counts up to date (scripts/grades.py).
+grades: $(VENV)/.installed
+	$(PY) scripts/grades.py
 
 # Build the web page in dist/web/; open dist/web/index.html in a browser.
 web: geo data
