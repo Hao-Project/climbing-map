@@ -6,8 +6,8 @@ The owner asked on 2026-12-26 for filters, and for some thought about which. The
 
 ## In
 
-- **The month.** "Where can I climb in January?" could only be answered by opening one area after another: 39 of the 141 areas are in season then, 50 in July and 127 in October. One month at a time, since most trips are in one month. A month is in season or it isn't, so an area that is fine in a warm week of March can still be left out in March.
-- **Trad, sport, bouldering, multi-pitch.** Whether there is anything there for you to climb: 91, 66, 47 and 41 areas.
+- **The month.** "Where can I climb in January?" could only be answered by opening one area after another: 39 of the 142 areas are in season then, 51 in July and 128 in October. One month at a time, since most trips are in one month. A month is in season or it isn't, so an area that is fine in a warm week of March can still be left out in March.
+- **Trad, sport, bouldering, multi-pitch.** Whether there is anything there for you to climb: 91, 67, 47 and 41 areas.
   - An area fits when it has that kind of climbing at all, going by `styles` and `pitches`, and not by the one kind that `tiers.yaml` counts it under. So Joshua Tree fits bouldering.
   - With two chosen, an area must have both: a trip for someone who climbs sport and a friend who boulders. That doesn't promise the two on one route. Sport with multi-pitch gives areas with sport routes and with long routes, and the long ones may be trad.
   - The one area with only top-roping, Grand Ledge, fits trad, as it does in `tiers.yaml`.

@@ -12,7 +12,7 @@ A tier says how far climbers travel for an area. The names were chosen by the ow
 |---|---|---|
 | Top destinations | 29 | Reason enough to fly across the country. |
 | Worth a trip | 39 | Worth a long drive or a stop on a longer trip, but rarely the one reason for a flight. |
-| Local favorites | 73 | Among the best climbing around for the people who live near it. |
+| Local favorites | 74 | Among the best climbing around for the people who live near it. |
 
 - **Nothing is ranked inside a tier.** No source settles whether Rifle comes before Smith Rock, so areas are listed by name.
 - **No tier has a set size** (owner, 2026-12-25). An area gets in on its own evidence, and none has to leave to make room.
@@ -70,7 +70,7 @@ Three is a choice. The counts fall away gradually, with no gap to mark the place
 
 **6. Compare with who lives nearby.** For each area, the drive from the nearest city of 500,000 people or more, and how many people live in cities within five hours. Where climbers across the country name a place and almost nobody lives near it, they must be travelling: the Wind River Range, Ten Sleep Canyon, Devils Tower. This is a check and not part of the rule. The cities within five hours of the Gunks hold forty million people, and it is still a top destination, because climbers from everywhere else name it too.
 
-**7. Sort the rest into worth a trip and local favorite by judgement.** Below the line for a top destination there is too little to count: eleven of the 39 areas worth a trip are named by no list and none of the 38 climbers. So each area was asked two things. Do climbers from elsewhere name it for its kind? Did most of the people climbing there have to travel? The evidence was the lists it is on, two threads that name bouldering areas state by state, and a forum list of 101 areas to climb at, from 2014. That last list names all 29 top destinations, 32 of the 39 areas worth a trip and 15 of the 73 local favorites, so it helps but doesn't settle anything. This is the least certain step.
+**7. Sort the rest into worth a trip and local favorite by judgement.** Below the line for a top destination there is too little to count: eleven of the 39 areas worth a trip are named by no list and none of the 38 climbers. So each area was asked two things. Do climbers from elsewhere name it for its kind? Did most of the people climbing there have to travel? The evidence was the lists it is on, two threads that name bouldering areas state by state, and a forum list of 101 areas to climb at, from 2014. That last list names all 29 top destinations, 32 of the 39 areas worth a trip and 15 of the 73 local favorites there were then, so it helps but doesn't settle anything. This is the least certain step.
 
 **8. Where that left a doubt, count who asks about going.** The owner's idea (2026-12-25): if people ask whether a place is worth visiting, that says something about how far they come. See "Do people ask about going there?".
 
@@ -226,7 +226,7 @@ All of these are on the 2014 list of 101 areas. For Washington Pass, the two cli
 | Roy | 0 | 0 | Albuquerque, 3.7 h | 3.8M | Sandstone canyons on the high plains, a name that has spread in recent years. Named in a state-by-state bouldering thread. |
 | Rumbling Bald | 1 | 1 | Charlotte, 1.8 h | 8.5M | A big winter boulder field, with granite cliffs above it. |
 
-## Local favorites (73)
+## Local favorites (74)
 
 "Climbs" is OpenBeta's count for the area's `source`, December 2026. It depends on how much volunteers have entered, so it is a rough guide. The last column works as above.
 
@@ -267,7 +267,7 @@ All of these are on the 2014 list of 101 areas. For Washington Pass, the two cli
 | Unaweep Canyon | CO | 2,721 | Denver, 4.9 h | Western Colorado granite; a very large count, and not many people. |
 | Wichita Mountains | OK | 829 | Oklahoma City, 1.4 h | Oklahoma granite, an hour and a half from Oklahoma City. |
 
-### Single-pitch sport (29)
+### Single-pitch sport (30)
 
 | Area | State | Climbs | Nearest big city | Why |
 |---|---|---|---|---|
@@ -300,6 +300,7 @@ All of these are on the 2014 list of 101 areas. For Washington Pass, the two cli
 | Safe Harbor | PA | 358 | Baltimore, 1.5 h | The most sport in Pennsylvania. |
 | Shagg Crag | ME | 89 | Boston, 3.3 h | Named for Maine in the 2011 sport thread and the 2023 thread on must-do crags. |
 | Vantage | WA | 585 | Seattle, 2.2 h | Basalt in central Washington, dry when Seattle is wet. |
+| Willow River | WI | 48 | Minneapolis, 0.7 h | The hard sport climbing for Minneapolis and St. Paul: 16 of its climbs are 5.13 or harder, against 12 of the 138 sport climbs at Red Wing. Second in Wisconsin for sport, after Grandad Bluff (54). |
 
 ### Bouldering (17)
 
@@ -364,7 +365,7 @@ An area has one tier, for the kind it is counted under. These would earn one for
 
 ## How the local favorites were chosen
 
-Thirty-three of the 73 were on the map already, and none was dropped. The other 40 are new. All but one of them are in the East, where the owner asked for more; Laurel Knob, which is worth a trip, was found the same way.
+Thirty-three of the 74 were on the map already, and none was dropped. The other 41 are new. All but one of them are in the East, where the owner asked for more; Laurel Knob, which is worth a trip, was found the same way.
 
 1. OpenBeta's climbs in 31 eastern states were grouped, kind by kind, into crags within ten miles of each other.
 2. For each state, the biggest groups were looked at, along with any group more than 15 miles from a dot.
@@ -381,7 +382,7 @@ Six areas were held back at first. The owner then asked for an "access issue" ta
 - **Tishomingo, MS** came in without it. The state park closed after an ice storm in January 2026, and this file said no word had been found of it reopening. It [reopened on February 11](https://darkhorsepressnow.com/news/2026-02-12/tishomingo-hugh-white-state-parks-to-reopen-several-facilities-remain-closed/).
 - **Harpers Ferry, MD** came in without it. This file had the closed side as West Virginia's. It is [Virginia's](https://www.nps.gov/hafe/planyourvisit/climbing.htm), and the main cliff is in Maryland and open.
 - **Muscatatuck, IN, and Great Barrington, MA,** stay off. Their limits aren't temporary.
-- **Willow River, WI** stayed off at first, for its limits on climbing days. The owner has since decided that it goes on the map (2026-12-26; `scope.md`). It isn't added yet ([issue 30](https://github.com/Hao-Project/climbing-map/issues/30)).
+- **Willow River, WI** stayed off at first, for its limits on climbing days. The owner has since decided that such limits don't keep an area off, and it came in as a local favorite (2026-12-26; `scope.md`). It isn't a place people travel to: in a [2019 thread](https://www.mountainproject.com/forum/topic/116723080/wisconsinupminnesota-sport-climbing) about sport climbing in the region, one climber says none of its sport crags is worth a trip. Grandad Bluff, with a few more sport climbs but only 10 at 5.12 or harder against Willow River's 36, wasn't looked into.
 
 Vantage, Mount Charleston and Linville Gorge, which were on the map already, have the tag too. Vantage stays (owner, 2026-12-25). `access.md` has the rules, every tag with its source, and what was found at the other areas.
 
