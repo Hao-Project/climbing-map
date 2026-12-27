@@ -190,6 +190,34 @@
     return tag;
   }
 
+  // How an area's climbs of one kind are spread over the grades (methodology/grades.md): a bar for each
+  // group of grades, with its share of the climbs above it, and the range in words below. Every chart
+  // has the same scale, up to the tallest bar of any area, so a bar can be compared from card to card.
+  function gradeChart({ kind, climbs, from, to, shares }) {
+    const { areas, grade_bars: bars } = window.AREAS;
+    const tallest = Math.max(...areas.flatMap((a) => a.grades.flatMap((g) => g.shares)));
+    const labels = bars[kind === "bouldering" ? "bouldering" : "routes"];
+    const percent = (share) => (share > 0 && share < 0.5 ? "<1%" : `${Math.round(share)}%`);
+    const what = { routes: "routes", bouldering: "boulder problems" }[kind] || `${kind} routes`;
+    const figure = document.createElement("figure");
+    const chart = document.createElement("ul");
+    chart.setAttribute("aria-label", `Grades of the ${what}`);
+    chart.append(...shares.map((share, i) => {
+      const li = document.createElement("li");
+      const [value, bar, label] = ["b", "i", "span"].map((tag) => document.createElement(tag));
+      value.textContent = percent(share);
+      bar.style.setProperty("--share", share / tallest);
+      label.textContent = labels[i];
+      li.append(value, bar, label);
+      return li;
+    }));
+    const caption = document.createElement("figcaption");
+    const range = from === to ? from : `${from}–${to}`;
+    caption.textContent = `At least 9 in 10 of ${climbs.toLocaleString("en-US")} ${what} are ${range}.`;
+    figure.append(chart, caption);
+    return figure;
+  }
+
   // The details card (DESIGN.md, Behaviour): everything about the area selected, at the top of the
   // panel in place of the hint. Clicking a marker or a row of the list opens it; it stays until
   // another area is selected, it is closed (×, or Esc), or the slider or a filter takes the area off the map.
@@ -226,6 +254,11 @@
         return [dt, dd];
       }));
       document.getElementById("card-text").textContent = a.description;
+      const grades = document.getElementById("card-grades");
+      grades.hidden = !a.grades.length;
+      grades.replaceChildren(...a.grades.map(gradeChart));
+      const read = new Date(`${window.AREAS.grades_read}T12:00`).toLocaleDateString("en-US", { month: "short", year: "numeric" });
+      document.getElementById("card-read").textContent = a.grades.length ? `Grades: OpenBeta, ${read}` : "";
       // Not called "source": the page is where the coordinates come from, not the description.
       const link = document.getElementById("card-link");
       const host = new URL(a.source).hostname.replace(/^www\./, "");

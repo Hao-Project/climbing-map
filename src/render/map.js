@@ -474,6 +474,7 @@
       const lines = [{ text: `${a.name}, ${a.state}`, kind: "name" }];
       if (a.access_issue) lines.push({ text: ClimbMap.ACCESS_TAG, kind: "access" });
       lines.push({ text: ClimbMap.climbingText(a), kind: "climbing" });
+      if (a.grade_line) lines.push({ text: a.grade_line, kind: "grades" });
       if (a.features.length) lines.push({ text: ClimbMap.featuresText(a), kind: "features" });
       if (a.known_for) lines.push({ text: `Known for ${a.known_for}`, kind: "known" });
       lines.push({ text: ClimbMap.seasonText(a), kind: "season" }, { text: ClimbMap.tierText(a), kind: "tier" });

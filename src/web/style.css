@@ -166,7 +166,20 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .card dl { display: grid; grid-template-columns: max-content 1fr; gap: 1px 12px; margin: 8px 0; }
 .card dt { color: var(--muted); }
 .card dd { margin: 0; }
-.card .card-link { margin-top: 6px; }
+/* A chart of the grades for each kind of climbing. The bars stand on one line, all to one scale (app.js). */
+.card-grades[hidden] { display: none; }
+.card-grades figure { margin: 10px 0 0; }
+.card-grades ul { display: flex; align-items: flex-end; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.card-grades li { flex: 1; text-align: center; font-size: 11px; line-height: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.card-grades b { display: block; color: var(--ink); font-weight: 400; }
+.card-grades i {
+  display: block; height: calc(var(--share) * 48px); margin: 0 6px; border-radius: 3px 3px 0 0; background: #7d7857;
+  forced-color-adjust: none; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.card-grades span { display: block; border-top: 1px solid var(--muted); padding-top: 1px; }
+.card-grades figcaption { margin-top: 2px; color: var(--muted); font-size: 12px; }
+.card .card-link { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 12px; margin-top: 6px; }
+.card-link span { color: var(--muted); font-size: 12px; }
 .card a { color: #1f5fae; }
 .card :is(a, button):focus { outline: none; }
 .card :is(a, button):focus-visible { border-radius: 4px; box-shadow: 0 0 0 3px #9ec5fe; }
@@ -253,10 +266,13 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
   .panel { overflow: auto; padding: 12px 16px; }
   .areas { flex: none; min-height: 0; overflow: visible; margin: 0 -16px; padding: 0 16px 6px; }
 }
-/* A small one: the panel is too narrow for the eight heights side by side, so they go on two lines. */
+/* A small one: the panel is too narrow for the eight heights side by side, so they go on two lines, and for the
+   names of the bars in a card's charts at their full size. */
 @media (min-width: 560px) and (max-width: 800px) and (max-height: 500px) {
   #legend-height { flex-wrap: wrap; row-gap: 3px; }
   #legend-height li { flex: 0 0 25%; }
+  .card-grades li { font-size: 9.5px; }
+  .card-grades i { margin: 0 4px; }
 }
 /* Phones: the slider gets a row of its own under the title. */
 @media (max-width: 640px) {

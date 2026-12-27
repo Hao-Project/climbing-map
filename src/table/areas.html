@@ -30,7 +30,7 @@
   label.tier { display: inline-flex; gap: 5px; align-items: center; margin-right: 10px; cursor: pointer; }
   #count { color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; }
   .wrap { overflow-x: auto; padding: 0 24px 40px; }
-  table { border-collapse: collapse; width: 100%; min-width: 1400px; }
+  table { border-collapse: collapse; width: 100%; min-width: 1550px; }
   th, td { text-align: left; vertical-align: top; padding: 7px 7px; border-bottom: 1px solid var(--line); }
   thead th { position: sticky; top: 0; z-index: 1; background: var(--head); white-space: nowrap;
              font-weight: 600; padding: 0; border-bottom: 1px solid var(--line); }
@@ -44,6 +44,7 @@
   td.name { font-weight: 600; min-width: 150px; }
   td.name .inc { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
   td.known { min-width: 120px; }
+  td.grades { min-width: 150px; }
   td.desc { min-width: 270px; }
   td.season { white-space: nowrap; }
   .chip { display: inline-block; margin: 0 4px 3px 0; padding: 0 7px; border-radius: 10px;
@@ -76,6 +77,13 @@ const DATA = /*__DATA__*/null;
 
 const TIER_NAMES = {1: "Top destination", 2: "Worth a trip", 3: "Local favorite"};
 const nameKey = a => a.name.replace(/^The /, "").toLowerCase();
+// By the first range: routes before bouldering, the easier start first, then the easier end. Areas with none go last.
+const gradeKey = a => {
+  const g = a.grades[0];
+  if (!g) return "\uffff";
+  const number = v => v.replace(/^(5\.|V)/, "").padStart(2, "0");
+  return (g.kind === "bouldering" ? "V" : "5") + number(g.from) + number(g.to);
+};
 const COLUMNS = [
   {key: "tier",   label: "Tier",   sort: a => a.tier},
   {key: "kind",   label: "Counted under", sort: a => a._kind},
@@ -86,6 +94,7 @@ const COLUMNS = [
   {key: "rock",   label: "Rock",   sort: a => a.rock[0]},
   {key: "styles", label: "Styles", sort: a => a.styles.join(" ")},
   {key: "pitches", label: "Pitches", sort: a => ({"single": 1, "single multi": 2, "multi": 3, "": 4})[a.pitches.join(" ")]},
+  {key: "grades", label: "Grades", sort: a => gradeKey(a)},
   {key: "features", label: "Features", sort: a => a.features.length ? a.features.join(" ") : "\uffff"},
   {key: "season", label: "Season", sort: a => a.season},
   {key: "desc",   label: "Description"},
@@ -148,6 +157,7 @@ function renderRows() {
     chips(tr.appendChild(el("td")), a.rock);
     chips(tr.appendChild(el("td")), a.styles);
     chips(tr.appendChild(el("td")), a.pitches);
+    tr.appendChild(el("td", "grades", a.grade_line));
     chips(tr.appendChild(el("td")), a.features);
     tr.appendChild(el("td", "season", a.season));
     const desc = tr.appendChild(el("td", "desc", a.description));
