@@ -102,8 +102,8 @@
       root.scrollTop += root.getBoundingClientRect().top - top;
     }
 
-    // Whether the list has a scroll of its own.
-    const scrolls = () => root.scrollHeight > root.clientHeight;
+    // Whether the list has a scroll of its own in this layout (style.css), even while its rows all fit.
+    const scrolls = () => getComputedStyle(root).overflowY !== "visible";
 
     // Scroll the list so the row is in the middle, unless it is in view already, below its
     // section's heading.
@@ -564,7 +564,10 @@
     list = setupList(theme, groups, map.highlight, (name) => {
       card.open(name);
       // To the card, as above, in a low window. On a phone on its side the panel is one long page, and it stays where it is.
-      if (list.scrolls()) list.hold(() => { document.getElementById("panel").scrollTop = 0; });
+      if (list.scrolls()) {
+        list.hold(() => { document.getElementById("panel").scrollTop = 0; });
+        list.select(name);   // the list may have scrolled the row out of view to keep its place
+      }
       zoom.show(areas.find((a) => a.name === name));
     });
     card = setupCard(theme, areas, map, list, () => slider.selected());

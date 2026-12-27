@@ -67,8 +67,8 @@
     { zoom: 3, metro: 1e6, cost: 2 }, { zoom: 1.5, metro: 2e6, cost: 2 }, { zoom: 0, metro: 4e6, cost: 0.6 },
   ];
 
-  // How far the rim along the coast may stray from it, in px on the whole map. Its strokes are wide, and slow to
-  // draw along every point of the coast.
+  // How far the rim along the coast may stray from it, in px on screen at the scale last laid out. Its strokes are
+  // wide, and slow to draw along every point of the coast.
   const RIM_STRAY = 0.6;
 
   // The water, by zoom: the lowest of Natural Earth's ranks that shows (methodology/water.md).
@@ -119,6 +119,7 @@
     let areas = [];
     let others = [];                   // the areas that are only dots (setAreas)
     let view = { k: 1, x: 0, y: 0 };   // the current pan and zoom
+    let coast = [];                    // the outline's rings, projected (render), for the rim
     let layout = null;                 // the map as last laid out: { k, kt, shown }, at scale k (draw)
 
     svg.selectAll("*").remove();
@@ -240,6 +241,7 @@
       });
       const marks = shown.map((d) => d.mark);
 
+      rimPaths.attr("d", coast.map((ring) => `M${thinned(ring, RIM_STRAY / zk).map((p) => p.map((v) => v.toFixed(2))).join("L")}Z`).join(""));
       const wet = WATER_STEPS.find((c) => zk >= c.zoom - 1e-6);
       waterPaths.attr("display", (d) => (d.rank <= wet[d.kind] ? null : "none"));
       const { kinds } = ROAD_STEPS.find((c) => zk >= c.zoom - 1e-6);
@@ -634,8 +636,7 @@
       fit(groundImage, at);
       neighbourImages.each(function (d) { fit(d3.select(this), d); });
       neighbourPaths.attr("transform", `translate(${tx},${ty}) scale(${s * neighbours.step})`);
-      const rings = (land.type === "Polygon" ? [land.coordinates] : land.coordinates).flat();
-      rimPaths.attr("d", rings.map((ring) => `M${thinned(ring.map(projection), RIM_STRAY).map((p) => p.map((v) => v.toFixed(1))).join("L")}Z`).join(""));
+      coast = (land.type === "Polygon" ? [land.coordinates] : land.coordinates).flat().map((ring) => ring.map(projection));
       waterPaths.attr("d", (d) => path(d.shape));
       roadPaths.attr("d", (kind) => path({ type: "GeometryCollection", geometries: routes.filter((r) => r.kind === kind).map((r) => r.geometry) }));
       for (const r of routes) r.lines = r.geometry.coordinates.map((line) => line.map(projection));
