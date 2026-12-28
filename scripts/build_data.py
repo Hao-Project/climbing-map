@@ -245,22 +245,22 @@ def grade_charts(a, kind, counted):
         bars = GRADE_BARS["bouldering" if k == "bouldering" else "routes"]
         starts = [start for _, start in bars] + [math.inf]
         charts.append({"kind": k, "climbs": total, "from": name(each[out]), "to": name(each[-1 - out]),
-                       "shares": [round(100 * sum(n for g, n in climbs if lo <= g < hi) / total, 1)
-                                  for lo, hi in zip(starts, starts[1:])]})
+                       "bars": [sum(n for g, n in climbs if lo <= g < hi) for lo, hi in zip(starts, starts[1:])]})
     return charts
 
 
 def grade_line(charts):
-    """The grades in one line: "Mostly trad 5.5–5.11 · sport 5.7–5.13 · bouldering V0–V9"; "" for none."""
+    """The grades in one line: "Trad mostly 5.5–5.11 · sport mostly 5.7–5.13"; "Mostly 5.3–5.12" for one kind; "" for none."""
     span = lambda c: c["from"] if c["from"] == c["to"] else f"{c['from']}–{c['to']}"
     routes = [c for c in charts if c["kind"] != "bouldering"]
     if len(routes) == 2 and span(routes[0]) == span(routes[1]):      # the same for trad and sport: said once
         charts = [{**c, "kind": "routes"} if c is routes[0] else c for c in charts if c is not routes[1]]
     if not charts:
         return ""
-    # A range on its own needs no word for its kind, and neither do routes in front of bouldering.
-    bare = lambda i, c: len(charts) == 1 or (c["kind"] == "routes" and i == 0)
-    return "Mostly " + " · ".join(span(c) if bare(i, c) else f"{c['kind']} {span(c)}" for i, c in enumerate(charts))
+    if len(charts) == 1:              # a range on its own needs no word for its kind
+        return f"Mostly {span(charts[0])}"
+    line = " · ".join(f"{c['kind']} mostly {span(c)}" for c in charts)
+    return line[0].upper() + line[1:]
 
 
 def join(by_name, tiers, counted):

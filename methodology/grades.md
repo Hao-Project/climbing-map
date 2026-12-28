@@ -6,24 +6,25 @@ Agreed with the owner on 2026-12-27.
 
 ## The rules
 
-**What is shown.** The hover plate has one line, the range most of the grades are in: "Mostly 5.3–5.12" for the Gunks. The table page has the same line. The card has a chart for each kind of climbing, with the range and the number of climbs in words under it. The poster has neither, since its side list has little room.
+**What is shown.** The hover plate has one line, the range most of the grades are in: "Mostly 5.3–5.12" for the Gunks. The table page has the same line. The card has a chart for each kind of climbing. The poster has neither, since its side list has little room.
 
 **Which kinds.**
 
 - **Only the kinds an area is listed for,** going by `types`. The Gunks and Yosemite Valley have bouldering on OpenBeta but are listed for routes, so they show routes. Whether to list their bouldering is [#39](https://github.com/Hao-Project/climbing-map/issues/39).
 - **Routes and bouldering are never added together,** since 5.10 and V3 are on different scales. An area with both shows both.
 - **Trad and sport are apart** where an area lists both in `styles` and has 30 of each: 31 areas. Otherwise all its routes are one, even those of a style it isn't listed for. A route that can be climbed either way counts as trad. Where trad and sport are apart, routes that are only top-roped are in neither.
-- **The kind the area is counted under comes first** (`tiers.yaml`): "Mostly trad 5.5–5.11 · sport 5.7–5.13 · bouldering V0–V9" for Red Rock. Where trad and sport have the same range the line gives it once, without the styles, as at Washington Pass; the card still has a chart for each.
+- **The kind the area is counted under comes first** (`tiers.yaml`): "Trad mostly 5.5–5.11 · sport mostly 5.7–5.13 · bouldering mostly V0–V9" for Red Rock (owner, 2026-12-28; "Mostly trad 5.5–5.11 · …" could be read as an area that is mostly trad). Where trad and sport have the same range the line gives it once, without the styles, as at Washington Pass; the card still has a chart for each.
 - **Nothing for a kind with fewer than 30 graded climbs.** So few say more about who entered them than about the area.
 
-**The range.** At least 90% of the climbs are inside it. The easiest 5% and the hardest 5% are left out, and the ends are whole grades. The line says "mostly" because a range on its own reads as the easiest and the hardest climb there. It has no number to say how many; the card does: "At least 9 in 10 of 894 routes are 5.3–5.12."
+**The range.** At least 90% of the climbs are inside it. The easiest 5% and the hardest 5% are left out, and the ends are whole grades. The line says "mostly" because a range on its own reads as the easiest and the hardest climb there. It has no number to say how many; the card does: "894 routes, 90%+ are 5.3–5.12".
 
 **The chart.**
 
-- **Shares, not counts.** How tall a bar is says what part of the area's climbs have those grades. 5.12 is 26% of Smith Rock's sport routes (203) and 33% of Rifle's (148). Drawn by count, Smith Rock's bar would be the taller one, though Rifle is the harder place.
+- **Counts, not shares** (owner, 2026-12-28). The number above a bar is how many climbs have those grades.
+- **The tallest bar of every chart is the same height,** so each chart shows the shape of the spread, and the numbers show how much there is. A bar can't be compared by height with one in another chart: 501 trad routes at Red Rock and 247 sport routes are both the tallest of theirs.
+- **A heading over each chart** says which kind it is, how many climbs are counted, and the range: "Trad grades", "1,434 routes, 90%+ are 5.5–5.11".
 - **Six bars for routes:** ≤5.7, 5.8–5.9, 5.10, 5.11, 5.12 and 5.13+. From 5.10 up there is one bar to a grade, without the letters a to d, because many routes are entered without one (267 of Indian Creek's are plain 5.10).
 - **Six for bouldering:** V0–V1, V2–V3, V4–V5, V6–V7, V8–V9 and V10+.
-- **One scale for every chart,** up to the tallest bar of any area (63%, V0–V1 at Queen Creek), so a bar in one card can be compared with one in another. If each chart filled its own height, a bar of 21% and one of 55% would look the same.
 - **The number of climbs is in the card only.** On the hover line it would mean up to three more numbers. It is also the number entered on OpenBeta, which can look like the number that exist, or like a measure of how good an area is.
 
 **What counts as a climb.** Every climb with a grade, once, however many pitches it has. 3rd and 4th class are scrambling and don't count. "Easy 5th" is 5.0 to 5.4, and counts as 5.4. VB and V-easy count as V0.
@@ -82,6 +83,8 @@ The typical grade alone was left out as well: it is 5.10 for nearly half of the 
 **One bar up to 5.7** (owner). Claude proposed splitting it at 5.5, since it holds 40% or more of the routes at four areas: Delaware Water Gap, Devil's Lake, Great Falls and Mississippi Palisades. The range says how far down the grades go.
 
 **The range on hover and the chart in the card,** and not a chart on hover. The plate already had up to seven lines and covers the markers near it, and one line is quicker to compare between areas.
+
+**Counts in the chart** (owner, 2026-12-28). It first gave shares, with every chart on one scale, so that a bar in one card could be compared with one in another. The owner chose counts, with charts of one height.
 
 ## Source
 

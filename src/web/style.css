@@ -166,18 +166,19 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .card dl { display: grid; grid-template-columns: max-content 1fr; gap: 1px 12px; margin: 8px 0; }
 .card dt { color: var(--muted); }
 .card dd { margin: 0; }
-/* A chart of the grades for each kind of climbing. The bars stand on one line, all to one scale (app.js). */
+/* A chart of the grades for each kind of climbing, under its heading. The tallest bar of each is the same height (app.js). */
 .card-grades[hidden] { display: none; }
 .card-grades figure { margin: 10px 0 0; }
 .card-grades ul { display: flex; align-items: flex-end; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .card-grades li { flex: 1; text-align: center; font-size: 11px; line-height: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.card-grades b { display: block; color: var(--ink); font-weight: 400; }
+.card-grades li b { display: block; color: var(--ink); font-weight: 400; }
 .card-grades i {
-  display: block; height: calc(var(--share) * 48px); margin: 0 6px; border-radius: 3px 3px 0 0; background: #7d7857;
+  display: block; height: calc(var(--part) * 34px); margin: 0 6px; border-radius: 3px 3px 0 0; background: #7d7857;
   forced-color-adjust: none; -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
-.card-grades span { display: block; border-top: 1px solid var(--muted); padding-top: 1px; }
-.card-grades figcaption { margin-top: 2px; color: var(--muted); font-size: 12px; }
+.card-grades li span { display: block; border-top: 1px solid var(--muted); padding-top: 1px; }
+.card-grades figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 8px; color: var(--muted); font-size: 12px; }
+.card-grades figcaption b { color: var(--ink); font-weight: 600; }
 .card .card-link { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 12px; margin-top: 6px; }
 .card-link span { color: var(--muted); font-size: 12px; }
 .card a { color: #1f5fae; }

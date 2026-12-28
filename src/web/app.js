@@ -190,31 +190,29 @@
     return tag;
   }
 
-  // How an area's climbs of one kind are spread over the grades (methodology/grades.md): a bar for each
-  // group of grades, with its share of the climbs above it, and the range in words below. Every chart
-  // has the same scale, up to the tallest bar of any area, so a bar can be compared from card to card.
-  function gradeChart({ kind, climbs, from, to, shares }) {
-    const { areas, grade_bars: bars } = window.AREAS;
-    const tallest = Math.max(...areas.flatMap((a) => a.grades.flatMap((g) => g.shares)));
-    const labels = bars[kind === "bouldering" ? "bouldering" : "routes"];
-    const percent = (share) => (share > 0 && share < 0.5 ? "<1%" : `${Math.round(share)}%`);
-    const what = { routes: "routes", bouldering: "boulder problems" }[kind] || `${kind} routes`;
+  // How an area's climbs of one kind are spread over the grades (methodology/grades.md): a heading, then a
+  // bar for each group of grades, with its number of climbs above it. The tallest bar of every chart is
+  // the same height, so the charts show the shape of the spread, and the numbers how much there is.
+  function gradeChart({ kind, climbs, from, to, bars }) {
+    const labels = window.AREAS.grade_bars[kind === "bouldering" ? "bouldering" : "routes"];
+    const tallest = Math.max(...bars);
+    const number = (n) => n.toLocaleString("en-US");
+    const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
     const figure = document.createElement("figure");
+    const heading = document.createElement("figcaption");
+    const title = { routes: "Route", trad: "Trad", sport: "Sport", bouldering: "Bouldering" }[kind];
+    const range = from === to ? from : `${from}–${to}`;
+    heading.append(make("b", `${title} grades`), " ",
+      make("span", `${number(climbs)} ${kind === "bouldering" ? "problems" : "routes"}, 90%+ are ${range}`));
     const chart = document.createElement("ul");
-    chart.setAttribute("aria-label", `Grades of the ${what}`);
-    chart.append(...shares.map((share, i) => {
+    chart.append(...bars.map((n, i) => {
       const li = document.createElement("li");
-      const [value, bar, label] = ["b", "i", "span"].map((tag) => document.createElement(tag));
-      value.textContent = percent(share);
-      bar.style.setProperty("--share", share / tallest);
-      label.textContent = labels[i];
-      li.append(value, bar, label);
+      const bar = document.createElement("i");
+      bar.style.setProperty("--part", n / tallest);
+      li.append(make("b", number(n)), bar, make("span", labels[i]));
       return li;
     }));
-    const caption = document.createElement("figcaption");
-    const range = from === to ? from : `${from}–${to}`;
-    caption.textContent = `At least 9 in 10 of ${climbs.toLocaleString("en-US")} ${what} are ${range}.`;
-    figure.append(chart, caption);
+    figure.append(heading, chart);
     return figure;
   }
 
