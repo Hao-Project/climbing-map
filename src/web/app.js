@@ -607,6 +607,9 @@
     slider.follow(1);
     zoom = setupZoom(map, document.getElementById("map-svg"), slider, card, filters);
     fillLegend(theme);
+    // The credits open at the very bottom, which can be out of sight: bring them into view.
+    const credit = document.getElementById("credit");
+    credit.addEventListener("toggle", () => { if (credit.open) credit.scrollIntoView({ block: "nearest" }); });
     const mapResize = new ResizeObserver(zoom.fit);
     mapResize.observe(pane);
   }
