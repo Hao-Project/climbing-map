@@ -312,7 +312,7 @@
   // a secret: it is in the page for anyone to read, and only lets them send to that inbox.
   const FEEDBACK_EMAIL = ["climbingmap.feedback", "gmail.com"].join("@");
   const FORM_URL = "https://api.web3forms.com/submit";
-  const FORM_KEY = "";
+  const FORM_KEY = "c5521f1b-53ab-4838-9c5b-7caf95ba4c5c";
   const SEND_TIMEOUT = 20000;   // ms
 
   // The window that "Report a mistake" opens. What was typed stays if it is closed by accident and opened
