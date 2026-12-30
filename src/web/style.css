@@ -207,15 +207,61 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .card-grades figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 8px; color: var(--muted); font-size: 12px; }
 .card-grades figcaption b { color: var(--ink); font-weight: 600; }
 .card .card-link { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 12px; margin-top: 6px; }
-.card-link span { color: var(--muted); font-size: 12px; }
 .card a { color: #1f5fae; }
 .card :is(a, button):focus { outline: none; }
 .card :is(a, button):focus-visible { border-radius: 4px; box-shadow: 0 0 0 3px #9ec5fe; }
 
-/* The credits, folded away until their line is clicked. The line is taller than its text, to be easy to hit. */
+.card-link button { padding: 0; border: 0; background: none; color: #1f5fae; font: inherit; text-decoration: underline; cursor: pointer; }
+@media (hover: none) { .card-link :is(a, button) { padding: 8px 0; } }
+
+/* The window for reporting a mistake in an area. Type of 16px in the boxes keeps an iPhone from zooming in on them. */
+.report {
+  width: min(440px, 100vw - 24px); max-height: calc(100dvh - 24px); padding: 16px 20px; overflow: auto;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.25); font-size: 14px; line-height: 1.4;
+}
+.report::backdrop { background: rgb(36 35 26 / 0.35); }
+.report-head { display: flex; align-items: flex-start; justify-content: space-between; }
+.report h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.report .report-close {
+  flex: none; width: 28px; height: 28px; margin: -2px -6px 0 0; padding: 0; border: 0; border-radius: 4px;
+  background: transparent; color: var(--muted); font: inherit; font-size: 20px; line-height: 1; cursor: pointer;
+}
+.report .report-close:hover { background: var(--hover); color: var(--ink); }
+.report p { margin: 0; }
+.report .report-area { color: var(--muted); }
+.report label { display: block; margin: 12px 0 4px; font-weight: 600; }
+.report label span { color: var(--muted); font-weight: 400; }
+.report :is(input, textarea) {
+  display: block; width: 100%; padding: 7px 9px; border: 1px solid #8f8a6c; border-radius: 6px;
+  background: #fff; color: var(--ink); font: inherit; font-size: 16px;
+}
+.report textarea { resize: vertical; }
+.report ::placeholder { color: var(--muted); opacity: 1; }
+.report .report-status { margin-top: 12px; }
+.report .report-status:empty { margin-top: 0; }
+.report .report-status.failed { color: #a3261b; }
+.report-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.report-foot span { color: var(--muted); font-size: 12px; }
+.report-foot button {
+  margin-left: auto; padding: 7px 18px; border: 0; border-radius: 6px; background: #1f5fae; color: #fff;
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.report-foot button:disabled { opacity: 0.6; cursor: default; }
+.report :is(input, textarea, button):focus { outline: none; }
+.report :is(input, textarea, button):focus-visible { box-shadow: 0 0 0 3px #9ec5fe; }
+
+/* Feedback and the credits, side by side, each folded away until its line is clicked; one that is open takes the
+   whole width. The line is taller than its text, to be easy to hit. */
+.foot { flex: none; display: flex; flex-wrap: wrap; column-gap: 16px; }
+.foot details[open] { flex-basis: 100%; }
 .credit { flex: none; margin: -4px 0; font-size: 12px; line-height: 16px; color: var(--muted); }
 .credit summary { width: max-content; padding: 4px 6px 4px 0; cursor: pointer; }
 .credit p { margin: 0 0 4px; }
+.credit b { color: var(--ink); font-weight: 600; }
+.credit a { color: #1f5fae; overflow-wrap: anywhere; }
+.credit a:focus { outline: none; }
+.credit a:focus-visible { border-radius: 4px; box-shadow: 0 0 0 3px #9ec5fe; }
 @media (hover: hover) { .credit summary:hover { color: var(--ink); } }
 @media (hover: none) { .credit summary { padding: 10px 12px 10px 0; } }
 .credit summary:focus { outline: none; }
