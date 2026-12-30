@@ -29,8 +29,9 @@ OUT_JSON = ROOT / "build" / "areas.json"
 OUT_HTML = ROOT / "dist" / "areas.html"
 
 REQUIRED = ["name", "state", "lat", "lon", "types", "rock", "styles", "season", "description", "source"]
-# `pitches` is required for areas with routes, and `features` for all but may be empty; see check_areas.
-OPTIONAL = ["includes", "known_for", "pitches", "features", "access_issue"]
+# `pitches` is required for areas with routes, `multi_pitch` for those with `multi` in it, and `features` for all but may
+# be empty; see check_areas.
+OPTIONAL = ["includes", "known_for", "pitches", "multi_pitch", "features", "access_issue"]
 TYPES = {"boulder", "route"}
 ROCKS = {"granite", "sandstone", "limestone", "quartzite", "volcanic", "metamorphic", "conglomerate", "other"}
 LOWER_48 = set(
@@ -40,8 +41,9 @@ LOWER_48 = set(
 LAT, LON = (24.4, 49.4), (-125.0, -66.9)   # bounding box of the lower 48
 MAX_DESCRIPTION = 160                      # so a description fits the poster's side list
 PITCHES = ["single", "multi"]              # a set; written out in this order whatever the order in areas.yaml
+MULTI_PITCH = ["trad", "sport"]            # which of the two the multi-pitch routes are; also a set
 FEATURES = ["cracks", "slab", "steep", "edges", "pockets", "slopers", "roofs", "columns", "knobs",
-            "towers", "sea-cliffs", "moderates", "stiff", "runout", "slick", "sharp", "loose"]   # an area's own are kept in the order of areas.yaml
+            "towers", "shore-cliffs", "moderates", "stiff", "runout", "slick", "sharp", "loose"]   # an area's own are kept in the order of areas.yaml
 MAX_KNOWN_FOR = 40                         # one name, short enough for a line of its own
 MAX_ACCESS_ISSUE = 120                     # a sentence or two in the side panel's card
 # The kinds of climbing an area can be counted under, in the order the groups of a tier come in.
@@ -104,6 +106,17 @@ def check_areas(areas, errors):
                 err(f"`pitches` must be a non-empty set from {PITCHES}, each at most once")
         elif has_routes:
             err("missing `pitches`")
+        has_multi = isinstance(a.get("pitches"), list) and "multi" in a["pitches"]
+        if "multi_pitch" in a:
+            m = a["multi_pitch"]
+            if not has_multi:
+                err("`multi_pitch` is only for areas with `multi` in their `pitches`")
+            elif not (is_list_of_strings(m) and set(m) <= set(MULTI_PITCH) and len(set(m)) == len(m)):
+                err(f"`multi_pitch` must be a non-empty set from {MULTI_PITCH}, each at most once")
+            elif isinstance(a.get("styles"), list) and (extra := [s for s in m if s not in a["styles"]]):
+                err(f"`multi_pitch` has {' and '.join(extra)}, but its `styles` don't")
+        elif has_multi:
+            err(f"missing `multi_pitch`: which of {MULTI_PITCH} its multi-pitch routes are")
         if "features" not in a:
             err("missing `features` (use [] if the area isn't known for any)")
         else:
@@ -168,6 +181,8 @@ def contradiction(area, kind):
     pitch, style = kind.split("-pitch ")
     if pitch not in pitches:
         return f"its `pitches` don't include {pitch}"
+    if pitch == "multi" and style not in (area.get("multi_pitch") or []):
+        return f"its `multi_pitch` doesn't include {style}"
     fits = {"trad": ("trad", "toprope"), "sport": ("sport",)}[style]   # a crag for top-roping counts as trad
     return None if any(s in styles for s in fits) else f"its `styles` don't include {' or '.join(fits)}"
 
@@ -272,7 +287,8 @@ def join(by_name, tiers, counted):
             charts = grade_charts(a, kind, counted["areas"][n])
             areas.append({"name": n, "includes": a.get("includes", []), "known_for": a.get("known_for"), "state": a["state"],
                           "tier": tier, "kind": kind,
-                          "pitches": [p for p in PITCHES if p in a.get("pitches", [])], "features": a["features"],
+                          "pitches": [p for p in PITCHES if p in a.get("pitches", [])],
+                          "multi_pitch": [s for s in MULTI_PITCH if s in a.get("multi_pitch", [])], "features": a["features"],
                           "access_issue": a.get("access_issue"), "months": months(a["season"]),
                           "grades": charts, "grade_line": grade_line(charts),
                           **{k: a[k] for k in ("lat", "lon", "types", "rock", "styles", "season", "description", "source")}})

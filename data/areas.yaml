@@ -87,6 +87,7 @@
   rock: [granite]
   styles: [trad, sport]
   pitches: [multi]
+  multi_pitch: [trad, sport]
   features: [knobs, runout]
   season: Oct–Apr
   description: Granite domes and spires in the Dragoon Mountains. Long, knobby face routes with spaced bolts, and mild winter weather.
@@ -114,6 +115,7 @@
   rock: [granite]
   styles: [trad]
   pitches: [multi]
+  multi_pitch: [trad]
   features: [stiff]
   season: Aug–Jan
   description: A big granite face above Prescott with long trad routes. Closed part of each year for nesting falcons.
@@ -166,6 +168,7 @@
   rock: [sandstone]
   styles: [trad]
   pitches: [multi]
+  multi_pitch: [trad]
   features: [towers, loose]
   season: Mar–May, Sep–Nov
   description: Red sandstone spires and walls around the town, climbed by adventurous trad routes to small summits. The Mace is the best-known tower.
@@ -221,6 +224,7 @@
   rock: [granite]
   styles: [alpine, trad]
   pitches: [multi]
+  multi_pitch: [trad]
   features: []
   season: Jul–Sep
   description: Alpine granite along the crest of the Sierra, hours of walking from the road. The Incredible Hulk, Mount Whitney and the Palisades are the best known.
@@ -250,6 +254,7 @@
   rock: [granite]
   styles: [trad, sport, bouldering]
   pitches: [single, multi]
+  multi_pitch: [trad, sport]
   features: [moderates]
   season: May–Oct
   description: Granite on every side of the lake. Lover's Leap has moderate multipitch on dike-crossed walls; Donner Summit has roadside crags and boulders.
@@ -263,7 +268,7 @@
   rock: [other]
   styles: [sport, bouldering]
   pitches: [single]
-  features: [sea-cliffs]
+  features: [shore-cliffs]
   season: Year-round
   description: Rock right on the sand just south of Stinson Beach, near San Francisco. Hard sport routes and bouldering, some of it only at low tide.
   source: https://openbeta.io/area/777f6a2d-c59a-5421-98f0-c90df094a906
@@ -314,6 +319,7 @@
   rock: [granite]
   styles: [trad]
   pitches: [single, multi]
+  multi_pitch: [trad]
   features: [slab, runout]
   season: Apr–Jun, Sep–Nov
   description: Two granite crags above Idyllwild. The Yosemite Decimal System was first worked out on Tahquitz in the 1950s.
@@ -328,6 +334,7 @@
   rock: [granite]
   styles: [trad]
   pitches: [multi]
+  multi_pitch: [trad]
   features: [cracks]
   season: May–Oct
   description: Granite spires above the Kern River in the southern Sierra, with sustained crack and face routes on very solid rock.
@@ -341,6 +348,7 @@
   rock: [granite]
   styles: [trad, alpine]
   pitches: [single, multi]
+  multi_pitch: [trad]
   features: [slab, knobs, runout]
   season: Jun–Sep
   description: Granite domes at 8,600 feet above Yosemite Valley. Runout knob slabs and clean cracks, in season when the valley is too hot.
@@ -355,6 +363,7 @@
   rock: [granite]
   styles: [trad, big wall]
   pitches: [single, multi]
+  multi_pitch: [trad]
   features: [cracks, stiff]
   season: Apr–Jun, Sep–Nov
   description: El Capitan and Half Dome. The home of American big-wall climbing, with granite cracks from one pitch to three thousand feet.
@@ -369,6 +378,7 @@
   rock: [metamorphic]
   styles: [trad]
   pitches: [multi]
+  multi_pitch: [trad]
   features: [loose]
   season: Apr–May, Sep–Oct
   description: Steep gneiss walls up to 2,000 feet tall. You descend a gully first and then climb out, with no easy way to retreat.
@@ -382,7 +392,8 @@
   types: [route]
   rock: [metamorphic]
   styles: [sport]
-  pitches: [single]
+  pitches: [single, multi]
+  multi_pitch: [sport]
   features: []
   season: Mar–Nov
   description: Hundreds of gneiss sport crags along the highway just west of Golden. Short approaches and plenty of choice near Denver.
@@ -397,6 +408,7 @@
   rock: [sandstone, granite]
   styles: [trad, sport]
   pitches: [single, multi]
+  multi_pitch: [trad, sport]
   features: [stiff]
   season: Year-round
   description: Steep sandstone outside Boulder, with trad routes that have shaped Front Range climbing since the 1950s. Boulder Canyon's granite crags are minutes away.
@@ -462,6 +474,7 @@
   rock: [granite]
   styles: [alpine, trad, bouldering]
   pitches: [multi]
+  multi_pitch: [trad]
   features: []
   season: Jun–Sep
   description: High alpine walls like the Diamond on Longs Peak, and well-known summer bouldering in Chaos Canyon.
@@ -489,6 +502,7 @@
   rock: [granite]
   styles: [trad, sport]
   pitches: [single, multi]
+  multi_pitch: [trad, sport]
   features: [cracks, slab]
   season: Apr–Oct
   description: Granite domes and spires spread through the hills southwest of Denver. Turkey Rocks has the cracks; Cathedral Spires and Devil's Head have longer routes.
@@ -565,6 +579,7 @@
   rock: [quartzite]
   styles: [trad]
   pitches: [multi]
+  multi_pitch: [trad]
   features: []
   season: Oct–Apr
   description: Exposed trad on one quartzite wall of a deep state-park gorge. Twenty permits a day, and none on the days the dam releases water.
@@ -592,6 +607,7 @@
   rock: [granite]
   styles: [trad, sport]
   pitches: [single, multi]
+  multi_pitch: [trad, sport]
   features: []
   season: May–Jun, Sep–Oct
   description: Granite spires and fins in the high desert, with bolted faces and cracks at every grade. Castle Rocks, up the road, has quieter domes and long face routes.
@@ -605,6 +621,7 @@
   rock: [granite]
   styles: [alpine, trad]
   pitches: [multi]
+  multi_pitch: [trad]
   features: []
   season: Jul–Sep
   description: A big granite wall in the Sawtooth Range, reached by a boat across Redfish Lake and a steep hike. Long trad routes; the Mountaineers Route is the classic.
@@ -710,6 +727,7 @@
   rock: [quartzite]
   styles: [trad, toprope, bouldering]
   pitches: [multi]
+  multi_pitch: [trad]
   features: []
   season: Mar–May, Sep–Nov
   description: Maryland Heights, a 200-foot cliff across the Potomac from the old town, has trad of up to four pitches. Boulders and short crags nearby.
@@ -723,7 +741,7 @@
   rock: [granite]
   styles: [trad, toprope]
   pitches: [single]
-  features: [sea-cliffs]
+  features: [shore-cliffs]
   season: May–Oct
   description: Granite sea cliffs on Mount Desert Island. Otter Cliff and Great Head drop straight into the Atlantic.
   known_for: Otter Cliffs
@@ -827,7 +845,7 @@
   rock: [volcanic]
   styles: [trad, toprope]
   pitches: [single]
-  features: [sea-cliffs]
+  features: [shore-cliffs]
   season: May–Oct
   description: Rhyolite cliffs that drop straight into Lake Superior in Tettegouche State Park. Most routes are reached by rappel or top-roped from above.
   source: https://openbeta.io/area/d3d9ce52-7c0b-555e-8146-3e834e3921a4
@@ -891,6 +909,7 @@
   rock: [granite]
   styles: [trad]
   pitches: [multi]
+  multi_pitch: [trad]
   features: []
   season: Jun–Sep
   description: Granite spires and buttresses on the north side of a Bitterroot canyon near Hamilton. Long trad routes; Shoshone Spire and Flathead Buttress are the best known.
@@ -942,6 +961,7 @@
   rock: [granite]
   styles: [trad]
   pitches: [multi]
+  multi_pitch: [trad]
   features: [slab, runout]
   season: Mar–May, Sep–Nov
   description: A granite dome over 1,000 feet high, the tallest cliff in the East. Runout slabs and water grooves, an hour and a half's walk from the car.
@@ -955,6 +975,7 @@
   rock: [quartzite]
   styles: [trad]
   pitches: [multi]
+  multi_pitch: [trad]
   features: []
   season: Mar–May, Sep–Nov
   description: Steep quartzite in a rugged wilderness gorge. Table Rock and Shortoff Mountain have the classic multipitch lines.
@@ -970,6 +991,7 @@
   rock: [granite]
   styles: [trad]
   pitches: [multi]
+  multi_pitch: [trad]
   features: [slab]
   season: Mar–May, Sep–Nov
   description: A granite dome in Pisgah National Forest, its face covered in eyebrow-shaped flakes. A Southeast multipitch classic.
@@ -984,6 +1006,7 @@
   rock: [quartzite]
   styles: [trad, bouldering]
   pitches: [single, multi]
+  multi_pitch: [trad]
   features: [steep]
   season: Mar–May, Sep–Nov
   description: A quartzite cliff in Hanging Rock State Park, north of Winston-Salem. Steep, featured trad routes of one and two pitches, with boulders below.
@@ -1023,6 +1046,7 @@
   rock: [granite]
   styles: [trad]
   pitches: [multi]
+  multi_pitch: [trad]
   features: [slab, runout]
   season: Mar–May, Sep–Nov
   description: A 600-foot granite dome in a state park. Friction slabs with as much as 50 feet between bolts, and one well-protected classic, the Great Arch.
@@ -1036,6 +1060,7 @@
   rock: [granite]
   styles: [alpine, trad]
   pitches: [multi]
+  multi_pitch: [trad]
   features: [loose]
   season: Jun–Sep
   description: About a thousand feet of granite in Franconia Notch, the biggest cliff in the Northeast. Long routes with some loose rock.
@@ -1050,6 +1075,7 @@
   rock: [granite]
   styles: [trad]
   pitches: [single, multi]
+  multi_pitch: [trad]
   features: [cracks, slab]
   season: May–Oct
   description: Two granite cliffs side by side at North Conway. Steep cracks on Cathedral, long friction slabs on Whitehorse.
@@ -1088,6 +1114,7 @@
   rock: [quartzite]
   styles: [trad]
   pitches: [single, multi]
+  multi_pitch: [trad]
   features: [loose]
   season: Apr–Jun, Sep–Nov
   description: Quartzite on Mount Tammany, above the river. Trad with some loose rock, so bring a helmet. Mount Minsi, across the water, closes February to July.
@@ -1140,6 +1167,7 @@
   rock: [sandstone]
   styles: [trad, sport, bouldering]
   pitches: [single, multi]
+  multi_pitch: [trad, sport]
   features: [moderates]
   season: Oct–Apr
   description: Aztec sandstone canyons just outside Las Vegas. Long moderate trad routes, busy sport walls and good bouldering.
@@ -1154,6 +1182,7 @@
   rock: [metamorphic]
   styles: [trad]
   pitches: [single, multi]
+  multi_pitch: [trad]
   features: []
   season: May–Oct
   description: Cliffs spread across a huge, mostly wild park. The High Peaks crags near Keene Valley and Poke-O-Moonshine are the best known.
@@ -1167,6 +1196,7 @@
   rock: [quartzite]
   styles: [trad]
   pitches: [single, multi]
+  multi_pitch: [trad]
   features: [roofs, moderates]
   season: Apr–Jun, Sep–Oct
   description: Horizontal roofs and ledges on white quartz conglomerate. Steep-looking but well-protected trad, two hours from New York City.
@@ -1207,6 +1237,7 @@
   rock: [volcanic]
   styles: [sport, trad]
   pitches: [single, multi]
+  multi_pitch: [trad, sport]
   features: [edges]
   season: Mar–May, Sep–Nov
   description: Welded tuff spires above the Crooked River. American sport climbing started here in the 1980s.
@@ -1296,6 +1327,7 @@
   rock: [metamorphic]
   styles: [trad]
   pitches: [multi]
+  multi_pitch: [trad]
   features: [slab, runout]
   season: Mar–May, Sep–Nov
   description: A gneiss dome in a state park, with face routes of up to seven pitches and little protection. Part closes February to mid-August for falcons.
@@ -1438,6 +1470,7 @@
   rock: [sandstone]
   styles: [trad]
   pitches: [multi]
+  multi_pitch: [trad]
   features: [towers, cracks]
   season: Mar–May, Sep–Nov
   description: Desert towers near Moab, Castleton Tower the best known. Wingate sandstone summits reached by cracks and chimneys.
@@ -1491,6 +1524,7 @@
   rock: [granite]
   styles: [trad, sport, bouldering]
   pitches: [single, multi]
+  multi_pitch: [trad, sport]
   features: [cracks, slab]
   season: Apr–Oct
   description: Quartz monzonite slabs, cracks and boulders a short drive from Salt Lake City. Easy to climb an evening after work.
@@ -1543,6 +1577,7 @@
   rock: [sandstone]
   styles: [big wall, trad]
   pitches: [multi]
+  multi_pitch: [trad]
   features: [cracks]
   season: Mar–May, Sep–Nov
   description: Big walls of Navajo sandstone, aid and long free routes. The rock is fragile when wet, so wait a day or two after rain.
@@ -1659,6 +1694,7 @@
   rock: [granite]
   styles: [trad, sport]
   pitches: [single, multi]
+  multi_pitch: [trad, sport]
   features: [cracks, stiff]
   season: May–Oct
   description: Steep granite cracks and faces above the Skykomish River, an hour from Seattle. It rains a lot; summer is the reliable season.
@@ -1673,6 +1709,7 @@
   rock: [granite]
   styles: [trad, bouldering]
   pitches: [single, multi]
+  multi_pitch: [trad]
   features: []
   season: Apr–Jun, Sep–Oct
   description: Granite crags and hundreds of boulders along Icicle Creek and Tumwater Canyon, on the dry side of the Cascades.
@@ -1701,6 +1738,7 @@
   rock: [granite, volcanic]
   styles: [alpine, trad, sport]
   pitches: [single, multi]
+  multi_pitch: [trad, sport]
   features: []
   season: Apr–Oct
   description: Granite spires off the North Cascades Highway, such as Liberty Bell, for summer. Mazama, down the east side, has long sport routes for spring and fall.
@@ -1779,6 +1817,7 @@
   rock: [quartzite]
   styles: [trad]
   pitches: [single, multi]
+  multi_pitch: [trad]
   features: [stiff]
   season: Apr–Jun, Sep–Oct
   description: A thin fin of Tuscarora quartzite with a real summit. Steep, exposed trad at most grades, and few bolts.
@@ -1792,6 +1831,7 @@
   rock: [volcanic]
   styles: [trad]
   pitches: [multi]
+  multi_pitch: [trad]
   features: [columns, cracks]
   season: May–Oct
   description: A column of phonolite rising out of the plains, split into long parallel cracks. Many climbers stay off it in June, out of respect for tribal ceremonies.
@@ -1819,6 +1859,7 @@
   rock: [metamorphic, granite]
   styles: [alpine, trad]
   pitches: [multi]
+  multi_pitch: [trad]
   features: []
   season: Jul–Sep
   description: The classic American alpine range. Long ridge and face routes on gneiss and granite, with the Grand Teton the main objective.
@@ -1874,6 +1915,7 @@
   rock: [granite]
   styles: [alpine, trad]
   pitches: [multi]
+  multi_pitch: [trad]
   features: []
   season: Jul–Sep
   description: Remote alpine granite at the end of long hikes. The Cirque of the Towers is the best-known corner, with classic moderate ridges.
