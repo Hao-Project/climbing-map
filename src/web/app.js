@@ -316,18 +316,20 @@
   const SEND_TIMEOUT = 20000;   // ms
 
   // The window that "Report a mistake" opens. What was typed stays if it is closed by accident and opened
-  // again for the same area. Returns open(area).
+  // again for the same area. While a report is being sent, the window stays on it, whichever area it is opened
+  // from, and if the report can't be sent, the window opens again to say so. Returns open(area).
   function setupReport() {
     const [dialog, form, fields, what, source, email, status, send, via] =
       ["report", "report-form", "report-fields", "report-what", "report-source", "report-email", "report-status", "report-send", "report-via"]
         .map((id) => document.getElementById(id));
     let area = null;
-    let attempt = 0;   // so that an answer that comes after the window has moved on to another area is ignored
-    let sent = false;
+    let state = "write";   // or "sending", "sent" or "failed"
 
-    // `state` is "write", "sending", "sent" or "failed".
-    function show(state) {
-      sent = state === "sent";
+    function show(now) {
+      state = now;
+      const sent = state === "sent";
+      // What is typed after Send wouldn't be in the report.
+      for (const box of [what, source, email]) box.readOnly = sent || state === "sending";
       fields.hidden = sent;
       via.hidden = sent;
       send.disabled = state === "sending";
@@ -340,8 +342,7 @@
     }
 
     function open(a) {
-      if (a !== area || sent) {
-        attempt += 1;
+      if (state === "sent" || (a !== area && state !== "sending")) {
         area = a;
         form.reset();
         show("write");
@@ -352,9 +353,10 @@
     }
 
     async function submit() {
-      const mine = attempt += 1;
       show("sending");
       let ok = false;
+      const stop = new AbortController();   // AbortSignal.timeout isn't in Safari 15
+      const timer = setTimeout(() => stop.abort(), SEND_TIMEOUT);
       try {
         const answer = await fetch(FORM_URL, {
           method: "POST",
@@ -367,17 +369,19 @@
             message: what.value.trim(),
             "How they know": source.value.trim() || "(not said)",
           }),
-          signal: AbortSignal.timeout(SEND_TIMEOUT),
+          signal: stop.signal,
         });
         ok = answer.ok && (await answer.json()).success === true;
       } catch { /* offline, blocked or too slow: said in the window */ }
-      if (mine === attempt) show(ok ? "sent" : "failed");
+      clearTimeout(timer);
+      show(ok ? "sent" : "failed");
+      if (!ok && !dialog.open) dialog.showModal();
     }
 
     what.addEventListener("input", () => what.setCustomValidity(what.value.trim() ? "" : "Please say what is wrong."));
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      if (sent) dialog.close();
+      if (state === "sent") dialog.close();
       else submit();
     });
     document.getElementById("report-close").addEventListener("click", () => dialog.close());
