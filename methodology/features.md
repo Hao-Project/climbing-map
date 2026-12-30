@@ -2,7 +2,7 @@
 
 How the `features` field in `data/areas.yaml` is filled in. Where the field is shown, and the limits the build checks, are in `DESIGN.md`.
 
-Agreed with the owner on 2026-12-13, 2026-12-22 and 2026-12-23. `rock` says what the rock is; `features` says what the climbing on it is known for: its shape, how the rock feels, its towers or sea cliffs, its grades, or how far apart the protection is. That is much of what a climber wants to know when choosing a trip, and the rock key can't carry it: the same sandstone gives Indian Creek its splitter cracks and the Red River Gorge its steep pockets.
+Agreed with the owner on 2026-12-13, 2026-12-22 and 2026-12-23. `rock` says what the rock is; `features` says what the climbing on it is known for: its shape, how the rock feels, its towers or shore cliffs, its grades, or how far apart the protection is. That is much of what a climber wants to know when choosing a trip, and the rock key can't carry it: the same sandstone gives Indian Creek its splitter cracks and the Red River Gorge its steep pockets.
 
 ## The tags
 
@@ -18,7 +18,7 @@ Agreed with the owner on 2026-12-13, 2026-12-22 and 2026-12-23. `rock` says what
 | `columns` | Columnar rock: stemming between the columns, the cracks that split them, or bolted routes on their faces | Devils Tower, Trout Creek, Vantage, Diablo Canyon |
 | `knobs` | Knobs and crystals that stick out of the face (big ones are called chickenheads) | Tuolumne Meadows, Cochise Stronghold, Pinnacles, The Needles (SD) |
 | `towers` | Free-standing towers and spires, climbed to a small summit | Castle Valley, Sedona, The Needles (SD) |
-| `sea-cliffs` | Cliffs that rise straight out of the sea or a Great Lake | Acadia, North Shore, Mickey's Beach |
+| `shore-cliffs` | Cliffs that rise straight out of the sea or a Great Lake | Acadia, North Shore, Mickey's Beach |
 | `moderates` | Many good routes at easier grades | Red Rock, The Gunks, Lake Tahoe (Lover's Leap), Shelf Road |
 | `stiff` | Hard for the grade, or "sandbagged" | Yosemite Valley, Eldorado Canyon, Seneca Rocks, Joshua Tree |
 | `runout` | Long gaps between bolts or gear, so a fall can be long | Tuolumne Meadows, The Needles (SD), Cochise Stronghold, Tahquitz and Suicide Rocks |
@@ -32,7 +32,8 @@ Agreed with the owner on 2026-12-13, 2026-12-22 and 2026-12-23. `rock` says what
 - **The most defining first,** as with `rock`. There is no limit, but few areas are known for more than two or three.
 - **On every area, but the list can be empty.** `[]` says the area isn't known for any of these. Rocky Mountain National Park has cracks, but it is known for its alpine walls. The same goes for High Sierra.
 - **A tag needs at least three areas.** That keeps the list short enough to filter on. A tag only one area uses says less than the description already does.
-- **No exceptions now.** `sea-cliffs` was one, with two areas (owner, 2026-12-23), until Mickey's Beach made it three. A new exception needs the owner's agreement and a reason here.
+- **No exceptions now.** `shore-cliffs` was one, with two areas (owner, 2026-12-23), until Mickey's Beach made it three. A new exception needs the owner's agreement and a reason here.
+- **`shore-cliffs`, not `sea-cliffs`** (owner, 2026-12-30). It was `sea-cliffs` until then. Climbers do say "sea cliff" for North Shore too, but Lake Superior is a lake, and "Known for sea cliffs" over a place in Minnesota reads as a mistake. The new name is true of all three areas, and what the tag means hasn't changed.
 - **Don't repeat other fields.** Maple Canyon's cobbles are already said by its rock, `conglomerate`. Long routes are in `pitches`; alpine, big wall and highball climbing belong in `styles`.
 
 ## Left out on purpose
@@ -90,7 +91,7 @@ Tags that are in, but are the least certain, so check these first:
 
 ## Sources and checking
 
-**Where the current values come from.** They were drafted on 2026-12-22, with `runout`, `sea-cliffs` and Sand Rock's `moderates` added on 2026-12-23, from the areas' descriptions in `areas.yaml` and from web searches asking what an area is known for (summaries of Mountain Project, guide and park pages, not the pages themselves). The 41 areas added on 2026-12-25, and Willow River the day after, were drafted when they were added, from the pages listed for them in `tiers-sources.md`. Until an area is checked, treat its tags as a draft.
+**Where the current values come from.** They were drafted on 2026-12-22, with `runout`, `shore-cliffs` and Sand Rock's `moderates` added on 2026-12-23, from the areas' descriptions in `areas.yaml` and from web searches asking what an area is known for (summaries of Mountain Project, guide and park pages, not the pages themselves). The 41 areas added on 2026-12-25, and Willow River the day after, were drafted when they were added, from the pages listed for them in `tiers-sources.md`. Until an area is checked, treat its tags as a draft.
 
 **How to check one.** Open the area on Mountain Project and read its description, and those of its most-starred routes and problems. Give a tag when the description says the area is known for that feature, or when most of its best-known climbs have it. A feature that is only listed among others doesn't count. Do this by hand: the site's terms don't allow scraping, and OpenBeta has almost no descriptions. When an entry has `includes`, check those crags too.
 
