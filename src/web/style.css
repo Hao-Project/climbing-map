@@ -145,6 +145,11 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 /* The details card: the area selected, in place of the hint. */
 .card { flex: none; font-size: 13px; line-height: 1.4; }
 .card[hidden] { display: none; }
+/* Beside the map in a low window, a tall card scrolls by itself, so that the list under it, at its least height
+   (.areas), stays in sight with the row that was clicked. It reaches the panel's edges, for its scrollbar and focus rings. */
+@media (min-width: 901px) and (min-height: 501px) {
+  .card { max-height: calc(100% - 128px + 8px); overflow: hidden auto; margin: -4px -20px; padding: 4px 20px; }
+}
 .card p { margin: 0; }
 .card-head { display: flex; align-items: flex-start; gap: 6px; }
 .card-head svg { flex: none; margin-top: 2px; }

@@ -474,7 +474,10 @@
       const lines = [{ text: `${a.name}, ${a.state}`, kind: "name" }];
       if (a.access_issue) lines.push({ text: ClimbMap.ACCESS_TAG, kind: "access" });
       lines.push({ text: ClimbMap.climbingText(a), kind: "climbing" });
-      if (a.grade_line) lines.push({ text: a.grade_line, kind: "grades" });
+      // Three ranges go on two lines on a narrow map: on one, the plate is as wide as a small phone, and covers the marker.
+      const ranges = a.grade_line.split(" · ");
+      const grades = isNarrow() && ranges.length > 2 ? [`${ranges.slice(0, 2).join(" · ")} ·`, ranges.slice(2).join(" · ")] : [a.grade_line];
+      if (a.grade_line) lines.push(...grades.map((text) => ({ text, kind: "grades" })));
       if (a.features.length) lines.push({ text: ClimbMap.featuresText(a), kind: "features" });
       if (a.known_for) lines.push({ text: `Known for ${a.known_for}`, kind: "known" });
       lines.push({ text: ClimbMap.seasonText(a), kind: "season" }, { text: ClimbMap.tierText(a), kind: "tier" });

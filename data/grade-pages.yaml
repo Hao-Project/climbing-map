@@ -3,7 +3,8 @@
 #
 #   add       pages to count as well as `source`
 #   instead   pages to count in place of `source`
-#   without   areas with an entry of their own whose climbs are on these pages, and are left out
+#   without   what is on these pages but left out: areas with an entry of their own, by name, and
+#             crags closed to climbing for good, by link
 #   none      true: count nothing, and show no grades
 #
 # An area that isn't here is counted from its `source` alone. Sorted by name.
@@ -31,6 +32,14 @@ Chattanooga:
 City of Rocks:
   add:
     - https://openbeta.io/area/fa4cb753-db92-5c55-a1c5-a6d400b57edd   # Castle Rocks
+  without:   # on federal land closed to climbing for good, to protect a cultural site
+    - https://openbeta.io/area/53a51618-f378-5391-909b-267421f64227   # Stonehenge
+    - https://openbeta.io/area/bc70514b-4c2a-5c43-8caf-923c2df7d22f   # Sorcerer's Stone
+    - https://openbeta.io/area/91540e09-bc5b-5473-a5a8-b75d69c82394   # Jug Wall
+    - https://openbeta.io/area/572b3fcf-fec5-5fa1-b967-26c69f8de058   # Flaring Chosswidth Tower
+    - https://openbeta.io/area/871f3980-017a-56d9-98fa-b98a61645fb0   # Chamber of Secrets
+    - https://openbeta.io/area/44311394-491e-5cff-af5c-b9d59d0df67f   # The Blarney Stone
+    - https://openbeta.io/area/0105d7d3-fd3b-5021-918f-be7dfc4d69fa   # Tidal Wave
 
 Delaware Water Gap:
   add:
@@ -64,6 +73,9 @@ New River Gorge:
   add:
     - https://openbeta.io/area/dfd51586-7af2-59dc-bd58-455e2fd2e841   # Meadow River Gorge
     - https://openbeta.io/area/386de592-814b-5193-9673-2e96ba565a9b   # Summersville
+  without:   # private land along the Meadow River, closed to climbing
+    - https://openbeta.io/area/46bbbe98-1e39-5809-bbd6-4cf0441f9643   # Upper Meadow
+    - https://openbeta.io/area/37f6855c-bf8e-58c9-b5d7-6ed55f552e4b   # South Side Crags
 
 North Shore:
   add:

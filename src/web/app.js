@@ -267,7 +267,7 @@
     function open(name) {
       const a = byName.get(name);
       if (!a) return;
-      if (name !== current) list.hold(() => { fill(a); card.hidden = false; hint.hidden = true; });
+      if (name !== current) list.hold(() => { fill(a); card.hidden = false; hint.hidden = true; card.scrollTop = 0; });
       current = name;
       map.select(name);
       list.select(name);

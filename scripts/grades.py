@@ -62,8 +62,8 @@ def check_pages(pages, by_name, errors):
             if key in p and not (isinstance(p[key], list) and p[key] and all(uuids(p[key]))):
                 err(name, f"`{key}` must be a list of openbeta.io/area/ links")
         for other in p.get("without", []):
-            if other not in by_name:
-                err(name, f"`without` names {other!r}, which is not in areas.yaml")
+            if other not in by_name and not uuids([other])[0]:
+                err(name, f"`without` has {other!r}, which is neither in areas.yaml nor an openbeta.io/area/ link")
     if list(pages) != sorted(pages):
         errors.append("grade-pages.yaml: not sorted by name")
 
@@ -86,9 +86,11 @@ def boulder_grade(v):
 
 
 def kind_and_grade(climb):
+    """A climb can be of several types at once. One marked as bouldering is a route all the same if its only grade is
+    a route's: a highball that is led or top-roped, or a short climb graded like one."""
     grades, is_a = climb["grades"] or {}, climb["type"]
-    if is_a["bouldering"]:
-        return "bouldering", boulder_grade(grades.get("vscale"))
+    if is_a["bouldering"] and (grade := boulder_grade(grades.get("vscale"))) is not None:
+        return "bouldering", grade
     kind = "trad" if is_a["trad"] else "sport" if is_a["sport"] else "other"
     return kind, route_grade(grades.get("yds"))
 
@@ -145,14 +147,22 @@ def main():
     plan = {a["name"]: {"pages": pages_for(a, extra.get(a["name"], {})), "without": extra.get(a["name"], {}).get("without", [])}
             for a in areas}
     pages = [u for p in plan.values() for u in p["pages"]]
-    found = ask("{" + " ".join(f'p{i}: area(uuid:"{u}"){{uuid ancestors}}' for i, u in enumerate(pages)) + "}")
-    if missing := [u for i, u in enumerate(pages) if found[f"p{i}"] is None]:
+    # The pages an area leaves out: its links in `without`, and the pages of the areas named there.
+    links = {name: [u for u in uuids(p["without"]) if u] for name, p in plan.items()}
+    skip = {name: {*links[name], *(u for other in p["without"] if other in plan for u in plan[other]["pages"])}
+            for name, p in plan.items()}
+    asked = pages + [u for us in links.values() for u in us]
+    found = ask("{" + " ".join(f'p{i}: area(uuid:"{u}"){{uuid ancestors}}' for i, u in enumerate(asked)) + "}")
+    if missing := [u for i, u in enumerate(asked) if found[f"p{i}"] is None]:
         sys.exit(f"not on OpenBeta: {', '.join(missing)}")
-    check_nesting(plan, {u: [a for a in found[f"p{i}"]["ancestors"] if a != u] for i, u in enumerate(pages)})
+    ancestors = {u: [a for a in found[f"p{i}"]["ancestors"] if a != u] for i, u in enumerate(asked)}
+    check_nesting(plan, {u: ancestors[u] for u in pages})
+    if astray := [f"{name}: {u} in `without` is not under any of its pages" for name, us in links.items()
+                  for u in us if not set(ancestors[u]) & set(plan[name]["pages"])]:
+        sys.exit("\n".join(astray))
 
     def fetch(u):
-        name = next(n for n, p in plan.items() if u in p["pages"])
-        return u, climbs_of(u, {v for other in plan[name]["without"] for v in plan[other]["pages"]})
+        return u, climbs_of(u, skip[next(n for n, p in plan.items() if u in p["pages"])])
 
     with ThreadPoolExecutor(WORKERS) as pool:
         climbs = dict(pool.map(fetch, pages))
