@@ -268,7 +268,7 @@
   rock: [other]
   styles: [sport, bouldering]
   pitches: [single]
-  features: [sea-cliffs]
+  features: [shore-cliffs]
   season: Year-round
   description: Rock right on the sand just south of Stinson Beach, near San Francisco. Hard sport routes and bouldering, some of it only at low tide.
   source: https://openbeta.io/area/777f6a2d-c59a-5421-98f0-c90df094a906
@@ -741,7 +741,7 @@
   rock: [granite]
   styles: [trad, toprope]
   pitches: [single]
-  features: [sea-cliffs]
+  features: [shore-cliffs]
   season: May–Oct
   description: Granite sea cliffs on Mount Desert Island. Otter Cliff and Great Head drop straight into the Atlantic.
   known_for: Otter Cliffs
@@ -845,7 +845,7 @@
   rock: [volcanic]
   styles: [trad, toprope]
   pitches: [single]
-  features: [sea-cliffs]
+  features: [shore-cliffs]
   season: May–Oct
   description: Rhyolite cliffs that drop straight into Lake Superior in Tettegouche State Park. Most routes are reached by rappel or top-roped from above.
   source: https://openbeta.io/area/d3d9ce52-7c0b-555e-8146-3e834e3921a4

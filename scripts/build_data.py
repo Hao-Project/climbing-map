@@ -43,7 +43,7 @@ MAX_DESCRIPTION = 160                      # so a description fits the poster's 
 PITCHES = ["single", "multi"]              # a set; written out in this order whatever the order in areas.yaml
 MULTI_PITCH = ["trad", "sport"]            # which of the two the multi-pitch routes are; also a set
 FEATURES = ["cracks", "slab", "steep", "edges", "pockets", "slopers", "roofs", "columns", "knobs",
-            "towers", "sea-cliffs", "moderates", "stiff", "runout", "slick", "sharp", "loose"]   # an area's own are kept in the order of areas.yaml
+            "towers", "shore-cliffs", "moderates", "stiff", "runout", "slick", "sharp", "loose"]   # an area's own are kept in the order of areas.yaml
 MAX_KNOWN_FOR = 40                         # one name, short enough for a line of its own
 MAX_ACCESS_ISSUE = 120                     # a sentence or two in the side panel's card
 # The kinds of climbing an area can be counted under, in the order the groups of a tier come in.

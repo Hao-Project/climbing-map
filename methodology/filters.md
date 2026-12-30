@@ -27,7 +27,7 @@ The owner asked on 2026-12-26 for filters, and for some thought about which. The
   - With two chosen, an area needs only one of them, unlike the kinds of climbing. Few areas have two tags: of the 136 pairs of tags, 106 have no area with both.
   - All 17 are there, also the ones that are warnings, such as `loose` and `sharp`. A tag that someone wants to avoid can be looked up as well.
   - The label is "Features", the word in the card. "Known for" is taken there by the climb or wall an area is known for (`known-for.md`).
-  - Most tags are on few areas, from 18 with `cracks` to 3 with `towers`. `towers` and `sea-cliffs` are on none of the top destinations, which are all that the map opens with. The line above the list then says that none fits, and has the link that shows the ones that do.
+  - Most tags are on few areas, from 18 with `cracks` to 3 with `towers`. `towers` and `shore-cliffs` are on none of the top destinations, which are all that the map opens with. The line above the list then says that none fits, and has the link that shows the ones that do.
 
 ## Left out
 
