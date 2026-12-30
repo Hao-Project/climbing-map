@@ -81,6 +81,7 @@ One entry per area, sorted by state, then name. No tier here.
   includes: ["Lover's Leap", Donner Summit]   # optional: neighbouring crags merged into this entry
   types: [route, boulder]
   pitches: [single, multi]         # areas with routes only (so not Bishop): a set of single and multi
+  multi_pitch: [trad, sport]       # areas with multi only: which of the two its multi-pitch routes are; for the filters, not shown
   ...
 ```
 
@@ -131,6 +132,7 @@ Farley Ledges:
 - `rock[0]` is one of the colour keys below.
 - `includes`, where present, is a non-empty list of names.
 - `pitches` is a non-empty set from `{single, multi}`. An area whose `types` include `route` must have it; a bouldering-only area must not. Order in `areas.yaml` doesn't matter; the build writes `single` before `multi`.
+- `multi_pitch` is a non-empty set from `{trad, sport}`, each of them also in `styles`. An area with `multi` in its `pitches` must have it; any other must not.
 - `features` is on every area: any number of tags, none twice, from `{cracks, slab, steep, edges, pockets, slopers, roofs, columns, knobs, towers, sea-cliffs, moderates, stiff, runout, slick, sharp, loose}`, or an empty list. The build keeps their order.
 - `known_for`, where present, is one name of at most 40 characters, not the area's own name and not one of its `includes`.
 - `access_issue`, where present, is a note of at most 120 characters.
@@ -140,7 +142,7 @@ Farley Ledges:
 - `areas.yaml` is sorted by state, then name, and no name appears twice.
 - Every area appears in `tiers.yaml` exactly once, and every name there is in `areas.yaml`.
 - `tier` is 1, 2 or 3, and `kind` one of `multi-pitch trad`, `single-pitch trad`, `multi-pitch sport`, `single-pitch sport`, `bouldering`. Groups go by tier, then by kind in that order, and no pair of the two comes twice.
-- An area's kind fits its own entry: `bouldering` needs `boulder` in its `types`; the others need that length in its `pitches`, and `sport`, or else `trad` or `toprope`, in its `styles`.
+- An area's kind fits its own entry: `bouldering` needs `boulder` in its `types`; the others need that length in its `pitches`, and `sport`, or else `trad` or `toprope`, in its `styles`. The two multi-pitch kinds also need theirs in its `multi_pitch`.
 
 - `grades.json` was counted from the pages each area has now, by its `source` and `grade-pages.yaml`, and has no other areas. If not, run `make grades`.
 - `grade-pages.yaml` is sorted by name, names only areas in `areas.yaml`, and has no fields other than `add`, `instead`, `without` and `none`.
@@ -154,7 +156,7 @@ Rock colour keys (*default*; final colours are set per theme): `granite`, `sands
 - `tiers.md` has a section for each tier and each group in `tiers.yaml`, headed with its name and size ("## Top destinations (29)", "### Multi-pitch trad (14)"), and the first table in a group's section lists exactly that group's areas.
 - `merge-or-split.md`: the "Merged entries" table has one row for each area with `includes`, listing the same crags; every name under "Kept separate on purpose" is in `areas.yaml`.
 - `known-for.md`: "N of the M areas have one" matches the areas with a `known_for` and the total.
-- `pitches.md`: in "Checked against a source: N of M", M is the number of areas with `pitches` and N is no more than M. Which areas were checked isn't recorded in the data, so N itself can't be checked.
+- `pitches.md`: in "Checked against a source: N of M", M is the number of areas with `pitches` and N is no more than M. Which areas were checked isn't recorded in the data, so N itself can't be checked. The table under "`multi_pitch`: trad, sport or both" has one row for each area with `sport` in its `multi_pitch`, and no others.
 - `access.md`: the table under "Tagged now" has one row for each area with an `access_issue`, and no others. The sources and dates in it aren't checked.
 - `grades.md`: the table under "The pages" has one row for each area in `data/grade-pages.yaml`, and no others.
 - `display.md`: the table under "The top 10" has the names of `FIRST_NAMES` in `src/render/first.js`, in the same order, and each is a top destination.
@@ -253,7 +255,7 @@ Web page:
 - Style switcher (three themes). Remember the last choice in `localStorage`, guarded by try/catch.
 - The page is light whatever the viewer's light or dark setting (confirmed by the owner on 2026-12-24). The map always keeps its theme's own colours, and all three themes are light. The top bar and side panel used to follow the setting (until *area count*), which in dark mode put a black frame around a light map. Since *atlas* they are a pale tint of the map's paper.
 - The slider sets which tiers show (*tiers*, *default*). It has three stops, "Top destinations", "+ worth a trip" and "+ local favorites" (*names*), each adding a tier to the one before, with a count beside it ("68 of 142 areas"). It sits in the top bar with the stops labelled under it, and starts at the first (*opening*). The stops are in app.js, and the counts come from the data. Before, it was "Show top N", with a stop at the end of each range of ranks (10, 20, 30, 40, 50, 75, all).
-- Filters (*filters*, 2026-12-26, *default*; `methodology/filters.md` says why these): in the top bar, one month as a strip of twelve letters, and any of trad, sport, bouldering and multi-pitch. An area fits if it is in season that month and has every kind of climbing chosen.
+- Filters (*filters*, 2026-12-26, *default*; `methodology/filters.md` says why these): in the top bar, one month as a strip of twelve letters, and any of trad, sport, bouldering and multi-pitch. An area fits if it is in season that month and has every kind of climbing chosen. Multi-pitch narrows the kinds chosen with it: with sport, an area needs multi-pitch sport (owner, 2026-12-30). Bouldering with multi-pitch and no other kind fits nothing, and the line above the list says why.
   - Under the bar is a row of the 17 feature tags (*features row*; the owner chose it on 2026-12-30 from pictures of four: a menu in the bar, tags in the side panel, this row, and tags to click in the card). An area fits if it is known for at least one of the tags chosen. The tags carry no counts (owner, the same day). They come from the build (`features` in `build/areas.json`), in the order of the table in `methodology/features.md`, with a thin line before `moderates`, where the tags about the rock's shape end and those about what to expect begin (*default*).
   - Where the tags don't all fit, the row scrolls sideways, and "Scroll right to see all the tags →" stands at its right end until its last tag is in sight (owner). The words are a button that scrolls the row, and a mouse wheel turned over the row scrolls it too (*default*). All the tags fit from about 1,215 px wide.
   - The row takes 37 px from the map's height. At both MacBook sizes the same number of names is on the map as before, with each tier (checked on 2026-12-30). On a phone held upright the map keeps its size and starts 77 px lower. On a phone on its side the map gets shorter, and up to two names more wait until it is zoomed in, none of them among the first ten (five sizes, 667 to 932 px wide).
