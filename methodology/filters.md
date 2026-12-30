@@ -1,8 +1,8 @@
 # Choosing the filters
 
-What the map page lets a reader filter the areas by. How the filters look and behave is in `DESIGN.md`; the kinds of climbing are `CLIMBING` in `src/web/app.js`, and the months come from the `season` field.
+What the map page lets a reader filter the areas by. How the filters look and behave is in `DESIGN.md`; the kinds of climbing are `CLIMBING` in `src/web/app.js`, the months come from the `season` field, and the features are the tags in `features.md`.
 
-The owner asked on 2026-12-26 for filters, and for some thought about which. The page is for finding somewhere to go, so a filter is in when it answers a question that people have before they pick a place, when it changes the map a lot, and when every area has the data for it. All of it is *default*.
+The owner asked on 2026-12-26 for filters, and for some thought about which. The page is for finding somewhere to go, so a filter is in when it answers a question that people have before they pick a place, when it changes the map a lot, and when every area has the data for it. All of it is *default*, but for the features, which the owner asked for on 2026-12-30.
 
 ## In
 
@@ -11,19 +11,24 @@ The owner asked on 2026-12-26 for filters, and for some thought about which. The
   - An area fits when it has that kind of climbing at all, going by `styles` and `pitches`, and not by the one kind that `tiers.yaml` counts it under. So Joshua Tree fits bouldering.
   - With two chosen, an area must have both: a trip for someone who climbs sport and a friend who boulders. That doesn't promise the two on one route. Sport with multi-pitch gives areas with sport routes and with long routes, and the long ones may be trad.
   - The one area with only top-roping, Grand Ledge, fits trad, as it does in `tiers.yaml`.
+- **Features** (cracks, pockets, slab and the rest of the 17 tags). For someone who wants a certain kind of climbing. They were left out at first, because an area without a tag may still have the thing: 64 of the 142 areas have no tag at all, and Red Rock has plenty of cracks without the tag. So the page says "Known for cracks", never "has cracks", and the areas that don't fit stay on the map as grey dots.
+  - With two chosen, an area needs only one of them, unlike the kinds of climbing. Few areas have two tags: of the 136 pairs of tags, 106 have no area with both.
+  - All 17 are there, also the ones that are warnings, such as `loose` and `sharp`. A tag that someone wants to avoid can be looked up as well.
+  - The label is "Features", the word in the card. "Known for" is taken there by the climb or wall an area is known for (`known-for.md`).
+  - Most tags are on few areas, from 18 with `cracks` to 3 with `towers`. `towers` and `sea-cliffs` are on none of the top destinations, which are all that the map opens with. The line above the list then says that none fits, and has the link that shows the ones that do.
 
 ## Left out
 
 - **Grade.** Probably the most useful one missing, since a place can be too hard or too easy for you. The map now has the grades of 138 areas (`grades.md`), so it could be built; what isn't settled is what a reader would pick, and how much an area must have at that grade to fit.
 - **Distance or drive from home.** Useful for a weekend. It needs the reader's city, and drive times that would have to be looked up beforehand, since the page can't ask a server. The highways show some of it.
 - **Rock.** The markers' colours already show it at a glance, and few people pick a trip by it.
-- **Features** (cracks, pockets, slab). An area without a tag may still have the thing, so a filter would hide good answers.
 - **State.** The map is that filter.
 - **Access issue.** Four areas, and each says so already.
 
 ## Sources
 
-The filters add no data of their own, so they are as good as the fields they read. The counts above are from `areas.yaml` on 2026-12-26.
+The filters add no data of their own, so they are as good as the fields they read. The counts above are from `areas.yaml` on 2026-12-26, and those for the features on 2026-12-30.
 
 - **Seasons.** Those of the 41 areas added on 2026-12-25, and of Willow River, added the day after, come from ten years of daily weather, adjusted to what climbers say (`tiers-sources.md`). Those of the first 100 have no source written down. The weather agreed with them in 80% of months, so some months at either end of a season may be wrong, and the filter makes that matter more than it did. *Open: check the first 100 against the weather, area by area.*
 - **Pitches:** drafted, and most of them not checked (`pitches.md`). **Styles** have no notes of their own.
+- **Features:** drafted, and none checked against a source yet (`features.md`). The filter makes a wrong or missing tag matter more than it did.

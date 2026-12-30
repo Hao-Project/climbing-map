@@ -306,8 +306,9 @@
     return { open, current: () => current, update };
   }
 
-  // The filters in the top bar (DESIGN.md, Behaviour): one month, and any of CLIMBING. An area fits if it is
-  // in season that month and has every kind of climbing chosen, so each choice narrows the map.
+  // The filters in the top bar and the row under it (DESIGN.md, Behaviour): one month, any of CLIMBING, and any
+  // of the feature tags. An area fits if it is in season that month, has every kind of climbing chosen, and is
+  // known for at least one of the features chosen. So a second kind narrows the map and a second feature widens it.
   // methodology/filters.md says why these. `onChange` is called when a choice changes.
   // Returns { fits(area), active(), says(), clear() }; `says` is what is chosen, in words.
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -318,10 +319,21 @@
     { label: "Multi-pitch", has: (a) => a.pitches.includes("multi") },
   ];
 
+  // The first of the tags about what to expect. Those before it are about the shape of the rock; a line sets the two apart.
+  const EXPECT_FROM = "moderates";
+  // After "known for", a tag that is an adjective needs a noun: "known for cracks or loose rock".
+  const KNOWN_FOR = {
+    steep: "steep climbing", stiff: "stiff grades", runout: "runout routes",
+    slick: "slick rock", sharp: "sharp rock", loose: "loose rock",
+  };
+
   function setupFilters(onChange) {
     const clearButton = document.getElementById("filter-clear");
     let month = null;             // 1 to 12, or null for any
     const climbing = new Set();   // entries of CLIMBING
+    const features = new Set();   // tags
+    const TAGS = window.AREAS.features;
+    const press = (set, item) => { if (!set.delete(item)) set.add(item); };
 
     // A button that is on or off, in the group with this id.
     const toggle = (group, text, name, isOn, press) => {
@@ -335,22 +347,61 @@
     };
     const show = [
       ...MONTHS.map((name, i) => toggle("filter-months", name[0], name, () => month === i + 1, () => { month = month === i + 1 ? null : i + 1; })),
-      ...CLIMBING.map((c) => toggle("filter-climbing", c.label, c.label, () => climbing.has(c), () => { if (!climbing.delete(c)) climbing.add(c); })),
+      ...CLIMBING.map((c) => toggle("filter-climbing", c.label, c.label, () => climbing.has(c), () => press(climbing, c))),
+      ...TAGS.map((t) => toggle("filter-features", t, t, () => features.has(t), () => press(features, t))),
     ];
-    const active = () => month != null || climbing.size > 0;
+    const active = () => month != null || climbing.size > 0 || features.size > 0;
     const paint = () => { show.forEach((f) => f()); clearButton.classList.toggle("off", !active()); clearButton.disabled = !active(); };
     function update() { paint(); onChange(); }
     function clear() {
       if (!active()) return;
       month = null;
       climbing.clear();
+      features.clear();
       update();
     }
     clearButton.addEventListener("click", clear);
     paint();
     document.getElementById("filters").hidden = false;
-    const says = () => [...(month == null ? [] : [MONTHS[month - 1]]), ...CLIMBING.filter((c) => climbing.has(c)).map((c) => c.label)].join(", ");
-    return { active, says, clear, fits: (a) => (month == null || a.months.includes(month)) && [...climbing].every((c) => c.has(a)) };
+    setupFeaturesRow();
+    // "January, Trad, known for cracks or slab"; "Known for cracks" on its own.
+    function says() {
+      const chosen = [...(month == null ? [] : [MONTHS[month - 1]]), ...CLIMBING.filter((c) => climbing.has(c)).map((c) => c.label)];
+      if (features.size) chosen.push(`${chosen.length ? "known" : "Known"} for ${TAGS.filter((t) => features.has(t)).map((t) => KNOWN_FOR[t] || t).join(" or ")}`);
+      return chosen.join(", ");
+    }
+    const fits = (a) => (month == null || a.months.includes(month)) && [...climbing].every((c) => c.has(a))
+      && (!features.size || a.features.some((t) => features.has(t)));
+    return { active, says, clear, fits };
+  }
+
+  // The row of tags scrolls sideways where they don't all fit. While there are more to the right, words say so
+  // (they scroll it too, when clicked), and the tags fade out at an edge that has more behind it.
+  function setupFeaturesRow() {
+    const box = document.getElementById("features");
+    const row = document.getElementById("filter-features");
+    const line = document.createElement("i");
+    line.setAttribute("aria-hidden", "true");
+    row.insertBefore(line, row.children[window.AREAS.features.indexOf(EXPECT_FROM)]);
+    const left = () => row.scrollWidth - row.clientWidth - row.scrollLeft;
+    const mark = () => {
+      box.classList.toggle("more-right", left() > 4);
+      box.classList.toggle("more-left", row.scrollLeft > 4);
+    };
+    row.addEventListener("scroll", mark, { passive: true });
+    document.getElementById("features-more").addEventListener("click", () => {
+      const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      row.scrollBy({ left: row.clientWidth / 2, behavior: smooth ? "smooth" : "auto" });
+    });
+    // A mouse wheel only turns up and down.
+    row.addEventListener("wheel", (event) => {
+      if (event.deltaX || event.ctrlKey || !(event.deltaY > 0 ? left() > 1 : row.scrollLeft > 0)) return;
+      event.preventDefault();
+      row.scrollLeft += event.deltaY;
+    }, { passive: false });
+    box.hidden = false;
+    new ResizeObserver(mark).observe(row);
+    mark();
   }
 
   // How many areas show, by zoom, until the reader sets it (DESIGN.md, How many show): the map opens with
