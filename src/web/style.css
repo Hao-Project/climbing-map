@@ -70,7 +70,7 @@ h1 { margin: 0; font-size: 17px; font-weight: 600; white-space: nowrap; overflow
 .filters { flex: none; display: flex; align-items: center; gap: 8px; margin-left: 8px; font-size: 13px; }
 .filters[hidden] { display: none; }
 .filters-label { color: var(--muted); font-size: 14px; white-space: nowrap; }
-.filters button {
+:is(.filters, .features-row) button {
   height: 26px; padding: 0 9px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel);
   color: var(--ink); font: inherit; line-height: 1; white-space: nowrap; cursor: pointer;
 }
@@ -79,12 +79,34 @@ h1 { margin: 0; font-size: 17px; font-weight: 600; white-space: nowrap; overflow
 .months button:first-child { margin-left: 0; border-radius: 6px 0 0 6px; }
 .months button:last-child { border-radius: 0 6px 6px 0; }
 .chips { display: flex; gap: 5px; }
-@media (hover: hover) { .filters button:hover { background: var(--hover); } }
-.filters button[aria-pressed="true"] { position: relative; border-color: var(--ink); background: var(--ink); color: #fff; }
+@media (hover: hover) { :is(.filters, .features-row) button:hover { background: var(--hover); } }
+:is(.filters, .features-row) button[aria-pressed="true"] { position: relative; border-color: var(--ink); background: var(--ink); color: #fff; }
 .filters button.filter-clear { padding: 0 4px; border-color: transparent; background: transparent; color: #1f5fae; }
 .filters button.filter-clear.off { visibility: hidden; }
-.filters button:focus { outline: none; }
-.filters button:focus-visible { position: relative; box-shadow: 0 0 0 3px #9ec5fe; }
+:is(.filters, .features-row) button:focus { outline: none; }
+:is(.filters, .features-row) button:focus-visible { position: relative; box-shadow: 0 0 0 3px #9ec5fe; }
+
+/* The feature tags, on a line of their own under the bar. Where they don't all fit, the row scrolls sideways,
+   and words at its right end say so until its end is reached (app.js). The words lie over the row, so that the
+   tags don't move when they come and go. The row's own padding leaves room for the focus rings. */
+.features { flex: none; position: relative; display: flex; align-items: center; gap: 5px; padding: 2px 16px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.features[hidden] { display: none; }
+.features .filters-label { flex: none; }
+.features-row { --fade-left: 0px; --fade-right: 0px; flex: 1; display: flex; align-items: center; gap: 5px; padding: 3px; overflow: auto hidden; scrollbar-width: none; scroll-padding: 0 270px 0 40px; }
+.features-row::-webkit-scrollbar { display: none; }
+.features-row { -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent); mask-image: linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent); }
+.more-left .features-row { --fade-left: 32px; }
+.more-right .features-row { --fade-right: 32px; }
+.features-row button { flex: none; }
+.features-row i { flex: none; width: 1px; height: 18px; margin: 0 6px; background: #c9c5a6; }
+.features-more {
+  position: absolute; z-index: 1; top: 0; bottom: 0; right: 0; display: none; padding: 0 16px 0 40px; border: 0;
+  background: linear-gradient(to right, transparent, var(--bg) 32px); color: #1f5fae; font: inherit; white-space: nowrap; cursor: pointer;
+}
+.more-right .features-more { display: block; }
+.features-more:focus { outline: none; }
+/* The button that the row folds behind on a low screen (below). */
+.filters button.features-toggle { display: none; }
 main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) var(--panel-w); }
 .map { position: relative; min-height: 0; overflow: hidden; background: var(--map-bg, transparent); }
 .map svg { position: absolute; inset: 0; display: block; }
@@ -307,6 +329,23 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
   .chips button { padding: 0 7px; }
   .filters button.filter-clear { flex: none; padding: 0 2px; }
 }
+/* A low screen, as a phone on its side under its browser's bars: the row of tags would take the room of names that have
+   to be there (methodology/display.md), so it is folded away behind a button. It opens over the map, which keeps its
+   height. The button is with the other filters, without the months' name, or, where those fill their line, beside the
+   title. Not over 1,500 px wide, where the bar is one line and has no room for it. */
+@media (min-width: 560px) and (max-width: 1500px) and (max-height: 360px) {
+  .features { z-index: 2; height: 37px; margin-bottom: -37px; background: var(--bg); box-shadow: 0 2px 4px rgb(0 0 0 / 0.12); }
+  .features:not(.open) { display: none; }
+  .filters button.features-toggle { display: block; }
+  .features-toggle::after { content: ""; display: inline-block; margin: 0 0 2px 6px; border: solid transparent; border-width: 4px 3.5px 0; border-top-color: currentColor; }
+  .features-toggle[aria-expanded="true"]::after { transform: scaleY(-1); }
+  .filters button.features-toggle.chosen { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .filters .filters-label { display: none; }
+}
+@media (min-width: 560px) and (max-width: 790px) and (max-height: 360px) {
+  .bar { position: relative; }
+  .filters button.features-toggle { position: absolute; top: 9px; right: 16px; }
+}
 /* A phone upright: the months take the whole width, below their name and Clear, and the kinds of
    climbing go under them. */
 @media (max-width: 640px) and (min-height: 501px), (max-width: 559px) {
@@ -315,10 +354,15 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
   .months { order: 2; flex: 1 0 100%; margin-right: 0; }
   .chips { order: 3; }
   .months button { flex: 1; width: auto; }
-  .months button, .chips button { height: 32px; border-radius: 16px; }
+  .months button, .chips button, .features-row button { height: 32px; border-radius: 16px; }
   .filters .months button { border-radius: 0; }
   .filters .months button:first-child { border-radius: 6px 0 0 6px; }
   .filters .months button:last-child { border-radius: 0 6px 6px 0; }
+  /* The words go beside "Features", above the tags, and the tags run on to the edges of the screen. */
+  .features { flex-wrap: wrap; row-gap: 2px; padding: 4px 16px; }
+  .features-more { position: static; display: block; visibility: hidden; margin-left: auto; padding: 4px 0; background: none; }
+  .more-right .features-more { visibility: visible; }
+  .features-row { flex: 0 0 calc(100% + 32px); margin: 0 -16px; padding: 3px 16px; scroll-padding: 0 40px; }
 }
 /* On a phone the names of the stops need the whole width, so the slider goes on a line of its own. */
 @media (max-width: 560px) {

@@ -41,7 +41,7 @@ LAT, LON = (24.4, 49.4), (-125.0, -66.9)   # bounding box of the lower 48
 MAX_DESCRIPTION = 160                      # so a description fits the poster's side list
 PITCHES = ["single", "multi"]              # a set; written out in this order whatever the order in areas.yaml
 FEATURES = ["cracks", "slab", "steep", "edges", "pockets", "slopers", "roofs", "columns", "knobs",
-            "towers", "sea-cliffs", "moderates", "stiff", "runout", "slick", "sharp", "loose"]   # kept in the order of areas.yaml
+            "towers", "sea-cliffs", "moderates", "stiff", "runout", "slick", "sharp", "loose"]   # an area's own are kept in the order of areas.yaml
 MAX_KNOWN_FOR = 40                         # one name, short enough for a line of its own
 MAX_ACCESS_ISSUE = 120                     # a sentence or two in the side panel's card
 # The kinds of climbing an area can be counted under, in the order the groups of a tier come in.
@@ -276,7 +276,7 @@ def join(by_name, tiers, counted):
                           "access_issue": a.get("access_issue"), "months": months(a["season"]),
                           "grades": charts, "grade_line": grade_line(charts),
                           **{k: a[k] for k in ("lat", "lon", "types", "rock", "styles", "season", "description", "source")}})
-    return {"groups": groups, "areas": areas, "grades_read": counted["read"],
+    return {"groups": groups, "areas": areas, "features": FEATURES, "grades_read": counted["read"],
             "grade_bars": {k: [label for label, _ in bars] for k, bars in GRADE_BARS.items()}}
 
 
