@@ -14,6 +14,7 @@ from pathlib import Path
 import yaml
 
 from build_data import FEATURES, KINDS
+from grades import PAGES
 
 ROOT = Path(__file__).resolve().parent.parent
 AREAS = ROOT / "data" / "areas.yaml"
@@ -106,6 +107,17 @@ def check_access(areas, errors):
         errors.append(f"{path}: \"Tagged now\" lists {n!r}, which has no `access_issue` in areas.yaml")
     for n in sorted({n for n in listed if listed.count(n) > 1}):
         errors.append(f"{path}: \"Tagged now\" lists {n} twice")
+
+
+def check_grades(errors):
+    """The table under "The pages" in grades.md lists exactly the areas in grade-pages.yaml."""
+    path = "methodology/grades.md"
+    body = next((body for _, h, body in sections((METHODOLOGY / "grades.md").read_text()) if h == "The pages"), "")
+    listed = [r.get("Entry", "") for r in first_table(body)]
+    have = list(yaml.safe_load(PAGES.read_text()))
+    if sorted(listed) != sorted(have):
+        errors.append(f"{path}: the table under \"The pages\" and data/grade-pages.yaml differ on "
+                      f"{', '.join(sorted(set(listed) ^ set(have))) or 'an area listed twice'}")
 
 
 def check_display(groups, errors):
@@ -201,6 +213,7 @@ def main():
     check_pitches(areas, errors)
     check_features(areas, errors)
     check_access(areas, errors)
+    check_grades(errors)
     check_display(groups, errors)
     check_merge_or_split(areas, errors)
     check_tiers(groups, errors)

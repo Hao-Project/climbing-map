@@ -14,7 +14,7 @@ The owner asked on 2026-12-26 for filters, and for some thought about which. The
 
 ## Left out
 
-- **Grade.** Probably the most useful one missing, since a place can be too hard or too easy for you. There is no field for it. The nearest thing is `moderates` and `stiff` in `features`, which few areas have.
+- **Grade.** Probably the most useful one missing, since a place can be too hard or too easy for you. The map now has the grades of 138 areas (`grades.md`), so it could be built; what isn't settled is what a reader would pick, and how much an area must have at that grade to fit.
 - **Distance or drive from home.** Useful for a weekend. It needs the reader's city, and drive times that would have to be looked up beforehand, since the page can't ask a server. The highways show some of it.
 - **Rock.** The markers' colours already show it at a glance, and few people pick a trip by it.
 - **Features** (cracks, pockets, slab). An area without a tag may still have the thing, so a filter would hide good answers.

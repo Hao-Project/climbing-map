@@ -1,0 +1,94 @@
+# The OpenBeta pages an area's grades are counted from, where its `source` page in areas.yaml isn't enough.
+# methodology/grades.md says why for each. After a change here, run `make grades`.
+#
+#   add       pages to count as well as `source`
+#   instead   pages to count in place of `source`
+#   without   what is on these pages but left out: areas with an entry of their own, by name, and
+#             crags closed to climbing for good, by link
+#   none      true: count nothing, and show no grades
+#
+# An area that isn't here is counted from its `source` alone. Sorted by name.
+
+Adirondacks:
+  instead:
+    - https://openbeta.io/area/21c0dcef-75a2-5517-93ef-0026142ec2a0   # the whole park; `source` is its High Peaks
+
+Bishop:
+  without: [Owens River Gorge]
+
+Boone:
+  instead:
+    - https://openbeta.io/area/e49403d3-8982-53a5-8160-0a68f4a168ee   # North Carolina's northern mountains, for all the boulder fields; `source` is the Blowing Rock one
+  without: [Linville Gorge]
+
+Cathedral and Whitehorse Ledges:
+  add:
+    - https://openbeta.io/area/04183061-35ac-5a7c-94e1-6dc383fb2efd   # Whitehorse Ledge
+
+Chattanooga:
+  add:
+    - https://openbeta.io/area/78033a3e-c315-51f3-bc4a-062bbfc5a320   # Foster Falls
+
+City of Rocks:
+  add:
+    - https://openbeta.io/area/fa4cb753-db92-5c55-a1c5-a6d400b57edd   # Castle Rocks
+  without:   # on federal land closed to climbing for good, to protect a cultural site
+    - https://openbeta.io/area/53a51618-f378-5391-909b-267421f64227   # Stonehenge
+    - https://openbeta.io/area/bc70514b-4c2a-5c43-8caf-923c2df7d22f   # Sorcerer's Stone
+    - https://openbeta.io/area/91540e09-bc5b-5473-a5a8-b75d69c82394   # Jug Wall
+    - https://openbeta.io/area/572b3fcf-fec5-5fa1-b967-26c69f8de058   # Flaring Chosswidth Tower
+    - https://openbeta.io/area/871f3980-017a-56d9-98fa-b98a61645fb0   # Chamber of Secrets
+    - https://openbeta.io/area/44311394-491e-5cff-af5c-b9d59d0df67f   # The Blarney Stone
+    - https://openbeta.io/area/0105d7d3-fd3b-5021-918f-be7dfc4d69fa   # Tidal Wave
+
+Delaware Water Gap:
+  add:
+    - https://openbeta.io/area/9aa278f0-a71b-5e22-bef5-97b448f743a2   # Mount Minsi
+
+Eldorado Canyon:
+  add:
+    - https://openbeta.io/area/e519a674-a620-509c-9e86-a246f84a8e40   # Boulder Canyon
+
+Farley Ledges:
+  none: true   # the landowners ask that its routes not be published
+
+Flagstaff:
+  add:
+    - https://openbeta.io/area/fd08501e-d91e-5bb3-8d24-93653b5ead24   # Flagstaff bouldering, Priest Draw among it
+    - https://openbeta.io/area/0fd88af2-a1c9-51d8-b0ef-e95502af2bdc   # Paradise Forks
+
+Horseshoe Canyon Ranch:
+  add:
+    - https://openbeta.io/area/a6e462e0-3c37-5660-a80a-91fb088a1f2d   # Sam's Throne and the crags around it
+
+Interstate Park (Taylors Falls):
+  add:
+    - https://openbeta.io/area/97d950ad-b1b8-5441-881e-ff98e814d37c   # the Wisconsin side of the river
+
+Joshua Tree:
+  instead:
+    - https://openbeta.io/area/19a30b80-55c9-565e-8a98-7b5649ebfbb6   # the whole park; `source` is its middle
+
+New River Gorge:
+  add:
+    - https://openbeta.io/area/dfd51586-7af2-59dc-bd58-455e2fd2e841   # Meadow River Gorge
+    - https://openbeta.io/area/386de592-814b-5193-9673-2e96ba565a9b   # Summersville
+  without:   # private land along the Meadow River, closed to climbing
+    - https://openbeta.io/area/46bbbe98-1e39-5809-bbd6-4cf0441f9643   # Upper Meadow
+    - https://openbeta.io/area/37f6855c-bf8e-58c9-b5d7-6ed55f552e4b   # South Side Crags
+
+North Shore:
+  add:
+    - https://openbeta.io/area/436e679f-eea6-5b3e-8540-f329326a6c95   # Shovel Point
+
+Rocky Mountain National Park:
+  add:
+    - https://openbeta.io/area/9ef89b9d-db55-57cb-b9d3-dac26aa710a4   # Lumpy Ridge
+
+Washington Pass:
+  add:
+    - https://openbeta.io/area/adf24468-f935-56e6-b9d0-6d6f1d11318e   # Mazama
+
+Wild Iris:
+  add:
+    - https://openbeta.io/area/90a197ac-28d0-5afa-9953-e56d25d2af21   # Sinks Canyon

@@ -190,6 +190,32 @@
     return tag;
   }
 
+  // How an area's climbs of one kind are spread over the grades (methodology/grades.md): a heading, then a
+  // bar for each group of grades, with its number of climbs above it. The tallest bar of every chart is
+  // the same height, so the charts show the shape of the spread, and the numbers how much there is.
+  function gradeChart({ kind, climbs, from, to, bars }) {
+    const labels = window.AREAS.grade_bars[kind === "bouldering" ? "bouldering" : "routes"];
+    const tallest = Math.max(...bars);
+    const number = (n) => n.toLocaleString("en-US");
+    const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+    const figure = document.createElement("figure");
+    const heading = document.createElement("figcaption");
+    const title = { routes: "Route", trad: "Trad", sport: "Sport", bouldering: "Bouldering" }[kind];
+    const range = from === to ? from : `${from}–${to}`;
+    heading.append(make("b", `${title} grades`), " ",
+      make("span", `${number(climbs)} ${kind === "bouldering" ? "problems" : "routes"}, 90%+ are ${range}`));
+    const chart = document.createElement("ul");
+    chart.append(...bars.map((n, i) => {
+      const li = document.createElement("li");
+      const bar = document.createElement("i");
+      bar.style.setProperty("--part", n / tallest);
+      li.append(make("b", number(n)), bar, make("span", labels[i]));
+      return li;
+    }));
+    figure.append(heading, chart);
+    return figure;
+  }
+
   // The details card (DESIGN.md, Behaviour): everything about the area selected, at the top of the
   // panel in place of the hint. Clicking a marker or a row of the list opens it; it stays until
   // another area is selected, it is closed (×, or Esc), or the slider or a filter takes the area off the map.
@@ -226,6 +252,11 @@
         return [dt, dd];
       }));
       document.getElementById("card-text").textContent = a.description;
+      const grades = document.getElementById("card-grades");
+      grades.hidden = !a.grades.length;
+      grades.replaceChildren(...a.grades.map(gradeChart));
+      const read = new Date(`${window.AREAS.grades_read}T12:00`).toLocaleDateString("en-US", { month: "short", year: "numeric" });
+      document.getElementById("card-read").textContent = a.grades.length ? `Grades: OpenBeta, ${read}` : "";
       // Not called "source": the page is where the coordinates come from, not the description.
       const link = document.getElementById("card-link");
       const host = new URL(a.source).hostname.replace(/^www\./, "");
@@ -236,7 +267,7 @@
     function open(name) {
       const a = byName.get(name);
       if (!a) return;
-      if (name !== current) list.hold(() => { fill(a); card.hidden = false; hint.hidden = true; });
+      if (name !== current) list.hold(() => { fill(a); card.hidden = false; hint.hidden = true; card.scrollTop = 0; });
       current = name;
       map.select(name);
       list.select(name);
@@ -576,6 +607,9 @@
     slider.follow(1);
     zoom = setupZoom(map, document.getElementById("map-svg"), slider, card, filters);
     fillLegend(theme);
+    // The credits open at the very bottom, which can be out of sight: bring them into view.
+    const credit = document.getElementById("credit");
+    credit.addEventListener("toggle", () => { if (credit.open) credit.scrollIntoView({ block: "nearest" }); });
     const mapResize = new ResizeObserver(zoom.fit);
     mapResize.observe(pane);
   }
