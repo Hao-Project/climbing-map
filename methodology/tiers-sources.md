@@ -91,6 +91,7 @@ The numbers are those of the two tables above. "Climbs" is OpenBeta's count for 
 | Seneca Rocks | multi-pitch trad | – | – | 352 |
 | Tahquitz and Suicide Rocks | multi-pitch trad | – | – | 619 |
 | Washington Pass | multi-pitch trad | 8 | 8, 16 | 99 (plus 175 at Mazama) |
+| Acadia | single-pitch trad | – | – | 296 |
 | Chattanooga | single-pitch trad | 11, 18 | 11, 13 | 393 (Tennessee Wall 234, Foster Falls 159) |
 | City of Rocks | single-pitch trad | 18 | 2, 17 | 565 (plus 307 in Castle Rocks) |
 | Devil's Lake | single-pitch trad | – | 9, 14 | 2,642 |
@@ -117,6 +118,8 @@ The numbers are those of the two tables above. "Climbs" is OpenBeta's count for 
 | Rocktown | bouldering | 14, 25 | 14 | 264 |
 | Roy | bouldering | – | – | 112 |
 | Rumbling Bald | bouldering | 9 | 9 | 465 |
+
+Acadia's row was added on 2026-12-30, when it moved up from local favorite. The lists couldn't be opened that day, so they were checked through search summaries only. Butora (2) and 57hours (3) don't name it, and no sign was found that another does, but Climb Europe (16), which goes state by state, wasn't confirmed.
 
 For a second kind, where it matters in `tiers.md`:
 
@@ -218,7 +221,7 @@ Used in step 8 of `tiers.md`. Searched on 2026-12-25. "Planning a trip" is the c
 | Moe's Valley | worth a trip, bouldering | 0 | |
 | Roy | worth a trip, bouldering | 0 | |
 
-"Was" is the tier when this was run. The areas marked bouldering show that the count doesn't work for them.
+"Was" is the tier when this was run. Acadia has moved up since. The areas marked bouldering show that the count doesn't work for them.
 
 Thirteen threads were opened, to see where people came from and whether the area was the point of the trip:
 
@@ -252,7 +255,7 @@ Two more were looked for. The [2015 study of the Red River Gorge](https://d1w9vy
 - **Times** follow OpenStreetMap roads, from OSRM's public server. Against 24 trips whose times are known they ran 28% long, so every time is multiplied by 0.8.
 - **Cities:** 98 of them, with populations and points from Natural Earth. That is the 58 urban areas of 600,000 people or more, and 40 smaller cities and towns, most of them near climbing.
 - **"Nearest big city"** is the nearest with 500,000 people or more.
-- **"People within 5 h"** adds up the cities within five hours. Other towns aren't in it, so it runs low in the Plains and the northern Rockies. One city near the five-hour line can move it by millions.
+- **"People within 5 h"** adds up the cities within five hours. Acadia's was worked out later (2026-12-30) without the original list of cities, so it is good to about 0.1M: Boston has 4.5M of the 4.6M. Other towns aren't in it, so it runs low in the Plains and the northern Rockies. One city near the five-hour line can move it by millions.
 
 ## Climb counts
 
