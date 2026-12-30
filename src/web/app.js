@@ -309,15 +309,18 @@
   // The filters in the top bar and the row under it (DESIGN.md, Behaviour): one month, any of CLIMBING, and any
   // of the feature tags. An area fits if it is in season that month, has every kind of climbing chosen, and is
   // known for at least one of the features chosen. So a second kind narrows the map and a second feature widens it.
+  // Multi-pitch says something about the kinds chosen with it: with Sport, the multi-pitch routes have to be sport.
   // methodology/filters.md says why these. `onChange` is called when a choice changes.
-  // Returns { fits(area), active(), says(), clear() }; `says` is what is chosen, in words.
+  // Returns { fits(area), active(), says(), why(), clear() }; `says` is what is chosen, in words, and `why` the reason
+  // that nothing can fit it, or "".
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const CLIMBING = [
-    { label: "Trad", has: (a) => a.styles.includes("trad") || a.kind.endsWith("trad") },   // top-roping crags are counted under trad
-    { label: "Sport", has: (a) => a.styles.includes("sport") },
-    { label: "Bouldering", has: (a) => a.styles.includes("bouldering") },
-    { label: "Multi-pitch", has: (a) => a.pitches.includes("multi") },
-  ];
+  // `long`: whether its multi-pitch routes are of this kind. Bouldering has none, so it goes without.
+  const TRAD = { label: "Trad", has: (a) => a.styles.includes("trad") || a.kind.endsWith("trad"),   // top-roping crags are counted under trad
+    long: (a) => a.multi_pitch.includes("trad") };
+  const SPORT = { label: "Sport", has: (a) => a.styles.includes("sport"), long: (a) => a.multi_pitch.includes("sport") };
+  const BOULDERING = { label: "Bouldering", has: (a) => a.styles.includes("bouldering") };
+  const MULTI_PITCH = { label: "Multi-pitch", has: (a) => a.multi_pitch.length > 0 };
+  const CLIMBING = [TRAD, SPORT, BOULDERING, MULTI_PITCH];
 
   // The first of the tags about what to expect. Those before it are about the shape of the rock; a line sets the two apart.
   const EXPECT_FROM = "moderates";
@@ -378,9 +381,14 @@
       if (features.size) chosen.push(`${chosen.length ? "known" : "Known"} for ${TAGS.filter((t) => features.has(t)).map((t) => KNOWN_FOR[t] || t).join(" or ")}`);
       return chosen.join(", ");
     }
-    const fits = (a) => (month == null || a.months.includes(month)) && [...climbing].every((c) => c.has(a))
+    // Bouldering with multi-pitch, and no kind of climbing that has pitches.
+    const noPitches = () => climbing.has(MULTI_PITCH) && climbing.has(BOULDERING) && !climbing.has(TRAD) && !climbing.has(SPORT);
+    const why = () => (noPitches() ? "Bouldering has no pitches. Add Trad or Sport to find areas with both." : "");
+    const climbs = (a) => !noPitches()
+      && [...climbing].every((c) => c.has(a) && (!climbing.has(MULTI_PITCH) || !c.long || c.long(a)));
+    const fits = (a) => (month == null || a.months.includes(month)) && climbs(a)
       && (!features.size || a.features.some((t) => features.has(t)));
-    return { active, says, clear, fits };
+    return { active, says, why, clear, fits };
   }
 
   // The row of tags scrolls sideways where they don't all fit. While there are more to the right, words say so
@@ -490,7 +498,7 @@
     function fillNote(n, of, all) {
       note.hidden = !filters.active();
       if (note.hidden) return;
-      const text = !all ? "no area fits." : n === of ? `all ${of} areas shown fit.`
+      const text = !all ? `no area fits. ${filters.why()}`.trim() : n === of ? `all ${of} areas shown fit.`
         : `${n || "none"} of these ${of} areas ${n === 1 ? "fits" : "fit"}. The grey dots don't. `;
       const chosen = document.createElement("b");
       chosen.textContent = `${filters.says()}:`;

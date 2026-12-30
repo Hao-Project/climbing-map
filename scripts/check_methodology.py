@@ -74,6 +74,23 @@ def check_pitches(areas, errors):
         errors.append(f"{path}: says {checked} checked, more than the {total} areas with `pitches`")
 
 
+def check_multi_pitch(areas, errors):
+    """The table in the `multi_pitch` section of pitches.md lists exactly the areas with multi-pitch sport."""
+    path = "methodology/pitches.md"
+    body = next((body for _, h, body in sections((METHODOLOGY / "pitches.md").read_text()) if h.startswith("`multi_pitch`")), None)
+    if body is None:
+        errors.append(f"{path}: no \"`multi_pitch`\" section")
+        return
+    listed = [r.get("Area", "") for r in first_table(body)]
+    have = [a["name"] for a in areas if "sport" in a.get("multi_pitch", [])]
+    for n in sorted(set(have) - set(listed)):
+        errors.append(f"{path}: {n} has `sport` in its `multi_pitch` in areas.yaml but no row in the table")
+    for n in sorted(set(listed) - set(have)):
+        errors.append(f"{path}: the `multi_pitch` table lists {n!r}, which has no `sport` in its `multi_pitch` in areas.yaml")
+    for n in sorted({n for n in listed if listed.count(n) > 1}):
+        errors.append(f"{path}: the `multi_pitch` table lists {n} twice")
+
+
 def check_features(areas, errors):
     path = "methodology/features.md"
     text = (METHODOLOGY / "features.md").read_text()
@@ -211,6 +228,7 @@ def main():
     errors = []
     check_known_for(areas, errors)
     check_pitches(areas, errors)
+    check_multi_pitch(areas, errors)
     check_features(areas, errors)
     check_access(areas, errors)
     check_grades(errors)
