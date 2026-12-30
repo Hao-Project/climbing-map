@@ -329,6 +329,7 @@
 
   function setupFilters(onChange) {
     const clearButton = document.getElementById("filter-clear");
+    const featuresToggle = document.getElementById("features-toggle");
     let month = null;             // 1 to 12, or null for any
     const climbing = new Set();   // entries of CLIMBING
     const features = new Set();   // tags
@@ -351,7 +352,14 @@
       ...TAGS.map((t) => toggle("filter-features", t, t, () => features.has(t), () => press(features, t))),
     ];
     const active = () => month != null || climbing.size > 0 || features.size > 0;
-    const paint = () => { show.forEach((f) => f()); clearButton.classList.toggle("off", !active()); clearButton.disabled = !active(); };
+    const paint = () => {
+      show.forEach((f) => f());
+      clearButton.classList.toggle("off", !active());
+      clearButton.disabled = !active();
+      // While the row is folded away, its button says that tags are chosen.
+      featuresToggle.classList.toggle("chosen", features.size > 0);
+      featuresToggle.setAttribute("aria-label", features.size ? `Features, ${features.size} chosen` : "Features");
+    };
     function update() { paint(); onChange(); }
     function clear() {
       if (!active()) return;
@@ -402,6 +410,20 @@
     box.hidden = false;
     new ResizeObserver(mark).observe(row);
     mark();
+
+    // On a low screen the row is folded away behind a button, and opens over the map (style.css). Elsewhere the
+    // button isn't shown, and whether the row is open makes no difference.
+    const toggle = document.getElementById("features-toggle");
+    const open = (on) => { box.classList.toggle("open", on); toggle.setAttribute("aria-expanded", on); mark(); };
+    toggle.addEventListener("click", () => open(!box.classList.contains("open")));
+    // A press on the map or the panel folds it away again. One in the bar doesn't: that may be another filter.
+    document.querySelector("main").addEventListener("pointerdown", () => open(false), { capture: true });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !box.classList.contains("open")) return;
+      const inside = box.contains(document.activeElement);
+      open(false);
+      if (inside) toggle.focus();
+    });
   }
 
   // How many areas show, by zoom, until the reader sets it (DESIGN.md, How many show): the map opens with
