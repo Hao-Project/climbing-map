@@ -219,8 +219,9 @@
   // The details card (DESIGN.md, Behaviour): everything about the area selected, at the top of the
   // panel in place of the hint. Clicking a marker or a row of the list opens it; it stays until
   // another area is selected, it is closed (×, or Esc), or the slider or a filter takes the area off the map.
-  // `onChange` is called when the area selected changes. Returns { open(name), current(), update(shown) }.
-  function setupCard(theme, areas, map, list, onChange) {
+  // `onChange` is called when the area selected changes, and `onReport(area)` when its "Report a mistake" is
+  // clicked. Returns { open(name), current(), update(shown) }.
+  function setupCard(theme, areas, map, list, onChange, onReport) {
     const card = document.getElementById("card");
     const hint = document.getElementById("hint");
     const byName = new Map(areas.map((a) => [a.name, a]));
@@ -255,8 +256,6 @@
       const grades = document.getElementById("card-grades");
       grades.hidden = !a.grades.length;
       grades.replaceChildren(...a.grades.map(gradeChart));
-      const read = new Date(`${window.AREAS.grades_read}T12:00`).toLocaleDateString("en-US", { month: "short", year: "numeric" });
-      document.getElementById("card-read").textContent = a.grades.length ? `Grades: OpenBeta, ${read}` : "";
       // Not called "source": the page is where the coordinates come from, not the description.
       const link = document.getElementById("card-link");
       const host = new URL(a.source).hostname.replace(/^www\./, "");
@@ -295,15 +294,98 @@
     // Double-clicking a row near the top of the list: the first click opens the card there, which
     // can put the link under the pointer. The second click must not follow it.
     document.getElementById("card-link").addEventListener("click", (event) => { if (event.detail > 1) event.preventDefault(); });
+    document.getElementById("card-report").addEventListener("click", (event) => { if (event.detail < 2) onReport(byName.get(current)); });
     document.getElementById("card-close").addEventListener("click", (event) => {
       if (!event.detail) { closeByKey(); return; }
       close();
       map.highlight(null);   // after a tap on the map the facts are still there
       list.mark(null);
     });
-    document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeByKey(); });
+    // Esc in the report window closes that window alone.
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !document.querySelector("dialog[open]")) closeByKey(); });
     const update = (shown) => { if (current != null && !shown.some((a) => a.name === current)) close(); };
     return { open, current: () => current, update };
+  }
+
+  // Feedback (DESIGN.md, Behaviour). The address is put together here, so that it isn't whole in the page or the
+  // repo for spammers' programs to collect. FORM_KEY says which inbox Web3Forms sends a report to. It isn't
+  // a secret: it is in the page for anyone to read, and only lets them send to that inbox.
+  const FEEDBACK_EMAIL = ["climbingmap.feedback", "gmail.com"].join("@");
+  const FORM_URL = "https://api.web3forms.com/submit";
+  const FORM_KEY = "c5521f1b-53ab-4838-9c5b-7caf95ba4c5c";
+  const SEND_TIMEOUT = 20000;   // ms
+
+  // The window that "Report a mistake" opens. What was typed stays if it is closed by accident and opened
+  // again for the same area. While a report is being sent, the window stays on it, whichever area it is opened
+  // from, and if the report can't be sent, the window opens again to say so. Returns open(area).
+  function setupReport() {
+    const [dialog, form, fields, what, source, email, status, send, via] =
+      ["report", "report-form", "report-fields", "report-what", "report-source", "report-email", "report-status", "report-send", "report-via"]
+        .map((id) => document.getElementById(id));
+    let area = null;
+    let state = "write";   // or "sending", "sent" or "failed"
+
+    function show(now) {
+      state = now;
+      const sent = state === "sent";
+      // What is typed after Send wouldn't be in the report.
+      for (const box of [what, source, email]) box.readOnly = sent || state === "sending";
+      fields.hidden = sent;
+      via.hidden = sent;
+      send.disabled = state === "sending";
+      send.textContent = { sending: "Sending…", sent: "Close" }[state] || "Send";
+      status.classList.toggle("failed", state === "failed");
+      status.replaceChildren(...{
+        sent: ["Thank you! Your report is on its way."],
+        failed: ["This couldn't be sent. Try again, or email it to ", FEEDBACK_EMAIL, "."],
+      }[state] || []);
+    }
+
+    function open(a) {
+      if (state === "sent" || (a !== area && state !== "sending")) {
+        area = a;
+        form.reset();
+        show("write");
+        document.getElementById("report-area").textContent = `${a.name}, ${a.state}`;
+      }
+      dialog.showModal();
+      what.focus();
+    }
+
+    async function submit() {
+      show("sending");
+      let ok = false;
+      const stop = new AbortController();   // AbortSignal.timeout isn't in Safari 15
+      const timer = setTimeout(() => stop.abort(), SEND_TIMEOUT);
+      try {
+        const answer = await fetch(FORM_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: FORM_KEY,
+            subject: `Mistake on the climbing map: ${area.name}, ${area.state}`,
+            from_name: "Climbing map",
+            ...(email.value ? { email: email.value } : {}),   // what a reply goes to
+            message: what.value.trim(),
+            "How they know": source.value.trim() || "(not said)",
+          }),
+          signal: stop.signal,
+        });
+        ok = answer.ok && (await answer.json()).success === true;
+      } catch { /* offline, blocked or too slow: said in the window */ }
+      clearTimeout(timer);
+      show(ok ? "sent" : "failed");
+      if (!ok && !dialog.open) dialog.showModal();
+    }
+
+    what.addEventListener("input", () => what.setCustomValidity(what.value.trim() ? "" : "Please say what is wrong."));
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (state === "sent") dialog.close();
+      else submit();
+    });
+    document.getElementById("report-close").addEventListener("click", () => dialog.close());
+    return open;
   }
 
   // The filters in the top bar and the row under it (DESIGN.md, Behaviour): one month, any of CLIMBING, and any
@@ -682,15 +764,22 @@
       }
       zoom.show(areas.find((a) => a.name === name));
     });
-    card = setupCard(theme, areas, map, list, () => slider.selected());
+    card = setupCard(theme, areas, map, list, () => slider.selected(), setupReport());
     const filters = setupFilters(() => { slider.refresh(); zoom.buttons(); });
     slider = setupShow(map, list, card, areas, filters, () => zoom.buttons());
     slider.follow(1);
     zoom = setupZoom(map, document.getElementById("map-svg"), slider, card, filters);
     fillLegend(theme);
-    // The credits open at the very bottom, which can be out of sight: bring them into view.
-    const credit = document.getElementById("credit");
-    credit.addEventListener("toggle", () => { if (credit.open) credit.scrollIntoView({ block: "nearest" }); });
+    const read = new Date(`${window.AREAS.grades_read}T12:00`).toLocaleDateString("en-US", { month: "short", year: "numeric" });
+    document.getElementById("grades-read").textContent = `, ${read}`;
+    const address = document.getElementById("feedback-email");
+    address.textContent = FEEDBACK_EMAIL;
+    address.href = `mailto:${FEEDBACK_EMAIL}`;
+    // These open at the very bottom, which can be out of sight: bring them into view.
+    for (const id of ["feedback", "credit"]) {
+      const fold = document.getElementById(id);
+      fold.addEventListener("toggle", () => { if (fold.open) fold.scrollIntoView({ block: "nearest" }); });
+    }
     const mapResize = new ResizeObserver(zoom.fit);
     mapResize.observe(pane);
   }
