@@ -11,14 +11,14 @@ A tier says how far climbers travel for an area. The names were chosen by the ow
 | Tier | Areas | Means |
 |---|---|---|
 | Top destinations | 29 | Reason enough to fly across the country. |
-| Worth a trip | 39 | Worth a long drive or a stop on a longer trip, but rarely the one reason for a flight. |
-| Local favorites | 74 | Among the best climbing around for the people who live near it. |
+| Worth a trip | 40 | Worth a long drive or a stop on a longer trip, but rarely the one reason for a flight. |
+| Local favorites | 73 | Among the best climbing around for the people who live near it. |
 
 - **Nothing is ranked inside a tier.** No source settles whether Rifle comes before Smith Rock, so areas are listed by name.
 - **No tier has a set size** (owner, 2026-12-25). An area gets in on its own evidence, and none has to leave to make room.
 - **Local favorites aren't compared with the whole country.** Each is compared with what else there is near it. That is why the East has so many, and why a western crag with more climbing than some of them can have no dot.
 - **A tier is about travel, and quality is only part of that.** A superb area beside a city can be a local favorite because most of the people climbing there live nearby. Little Cottonwood Canyon is the clearest case.
-- **The kinds aren't balanced.** Of the 68 areas in the first two tiers, 36 are counted under trad, 17 under sport and 15 under bouldering. The owner has seen this and left it.
+- **The kinds aren't balanced.** Of the 69 areas in the first two tiers, 37 are counted under trad, 17 under sport and 15 under bouldering. The owner has seen this and left it.
 
 Travel is the measure because it can be checked, at least in part. Climbers say in print where they would go, and visitor surveys count who came. It was also the first of the four questions behind the old ranks. Grading a place by the trip it deserves is the Michelin guides' idea: [their stars](https://guide.michelin.com/us/en/faq-frequently-asked-questions-us) mean worth a stop, worth a detour and worth a special journey.
 
@@ -70,7 +70,7 @@ Three is a choice. The counts fall away gradually, with no gap to mark the place
 
 **6. Compare with who lives nearby.** For each area, the drive from the nearest city of 500,000 people or more, and how many people live in cities within five hours. Where climbers across the country name a place and almost nobody lives near it, they must be travelling: the Wind River Range, Ten Sleep Canyon, Devils Tower. This is a check and not part of the rule. The cities within five hours of the Gunks hold forty million people, and it is still a top destination, because climbers from everywhere else name it too.
 
-**7. Sort the rest into worth a trip and local favorite by judgement.** Below the line for a top destination there is too little to count: eleven of the 39 areas worth a trip are named by no list and none of the 38 climbers. So each area was asked two things. Do climbers from elsewhere name it for its kind? Did most of the people climbing there have to travel? The evidence was the lists it is on, two threads that name bouldering areas state by state, and a forum list of 101 areas to climb at, from 2014. That last list names all 29 top destinations, 32 of the 39 areas worth a trip and 15 of the 73 local favorites there were then, so it helps but doesn't settle anything. This is the least certain step.
+**7. Sort the rest into worth a trip and local favorite by judgement.** Below the line for a top destination there is too little to count: twelve of the 40 areas worth a trip are named by no list and none of the 38 climbers. So each area was asked two things. Do climbers from elsewhere name it for its kind? Did most of the people climbing there have to travel? The evidence was the lists it is on, two threads that name bouldering areas state by state, and a forum list of 101 areas to climb at, from 2014. That last list names all 29 top destinations, 32 of the 39 areas worth a trip and 15 of the 73 local favorites there were then (Acadia, a local favorite until 2026-12-30, is on it too), so it helps but doesn't settle anything. This is the least certain step.
 
 **8. Where that left a doubt, count who asks about going.** The owner's idea (2026-12-25): if people ask whether a place is worth visiting, that says something about how far they come. See "Do people ask about going there?".
 
@@ -84,7 +84,7 @@ The same was done for 20 roped areas whose tier was not in doubt, to see whether
 
 - **Eight or more:** City of Rocks, Vedauwoo, Linville Gorge and Seneca Rocks. All are worth a trip.
 - **Three or fewer:** Jacks Canyon, Pinnacles, Gallatin Canyon, Independence Pass, Penitente Canyon and Mount Charleston. All are local favorites.
-- **Four to seven:** four areas worth a trip and six local favorites, so a count there settles nothing.
+- **Four to seven:** four areas worth a trip and six local favorites, so a count there settles nothing. Acadia, with four, was one of the six; it has moved up since, on other evidence (see "Closest calls").
 
 What it says about the eight:
 
@@ -161,7 +161,7 @@ The threads are listed in `trip-threads.yaml`, and `scripts/trip_questions.py` c
 | Leavenworth | 3 | 3 | Seattle, 2.1 h | 5.5M | The Northwest's bouldering trip, with trad beside it. Exactly three lists. |
 | Stone Fort | 4 | 2 | Knoxville, 1.8 h | 9.3M | Chattanooga's main bouldering, on the Tennessee side of the state line. |
 
-## Worth a trip (39)
+## Worth a trip (40)
 
 The columns are the same.
 
@@ -185,10 +185,11 @@ All of these are on the 2014 list of 101 areas. For Washington Pass, the two cli
 | Tahquitz and Suicide Rocks | 0 | 1 | 0 | Los Angeles, 1.9 h | 20.8M | Southern California's main long granite routes, and where the decimal grading system began. |
 | Washington Pass | 1 | 2 | 2 | Seattle, 4.6 h | 3.5M | Alpine granite beside a highway: Liberty Bell is one of the Fifty Classic Climbs. Mazama adds long bolted routes for spring and fall. |
 
-### Single-pitch trad (7)
+### Single-pitch trad (8)
 
 | Area | Trad lists, of 8 | National lists, of 17 | Nearest big city | People within 5 h | Why |
 |---|---|---|---|---|---|
+| Acadia | 0 | 0 | Boston, 4.7 h | 4.6M | Granite cliffs that drop into the Atlantic, in a national park nearly five hours from a big city. On the 2014 list, as its pick for Maine. The evidence is thin, so this is the owner's call. See "Closest calls". |
 | Chattanooga | 2 | 2 | Knoxville, 2.2 h | 9.3M | Tennessee Wall for trad, Foster Falls for sport. In a 2018 study 70% of climbers had come 30 miles or more. One list short of a top destination. |
 | City of Rocks | 1 | 2 | Salt Lake City, 2.9 h | 2.2M | Granite with cracks and bolted faces at every grade. In 2008, 72% of its US visitors came from Idaho and Utah, which is what an area worth a trip looks like. |
 | Devil's Lake | 0 | 2 | Milwaukee, 2.0 h | 13.1M | The Midwest's main area. The national lists name it for its bouldering. |
@@ -226,7 +227,7 @@ All of these are on the 2014 list of 101 areas. For Washington Pass, the two cli
 | Roy | 0 | 0 | Albuquerque, 3.7 h | 3.8M | Sandstone canyons on the high plains, a name that has spread in recent years. Named in a state-by-state bouldering thread. |
 | Rumbling Bald | 1 | 1 | Charlotte, 1.8 h | 8.5M | A big winter boulder field, with granite cliffs above it. |
 
-## Local favorites (74)
+## Local favorites (73)
 
 "Climbs" is OpenBeta's count for the area's `source`, December 2026. It depends on how much volunteers have entered, so it is a rough guide. The last column works as above.
 
@@ -244,11 +245,10 @@ All of these are on the 2014 list of 101 areas. For Washington Pass, the two cli
 | Table Rock (SC) | SC | 79 | Charlotte, 2.4 h | The most trad in South Carolina, with routes of up to seven pitches. |
 | Tallulah Gorge | GA | 35 | Atlanta, 1.5 h | Long routes an hour and a half from Atlanta. A contender in the 2014 thread. |
 
-### Single-pitch trad (18)
+### Single-pitch trad (17)
 
 | Area | State | Climbs | Nearest big city | Why |
 |---|---|---|---|---|
-| Acadia | ME | 296 | Boston, 4.7 h | Maine's sea cliffs, in a national park. |
 | Blue Mounds | MN | 350 | Omaha, 3.2 h | Red quartzite on the prairie, about 190 miles from the nearest area on the map. Third in Minnesota for trad, plus a lot of top-roping. |
 | Crow Hill | MA | 43 | Providence, 1.1 h | Trad walls west of Boston, climbed for over a century. A contender in the 2014 thread. |
 | Crowders Mountain | NC | 305 | Charlotte, 0.6 h | Charlotte's crag, and a good one to learn on. On America's State Parks' climbing list, though five North Carolina areas have more trad. |
@@ -341,6 +341,9 @@ All of these are on the 2014 list of 101 areas. For Washington Pass, the two cli
 **Between worth a trip and local favorite**
 
 - **Alabama Hills** is worth a trip on the owner's call: when the evidence can't settle it, it goes up (2026-12-25). No list names it, none of the 38 climbers does, and it is in neither the 2014 list nor the state-by-state threads. The Bureau of Land Management's [2023 report](https://www.blm.gov/sites/default/files/docs/2024-12/Alabama%20Hills%20NSA_Manager%20Report_FY23_Final.pdf) calls it a day or overnight destination and a stopover, and a [climbing gym's guide](https://touchstoneclimbing.com/?p=6186) says climbers speed through on the way to Bishop. For counting it as worth a trip: Los Angeles, the nearest big city, is 3.4 hours away, so most of its climbers have travelled. In the threads that were read, one climber was planning a couple of days there from Bakersfield, with a family, and another a weekend from Ventura, both just for the Alabama Hills. Someone from the Bay Area was weighing it against the Owens River Gorge on a trip to Death Valley, and a New Yorker was told to camp there on the way to somewhere else.
+- **Acadia** moved up from local favorite on the owner's call (2026-12-30), after the owner asked whether people wouldn't go there for the sea cliffs.
+  - **For:** the [National Park Service](https://home.nps.gov/acad/planyourvisit/climbing.htm) says sea cliff climbing like this isn't commonly available elsewhere. The nearest big city is 4.7 hours away, so it was an odd fit for a tier meant for people who live nearby. The 2014 list has it as the pick for Maine.
+  - **Against:** no list counted here is known to name it, and it has four trip threads, which settles nothing. In a [thread comparing it with the Gunks](https://www.mountainproject.com/forum/message/107687942), one climber likes the climbing but wouldn't go there only to climb. Distance alone doesn't decide it either: Gallatin Canyon and Unaweep Canyon are as far from a big city and stay local favorites.
 - **Owens River Gorge** is worth a trip, though no sport list names it. It is on one national list and the 2014 list, and one climber names it in each of two state-by-state threads. Eight trip threads back that up.
 - **Mount Lemmon** looked like the weakest of the sport areas worth a trip, since it is on the 2014 list and nothing else. All ten threads the search found are about climbing there, most of them about when to come, so it stays.
 - **American Fork Canyon, Little Cottonwood Canyon and Queen Creek** were in the old top 50 and are local favorites now. Each is beside a big city, and none of the lists of its kind names it. The trip threads agree for the two in Utah (two and three). Queen Creek has five, which settles nothing.
@@ -365,7 +368,7 @@ An area has one tier, for the kind it is counted under. These would earn one for
 
 ## How the local favorites were chosen
 
-Thirty-three of the 74 were on the map already, and none was dropped. The other 41 are new. All but one of them are in the East, where the owner asked for more; Laurel Knob, which is worth a trip, was found the same way.
+There were 74 at first; Acadia has moved up since. Thirty-three of the 74 were on the map already, and none was dropped. The other 41 are new. All but one of them are in the East, where the owner asked for more; Laurel Knob, which is worth a trip, was found the same way.
 
 1. OpenBeta's climbs in 31 eastern states were grouped, kind by kind, into crags within ten miles of each other.
 2. For each state, the biggest groups were looked at, along with any group more than 15 miles from a dot.
@@ -417,7 +420,7 @@ Until 2026-12-25 the areas were ranked: 1 to 20 one by one, the rest in ranges u
 
 - Of the old top 20, nineteen are top destinations. City of Rocks is worth a trip.
 - Of the 30 areas from 21 to 50, eight are top destinations (Grand Teton, Horse Pens 40, Lake Tahoe, Leavenworth, Maple Canyon, Stone Fort, Wild Iris and the Wind River Range), nineteen are worth a trip and three are local favorites.
-- Of the 50 areas from 51 to 100, two are top destinations: The Needles (CA), and the High Sierra, which had been The Incredible Hulk alone. Eighteen are worth a trip and 30 are local favorites.
+- Of the 50 areas from 51 to 100, two are top destinations: The Needles (CA), and the High Sierra, which had been The Incredible Hulk alone. Nineteen are worth a trip, with Acadia, which moved up on 2026-12-30, and 29 are local favorites.
 
 Two entries were widened at the same time (`merge-or-split.md`): The Incredible Hulk became High Sierra, and Washington Pass took in Mazama. Then 41 new areas came in: Laurel Knob as worth a trip and 40 local favorites, three of which had first been held back over access.
 
